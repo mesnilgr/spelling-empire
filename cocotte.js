@@ -7,6 +7,7 @@
 // and there is no 3D hen that day.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { buildPirateHat } from './pirate.js';
 
 export const COCOTTE = [
   {
@@ -69,6 +70,14 @@ export const COCOTTE = [
     hint: {
       fr: 'Cocotte veut voir les records : elle est perchée sur le panneau des records, au départ du parcours de lave !',
       en: 'Cocotte wants to see the records: she is perched on the records board, at the start of the lava course!',
+    },
+  },
+  {
+    // `pirate`: on the roof of the wreck's cabin (J10), wearing a pirate hat.
+    day: 10, pos: { x: 28.9, y: 3.4, z: 53.1 }, ry: 2.4, pose: 'perch', pirate: true,
+    hint: {
+      fr: 'Arrr ! Cocotte joue au pirate : elle est montée sur l’épave du bateau, avec un chapeau de pirate !',
+      en: 'Arrr! Cocotte is playing pirates: she climbed onto the shipwreck, wearing a pirate hat!',
     },
   },
 ];
@@ -139,6 +148,7 @@ export class Cocotte {
     this.mesh.rotation.y = row.ry ?? 0;
     scene3D.scene.add(this.mesh);
     if (row.snowman) { this.disguise = buildDisguise(); this.mesh.add(this.disguise); }
+    if (row.pirate) { this.hat = buildPirateHat(); this.mesh.add(this.hat); } // (J10: on the wreck, with a pirate hat)
     this.obj = scene3D._addInteractable({ kind: 'cocotte', day: row.day, worldPos: this.base.clone(), iconY: 1.3, reach: row.cloud ? 6 : 3.4, hitRadius: 0.9 });
     this.t = Math.random() * 5;
     this.flyT = -1;

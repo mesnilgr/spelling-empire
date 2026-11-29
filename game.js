@@ -27,6 +27,8 @@ import { MX, RIDES1, RIDES2, GATE as MINE_GATE } from './mine.js';
 import { MineWorld } from './mineworld.js';
 import { LX, MoonWorld, PARTS, STARS } from './moon.js';
 import { CHX, START, PAD, FLY_RINGS, MEDALS, MEDALS1, ALARIC_TIME, ALARIC_SLOWER, FLY_RACE_TIME, medalFor, addTop, fmtTime } from './chrono.js';
+import { PX, PIECES, PIECES1, OYSTERS, BELL_STAND, huntOrder } from './pirate.js';
+import { ReefWorld } from './reef.js';
 import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
 
 const STORAGE_KEY = 'spelling-empires-v2';
@@ -788,7 +790,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -813,7 +815,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -863,6 +865,7 @@ function saveGame() {
     copper: game.copper ?? null,
     snow: game.snow ?? null,
     chrono: game.chrono ?? null,
+    pirate: game.pirate ?? null,
     mine: game.mine ?? null,
     moon: game.moon ?? null,
     album: game.album ?? null,
@@ -901,6 +904,7 @@ function continueGame() {
     copper: s.copper ? JSON.parse(JSON.stringify(s.copper)) : null,
     snow: s.snow ? JSON.parse(JSON.stringify(s.snow)) : null,
     chrono: s.chrono ? JSON.parse(JSON.stringify(s.chrono)) : null,
+    pirate: s.pirate ? JSON.parse(JSON.stringify(s.pirate)) : null,
     mine: s.mine ? JSON.parse(JSON.stringify(s.mine)) : null,
     moon: s.moon ? JSON.parse(JSON.stringify(s.moon)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
@@ -1028,6 +1032,9 @@ function interactWith(obj) {
   if (obj.kind === 'moonpart') { openMoonPart(obj.part); return; }
   if (obj.kind === 'moonstar') { starTap(obj.star); return; }
   if (obj.kind === 'moonflag') { openMoonFlag(); return; }
+  if (obj.kind === 'pirtrunk') { pirTrunkTouch(); return; }
+  if (obj.kind === 'pirdig') { pirDigTouch(); return; }
+  if (obj.kind === 'pirbell') { pirBellTouch(); return; }
   if (obj.kind === 'npc' && obj.npcId === 'mage' && storyAt('talkMage')) { playScene('mage1', () => { advanceStory('talkMage'); toast('🔮 ' + t.grimoireTitle + ' !'); }); return; }
   if (obj.kind === 'npc' && (obj.npcId === 'forester' || obj.npcId === 'fisher')) {
     const id = obj.npcId;
@@ -1283,7 +1290,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold;
   tickNews();
 }, 300);
@@ -1505,6 +1512,7 @@ function onPartTwo(key) {
   if (key === 'J7') onSnowPartTwo();
   if (key === 'J8') onMinePartTwo();
   if (key === 'J9') onChronoPartTwo();
+  if (key === 'J10') onPiratePartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1704,7 +1712,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1731,6 +1739,7 @@ function renderToday() {
   for (const line of snowLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of mineLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of chronoLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of pirateLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
   const listen = el('button', 'btn btn-ghost btn-small', '🔊');
@@ -4159,6 +4168,355 @@ function chronoSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== LA CHASSE AU TRÉSOR DU PIRATE (J10) ===== */
+// Session 1: on the beach by the wreck, the captain's trunk. A word opens it (wow: gold, the torn treasure
+// map, and Pistache the pirate parrot flies down from the mast onto the hero's shoulder). The parrot says
+// each clue aloud, with the picture of the place (spelling only: nothing to read), and the golden arrow
+// shows the way. At each place, a red X: a word to dig (a chest comes out of the sand), a word for its
+// padlock (a piece of the map). Three pieces end part 1. The parrot shouts the word just spelled
+// ("COFFRE ! COFFRE !"). Session 2 (part 2 of J10): pieces 4 and 5, then the 6th clue: the cross is under
+// the sea. At the end of the pier, the diving bell goes down to the reef (a world of its own, reef.js): a
+// whale over the bell, a giant turtle, three giant oysters (a word each: a pearl), the sunken chest (a
+// word: gold, and a pirate eye patch for the dog). The places and the oysters change every day.
+const pix = () => PX[lang] ?? PX.fr;
+function pirateState() { return game ? (game.pirate ??= { woke: false, step: 0, order: null, dug: false, pieces: 0, hunts: 0, done1: false, done2: false, parrot: false, pearls: 0, dives: 0, patch: false, digs: 0, echoes: 0 }) : null; }
+const pirPartTwo = () => releasePart(10) === 2;
+// Waiting for part 2: three pieces found, the rest of the hunt opens at the next return.
+const pirWaiting = (w = game?.pirate) => w?.step === PIECES1 + 1 && !pirPartTwo();
+const reefWorld = () => (scene3D?.worlds?.current?.id === 'reef' ? scene3D.worlds.current : null);
+let pirMsgs = [], pirGame = null, pirP2Said = false, pirSaidAt = {}, pirSpotKey = null, pirLoading = false, pirHome = false, pirStopWait = 0, pirBellDwell = 0, pirBellCool = 0, pirHereSaid = null, pirReefDone = null, pirHold = null;
+function queuePirMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, card = null) { pirMsgs.push({ text, say, sfx, show, card }); }
+function pirOnce(key, ms) { const n = performance.now(); if (n - (pirSaidAt[key] ?? -1e9) < ms) return false; pirSaidAt[key] = n; return true; }
+function sfxSquawk() { playTone(1400, 0.09, 'sawtooth', 0.05, 0, 900); playTone(1700, 0.12, 'sawtooth', 0.05, 0.12, 1000); playNoise({ type: 'highpass', freq: 1800, q: 0.8, volume: 0.05, duration: 0.18 }); }
+function sfxDig() { for (let i = 0; i < 3; i++) playNoise({ type: 'lowpass', freq: 700, q: 0.9, volume: 0.16, duration: 0.12, delay: i * 0.22 }); }
+function sfxSplash() { playNoise({ type: 'bandpass', freq: 900, q: 0.4, volume: 0.2, duration: 0.7 }); for (let i = 0; i < 5; i++) playTone(500 + i * 140, 0.06, 'sine', 0.04, 0.3 + i * 0.09, 900 + i * 160); }
+function sfxWhale() { playTone(180, 1.4, 'sine', 0.09, 0, 320); playTone(320, 1.1, 'sine', 0.06, 1.2, 150); }
+function sfxCoins() { for (let i = 0; i < 8; i++) playTone(1800 + (i % 3) * 300, 0.06, 'triangle', 0.05, i * 0.07); }
+function pirFloat(pos, text, color = '#ffd34a', dy = 2) { const sp = scene3D?.worldToScreen(pos.clone().setY(pos.y + dy)); if (sp) showFloatingText(sp.x, sp.y, text, color); }
+function pirBusy(spellOnly = false) {
+  if (!$('#spell-modal').hidden || spellContext || !$('#world-loading').hidden) return true;
+  if (spellOnly) return false;
+  return !$('#dialog').hidden || !$('#news-modal').hidden || !$('#journal-modal').hidden || !$('#collect-modal').hidden || !$('#travel-modal').hidden || $('#quest-modal')?.hidden === false || knocking || bossFight;
+}
+// The place of the current clue (null when no clue is out: before the trunk, waiting, or at the sea).
+function pirSpotId(w = game?.pirate) { return w && w.step >= 1 && w.step <= PIECES && !pirWaiting(w) ? w.order?.[w.step - 1] ?? null : null; }
+function pirClueText(w = game?.pirate) {
+  if (!w || w.step < 1 || pirWaiting(w)) return null;
+  return w.step > PIECES ? pix().clue.sea : pix().clue[pirSpotId(w)] ?? null;
+}
+function pirClueEmoji(w = game?.pirate) { return w?.step > PIECES ? '🌊' : PLACES.find((p) => p.id === pirSpotId(w))?.emoji ?? '🗺️'; }
+function pirClueTarget(w = game?.pirate) {
+  if (!w || w.step < 1 || pirWaiting(w)) return null;
+  if (w.step > PIECES) return 'pirbell';
+  const p = scene3D.pirate.spotOf(pirSpotId(w));
+  return { x: p.x, z: p.z };
+}
+// The parrot says the clue: written on a card with the picture of the place, read aloud, the arrow shows it.
+function queuePirClue() {
+  const w = pirateState(), x = pix(), c = pirClueText(w);
+  if (!c) return;
+  const n = Math.min(w.step, PIECES + 1);
+  queuePirMsg(`🦜 ${x.clueLead(n)} ${c}`, `${x.clueLead(n)} ${c} ${x.clueArrow}`, 'squawk', pirClueTarget(w), { emoji: pirClueEmoji(w), text: c });
+}
+function sayPirClueNow() {
+  const w = pirateState(), x = pix(), c = pirClueText(w);
+  if (!c) { const m = pirWaiting(w) ? x.wait : w?.woke ? x.back : x.bellLockedStart; toast(`🦜 ${m}`, 4500); speak(m, 0.95); return; }
+  showPirCard(pirClueEmoji(w), c);
+  sfxSquawk(); scene3D.pirate.squawk();
+  const say = `${x.clueLead(Math.min(w.step, PIECES + 1))} ${c} ${x.clueArrow}`;
+  toast(`🦜 ${c}`, 5000); speak(say, 0.95);
+  const tg = pirClueTarget(w);
+  if (tg) { newsTarget = { show: tg, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+}
+let pirCardT = 0;
+function hidePirCard() { const c = $('#pirate-clue'); if (c) c.hidden = true; }
+function showPirCard(emoji, text) {
+  let c = $('#pirate-clue');
+  if (!c) {
+    c = el('div', 'pirate-clue'); c.id = 'pirate-clue';
+    c.append(el('span', 'pirate-clue-parrot', '🦜'), el('span', 'pirate-clue-emoji', ''), el('p', 'pirate-clue-text', ''));
+    document.body.append(c);
+  }
+  c.querySelector('.pirate-clue-emoji').textContent = emoji;
+  c.querySelector('.pirate-clue-text').textContent = text;
+  c.hidden = false;
+  clearTimeout(pirCardT);
+  pirCardT = setTimeout(() => { c.hidden = true; }, 9000);
+}
+function applyPirateLook() {
+  const P = scene3D?.pirate, w = game?.pirate, x = pix();
+  if (!P) return;
+  for (const [o, label] of [[P.tobj, x.trunk], [P.bobj, x.bell], [P.xobj, x.dig]]) if (o.labelText !== label) { o.labelText = label; scene3D.setSpotMaterial(o, 'talk', label); }
+  if (P.parrotOn !== !!w?.parrot) P.setParrot(!!w?.parrot);
+  if (P.patchOn !== !!w?.patch) P.setPatch(!!w?.patch);
+  // (Just after the padlock word, the open chest stays at its place until the child goes on.)
+  const id = pirHold ?? pirSpotId(w), key = id ? `${id}|${w.step}|${w.hunts}|${pirHold ? 'hold' : ''}` : null;
+  if (key !== pirSpotKey) { pirSpotKey = key; P.setSpot(id, !!pirHold || !!w?.dug); }
+  const hud = $('#pirate-hud');
+  if (hud) {
+    const on = !!w?.woke && w.step > 0 && !reefWorld();
+    hud.hidden = !on;
+    if (on) { const txt = `🦜 🗺️ ${w.pieces}/${PIECES}`; if (hud.textContent !== txt) hud.textContent = txt; }
+  }
+}
+function pirSync() {
+  const P = scene3D?.pirate;
+  if (!P || pirGame === game) return;
+  pirGame = game; pirMsgs = []; pirP2Said = false; pirSpotKey = undefined; pirHold = null; pirLoading = false; pirHome = false; pirHereSaid = null; pirReefDone = null;
+  if (reefWorld()) scene3D.worlds.leave();
+  P.stop();
+  P.closeTrunk();
+  applyPirateLook();
+}
+// Touch the trunk: a word opens it (a new hunt); during a hunt, the parrot says the clue again.
+function pirTrunkTouch() {
+  pirSync();
+  const w = pirateState(), x = pix();
+  if (pirBusy() || pirLoading || scene3D.worlds.current) return;
+  if (w.step > 0) { toast(`🦜 ${x.trunkBusy}`, 3000); speak(x.trunkBusy, 1.0); setTimeout(sayPirClueNow, 1800); return; }
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  newsTarget = null; updateMapPins();
+  spellContext = { type: 'pirtrunk', word: pickWord(levelAt(0)), tries: 0, lead: x.trunkLead };
+  openSpellModal(`🏴‍☠️ ${x.trunkTitle}`, x.trunkInstr, '🏴‍☠️');
+}
+function pirDigTouch() {
+  pirSync();
+  const w = pirateState(), x = pix();
+  if (pirBusy() || !pirSpotId(w)) return;
+  if (w.dug) { openPirLock(); return; }
+  spellContext = { type: 'pirdig', word: pickWord(levelAt(0)), tries: 0, lead: x.digLead };
+  openSpellModal(`❌ ${x.digTitle}`, x.digInstr, '⛏️');
+}
+function openPirLock() {
+  const x = pix();
+  if (!pirSpotId()) return;
+  if (pirBusy(true)) { setTimeout(openPirLock, 800); return; }
+  spellContext = { type: 'pirlock', word: pickWord(levelAt(0)), tries: 0, lead: x.lockLead };
+  openSpellModal(`🔒 ${x.lockTitle}`, x.lockInstr, '🧰');
+}
+// The parrot shouts the word just spelled, twice (the gag).
+function pirEcho(word) {
+  const P = scene3D?.pirate, w = pirateState();
+  if (!P?.parrotOn || !word) return;
+  w.echoes++;
+  const W = (word.word ?? '').toUpperCase(), say = word.say ?? word.word;
+  sfxSquawk(); P.squawk();
+  pirFloat(scene3D.player.position, `🦜 ${W} ! ${W} !`, '#7aff8a', 2.2);
+  speak(`${say} ! ${say} !`, 1.3);
+  defiMsgAt = performance.now() - 1200;
+}
+function pirateSpelled(ctx) {
+  const w = pirateState(), x = pix(), P = scene3D.pirate, type = ctx.type;
+  if (type === 'pirtrunk') {
+    const first = !w.parrot;
+    w.woke = true; w.step = 1; w.dug = false; w.pieces = 0;
+    w.order = huntOrder(todayKey(), w.hunts);
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `🗺️ ${x.trunkOpen}`, say: x.trunkOpen, emoji: '🗺️', after: () => {
+      P.openTrunk(); sfxCoins(); sfxVictory(); launchConfetti(); scene3D.screenShake?.(0.2);
+      if (first) { w.parrot = true; P.parrotFlyIn(); setTimeout(sfxSquawk, 1500); queuePirMsg(`🦜 ${x.parrotHello}`, undefined, 'squawk'); }
+      else queuePirMsg(`🦜 ${x.trunkAgain}`, undefined, 'squawk');
+      defiMsgAt = performance.now() - 1500;
+      queuePirClue();
+      saveGame();
+      setTimeout(() => scene3D?.pirate?.closeTrunk(), 6000);
+    } };
+  }
+  if (type === 'pirdig') {
+    w.dug = true; w.digs++;
+    saveGame();
+    return { text: `⛏️ ${x.dug}`, say: x.dug, emoji: '🧰', after: () => { sfxDig(); P.raiseChest(); pirEcho(ctx.word); setTimeout(openPirLock, 2200); } };
+  }
+  if (type === 'pirlock') {
+    pirHold = pirSpotId(w);
+    w.pieces = Math.min(PIECES, w.pieces + 1); w.step++; w.dug = false;
+    progress.stars += 2; game.starsEarned += 2;
+    const atSea = w.step > PIECES, end1 = w.step === PIECES1 + 1 && !w.done1;
+    if (w.step >= PIECES1 + 1) w.done1 = true;
+    saveGame(); updateGameUI();
+    const text = atSea ? `${x.piece(w.pieces, PIECES)} ${x.mapDone}` : x.piece(w.pieces, PIECES);
+    return { text: `🗺️ ${text}`, say: text, emoji: '🗺️', after: () => {
+      P.openChest(); sfxCoins(); sfxStar(); pirEcho(ctx.word);
+      setTimeout(() => { pirHold = null; pirSpotKey = undefined; applyPirateLook(); }, 2600);
+      if (end1 && !pirPartTwo()) queuePirMsg(`🦜 ${x.part1Done}`, undefined, 'victory');
+      else queuePirClue();
+    } };
+  }
+  if (type === 'pirbell') {
+    saveGame();
+    return { text: `🔔 ${x.bellDown}`, say: x.bellDown, emoji: '🔔', after: () => pirDive() };
+  }
+  if (type === 'piroyster') {
+    w.pearls++;
+    progress.stars += 2; game.starsEarned += 2;
+    const rw = reefWorld(), n = (rw?.oysters.filter((o) => o.opening).length ?? 0) + 1;
+    saveGame(); updateGameUI();
+    return { text: `⚪ ${x.pearl(n, OYSTERS)}`, say: x.pearl(n, OYSTERS), emoji: '⚪', after: () => { sfxStar(); playTone(1568, 0.2, 'sine', 0.05, 0.1); reefWorld()?.openOyster(); pirEcho(ctx.word); } };
+  }
+  // The sunken chest: gold, and the dog's eye patch the first time.
+  w.dives++; w.done2 = true; w.hunts++; w.step = 0; w.pieces = PIECES;
+  progress.stars += 10; game.starsEarned += 10;
+  const firstPatch = !w.patch;
+  if (firstPatch && game.pet?.tamed) w.patch = true;
+  pirReefDone = firstPatch ? (game.pet?.tamed ? x.patch : x.patchNoDog) : x.treasureAgain;
+  saveGame(); saveProgress(); updateGameUI();
+  return { text: `💰 ${x.treasure} ${pirReefDone}`, say: `${x.treasure} ${pirReefDone}`, emoji: '💰', after: () => { sfxCoins(); sfxVictory(); launchConfetti(); setTimeout(launchConfetti, 500); reefWorld()?.openChest(); if (w.patch) scene3D.pirate.setPatch(true); if (scene3D.pet?.tamed) setTimeout(sfxBark, 700); } };
+}
+// The diving bell at the end of the pier.
+function explainPirBell() {
+  const w = pirateState(), x = pix();
+  const msg = !w.woke || w.step === 0 ? x.bellLockedStart : pirWaiting(w) ? x.bellLater : x.bellLocked;
+  toast(`🔔 ${msg}`, 5000); speak(msg, 0.95);
+  const tg = !w.woke || w.step === 0 ? 'pirtrunk' : pirWaiting(w) ? null : pirClueTarget(w);
+  if (tg) { newsTarget = { show: tg, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+}
+function pirBellTouch() {
+  pirSync();
+  const w = pirateState(), x = pix();
+  if (pirBusy() || pirLoading || scene3D.pirate.riding || scene3D.worlds.current) return;
+  if (w.step !== PIECES + 1) { explainPirBell(); return; }
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  newsTarget = null; updateMapPins();
+  spellContext = { type: 'pirbell', word: pickWord(levelAt(0)), tries: 0, lead: x.bellLead };
+  openSpellModal(`🔔 ${x.bellTitle}`, x.bellInstr, '🔔');
+}
+function pirDive() {
+  const x = pix();
+  if (pirLoading || scene3D.worlds.current) return;
+  pirLoading = true;
+  playSinceWord = 0;
+  sfxSplash();
+  toast(`🔔 ${x.bellDown}`, 3000);
+  scene3D.pirate.bellDown(() => enterReef());
+}
+function enterReef() {
+  const x = pix(), w = pirateState();
+  showWorldLoading(x.loading, '🫧');
+  afterPaint(() => {
+    if (!game || !scene3D) { pirLoading = false; $('#world-loading').hidden = true; return; }
+    const rw = new ReefWorld(scene3D, { day: `${todayKey()}#${w.hunts}`, dog: !!scene3D.pet?.tamed });
+    wireReef(rw);
+    scene3D.worlds.enter(rw);
+    scene3D.pirate.park();
+    scene3D.pirate.setSnorkel(true);
+    hidePirCard();
+    applyPirateLook();
+    hideWorldLoading(1500, () => {
+      pirLoading = false;
+      toast(`🐠 ${x.inReef}`, 4500); speak(x.inReef, 1.0);
+      if (w.parrot && pirOnce('snorkel', 5 * 60 * 1000)) queuePirMsg(`🦜 ${x.snorkel}`, undefined, 'squawk');
+    });
+  });
+}
+function wireReef(rw) {
+  const x = pix();
+  rw.onWhale = () => { setTimeout(() => { if (reefWorld() !== rw) return; sfxWhale(); launchConfetti(); pirFloat(rw.bell.position, `🐋 ${x.whaleFloat}`, '#bfefff', 4); queuePirMsg(`🐋 ${x.whale}`); defiMsgAt = 0; }, 1600); };
+  rw.onTurtle = () => queuePirMsg(`🐢 ${x.turtle}`);
+  rw.onDogBubbles = () => { if (pirOnce('dogbub', 4 * 60 * 1000)) { pirFloat(scene3D.pet.mesh.position, '🫧 Blub, blub !', '#ffffff', 1.2); queuePirMsg(`🐶 ${x.dogBubbles}`); } };
+  rw.onOyster = (k) => openPirOyster(k);
+  rw.onChest = () => openPirChest();
+  rw.onExit = () => exitReef();
+  // However the reef is left (the bell, the 🏠 button, a new game), the bell comes back to the pier.
+  rw.onLeave = () => {
+    pirLoading = false;
+    scene3D.pirate.setSnorkel(false);
+    if (spellContext && ['piroyster', 'pirchest'].includes(spellContext.type)) { spellContext = null; $('#spell-modal').hidden = true; }
+    if (pirHome) {
+      pirHome = false;
+      scene3D.pirate.bellUp(() => { const m = pirReefDone; pirReefDone = null; if (m) queuePirMsg(`🏴‍☠️ ${m}`, undefined, 'victory'); queuePirMsg(`⚓ ${x.back}`, undefined, null, 'pirtrunk'); });
+    } else scene3D.pirate.finish();
+  };
+}
+function exitReef() {
+  const x = pix();
+  if (!reefWorld()) return;
+  speak(x.up, 1.0);
+  showWorldLoading(x.loadingBack, '🔔');
+  afterPaint(() => {
+    pirHome = true;
+    if (reefWorld()) scene3D.worlds.leave(); else pirHome = false;
+    saveGame();
+    hideWorldLoading(1100);
+  });
+}
+function openPirOyster(k) {
+  const x = pix();
+  if (!reefWorld()) return;
+  if (spellContext || !$('#spell-modal').hidden || !$('#world-loading').hidden) { setTimeout(() => openPirOyster(k), 800); return; }
+  pirStopWait = 0;
+  spellContext = { type: 'piroyster', k, word: pickWord(levelAt(0)), tries: 0, lead: x.oysterLead };
+  openSpellModal(`🦪 ${x.oysterTitle}`, x.oysterInstr, '🦪');
+}
+function openPirChest() {
+  const x = pix();
+  if (!reefWorld()) return;
+  if (spellContext || !$('#spell-modal').hidden || !$('#world-loading').hidden) { setTimeout(openPirChest, 800); return; }
+  pirStopWait = 0;
+  spellContext = { type: 'pirchest', word: pickWord(levelAt(0)), tries: 0, lead: x.chestLead };
+  openSpellModal(`🧰 ${x.chestTitle}`, x.chestInstr, '🧰');
+}
+function onPiratePartTwo(force = false) {
+  const w = game?.pirate;
+  if (!w?.done1 || pirP2Said || (w.step !== PIECES1 + 1 && !force)) return;
+  pirP2Said = true;
+  queuePirMsg(`🦜 ${pix().partTwo}`, undefined, 'pop');
+  queuePirClue();
+}
+function tickPirate(dt) {
+  if (!game || !scene3D?.pirate || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J10');
+  pirSync();
+  const P = scene3D.pirate, w = pirateState(), x = pix(), rw = reefWorld();
+  applyPirateLook();
+  if (pirPartTwo()) onPiratePartTwo();
+  const busy = pirBusy();
+  // A word at an oyster or at the chest left without an answer comes back.
+  const st = rw?.ride?.stage;
+  if ((st === 'oyster' || st === 'chest') && !busy) { pirStopWait += dt; if (pirStopWait > 6) { if (st === 'oyster') openPirOyster(rw.stop.k); else openPirChest(); } } else pirStopWait = 0;
+  if (!rw && !P.riding) {
+    const p = scene3D.player.position;
+    // At the X: the parrot says it is here (once per place).
+    const id = pirSpotId(w);
+    if (id && P.spotAt && pirHereSaid !== `${id}|${w.step}` && !busy && Math.hypot(p.x - P.spotAt.x, p.z - P.spotAt.z) < 3.2) { pirHereSaid = `${id}|${w.step}`; sfxSquawk(); P.squawk(); toast(`🦜 ${x.here}`, 3500); speak(x.here, 1.0); newsTarget = null; updateMapPins(); }
+    // Rien de muet: standing by the bell before the map is complete says what it is for.
+    pirBellCool -= dt;
+    const atBell = Math.hypot(p.x - BELL_STAND.x, p.z - BELL_STAND.z) < 1.8;
+    pirBellDwell = atBell && !busy ? pirBellDwell + dt : 0;
+    if (pirBellDwell > 0.8 && pirBellCool <= 0 && w.step !== PIECES + 1) { pirBellCool = 25; pirBellDwell = 0; explainPirBell(); }
+  }
+  if (pirMsgs.length && !busy && !pirLoading && performance.now() - defiMsgAt > 3800) {
+    defiMsgAt = performance.now();
+    const m = pirMsgs.shift();
+    toast(m.text, 5000);
+    speak(m.say, 0.95);
+    if (m.card) showPirCard(m.card.emoji, m.card.text);
+    if (m.show) { newsTarget = { show: m.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (m.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (m.sfx === 'pop') sfxPop(); else if (m.sfx === 'squawk') { sfxSquawk(); P.squawk(); }
+  }
+}
+// The journal: the two parts, the map pieces, the pearls and dives, the current clue, written and read.
+function pirateLines() {
+  const w = game?.pirate, x = pix(), dx = dtx();
+  if (!game || !scene3D?.pirate) return [];
+  if (!w?.woke) return [`🏴‍☠️ ${x.name} : ${x.notYet}`];
+  const two = pirPartTwo();
+  const p1 = w.done1 ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : w.done2 ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🏴‍☠️ ${x.name} — ${dx.part(p1, p2)}`, `🗺️ ${x.lines1(w.pieces, PIECES)}`];
+  if (two && w.done1) l.push(`🦪 ${x.lines2(w.pearls, w.dives, w.patch)}`);
+  const c = pirClueText(w);
+  if (c) l.push(`🦜 ${x.clueNow(c)}`);
+  return l;
+}
+function pirateSpeech() {
+  const l = pirateLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/ 🦜/g, '').replace(/·/g, '.').replace(/(\d)\/(\d)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== HORSES ===== */
 const horseArmorKind = () => (game?.crafted?.includes('horse_armor_diamond') ? 'diamond' : game?.crafted?.includes('horse_armor_iron') ? 'iron' : null);
 function applyHorses() {
@@ -5079,6 +5437,13 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (['pirtrunk', 'pirdig', 'pirlock', 'pirbell', 'piroyster', 'pirchest'].includes(type)) {
+    const r = pirateSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (type === 'minebarrier') {
     const r = mineBarrierSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -5590,7 +5955,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');
@@ -6106,6 +6471,7 @@ $('#use-btn')?.addEventListener('click', useEquipped);
 $('#attack-btn')?.addEventListener('click', (e) => { e.preventDefault(); attackButton(); });
 $('#snow-btn')?.addEventListener('pointerdown', (e) => { e.preventDefault(); snowThrow(); });
 $('#horn-btn')?.addEventListener('pointerdown', (e) => { e.preventDefault(); mineHorn(); });
+$('#pirate-hud')?.addEventListener('click', (e) => { e.preventDefault(); sayPirClueNow(); });
 $('#jump-btn')?.addEventListener('pointerdown', (e) => { e.preventDefault(); scene3D?.jump(); });
 $('#continue-btn')?.addEventListener('click', () => { initAudio(); beforePlay(() => continueGame()); });
 

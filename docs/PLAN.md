@@ -61,7 +61,7 @@ Doc partagé (lecture) : https://claude.ai/artifact/PnaoyWSEkRoXXHy4r5sTeb
   `gravity`) et peut demander une caméra plus basse. Les mondes, choisis par le parent le 27 nov. :
   1. **La mine** (J8, v1.26.1) : le wagonnet, les barrières à épeler.
   2. **La Lune** (bonus v1.26.3, fait) : fusée, faible gravité, Bip le robot, étoiles tombées, drapeau.
-  3. **Le récif sous la mer** (J10, partie 2) : la cloche de plongée, les huîtres à perles, le coffre englouti.
+  3. **Le récif sous la mer** (J10, partie 2, fait) : la cloche de plongée, les huîtres à perles, le coffre englouti.
   4. **Les îles dans les nuages** (J13, partie 2) : Zéphyr y emmène l'enfant, ponts arc-en-ciel, deltaplane.
   5. **Le jardin géant** (J17, partie 2) : une potion rétrécit le héros dans son propre potager.
   6. **Le pôle Nord en traîneau** (J20, partie 2) : porter la lettre au Père Noël, des cadeaux dans les cheminées.
@@ -283,7 +283,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Attention, prêts, partez ! Le parcours de lave, la course à cheval et la course en vol ont un chrono. Bats ton record… et ton fantôme ! »
   - Devinette : « Qu'est-ce qui a des aiguilles mais ne coud jamais ? » — « Une montre ! »
 
-- [ ] **J10 · dim. 29 nov. · v1.28.0 — Chasse au trésor du pirate.**
+- [x] **J10 · dim. 29 nov. · v1.28.0 — Chasse au trésor du pirate.** (complète : le coffre du pirate est sur la plage devant l’épave, le perroquet s’appelle Pistache et reste sur l’épaule du héros ; 6 lieux possibles (ferme, moulin, cercle de pierres, puits, cabane de la sorcière, prairie des abeilles), 5 tirés par chasse dans un ordre qui change chaque jour ; à chaque lieu, une croix rouge : un mot pour creuser, un mot pour le cadenas ; partie 1 = le coffre + 3 lieux (7 mots) ; partie 2 = 2 lieux, puis la cloche de plongée au bout du ponton, le récif (`reef.js`) avec baleine, tortue, tuba du perroquet, bulles du chien, 3 huîtres et le coffre englouti (9 mots) ; bouton 🦜 🗺️ pour réentendre l’indice)
   - Session 1 : dans l'épave, la carte du pirate ; indices 1 à 3 **dits à voix haute par le perroquet**, avec
     l'image du lieu (orthographe seulement : rien à lire pour avancer), qui mènent de lieu en lieu ; à chaque lieu,
     épeler le mot de l'indice pour trouver le morceau de carte suivant.

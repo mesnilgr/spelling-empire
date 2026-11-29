@@ -37,6 +37,7 @@ import { Terrain, STEP_UP } from './terrain.js';
 import { buildMaterialIcon, buildChest, buildMushroomPatch } from './icons.js';
 import { WordPowers } from './powers.js';
 import { ChronoCourse } from './chrono.js';
+import { PirateHunt } from './pirate.js';
 
 // Each building has its own blocks, roof and trim so the village has variety.
 const HOUSE_STYLES = {
@@ -259,6 +260,8 @@ export class GameScene {
     // Chronos et records (J9): the stopwatch arch of the lava course, the records board, Fer at the finish,
     // the take-off pad and the 8 rings of the flight race.
     this.chrono = new ChronoCourse(this);
+    // La chasse au trésor du pirate (J10): the trunk by the wreck, the X of the clues, the diving bell on the pier.
+    this.pirate = new PirateHunt(this);
     const hen = cocotteToday(Math.max(...NEWS.filter((n) => !n.from).map((n) => n.day)));
     if (hen && !hen.album) this.cocotte = new Cocotte(this, hen);
   }
@@ -2295,6 +2298,7 @@ export class GameScene {
     const w = this.worlds?.current;
     if (w?.riding) return w;
     if (this.mine?.riding) return this.mine;
+    if (this.pirate?.riding) return this.pirate;
     return this.rocket?.riding ? this.rocket : null;
   }
   // A world's own things to touch go away with it.
@@ -2577,7 +2581,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); } this.bosses?.update(dt, elapsed); }

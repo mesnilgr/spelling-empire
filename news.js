@@ -203,4 +203,16 @@ export const NEWS = [
       a: { fr: 'Une montre !', en: 'A clock!' },
     },
   },
+  {
+    id: '1.28.0-pirate', day: 10, date: '2026-11-29', emoji: '🏴‍☠️', show: 'pirtrunk',
+    title: { fr: 'La chasse au trésor du pirate', en: 'The pirate treasure hunt' },
+    text: {
+      fr: 'Le pirate a laissé une carte au trésor ! Son coffre t’attend sur la plage, à côté de l’épave. Écoute bien chaque indice du perroquet : il te dira où aller ensuite. Au bout… il faudra plonger sous la mer pour trouver le coffre !',
+      en: 'The pirate left a treasure map! His chest is waiting for you on the beach, next to the wreck. Listen carefully to each of the parrot’s clues: he will tell you where to go next. At the end… you will have to dive under the sea to find the treasure chest!',
+    },
+    riddle: {
+      q: { fr: 'Pourquoi les pirates ont-ils du mal à finir l’alphabet ?', en: 'Why do pirates find it hard to finish the alphabet?' },
+      a: { fr: 'Parce qu’ils restent bloqués sur le R : Arrr !', en: 'Because they always get stuck on the R: Arrr!' },
+    },
+  },
 ];

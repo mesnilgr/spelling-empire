@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.28.0 — J10 : La chasse au trésor du pirate 🏴‍☠️
+
+- 🏴‍☠️ **Sur la plage, devant l’épave, le coffre du pirate** avec son petit drapeau à tête de mort (la flèche de « Montre-moi ! » y mène). On le touche : « Un vieux coffre de pirate ! Épelle le mot pour l’ouvrir ! ». Le mot juste et c’est le **moment waouh** : le coffre s’ouvre (pièces d’or, confettis), dedans la carte au trésor… déchirée, et **Pistache, le perroquet du pirate, descend du mât de l’épave et se pose sur l’épaule du héros** (« Croâ ! Bonjour, moussaillon ! »). Il y reste pour de bon (à montrer).
+- 🦜 **Les indices sont dits à voix haute par le perroquet**, avec **l’image du lieu** dans une petite carte en haut de l’écran (orthographe seulement : rien à lire pour avancer), et la flèche dorée montre le chemin : « Va là où les cochons font groin-groin : à la ferme ! », « Va là où les grandes ailes tournent avec le vent : au moulin ! »… Le bouton **🦜 🗺️ 2/5** en haut de l’écran redit l’indice et compte les morceaux de carte.
+- ❌ **À chaque lieu, une croix rouge dans le sable** (avec une pelle) : « C’est ici ! Touche la croix pour creuser ! ». **Un mot pour creuser** (un coffre sort du sable dans une gerbe de sable), **un mot pour son cadenas** : un morceau de la carte.
+- 🤣 **Le gag** : le perroquet **crie le mot qu’on vient d’épeler**, deux fois, en sautillant sur l’épaule (« JARDIN ! JARDIN ! »).
+- 🗺️ **Partie 1** : le coffre, puis 3 lieux (7 mots). « Trois morceaux de la carte ! Les autres sont bien cachés… La suite de la chasse à ton prochain retour ! »
+- 🌊 **Partie 2** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : les indices 4 et 5, puis la carte est complète et le sixième indice dit que **la croix est… sous la mer !** Au bout du ponton, **une cloche de plongée** en cuivre pend à une grue. Un mot, et le héros saute dedans avec le chien : « Glou glou ! », la cloche descend, puis l’écran « On plonge sous la mer… » (écrit et lu).
+- 🐠 **Le récif est un monde à part** : sable, coraux de toutes les couleurs, anémones, étoiles de mer, algues, rayons de lumière, bancs de poissons. **Une baleine passe au-dessus de la cloche** pendant la descente (le waouh de la partie 2), **une tortue géante** nage à côté, **le perroquet a mis un tuba** et **le chien fait des bulles** (« Blub, blub ! »).
+- 🦪 La cloche s’arrête devant **trois huîtres géantes** : un mot chacune, elle s’ouvre et sa perle vole dans la cloche. Au fond, dans les restes d’un vieux bateau, **le coffre englouti** : un mot, de l’or plein le coffre (10 étoiles) et **un bandeau de pirate pour le chien** (à montrer). La cloche remonte, le héros revient sur le ponton.
+- 🔁 **La chasse se rejoue** : on retouche le coffre du pirate pour une nouvelle chasse ; l’ordre des lieux et la place des huîtres changent chaque jour.
+- 🗣️ Rien de muet : devant la cloche de plongée avant la carte complète, le jeu explique (écrit et lu) qu’il faut d’abord la carte du coffre du pirate (ou qu’elle descendra au prochain retour), et la flèche montre où aller.
+- 🐔 Cocotte joue au pirate : **elle est montée sur l’épave, avec un chapeau de pirate**.
+- 📜 Le journal montre les deux parties, les morceaux de carte, les perles, les plongées, le bandeau du chien et l’indice en cours, écrit et lu. Devinette d’Alaric : « Pourquoi les pirates ont-ils du mal à finir l’alphabet ? ».
+- 📏 Partie 1 : 7 mots (le coffre, puis 2 par lieu). Partie 2 : 9 mots (2 lieux, la cloche, 3 huîtres, le coffre englouti). Sous la mer : environ 50 appels de dessin et 21 000 triangles (bien sous le budget de l’iPad) ; le monde est libéré de la mémoire en remontant.
+
 ## v1.27.0 — J9 : Chronos et records ⏱️
 
 - ⏱️ **Au départ du parcours de lave, une grande arche à damier avec un énorme chrono** (la flèche de « Montre-moi ! » y mène). On le touche : « Le grand chrono dort. Épelle le mot pour le réveiller ! ». Le mot juste et c’est le **moment waouh** : le chrono sonne (« Driiing ! »), il tremble, feu d’artifice au-dessus de l’arche, et Alaric commence : « Mesdames et messieurs, bienvenue au grand parcours de lave chronométré ! ».

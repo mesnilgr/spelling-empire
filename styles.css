@@ -1846,3 +1846,12 @@ body[data-screen="menu"] #new-game-btn.btn-primary, body[data-screen="menu"] #co
 @keyframes wl-bar { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
 body[data-world] #minimap, body[data-world] #reset-pos-btn { display: none !important; }
 .mine-opt.is-line { font-size: 1.15rem !important; min-width: 200px; }
+
+/* La chasse au trésor du pirate (J10): the parrot's clue card (the picture of the place) and the map counter. */
+.hud-btn.pirate-hud { background: linear-gradient(180deg, #d8ffb0, #7ad84a); font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap; flex-direction: row; width: auto; min-width: 5.4em; padding: 0 10px; justify-content: center; font-size: 1rem; font-weight: 800; color: #1e4a10; }
+.pirate-clue { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; align-items: center; gap: 10px; max-width: min(560px, 92vw); padding: 10px 16px; border-radius: 18px; background: #fff6dc; border: 3px solid #8a5a2a; box-shadow: 0 6px 18px rgba(0,0,0,0.3); pointer-events: none; animation: pc-in 0.35s ease-out; }
+.pirate-clue[hidden] { display: none; }
+.pirate-clue-parrot { font-size: 2rem; }
+.pirate-clue-emoji { font-size: 3.4rem; line-height: 1; }
+.pirate-clue-text { margin: 0; font-weight: 800; font-size: 1.1rem; color: #4a2a10; }
+@keyframes pc-in { from { transform: translate(-50%, -20px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
