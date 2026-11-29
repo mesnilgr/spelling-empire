@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.29.1 — Correctif : la fenêtre des petites phrases restait bloquée
+
+- 🐛 **Après le bon « . » ou « ? », la fenêtre des mots restait ouverte** (signalé le 29 nov. avec « Tu as faim ? ») : le bouton « Continuer » ne revenait pas après le choix du signe, on ne pouvait plus retourner dans le monde. Il revient maintenant, aussi quand le jeu pose lui-même le bon signe après deux erreurs. Toutes les petites phrases sont concernées : les gares et les boutons du pays des bonbons, le défi mini-phrase et la semaine des mini-phrases du programme qui commence demain.
+- 🧪 Les tests touchent maintenant « Continuer » seulement s’il est visible, comme un enfant (avant, ils cliquaient même sur un bouton caché, d’où le bug passé inaperçu) ; le scénario J11 vérifie la fenêtre qui se ferme après le bon signe et après deux mauvais signes.
+
 ## v1.29.0 — J11 : Les mini-phrases et le pays des bonbons 🍭 (un jour plus tôt)
 
 - 💬 **Les mini-phrases** : une petite phrase s’écrit mot par mot dans la fenêtre des mots. Chaque mot a ses cases, la ligne ne se coupe jamais au milieu d’un mot, les espaces et les apostrophes se placent tout seuls, la majuscule du début est déjà là. Une erreur ? **Seul le mot faux est en rouge** : au nouvel essai, les mots justes restent écrits (« Corrige seulement le mot en rouge. »). Quand la phrase parle de l’enfant, les deux accords sont justes (« content » ou « contente »).

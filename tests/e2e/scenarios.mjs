@@ -2753,7 +2753,7 @@ export const SCENARIOS = [
       await g.page.waitForTimeout(400);
       const miss = await g.page.evaluate(() => ({ wrongGroups: document.querySelectorAll('#spell-tiles .tile-word.is-wrong').length, hint: document.querySelector('#spell-result').innerText, said: window.__spoken.slice(-1)[0] }));
       check(miss.wrongGroups === 1 && /Corrige seulement le mot en rouge/.test(miss.hint), 'une erreur : seul le mot faux est en rouge (« Corrige seulement le mot en rouge. »)', JSON.stringify(miss));
-      await g.page.waitForTimeout(1500);
+      await g.page.waitForFunction(() => document.querySelectorAll('#spell-tiles .tile.is-kept').length > 0, null, { timeout: 6000 }).catch(() => {});
       const kept = await g.page.evaluate(() => ({ value: document.querySelector('#spell-input').value, kept: document.querySelectorAll('#spell-tiles .tile.is-kept').length }));
       check(kept.value === `${words[0]} ` && kept.kept === words[0].length + words[2].length, 'au nouvel essai, les mots justes restent écrits (seul le mot faux est à refaire)', JSON.stringify(kept));
       await typeLetters(words[1]);
@@ -2772,7 +2772,10 @@ export const SCENARIOS = [
       await g.page.waitForTimeout(400);
       const okp = await g.page.evaluate(() => ({ end: document.querySelector('#spell-tiles .tile-end')?.textContent, result: document.querySelector('#spell-result').innerText }));
       check(okp.end === ph.punct && /Pop ! La boîte s’ouvre/.test(okp.result), `le bon signe se place au bout (« ${ph.punct} ») : « Pop ! La boîte s’ouvre ! »`, JSON.stringify(okp));
-      await g.click('#spell-continue-btn');
+      // Bug of 29 Nov ("tu as faim ?" stayed stuck on the spell window): "Continuer" must be visible after the sign.
+      check(await g.page.waitForSelector('#spell-continue-btn', { state: 'visible', timeout: 3000 }).then(() => true, () => false), 'après le bon signe, le bouton « Continuer » est visible (la fenêtre ne reste pas bloquée)');
+      await g.page.click('#spell-continue-btn');
+      check(await g.page.waitForFunction(() => document.querySelector('#spell-modal').hidden, null, { timeout: 3000 }).then(() => true, () => false), 'un vrai toucher sur « Continuer » ferme la fenêtre et rend le jeu');
       check(await g.page.waitForFunction(() => window.__se.scene.candy.open > 0.5, null, { timeout: 5000 }).then(() => true, () => false), 'waouh : le couvercle saute, des bonbons partout');
       const card2 = await g.page.waitForFunction(() => !document.querySelector('#world-loading').hidden, null, { timeout: 15000, polling: 20 }).then(() => g.page.evaluate(() => document.querySelector('#world-loading').innerText), () => '');
       check(/On saute dans la boîte à bonbons/.test(card2), 'le héros saute dans la boîte : « On saute dans la boîte à bonbons… » (écrit et lu)', card2);
@@ -2818,7 +2821,23 @@ export const SCENARIOS = [
       await g.page.waitForTimeout(500);
       n0 = await nSaid();
       check(await g.page.evaluate(() => window.__se.miniDefi()), 'le défi mini-phrase arrive');
-      for (let k = 0; k < 3; k++) { if (await spellOpen('miniphrase')) await g.spell(); else check(false, `défi : phrase ${k + 1}`); await g.page.waitForTimeout(700); }
+      for (let k = 0; k < 3; k++) {
+        if (!(await spellOpen('miniphrase'))) { check(false, `défi : phrase ${k + 1}`); continue; }
+        if (k === 0) {
+          // Two wrong signs: the right one is said and placed by itself, then "Continuer" must show.
+          await g.page.evaluate(() => {
+            const c = window.__se.spell(), w = c.word.word;
+            for (const ch of [...w].filter((x) => x !== ' ' && x !== '’')) document.querySelector(`#spell-keyboard .key[aria-label="${ch}"]`)?.click();
+            document.querySelector('#spell-check-btn').click();
+          });
+          await g.page.waitForTimeout(500);
+          const bad = await g.page.evaluate(() => (window.__se.spell().word.punct === '?' ? '.' : '?'));
+          for (let m = 0; m < 2; m++) { await g.page.evaluate((p) => document.querySelector(`.punct-btn[data-punct="${p}"]`)?.click(), bad); await g.page.waitForTimeout(300); }
+          check(await g.page.waitForSelector('#spell-continue-btn', { state: 'visible', timeout: 4000 }).then(() => true, () => false), 'deux mauvais signes : le bon se place tout seul, puis « Continuer » est visible');
+          await g.page.click('#spell-continue-btn');
+        } else await g.spell();
+        await g.page.waitForTimeout(700);
+      }
       check(/Défi mini-phrase ! Trois petites phrases/.test(await saidSince(n0)) && await saidLater(/Défi réussi : 15 étoiles/, 4000, n0) && (await cs()).defis === 1, 'défi mini-phrase : 3 phrases d’affilée, « Défi réussi : 15 étoiles ! » (lu)');
       // Journal.
       await g.page.waitForTimeout(4000);

@@ -90,7 +90,12 @@ function api(page) {
         await page.waitForTimeout(500);
       }
       const result = await page.$eval('#spell-result', (e) => e.innerText.replace(/\s+/g, ' ').trim());
-      if (!keepOpen) { await click('#spell-continue-btn'); await page.waitForTimeout(250); }
+      if (!keepOpen) {
+        // A child can only tap a button they can see: a hidden "Continue" leaves the window stuck.
+        const seen = await page.waitForSelector('#spell-continue-btn', { state: 'visible', timeout: 4000 }).then(() => true, () => false);
+        if (!seen) throw new Error('fenêtre d’épellation bloquée : le bouton Continuer n’est pas visible');
+        await click('#spell-continue-btn'); await page.waitForTimeout(250);
+      }
       return { word, result };
     },
   };

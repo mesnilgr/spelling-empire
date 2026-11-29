@@ -5587,6 +5587,8 @@ function openPunctStep() {
       sfxType(); playTone(1568, 0.08, 'triangle', 0.05);
       spellTilesEl.replaceChildren(...phraseTiles(spellInput.value.trim().toLowerCase(), true));
       handleSpellSuccess();
+      // The punctuation step hid "Continue": bring it back, or the window can never close.
+      setSpellLocked(true);
       return;
     }
     ctx.punctTries++;
