@@ -25,7 +25,9 @@ import { STX, SURPRISE_EVERY, rollSurprise } from './surprise.js';
 import { SX, PILES, PATCH, SNOWMAN, HITS_PER_WORD, HITS_PER_ROUND, ROUNDS, REV_ROUNDS, PILE_BALLS, HATS, CARROT_WORD, CRYSTAL_WORD } from './snow.js';
 import { MX, RIDES1, RIDES2, GATE as MINE_GATE } from './mine.js';
 import { MineWorld } from './mineworld.js';
+import { isAuto, keptLetters, wrongWords, sentenceOk, SX as PHX } from './sentence.js';
 import { LX, MoonWorld, PARTS, STARS } from './moon.js';
+import { CX, CandyWorld, BUTTONS } from './candy.js';
 import { CHX, START, PAD, FLY_RINGS, MEDALS, MEDALS1, ALARIC_TIME, ALARIC_SLOWER, FLY_RACE_TIME, medalFor, addTop, fmtTime } from './chrono.js';
 import { PX, PIECES, PIECES1, OYSTERS, BELL_STAND, huntOrder } from './pirate.js';
 import { ReefWorld } from './reef.js';
@@ -790,7 +792,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), miniDefi: () => startMiniDefi(), miniPhrase: () => miniPhrase(), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -815,7 +817,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -868,6 +870,7 @@ function saveGame() {
     pirate: game.pirate ?? null,
     mine: game.mine ?? null,
     moon: game.moon ?? null,
+    candy: game.candy ?? null,
     album: game.album ?? null,
     heartsFrom: game.heartsFrom ?? [],
     savedAt: Date.now(),
@@ -907,6 +910,7 @@ function continueGame() {
     pirate: s.pirate ? JSON.parse(JSON.stringify(s.pirate)) : null,
     mine: s.mine ? JSON.parse(JSON.stringify(s.mine)) : null,
     moon: s.moon ? JSON.parse(JSON.stringify(s.moon)) : null,
+    candy: s.candy ? JSON.parse(JSON.stringify(s.candy)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
     heartsFrom: [...(s.heartsFrom ?? [])],
   });
@@ -1032,6 +1036,10 @@ function interactWith(obj) {
   if (obj.kind === 'moonpart') { openMoonPart(obj.part); return; }
   if (obj.kind === 'moonstar') { starTap(obj.star); return; }
   if (obj.kind === 'moonflag') { openMoonFlag(); return; }
+  if (obj.kind === 'candybox') { candyBoxTouch(); return; }
+  if (obj.kind === 'candyexit') { exitCandy(); return; }
+  if (obj.kind === 'painpain') { painTouch(); return; }
+  if (obj.kind === 'candybutton') { openCandyButton(obj.button); return; }
   if (obj.kind === 'pirtrunk') { pirTrunkTouch(); return; }
   if (obj.kind === 'pirdig') { pirDigTouch(); return; }
   if (obj.kind === 'pirbell') { pirBellTouch(); return; }
@@ -1124,7 +1132,7 @@ function openSpellModal(title, instruction, emoji) {
     const [before, after] = word.blank.split('___');
     ctxEl.replaceChildren(document.createTextNode(before), el('span', 'blank', '\u00a0'), document.createTextNode(after));
     ctxEl.hidden = false;
-  } else if (word.pic) {
+  } else if (word.pic && !word.phrase) {
     // Pronouns: a picture of who it is.
     ctxEl.replaceChildren(el('span', 'prog-pic', word.pic), ...(word.who ? [el('span', 'prog-who', word.who)] : []));
     ctxEl.hidden = false;
@@ -1134,7 +1142,8 @@ function openSpellModal(title, instruction, emoji) {
   } else ctxEl.hidden = true;
   $('#spell-emoji').textContent = emoji;
   $('#spell-emoji').hidden = false;
-  spellInput.value = '';
+  spellContext.kept = null; spellContext.punctDone = false;
+  resetSpellInput();
   spellRevealEl.hidden = true;
   spellResultEl.hidden = true;
   spellCheckBtn.hidden = false;
@@ -1143,7 +1152,7 @@ function openSpellModal(title, instruction, emoji) {
   updateSpellAttempts();
   $('#spell-modal').hidden = false;
   setSpellLocked(false);
-  const lead = spellContext.lead ? `${spellContext.lead} ` : '';
+  const lead = spellContext.lead ? `${spellContext.lead.trim()} ` : '';
   speak(golden ? `${goldTxt().say} ${word.say ?? word.word}` : `${lead}${word.say ?? word.word}`, 0.9);
 }
 
@@ -1290,7 +1299,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold;
   tickNews();
 }, 300);
@@ -1513,6 +1522,7 @@ function onPartTwo(key) {
   if (key === 'J8') onMinePartTwo();
   if (key === 'J9') onChronoPartTwo();
   if (key === 'J10') onPiratePartTwo();
+  if (key === 'J11') onCandyPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1712,7 +1722,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1740,6 +1750,7 @@ function renderToday() {
   for (const line of mineLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of chronoLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of pirateLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of candyLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
   const listen = el('button', 'btn btn-ghost btn-small', '🔊');
@@ -4517,6 +4528,257 @@ function pirateSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== CANDY LAND AND THE MINI-PHRASES (J11) ===== */
+// In front of the tavern, a giant candy box closed by a mini-phrase. Inside, candy land (candy.js), a world
+// of its own: the marshmallow roller coaster stops at 3 stations (a mini-phrase each: the ticket), then
+// the chocolate fountain (the candy-cane crown, the first time) and the plaza where one walks
+// (marshmallow trampolines). Part 2: the loop, and Pain-Pain the gingerbread man's 3 gumdrop buttons (a
+// mini-phrase each, then a bag of treats for the dog). On the island, the mini-phrase challenge comes by
+// itself at least once every 15 minutes of play: 3 sentences in a row, a big reward of stars.
+const cxt = () => CX[lang] ?? CX.fr;
+function candyState() { return game ? (game.candy ??= { woke: false, rides: 0, crown: false, loops: 0, buttons: [false, false, false], bag: false, bounces: 0, met: false, phrases: 0, defis: 0 }) : null; }
+const candyPartTwo = () => releasePart(11) === 2;
+const candyWorld = () => (scene3D?.worlds?.current?.id === 'candy' ? scene3D.worlds.current : null);
+let candyMsgs = [], candyLoading = false, candyGame = null, candySaidAt = {}, candyP2Said = false, candyStationSaid = false, recentPhrases = [];
+function queueCandyMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null) { candyMsgs.push({ text, say, sfx, show }); }
+function candyOnce(key, ms) { const n = performance.now(); if (n - (candySaidAt[key] ?? -1e9) < ms) return false; candySaidAt[key] = n; return true; }
+function sfxCandyPop() { [784, 988, 1175, 1568].forEach((f, i) => playTone(f, 0.1, 'triangle', 0.05, i * 0.06)); playNoise({ type: 'highpass', freq: 1800, q: 0.7, volume: 0.07, duration: 0.25 }); }
+function sfxClack() { playNoise({ type: 'bandpass', freq: 900, q: 3, volume: 0.06, duration: 0.05 }); }
+function sfxBoingSoft() { playTone(220, 0.28, 'sine', 0.08, 0, 660); }
+function sfxDing() { playTone(1760, 0.12, 'sine', 0.06); playTone(2349, 0.2, 'sine', 0.04, 0.1); }
+// A mini-phrase for the box, a station, a button or the challenge: the programme's sentences of the
+// day (three words at first), never twice in a row.
+function miniPhrase() {
+  const all = themeWords(PROGRAMME.find((p) => p.id === 'mini-phrases'), { sentences: true });
+  const theme = PROGRAMME.find((p) => p.id === 'mini-phrases');
+  const day = Math.max(0, themeDay(theme, today()));
+  let pool = all.filter((w) => (w.day ?? 0) <= day && !recentPhrases.includes(w.id));
+  if (!pool.length) pool = all.filter((w) => (w.day ?? 0) <= day);
+  const w = pool[Math.floor(Math.random() * pool.length)];
+  recentPhrases = [w.id, ...recentPhrases].slice(0, Math.min(6, pool.length));
+  return { ...w };
+}
+function applyCandyLook() {
+  const b = scene3D?.candy, x = cxt();
+  if (b && b.obj.labelText !== x.box) { b.obj.labelText = x.box; scene3D.setSpotMaterial(b.obj, 'talk', x.box); }
+}
+function candySync() {
+  if (!scene3D?.candy || candyGame === game) return;
+  candyGame = game; candyMsgs = []; candyLoading = false; candyP2Said = false;
+  if (candyWorld()) scene3D.worlds.leave();
+  scene3D.candy.stop();
+  applyCandyLook();
+}
+function candyBusy() { return mineBusy(true) || candyLoading; }
+// The box: a mini-phrase opens it.
+function candyBoxTouch() {
+  candySync();
+  const b = scene3D.candy, x = cxt(), w = candyState();
+  if (b.riding || candyLoading || scene3D.worlds.current || candyBusy()) return;
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  spellContext = { type: 'candybox', word: miniPhrase(), tries: 0, lead: w.woke ? x.boxLeadShort : x.boxLead };
+  openSpellModal(`🍭 ${x.boxTitle}`, x.boxInstr, '🍭');
+}
+function enterCandy() {
+  const x = cxt(), w = candyState();
+  showWorldLoading(x.loading, '🍭');
+  afterPaint(() => {
+    if (!game || !scene3D) { candyLoading = false; $('#world-loading').hidden = true; return; }
+    const two = candyPartTwo() && w.crown;
+    const first = !w.rides;
+    const cw = new CandyWorld(scene3D, { state: w, loop: two, painPain: two });
+    scene3D.worlds.enter(cw);
+    wireCandyWorld(cw);
+    scene3D.candy.park();
+    candyStationSaid = false;
+    saveGame();
+    hideWorldLoading(1500, () => {
+      candyLoading = false;
+      const say = first ? x.arriveFirst : two ? x.arriveLoop : x.arrive;
+      toast(`🍭 ${say}`, 5000); speak(say, 0.95);
+      defiMsgAt = performance.now() + 2500;
+    });
+  });
+}
+function wireCandyWorld(cw) {
+  const x = cxt(), w = candyState(), say = (t, rate = 1.05) => speak(t, rate);
+  for (const [o, label] of [[cw.exitObj, x.exit], ...(cw.painObj ? [[cw.painObj, x.pain]] : [])]) { o.labelText = label; scene3D.setSpotMaterial(o, 'talk', label); }
+  cw.onStation = (k) => openCandyStation(k);
+  cw.onEnd = () => candyFountain();
+  cw.onClack = () => sfxClack();
+  cw.onDrop = () => { sfxWhoosh(); say(x.drop); };
+  cw.onTunnel = () => { say(x.tunnel); };
+  cw.onRiver = () => { say(x.river); };
+  cw.onLick = () => { if (scene3D.pet?.tamed && candyOnce('lick', 5 * 60 * 1000)) { sfxBark(); queueCandyMsg(`🐶 ${x.dogLick}`); } };
+  cw.onLoop = () => { w.loops++; sfxWhoosh(); launchConfetti(); mineFloat(cw.cart.position, `🎢 ${x.loop}`, '#ffd84a', 2.5); say(x.loop, 1.1); saveGame(); };
+  cw.onBounce = () => { w.bounces++; sfxBoingSoft(); if (candyOnce('boing', 2500)) mineFloat(scene3D.player.position, `☁️ ${x.bounce}`, '#ffffff', 2.2); };
+  cw.onPainFall = () => { sfxStomp(); mineFloat(cw.pain.position, '🍪 Aïe !', '#ffd84a', 2.2); };
+  cw.onPainUp = () => { const n = w.buttons.filter((b) => !b).length; toast(`🍪 ${x.painHelp}`, 6000); speak(x.painHelp, 1.0); if (!n) bipHappyPain(); };
+  // However candy land is left (the box, the 🏠 button, a new game), the hero pops out of the box.
+  cw.onLeave = () => {
+    candyLoading = false;
+    if (spellContext && ['candystation', 'candybutton'].includes(spellContext.type)) { spellContext = null; $('#spell-modal').hidden = true; }
+    scene3D.candy.finish();
+  };
+}
+function bipHappyPain() { const x = cxt(); const l = x.painHappy[Math.floor(Math.random() * x.painHappy.length)]; toast(`🍪 ${l}`, 3500); speak(l, 1.05); }
+function openCandyStation(k) {
+  const x = cxt();
+  if (!candyWorld()) return;
+  if (candyBusy() || spellContext) { setTimeout(() => openCandyStation(k), 800); return; }
+  sfxDing();
+  spellContext = { type: 'candystation', k, word: miniPhrase(), tries: 0, lead: candyStationSaid ? x.stationLeadShort : x.stationLead };
+  candyStationSaid = true;
+  openSpellModal(`🎢 ${x.stationTitle}`, x.stationInstr, '🎟️');
+}
+// The chocolate fountain: the crown the first time, then the hero gets off and walks.
+function candyFountain() {
+  const x = cxt(), w = candyState(), cw = candyWorld();
+  w.rides++;
+  progress.stars += 3; game.starsEarned += 3;
+  sfxVictory();
+  if (!w.crown) {
+    w.crown = true;
+    progress.stars += 10; game.starsEarned += 10;
+    unlockCostume('candyking');
+    costumeState().current = 'candyking'; applyCostume();
+    launchConfetti(); setTimeout(launchConfetti, 500);
+    toast(`👑 ${x.crown}`, 6000); speak(x.crownSay, 0.95);
+    saveProgress(); renderCraftMenu();
+  } else { toast(`🍫 ${x.fountain}`, 4500); speak(x.fountain, 1.0); }
+  updateGameUI(); saveGame();
+  setTimeout(() => { candyWorld()?.getOff(); if (candyOnce('walk', 10 * 60 * 1000)) queueCandyMsg(`☁️ ${x.walk}`); }, 2600);
+}
+function painTouch() {
+  const cw = candyWorld(), w = candyState(), x = cxt();
+  if (!cw?.pain) return;
+  if (!w.met) { w.met = true; cw.runAway(); toast(`🍪 ${x.painRun}`, 4000); speak(x.painRun, 1.1); saveGame(); return; }
+  if (cw.painRun) return;
+  const n = w.buttons.filter((b) => !b).length;
+  if (n) { const l = n === BUTTONS ? x.painHelp : x.painWait(n); toast(`🍪 ${l}`, 5000); speak(l, 1.0); } else bipHappyPain();
+}
+function openCandyButton(k) {
+  const x = cxt(), w = candyState();
+  if (!candyWorld() || w.buttons[k] || candyBusy() || spellContext) return;
+  spellContext = { type: 'candybutton', k, word: miniPhrase(), tries: 0 };
+  openSpellModal(`🍬 ${x.buttonTitle}`, x.buttonInstr, '🍬');
+}
+function exitCandy() {
+  const x = cxt();
+  if (!candyWorld() || candyLoading) return;
+  candyLoading = true;
+  showWorldLoading(x.loadingBack, '🏡');
+  afterPaint(() => { if (candyWorld()) scene3D.worlds.leave(); saveGame(); hideWorldLoading(1100); });
+}
+// The mini-phrase challenge on the island: comes by itself (at least once every 15 minutes of play).
+let miniDefiPlay = 0, miniDefiLast = performance.now();
+function startMiniDefi() {
+  const x = cxt();
+  if (!game || spellContext || scene3D?.worlds?.current) return false;
+  sfxPop();
+  spellContext = { type: 'miniphrase', k: 0, word: miniPhrase(), tries: 0, lead: lang === 'en' ? 'Mini-sentence challenge! Three little sentences. Listen: ' : 'Défi mini-phrase ! Trois petites phrases. Écoute : ' };
+  openSpellModal(`💬 ${lang === 'en' ? 'Mini-sentence challenge' : 'Défi mini-phrase'} · 1/3`, lang === 'en' ? 'Write the little sentence, word by word!' : 'Écris la petite phrase, mot par mot !', '💬');
+  return true;
+}
+function tickMiniDefi() {
+  const now = performance.now(), dt = Math.min(1, (now - miniDefiLast) / 1000);
+  miniDefiLast = now;
+  if (!game || !scene3D || scene3D.mode !== 'play' || document.hidden || document.body.dataset.screen !== 'game' || scene3D.worlds?.current) return;
+  if (mineBusy() || worldPaused()) return;
+  miniDefiPlay += dt;
+  if (miniDefiPlay < (window.__se?.miniDefiAfter ?? 15 * 60)) return;
+  if (startMiniDefi()) miniDefiPlay = 0;
+}
+// After a mini-phrase: the box opens, the coaster rides on, a button goes back, the challenge goes on.
+function candySpelled(ctx) {
+  const x = cxt(), w = candyState(), cw = candyWorld();
+  w.phrases = (w.phrases ?? 0) + 1;
+  if (ctx.type === 'candybox') {
+    w.woke = true;
+    candyLoading = true;
+    saveGame();
+    return { text: `🍭 ${x.boxOpen}`, say: x.boxOpen, emoji: '🍭', after: () => {
+      sfxCandyPop(); scene3D.candy.pop(); launchConfetti();
+      newsTarget = null; updateMapPins(); playSinceWord = 0;
+      setTimeout(() => { if (scene3D.pet?.tamed) sfxBark(); scene3D.candy.jumpIn(() => enterCandy()); }, 900);
+    } };
+  }
+  if (ctx.type === 'candystation') {
+    progress.stars += 1; game.starsEarned += 1;
+    saveGame();
+    const l = x.stationGo[Math.floor(Math.random() * x.stationGo.length)];
+    return { text: `🎟️ ${l}`, say: l, emoji: '🎟️', after: () => { sfxDing(); cw?.go(); } };
+  }
+  if (ctx.type === 'candybutton') {
+    w.buttons[ctx.k] = true;
+    progress.stars += 2; game.starsEarned += 2;
+    const n = w.buttons.filter(Boolean).length, done = n >= BUTTONS && !w.bag;
+    if (done) { w.bag = true; progress.stars += 10; game.starsEarned += 10; }
+    saveGame(); updateGameUI();
+    const l = x.buttonGot(n, BUTTONS);
+    return { text: `🍬 ${l}`, say: l, emoji: '🍬', after: () => {
+      sfxStar(); cw?.giveButton(ctx.k);
+      if (done) setTimeout(() => { sfxVictory(); launchConfetti(); if (scene3D.pet?.tamed) { sfxBark(); scene3D.pet.joy(); } toast(`🍪 ${x.painThanks}`, 6000); speak(x.painThanks, 1.0); }, 1500);
+    } };
+  }
+  // The mini-phrase challenge: three sentences in a row, then the big reward.
+  if (ctx.k < 2) {
+    const k = ctx.k + 1;
+    return { text: `💬 ${k}/3`, say: lang === 'en' ? 'Well done! Next sentence!' : 'Bravo ! Phrase suivante !', emoji: '💬', after: () => setTimeout(() => {
+      if (spellContext || !game) return;
+      spellContext = { type: 'miniphrase', k, word: miniPhrase(), tries: 0 };
+      openSpellModal(`💬 ${lang === 'en' ? 'Mini-sentence challenge' : 'Défi mini-phrase'} · ${k + 1}/3`, lang === 'en' ? 'Write the little sentence, word by word!' : 'Écris la petite phrase, mot par mot !', '💬');
+    }, 500) };
+  }
+  w.defis = (w.defis ?? 0) + 1;
+  progress.stars += 15; game.starsEarned += 15;
+  saveGame(); updateGameUI();
+  const l = lang === 'en' ? 'Three little sentences! Challenge won: 15 stars!' : 'Trois petites phrases ! Défi réussi : 15 étoiles !';
+  return { text: `🏆 ${l}`, say: l, emoji: '🏆', after: () => { sfxVictory(); launchConfetti(); setTimeout(launchConfetti, 500); } };
+}
+function onCandyPartTwo(force = false) {
+  const w = game?.candy;
+  if (!w?.crown || candyP2Said || (w.bag && !force)) return;
+  candyP2Said = true;
+  queueCandyMsg(`🎢 ${cxt().partTwo}`, undefined, 'pop', 'candybox');
+}
+function tickCandy() {
+  if (!game || !scene3D?.candy || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J11');
+  candySync();
+  applyCandyLook();
+  if (candyPartTwo()) onCandyPartTwo();
+  const cw = candyWorld();
+  // A station's word left without an answer comes back.
+  if (cw?.ride?.stage === 'station' && !candyBusy() && !spellContext) { cw._wait = (cw._wait ?? 0) + 0.3; if (cw._wait > 6) { cw._wait = 0; openCandyStation(cw.stops[cw.ride.k].k); } } else if (cw) cw._wait = 0;
+  if (candyMsgs.length && !mineBusy() && performance.now() - defiMsgAt > 3800) {
+    defiMsgAt = performance.now();
+    const m = candyMsgs.shift();
+    toast(m.text, 5000);
+    speak(m.say, 0.95);
+    if (m.show) { newsTarget = { show: m.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (m.sfx === 'pop') sfxPop();
+  }
+}
+function candyLines() {
+  const w = game?.candy, x = cxt(), dx = dtx();
+  if (!game || !scene3D?.candy) return [];
+  if (!w?.woke) return [`🍭 ${x.name} : ${x.notYet}`];
+  const two = candyPartTwo();
+  const p1 = w.crown ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : w.bag ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🍭 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(w.rides, w.crown)];
+  if (two && w.crown) l.push(x.lines2(w.loops, w.buttons.filter(Boolean).length, BUTTONS));
+  return l;
+}
+function candySpeech() {
+  const l = candyLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/·/g, '.').replace(/ ✓/g, '').replace(/(\d)\/(\d)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== HORSES ===== */
 const horseArmorKind = () => (game?.crafted?.includes('horse_armor_diamond') ? 'diamond' : game?.crafted?.includes('horse_armor_iron') ? 'iron' : null);
 function applyHorses() {
@@ -5160,8 +5422,52 @@ function refreshKeyCase() {
   for (const k of spellKeyboard.querySelectorAll('.key[data-letter]')) k.textContent = first ? showLetter(k.dataset.letter, 0) : k.dataset.letter;
 }
 
+// A mini-phrase (J11): each word on its own group of boxes (the line only breaks between words), the
+// apostrophes in place, the optional "e" of a sentence about the child, and the final "." or "?".
+function phraseTiles(guess, scored) {
+  const w = spellContext.word, target = w.word, states = scored ? scoreGuess(guess, target) : null;
+  const groups = [];
+  let cur = el('div', 'tile-word');
+  const kept = spellContext.kept;
+  for (let i = 0; i < target.length; i++) {
+    const ch = target[i];
+    if (ch === ' ') { groups.push(cur); cur = el('div', 'tile-word'); continue; }
+    let tile;
+    if (isAuto(ch)) tile = el('div', 'tile tile-punct', '’');
+    else {
+      tile = el('div', `tile${states ? ` tile-${states[i]?.state ?? 'absent'}` : ''}`, showLetter(guess[i] ?? '', i));
+      if (kept?.has(i)) tile.classList.add('is-kept');
+      if (!scored && i === guess.length && !isLocked) tile.classList.add('is-next');
+    }
+    cur.append(tile);
+  }
+  if (w.optE) {
+    const opt = el('div', `tile tile-opt${scored && guess.length > target.length ? ' tile-correct' : ''}`, guess[target.length] ?? '');
+    if (!scored && guess.length === target.length && !isLocked) opt.classList.add('is-next');
+    cur.append(opt);
+  }
+  cur.append(el('div', `tile-end${spellContext.punctDone ? ' is-done' : ''}`, spellContext.punctDone ? w.punct : '…'));
+  groups.push(cur);
+  // Words still wrong after a try are marked (only those are written again).
+  if (scored && !sentenceOk(guess, target, w.optE)) {
+    const ok = keptLetters(guess, target, w.optE);
+    let k = 0;
+    for (let i = 0; i < target.length; i++) { if (target[i] === ' ') { k++; continue; } if (!ok.has(i)) groups[k].classList.add('is-wrong'); }
+  }
+  return groups;
+}
+
 function renderSpellTiles() {
   const target = spellContext?.word?.word ?? '';
+  if (spellContext?.word?.phrase) {
+    spellTilesEl.classList.add('is-phrase');
+    spellTilesEl.replaceChildren(...phraseTiles(spellInput.value, false));
+    refreshKeyCase();
+    const n = spellInput.value.length;
+    spellCheckBtn.disabled = isLocked || !(n === target.length || (spellContext.word.optE && n === target.length + 1));
+    return;
+  }
+  spellTilesEl.classList.remove('is-phrase');
   const length = Math.max(target.length, spellInput.value.length);
   const tiles = Array.from({ length }, (_, i) => {
     if (target[i] === ' ') return el('div', 'tile tile-space', '');
@@ -5194,6 +5500,7 @@ function scoreGuess(guess, target) {
 }
 
 function scoredTiles(guess, target) {
+  if (spellContext?.word?.phrase) return phraseTiles(guess, true);
   const prefix = spellContext?.word?.prefix, suffix = spellContext?.word?.suffix;
   const tiles = scoredTilesOnly(guess, target);
   if (prefix) tiles.unshift(el('div', `tile-prefix${prefix.endsWith('’') ? ' is-elided' : ''}`, showPrefix(prefix)));
@@ -5213,6 +5520,7 @@ function checkSpelling() {
   if (!spellContext || isLocked) return;
   const guess = spellInput.value.trim().toLowerCase();
   const target = spellContext.word.word;
+  if (spellContext.word.phrase) { checkPhrase(guess); return; }
   if (guess.length !== target.length) return;
   // After three misses the word is shown and must be copied out to close the window.
   if (spellContext.copyMode) {
@@ -5236,6 +5544,73 @@ function checkSpelling() {
   if (guess === target) handleSpellSuccess();
   else handleSpellFailure(target);
   saveProgress();
+}
+
+// A mini-phrase (J11): the letters, then "." or "?" chosen by ear.
+function checkPhrase(guess) {
+  const w = spellContext.word, target = w.word;
+  if (!(guess.length === target.length || (w.optE && guess.length === target.length + 1))) return;
+  const ok = sentenceOk(guess, target, w.optE);
+  if (spellContext.copyMode) {
+    setSpellLocked(true);
+    spellTilesEl.replaceChildren(...scoredTiles(guess, target));
+    if (ok) openPunctStep();
+    else { sfxError(); setTimeout(() => { setSpellLocked(false); resetSpellInput(); renderSpellTiles(); }, 1200); }
+    return;
+  }
+  spellContext.tries += 1;
+  setSpellLocked(true);
+  spellTilesEl.replaceChildren(...scoredTiles(guess, target));
+  updateSpellAttempts();
+  recordAttempt(w, guess, ok, spellContext.tries + (spellContext.hwMissed ? 1 : 0));
+  if (ok) openPunctStep();
+  else {
+    // Keep the right words: only the wrong ones are written again.
+    spellContext.kept = keptLetters(guess, target, w.optE);
+    handleSpellFailure(target);
+    if (spellContext.tries < MAX_TRIES) {
+      const n = wrongWords(guess, target, w.optE).length;
+      spellResultEl.append(el('p', 'spell-hint', (PHX[lang] ?? PHX.fr).fixWords(n)));
+    } else spellContext.kept = null;
+  }
+  saveProgress();
+}
+function openPunctStep() {
+  const ctx = spellContext, w = ctx.word, x = PHX[lang] ?? PHX.fr;
+  ctx.punctTries = 0;
+  spellCheckBtn.hidden = true; spellContinueBtn.hidden = true;
+  spellRevealEl.hidden = true;
+  const pick = (p) => {
+    if (spellContext !== ctx || ctx.punctDone) return;
+    if (p === w.punct) {
+      ctx.punctDone = true;
+      sfxType(); playTone(1568, 0.08, 'triangle', 0.05);
+      spellTilesEl.replaceChildren(...phraseTiles(spellInput.value.trim().toLowerCase(), true));
+      handleSpellSuccess();
+      return;
+    }
+    ctx.punctTries++;
+    sfxError();
+    if (ctx.punctTries >= 2) {
+      // The second miss: the right sign is shown and said (no frustration).
+      speak(`${x.punctWas(w.punct === '?')} ${w.say}`, 0.9);
+      setTimeout(() => pick(w.punct), 1600);
+      return;
+    }
+    speak(`${x.punctAgain} ${w.say}`, 0.85);
+  };
+  const dot = el('button', 'btn punct-btn', '.'), q = el('button', 'btn punct-btn', '?');
+  dot.type = 'button'; q.type = 'button';
+  dot.setAttribute('aria-label', x.dot); q.setAttribute('aria-label', x.question);
+  dot.dataset.punct = '.'; q.dataset.punct = '?';
+  dot.addEventListener('click', () => pick('.')); q.addEventListener('click', () => pick('?'));
+  const again = el('button', 'btn btn-ghost btn-small', '🔊');
+  again.type = 'button'; again.addEventListener('click', () => speak(w.say, 0.85));
+  const row = el('div', 'punct-row');
+  row.append(dot, q, again);
+  spellResultEl.replaceChildren(el('p', 'spell-hint', x.punctAsk), row);
+  spellResultEl.hidden = false;
+  speak(`${w.say} ${x.punctAsk}`, 0.9);
 }
 
 function handleSpellSuccess() {
@@ -5430,8 +5805,8 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
-  } else if (['rocket', 'moonpart', 'moonstar', 'moonflag'].includes(type)) {
-    const r = moonSpelled(spellContext);
+  } else if (['rocket', 'moonpart', 'moonstar', 'moonflag', 'candybox', 'candystation', 'candybutton', 'miniphrase'].includes(type)) {
+    const r = type.startsWith('moon') || type === 'rocket' ? moonSpelled(spellContext) : candySpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
     spellResultEl.hidden = false;
     speak(r.say, 0.95);
@@ -5615,24 +5990,25 @@ function handleSpellFailure(target) {
     setTimeout(() => {
       if (spellContext !== ctx) return;
       setSpellLocked(false);
-      spellInput.value = '';
+      resetSpellInput();
       spellTilesEl.classList.remove('is-oops');
       renderSpellTiles();
     }, 1400);
   } else {
     spellContext.copyMode = true;
     spellRevealEl.hidden = false;
-    revealTiles.replaceChildren(...(spellContext.word.prefix ? [el('div', 'tile-prefix', showPrefix(spellContext.word.prefix))] : []), ...[...target].map((l, i) => el('div', 'tile tile-correct', showLetter(l, i))), ...(spellContext.word.suffix ? [el('div', 'tile-suffix', spellContext.word.suffix)] : []));
+    if (spellContext.word.phrase) revealTiles.replaceChildren(el('div', 'phrase-reveal', spellContext.word.say));
+    else revealTiles.replaceChildren(...(spellContext.word.prefix ? [el('div', 'tile-prefix', showPrefix(spellContext.word.prefix))] : []), ...[...target].map((l, i) => el('div', 'tile tile-correct', showLetter(l, i))), ...(spellContext.word.suffix ? [el('div', 'tile-suffix', spellContext.word.suffix)] : []));
     spellResultEl.replaceChildren(
-      el('p', 'spell-fail', t.wordWas(target)),
+      el('p', 'spell-fail', t.wordWas(spellContext.word.phrase ? spellContext.word.say : target)),
       el('p', 'spell-fail-detail', t.copyIt),
     );
     spellResultEl.hidden = false;
-    speak(target, 0.8);
+    speak(spellContext.word.phrase ? spellContext.word.say : target, 0.8);
     setTimeout(() => {
       if (spellContext !== ctx) return;
       setSpellLocked(false);
-      spellInput.value = '';
+      resetSpellInput();
       renderSpellTiles();
     }, 1400);
     if (spellContext.type === 'craft') {
@@ -5788,19 +6164,37 @@ function resetProgress() {
 
 /* ===== KEYBOARD ===== */
 
+// Boxes that fill in by themselves: spaces and apostrophes, and in a mini-phrase the words already
+// written right at the last try (J11: only the wrong words are written again).
+function autoAt(i) {
+  const target = spellContext?.word?.word ?? '';
+  return i < target.length && (isAuto(target[i]) || !!spellContext?.kept?.has(i));
+}
+const spellMax = () => { const w = spellContext?.word; return (w?.word?.length ?? 0) + (w?.optE ? 1 : 0); };
+// An empty answer, with what places itself at the start already there.
+function resetSpellInput() {
+  const target = spellContext?.word?.word ?? '';
+  let v = '';
+  while (autoAt(v.length)) v += target[v.length];
+  spellInput.value = v;
+}
 function typeLetter(letter) {
   const target = spellContext?.word?.word ?? '';
-  const max = target.length || MAX_GUESS_LENGTH;
+  const max = spellMax() || MAX_GUESS_LENGTH;
   if (isLocked || spellInput.value.length >= max) return;
   spellInput.value += letter;
-  // Short phrases: the space between two words fills in by itself.
-  while (target[spellInput.value.length] === ' ') spellInput.value += ' ';
+  // Short phrases: the space between two words (and kept words) fill in by themselves.
+  while (autoAt(spellInput.value.length)) spellInput.value += target[spellInput.value.length];
   sfxType(); renderSpellTiles();
 }
 function deleteLetter() {
   if (isLocked) return;
-  let v = spellInput.value.replace(/ +$/, '');
-  v = v.slice(0, -1).replace(/ +$/, '');
+  const target = spellContext?.word?.word ?? '';
+  let v = spellInput.value;
+  while (v.length && autoAt(v.length - 1)) v = v.slice(0, -1);
+  v = v.slice(0, -1);
+  while (v.length && autoAt(v.length - 1)) v = v.slice(0, -1);
+  while (autoAt(v.length)) v += target[v.length];
   spellInput.value = v; sfxType(); renderSpellTiles();
 }
 
@@ -5955,7 +6349,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');

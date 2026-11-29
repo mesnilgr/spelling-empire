@@ -215,4 +215,17 @@ export const NEWS = [
       a: { fr: 'Parce qu’ils restent bloqués sur le R : Arrr !', en: 'Because they always get stuck on the R: Arrr!' },
     },
   },
+  {
+    // J11 (v1.29.0, played a day early at the parent's request): the mini-phrases and candy land.
+    id: '1.29.0-bonbons', day: 11, date: '2026-11-29', emoji: '🍭', show: 'candybox',
+    title: { fr: 'Les mini-phrases et le pays des bonbons', en: 'Mini-sentences and candy land' },
+    text: {
+      fr: 'Nouveau défi : les mini-phrases ! Devant la taverne, une boîte à bonbons géante est fermée par une petite phrase. Écris-la mot par mot, puis choisis : un point, ou un point d’interrogation ? Et saute dans le pays des bonbons !',
+      en: 'New challenge: mini-sentences! In front of the tavern, a giant candy box is closed by a little sentence. Write it word by word, then choose: a full stop, or a question mark? And jump into candy land!',
+    },
+    riddle: {
+      q: { fr: 'Quel signe pose toujours des questions ?', en: 'Which sign always asks questions?' },
+      a: { fr: 'Le point d’interrogation !', en: 'The question mark!' },
+    },
+  },
 ];

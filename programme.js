@@ -1,3 +1,4 @@
+import { parseSentence } from './sentence.js';
 // Programme de la semaine: themed words on set dates, asked by a parent for the class work of the
 // week (pronouns, then être / avoir / aller, then the -er verbs in the present).
 // While a theme runs, about one word in two comes from it; the rest stays the usual practice.
@@ -11,7 +12,7 @@
 
 // Mini-sentences ("Je vais au cinéma.") need the sentence layout of the "Mini-phrases défi"
 // release; until then their week falls back to être / avoir / aller.
-export const SENTENCES_READY = false;
+export const SENTENCES_READY = true; // (J11, v1.29.0: the mini-phrases are ready)
 
 export const PROGRAMME_SHARE = 0.5;
 
@@ -181,7 +182,8 @@ export const PROGRAMME_WORDS = {
   'faire-dire-venir': FAIRE_DIRE_VENIR,
   articles: ARTICLES,
   couleurs: COULEURS,
-  'mini-phrases': [],
+  // (The picture is always 💬, never ❓: the ending is chosen by ear.)
+  'mini-phrases': MINI_PHRASES.map((m, i) => ({ id: `mp-${i}`, level: 'programme', day: m.day, pic: '💬', sentence: m.text, ...parseSentence(m.text) })),
 };
 
 // Which theme runs on a given day ('YYYY-MM-DD'): the calendar ('auto'), a theme the parents

@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.29.0 — J11 : Les mini-phrases et le pays des bonbons 🍭 (un jour plus tôt)
+
+- 💬 **Les mini-phrases** : une petite phrase s’écrit mot par mot dans la fenêtre des mots. Chaque mot a ses cases, la ligne ne se coupe jamais au milieu d’un mot, les espaces et les apostrophes se placent tout seuls, la majuscule du début est déjà là. Une erreur ? **Seul le mot faux est en rouge** : au nouvel essai, les mots justes restent écrits (« Corrige seulement le mot en rouge. »). Quand la phrase parle de l’enfant, les deux accords sont justes (« content » ou « contente »).
+- ❓ **Un point ou un point d’interrogation ?** Les lettres justes, Alaric redit la phrase avec la bonne intonation, et l’enfant choisit **« . » ou « ? » à l’oreille** (rien à lire). Le mauvais signe : « Écoute encore la voix… » ; à la deuxième fois, le jeu dit et pose le bon signe (pas de frustration).
+- 🍭 **Devant la taverne, une boîte à bonbons géante** fermée par une petite phrase (la flèche de « Montre-moi ! » y mène). Le **moment waouh** : le couvercle saute, des bonbons partout, le héros et le chien sautent dedans, « On saute dans la boîte à bonbons… ».
+- 🎢 **Le pays des bonbons**, un monde à part : sol en chocolat et glaçage rose, arbres-sucettes, maisons en guimauve, tours de glace, une rivière de chocolat. **Le grand huit en guimauve** roule tout seul (« Wiiiii ! », le tunnel de réglisse) et s’arrête à **3 gares** : une petite phrase à chaque gare, c’est le ticket (« Ticket validé ! En voiture ! »). Au bout, **la fontaine de chocolat** : la **couronne en sucre d’orge** (le costume « Roi des bonbons », mis tout de suite). Puis on se promène : **les trampolines en guimauve** envoient très haut (boing !). La boîte « Rentrer » ramène au village.
+- 🐶 **Les gags** : le chien lèche une sucette, sa langue devient toute rose ; partie 2 : **Pain-Pain**, le bonhomme de pain d’épices, s’enfuit (« Attrape-moi si tu peux ! »)… et glisse sur un caramel.
+- 🔁 **Partie 2** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : **le grand huit a un looping** (la tête en bas, vu de côté), et Pain-Pain a perdu ses **3 boutons en bonbon** qui brillent dans le pays : une petite phrase par bouton, puis un sac de bonbons pour le chien.
+- 📚 **La semaine des mini-phrases du programme** commence demain (30 nov.) : environ un mot sur deux devient une petite phrase avec les pronoms et être, avoir, aller (3 mots les deux premiers jours, puis 4 ou 5).
+- ⚡ **Le défi mini-phrase** arrive tout seul sur l’île, au moins une fois par tranche de 15 minutes de jeu : 3 phrases d’affilée, 15 étoiles.
+- 🐔 Cocotte fait une petite phrase : **elle est dans une bulle de bande dessinée au-dessus de la porte de la taverne**.
+- 📜 Le journal montre les deux parties, les tours de grand huit, la couronne, les loopings et les boutons de Pain-Pain, écrit et lu.
+- 📅 **Le plan est avancé d’un jour** (demande du parent) : cette release sort aujourd’hui, chaque release suivante un jour plus tôt, la dernière (J31) le samedi 19 décembre.
+- 📏 Partie 1 : 4 petites phrases (12 mots). Partie 2 : 7 petites phrases. Au pays des bonbons : environ 40 appels de dessin et 38 000 triangles.
+
 ## v1.28.0 — J10 : La chasse au trésor du pirate 🏴‍☠️
 
 - 🏴‍☠️ **Sur la plage, devant l’épave, le coffre du pirate** avec son petit drapeau à tête de mort (la flèche de « Montre-moi ! » y mène). On le touche : « Un vieux coffre de pirate ! Épelle le mot pour l’ouvrir ! ». Le mot juste et c’est le **moment waouh** : le coffre s’ouvre (pièces d’or, confettis), dedans la carte au trésor… déchirée, et **Pistache, le perroquet du pirate, descend du mât de l’épave et se pose sur l’épaule du héros** (« Croâ ! Bonjour, moussaillon ! »). Il y reste pour de bon (à montrer).

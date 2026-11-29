@@ -1,3 +1,4 @@
+import { parseSentence, wordSpans, sentenceOk, keptLetters, wrongWords, isAuto } from './sentence.js';
 import { LANGUAGES, LEVELS, WORDS, UI, buildSentence, AGE_LADDER, AGE_START, AGES, frComplexity } from './language-engine.js';
 import { SRS, ensureCard, grade, gradeFromAttempt, chooseWord } from './srs.js';
 import { PROGRAMME, PROGRAMME_WORDS, MINI_PHRASES, SENTENCES_READY, themeFor, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
@@ -300,6 +301,22 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   assert(at('2026-12-14') === 'faire-dire-venir' && at('2026-12-20') === 'faire-dire-venir' && at('2026-12-21') === null, 'programme: then faire, dire, venir (14–20 Dec), then nothing');
   assert(at('2026-11-24', 'off') === null && at('2026-12-20', 'pronoms') === 'pronoms' && at('2026-11-24', 'auto') === 'pronoms', 'programme: parents can turn it off or pick a theme');
   if (!SENTENCES_READY) assert(themeWords(themeFor('2026-12-01')) === PROGRAMME_WORDS['etre-avoir-aller'], 'programme: until the sentence layout exists, the mini-sentence week serves être / avoir / aller');
+  if (SENTENCES_READY) {
+    const mp = themeWords(themeFor('2026-12-01'));
+    assert(mp === PROGRAMME_WORDS['mini-phrases'] && mp.length === MINI_PHRASES.length && mp.every((w) => w.phrase && w.punct && w.say), 'programme: the mini-sentence week serves the sentences (J11)');
+    assert(themeWords(themeFor('2026-11-30'), { day: 0 }).every((w) => w.word.split(' ').length === 3), 'programme: three-word sentences on the first days');
+    assert(mp.every((w) => w.pic === '💬'), 'programme: no ❓ picture (the ending is chosen by ear)');
+  }
+  // Mini-phrases (J11): parsing, words kept after a try, the optional e.
+  const ps = parseSentence('Tu es énervé ?');
+  assert(ps.word === 'tu es énervé' && ps.punct === '?' && ps.say === 'Tu es énervé ?' && ps.optE && ps.phrase, 'sentence: « Tu es énervé ? » → letters, « ? », optional e');
+  assert(!parseSentence('Il est là.').optE && parseSentence('Je suis content.').optE && !parseSentence('Elle va bien.').optE, 'sentence: the optional e only when the sentence speaks about the child (je, tu)');
+  assert(JSON.stringify(wordSpans('je vais au cinéma')) === '[[0,2],[3,7],[8,10],[11,17]]', 'sentence: word spans');
+  assert(sentenceOk('tu es énervé', 'tu es énervé', true) && sentenceOk('tu es énervée', 'tu es énervé', true) && !sentenceOk('tu es énervée', 'tu es énervé', false) && !sentenceOk('tu ai énervé', 'tu es énervé', true), 'sentence: both endings when the sentence is about the child');
+  const kept = keptLetters('je vaix au cinema', 'je vais au cinéma');
+  assert(kept.has(0) && kept.has(1) && !kept.has(3) && kept.has(8) && kept.has(9) && !kept.has(11), 'sentence: the right words are kept, only the wrong ones are written again');
+  assert(wrongWords('je vaix au cinema', 'je vais au cinéma').join() === 'vais,cinéma', 'sentence: the words to fix');
+  assert(isAuto(' ') && isAuto('’') && !isAuto('e'), 'sentence: spaces and apostrophes place themselves');
   for (const strand of new Set(PROGRAMME.map((p) => p.strand))) {
     const th = PROGRAMME.filter((p) => p.strand === strand);
     assert(th.every((p, i) => p.from <= p.to && (i === 0 || th[i - 1].to < p.from)), `programme/${strand}: themes in order, no overlap within the strand`);
@@ -333,7 +350,7 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
     const ids = new Set(items.map((w) => w.id));
     assert(ids.size === items.length, `programme/${id}: each item has its own id`);
     for (const w of items) {
-      assert([...w.word].every((c) => keys.has(c)), `programme/${id}: « ${w.word} » can be typed on the keyboard`);
+      assert([...w.word].every((c) => keys.has(c) || (w.phrase && isAuto(c))), `programme/${id}: « ${w.word} » can be typed on the keyboard`);
       assert(/^[A-ZÀ-Ý]/.test(w.sentence) && /[.!?]$/.test(w.sentence) && w.sentence.toLowerCase().includes(w.word), `programme/${id}: « ${w.id} » has a sentence that uses it`, w.sentence);
       assert(w.level === 'programme', `programme/${id}: « ${w.id} » is counted under the programme`);
     }

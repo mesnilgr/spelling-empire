@@ -602,7 +602,7 @@ export class MineWorld {
     this.s.camTarget.copy(this.cart.position);
   }
   updateCamera(dt) {
-    if (!this.ride || !this.cartPose) return;
+    if (!this.ride || !this.cartPose) return true; // (returns true: this world drives the camera)
     const cam = this.s.camera, s = this.s;
     const goal = (this._goal ??= new THREE.Vector3()), look = (this._lk ??= new THREE.Vector3());
     this._camGoal(goal, look);
@@ -617,6 +617,7 @@ export class MineWorld {
     }
     cam.lookAt(this._look);
     s.camTarget.copy(this.cart.position);
+    return true;
   }
 
   // ===== Every frame =====

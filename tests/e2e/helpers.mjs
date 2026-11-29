@@ -74,13 +74,21 @@ function api(page) {
         for (const ch of x) document.querySelector(`#spell-keyboard .key[aria-label="${ch}"]`)?.click();
         document.querySelector('#spell-check-btn').click();
       }, w);
+      // A mini-phrase (J11): spaces, apostrophes and the words kept from a try place themselves.
+      const toType = () => page.evaluate(() => { const c = window.__se.spell(), w = c.word.word; return [...w].filter((ch, i) => ch !== ' ' && ch !== '’' && !c.kept?.has(i)).join(''); });
+      const phrase = await page.evaluate(() => !!window.__se.spell().word.phrase);
       if (wrongFirst) {
         await type(word.length > 1 ? word.slice(0, -1) + (word.endsWith('a') ? 'o' : 'a') : (word === 'a' ? 'o' : 'a'));
         await page.waitForTimeout(1700);
-        await page.evaluate(() => { const i = document.querySelector('#spell-input'); i.value = ''; i.dispatchEvent(new Event('input')); });
+        if (!phrase) await page.evaluate(() => { const i = document.querySelector('#spell-input'); i.value = ''; i.dispatchEvent(new Event('input')); });
       }
-      await type(word);
+      await type(phrase ? await toType() : word);
       await page.waitForTimeout(500);
+      // Then "." or "?", chosen by ear.
+      if (phrase && await page.$('.punct-btn')) {
+        await page.evaluate(() => { const p = window.__se.spell().word.punct; document.querySelector(`.punct-btn[data-punct="${p}"]`)?.click(); });
+        await page.waitForTimeout(500);
+      }
       const result = await page.$eval('#spell-result', (e) => e.innerText.replace(/\s+/g, ' ').trim());
       if (!keepOpen) { await click('#spell-continue-btn'); await page.waitForTimeout(250); }
       return { word, result };

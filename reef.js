@@ -291,7 +291,7 @@ export class ReefWorld {
     this.s.camTarget.copy(this.bell.position);
   }
   updateCamera(dt) {
-    if (!this.ride) return;
+    if (!this.ride) return true; // (returns true: this world drives the camera)
     const cam = this.s.camera, s = this.s;
     const goal = (this._goal ??= new THREE.Vector3()), look = (this._lk ??= new THREE.Vector3());
     this._camGoal(goal, look);
@@ -301,6 +301,7 @@ export class ReefWorld {
     if (s.shakeIntensity > 0.001) { cam.position.x += (Math.random() - 0.5) * s.shakeIntensity; cam.position.y += (Math.random() - 0.5) * s.shakeIntensity; s.shakeIntensity *= s.shakeDecay; }
     cam.lookAt(this._look);
     s.camTarget.copy(this.bell.position);
+    return true;
   }
 
   // ===== Every frame =====

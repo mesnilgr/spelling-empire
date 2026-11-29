@@ -10,6 +10,7 @@ import { SnowWorld } from './snow.js';
 import { MineCart } from './mine.js';
 import { WorldManager } from './worlds.js';
 import { MoonRocket } from './moon.js';
+import { CandyBox } from './candy.js';
 import { PetManager } from './pet.js';
 import { DECOR } from './decor.js';
 import { PLACES, buildPlace, buildExtras, buildTrails, buildGroves, buildRegionFillers } from './landmarks.js';
@@ -257,6 +258,8 @@ export class GameScene {
     this.worlds = new WorldManager(this);
     // The rocket to the Moon (v1.26.3), on its launch pad next to the mage's tower.
     this.rocket = new MoonRocket(this);
+    // The candy box in front of the tavern (J11): the way into candy land.
+    this.candy = new CandyBox(this);
     // Chronos et records (J9): the stopwatch arch of the lava course, the records board, Fer at the finish,
     // the take-off pad and the 8 rings of the flight race.
     this.chrono = new ChronoCourse(this);
@@ -965,6 +968,7 @@ export class GameScene {
     if (this.worlds?.current) this.worlds.leave(); // (leaving puts the hero back at the station first)
     if (this.mine?.riding) this.mine.stop(); // (finish() leaves the cart before teleporting)
     if (this.rocket?.riding) this.rocket.stop();
+    if (this.candy?.riding) this.candy.stop();
     if (this.horses?.riding) { this.horses.dismount(); this.onDismount?.(); }
     this.autoWalk = null;
     this.playerVY = 0;
@@ -2299,6 +2303,7 @@ export class GameScene {
     if (w?.riding) return w;
     if (this.mine?.riding) return this.mine;
     if (this.pirate?.riding) return this.pirate;
+    if (this.candy?.riding) return this.candy;
     return this.rocket?.riding ? this.rocket : null;
   }
   // A world's own things to touch go away with it.
@@ -2581,7 +2586,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); } this.bosses?.update(dt, elapsed); }
@@ -2597,7 +2602,7 @@ export class GameScene {
       // In the mine cart (J8) the cart carries the hero (nobody moves while a word is open: dt = 0).
       const rider = this.rider;
       if (rider) rider.rideStep(dt); else this._updatePlayer(dt);
-      if (world?.updateCamera) world.updateCamera(dt); else this._updateCamera(dt);
+      if (!world?.updateCamera?.(dt)) this._updateCamera(dt); // (a world's own camera while riding, the usual one on foot)
     } else {
       // Title screen: slow orbit around the village at dusk.
       const a = elapsed * 0.05;

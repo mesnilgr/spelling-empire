@@ -80,6 +80,14 @@ export const COCOTTE = [
       en: 'Arrr! Cocotte is playing pirates: she climbed onto the shipwreck, wearing a pirate hat!',
     },
   },
+  {
+    // `bubble`: in a comic-strip speech bubble floating above the tavern door (J11, the mini-phrases).
+    day: 11, pos: { x: -13, y: 4.3, z: 13.6 }, ry: 0, pose: 'perch', bubble: true,
+    hint: {
+      fr: 'Cocotte fait une petite phrase : « Cot cot ! » Elle est dans une bulle de bande dessinée, au-dessus de la porte de la taverne !',
+      en: 'Cocotte is saying a little sentence: "Cluck cluck!" She is in a comic-strip speech bubble, above the tavern door!',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).
@@ -149,6 +157,8 @@ export class Cocotte {
     scene3D.scene.add(this.mesh);
     if (row.snowman) { this.disguise = buildDisguise(); this.mesh.add(this.disguise); }
     if (row.pirate) { this.hat = buildPirateHat(); this.mesh.add(this.hat); } // (J10: on the wreck, with a pirate hat)
+    // (J11: a white speech bubble with a black outline behind her, its little tail pointing down.)
+    if (row.bubble) this.mesh.add(new THREE.Mesh(merged([[1.5, 1.1, 0.12, 0x222222, 0, 0.45, -0.32], [1.4, 1.0, 0.14, 0xffffff, 0, 0.45, -0.3], [1.2, 1.2, 0.14, 0xffffff, 0, 0.45, -0.31], [0.3, 0.3, 0.14, 0xffffff, -0.35, -0.15, -0.3], [0.18, 0.18, 0.14, 0xffffff, -0.5, -0.32, -0.3]]), MAT));
     this.obj = scene3D._addInteractable({ kind: 'cocotte', day: row.day, worldPos: this.base.clone(), iconY: 1.3, reach: row.cloud ? 6 : 3.4, hitRadius: 0.9 });
     this.t = Math.random() * 5;
     this.flyT = -1;
