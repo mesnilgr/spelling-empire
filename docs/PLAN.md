@@ -90,6 +90,20 @@ Doc partagé (lecture) : https://claude.ai/artifact/PnaoyWSEkRoXXHy4r5sTeb
   qui peut toucher le héros (zombies, boss, boules de neige, et tout nouveau danger) se met à jour dans le bloc
   `if (!frozen)` de `_animate`, pas seulement avec `dt` ; les minuteries côté jeu attendent `!worldPaused()`.
 
+- **29 nov., après J11 (pays des bonbons)** : bug signalé : après « Tu as faim ? », la fenêtre des mots restait
+  bloquée (le bouton « Continuer » ne revenait pas après le « . » ou le « ? ») → corrigé en v1.29.1 ; les tests
+  ne touchent plus un bouton invisible. Puis : « Tu vas trop fort » → **règles des petites phrases**, en v1.29.2,
+  à respecter dans toutes les releases suivantes :
+  - **aucune phrase à 5 ans** (un mot à la place, partout) ;
+  - **à partir de 6 ans, une phrase sur 10 au plus** pour commencer (`PHRASE_EVERY` dans game.js : 9 mots entre
+    deux phrases) ; on pourra accélérer plus tard, avec l'accord du parent ;
+  - **seulement des mots acquis** dans les phrases : chaque mot de la phrase doit être une carte apprise par
+    l'enfant (révision Anki : juste du premier coup, puis encore juste quand il est revenu, sans erreur depuis) ;
+    les phrases possibles (`PHRASE_CANDIDATES` dans programme.js) sont filtrées par `onlyKnownWords` ;
+  - les phrases de 3 mots d'abord, des phrases un peu plus longues après 5 phrases écrites ;
+  - le défi « trois phrases d'affilée » ne vient plus tout seul (gardé pour plus tard).
+  Toute nouvelle source de phrases passe par `phraseIfDue()` (sinon un mot, via `pickWord`).
+
 ## Programme de la semaine (contenu choisi par le parent, en parallèle des releases)
 
 `programme.js` (v1.21.1) sert les thèmes aux dates prévues : environ un mot sur deux (pas pour les boss, les
@@ -102,9 +116,8 @@ parents l'ont choisi), et l'espace parents affiche ce qui est déjà ouvert.
 
 - 23–25 nov. : les pronoms (je, tu, il, elle, nous, vous), avec une image de qui parle.
 - 26–29 nov. : être (jeudi), puis avoir (vendredi), puis aller (samedi) ; pronom écrit en gris, l'enfant écrit le verbe.
-- 30 nov. – 6 déc. : mini-phrases, servies à partir de J11 (d'ici là, révision d'être, avoir, aller) :
-  phrases de 3 mots les deux premiers jours (« Je suis là. »), puis 4–5 mots (« Je vais au cinéma. »,
-  « Tu es énervé ? », « Nous avons une maison. ») — `MINI_PHRASES` porte le jour de chaque phrase.
+- 30 nov. – 6 déc. : mini-phrases, avec les règles du parent du 29 nov. (voir plus haut) : une phrase de mots
+  acquis au plus tous les 10 mots, aucune à 5 ans ; le reste du temps, révision d'être, avoir, aller.
 - 7–13 déc. : les 10 verbes en -er réguliers les plus fréquents (liste de fréquence Éduscol, sans les verbes
   abstraits) : jouer, aimer, regarder, donner (lundi) ; + parler, trouver, chercher (mercredi) ; + demander,
   arriver, tomber (vendredi). Pas de -ger, -cer, -yer, -eler, -eter ni e → è.

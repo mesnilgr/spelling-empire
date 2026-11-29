@@ -175,6 +175,26 @@ export const MINI_PHRASES = [
   { text: 'La lune est blanche.', day: 2 }, { text: 'Le mouton est blanc.', day: 2 },
 ];
 
+// Every little sentence that may be asked (29 Nov, the parent's rules): the list above, plus sentences
+// built from the cards of the programme, so they only hold words the child can have learnt:
+//   « Il est blanc. » / « Elle est blanche. » (3 words: il / elle, est, a colour of the colour cards);
+//   « Elle a un chat. », « Tu as une pomme ? » (a pronoun, avoir, un / une and a noun of the articles);
+//   the colour cards themselves (« La lune est blanche. »).
+// The game keeps only those whose every word the child has learnt (onlyKnownWords).
+const SAME = ['rouge', 'jaune', 'rose']; // the same with il and elle
+const MASC = [...new Set([...COULEURS.filter((c) => c.prefix.startsWith('le ')).map((c) => c.word), ...SAME])];
+const FEM = [...new Set([...COULEURS.filter((c) => c.prefix.startsWith('la ')).map((c) => c.word), ...SAME])];
+const HAVE = ETRE_AVOIR_ALLER.filter((v) => v.verb === 'avoir');
+export const PHRASE_CANDIDATES = [...new Set([
+  ...MASC.map((c) => `Il est ${c}.`), ...FEM.map((c) => `Elle est ${c}.`),
+  ...HAVE.flatMap((v) => NOUNS.filter((n) => n[5]).map(([n, m]) => {
+    const start = v.prefix.endsWith('’') ? `${cap(v.prefix)}${v.word}` : `${cap(v.prefix)} ${v.word}`;
+    return `${start} ${m ? 'un' : 'une'} ${n}${['tu', 'vous'].includes(v.prefix) ? ' ?' : '.'}`;
+  })),
+  ...COULEURS.map((c) => c.say),
+  ...MINI_PHRASES.map((m) => m.text),
+])];
+
 export const PROGRAMME_WORDS = {
   pronoms: PRONOUNS,
   'etre-avoir-aller': ETRE_AVOIR_ALLER,

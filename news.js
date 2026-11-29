@@ -218,10 +218,11 @@ export const NEWS = [
   {
     // J11 (v1.29.0, played a day early at the parent's request): the mini-phrases and candy land.
     id: '1.29.0-bonbons', day: 11, date: '2026-11-29', emoji: '🍭', show: 'candybox',
-    title: { fr: 'Les mini-phrases et le pays des bonbons', en: 'Mini-sentences and candy land' },
+    title: { fr: 'Le pays des bonbons', en: 'Candy land' },
+    // (29 Nov, the parent's rules: sentences are rare now, none at 5; the box usually asks a word.)
     text: {
-      fr: 'Nouveau défi : les mini-phrases ! Devant la taverne, une boîte à bonbons géante est fermée par une petite phrase. Écris-la mot par mot, puis choisis : un point, ou un point d’interrogation ? Et saute dans le pays des bonbons !',
-      en: 'New challenge: mini-sentences! In front of the tavern, a giant candy box is closed by a little sentence. Write it word by word, then choose: a full stop, or a question mark? And jump into candy land!',
+      fr: 'Devant la taverne, une boîte à bonbons géante s’ouvre avec un mot magique. Saute dedans : le grand huit en guimauve t’attend ! Et de temps en temps, une petite phrase avec des mots que tu connais : à la fin, choisis à l’oreille, un point, ou un point d’interrogation ?',
+      en: 'In front of the tavern, a giant candy box opens with a magic word. Jump in: the marshmallow roller coaster is waiting! And now and then, a little sentence with words you know: at the end, choose by ear, a full stop, or a question mark?',
     },
     riddle: {
       q: { fr: 'Quel signe pose toujours des questions ?', en: 'Which sign always asks questions?' },

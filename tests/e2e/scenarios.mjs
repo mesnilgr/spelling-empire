@@ -2700,7 +2700,10 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', 'prog-pronoms', 'prog-articles'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      // Words the child has learnt (graduated cards): enough for « Elle est blanche. » and « Elle a un chat. ».
+      const learnt = (word) => ({ lang: 'fr', word, level: 'programme', seen: 3, correct: 3, wrong: 0, firstTry: 3, lastSeen: Date.now(), misspellings: [], state: 'review', interval: 3, due: Date.now() + 3 * 864e5, ease: 2.5, lapses: 0, reps: 3 });
+      const LEARNT = Object.fromEntries(['elle', 'elle est', 'La lune est blanche.', 'elle a', 'un chat', 'chat'].map((w) => [`fr:${w}`, learnt(w)]));
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, wordStats: LEARNT, sincePhrase: 9, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', 'prog-pronoms', 'prog-articles'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
       const saidSince = (n) => g.page.evaluate((k) => window.__spoken.slice(k).join(' | '), n);
@@ -2712,12 +2715,12 @@ export const SCENARIOS = [
       const visible = () => g.page.evaluate(() => window.__se.scene.scene.children.filter((o) => o.visible && !o.isLight).length);
       const place = (x, z) => g.page.evaluate(([x, z]) => { const s = window.__se.scene; s.player.position.set(x, s.groundAt(x, z), z); s.playerVY = 0; }, [x, z]);
       const typeLetters = (letters) => g.page.evaluate((x) => { for (const ch of x) document.querySelector(`#spell-keyboard .key[aria-label="${ch}"]`)?.click(); }, letters);
-      // One ride: 3 stations (a mini-phrase each), the fountain, then on foot.
+      // One ride: 3 stations (a word each, a sentence only when one is due), the fountain, then on foot.
       const ride = async () => {
         let words = 0;
         for (let k = 0; k < 3; k++) {
-          if (!(await spellOpen('candystation'))) { check(false, `gare ${k + 1} : une mini-phrase`); return words; }
-          await g.spell(); words += 3;
+          if (!(await spellOpen('candystation'))) { check(false, `gare ${k + 1} : un mot`); return words; }
+          await g.spell(); words += 1;
         }
         const off = await g.page.waitForFunction(() => { const w = window.__se.candyWorld(); return w && !w.ride; }, null, { timeout: 30000 }).then(() => true, () => false);
         check(off, 'au bout, la fontaine de chocolat : on descend du grand huit');
@@ -2732,7 +2735,7 @@ export const SCENARIOS = [
       await g.click('#continue-btn');
       const shown = await g.page.waitForFunction(() => !document.querySelector('#news-modal').hidden, null, { timeout: 10000 }).then(() => true, () => false);
       const card = await g.page.evaluate(() => ({ title: document.querySelector('#news-title').textContent, riddle: document.querySelector('#news-riddle').innerText, said: window.__spoken.join(' | ') }));
-      check(shown && /pays des bonbons/i.test(card.title) && /une boîte à bonbons géante est fermée par une petite phrase/.test(card.said) && /un point, ou un point d’interrogation/.test(card.said), 'Alaric présente les mini-phrases et le pays des bonbons (écrit et lu)', JSON.stringify(card));
+      check(shown && /pays des bonbons/i.test(card.title) && /une boîte à bonbons géante s’ouvre avec un mot magique/.test(card.said) && /un point, ou un point d’interrogation/.test(card.said), 'Alaric présente le pays des bonbons et les petites phrases de temps en temps (écrit et lu)', JSON.stringify(card));
       check(/pose toujours des questions/.test(card.riddle), 'la devinette d’Alaric est écrite', card.riddle);
       await g.click('#news-show');
       await g.page.waitForTimeout(900);
@@ -2744,6 +2747,9 @@ export const SCENARIOS = [
       check(await g.use("i.kind === 'candybox'") === 'ok' && await spellOpen('candybox'), 'on touche la boîte à bonbons : une petite phrase pour l’ouvrir');
       const ph = await g.page.evaluate(() => { const w = window.__se.spell().word; return { word: w.word, punct: w.punct, say: w.say, phrase: w.phrase, groups: document.querySelectorAll('#spell-tiles .tile-word').length, said: window.__spoken.slice(-1)[0], ctx: document.querySelector('#spell-context').hidden }; });
       check(ph.phrase && ph.word.split(' ').length === 3 && ph.groups === 3, `une phrase de 3 mots, chaque mot sur ses cases (« ${ph.say} »)`, JSON.stringify(ph));
+      const known = await g.page.evaluate(() => window.__se.knownWords());
+      check(ph.say === 'Elle est blanche.' && ph.word.split(' ').every((w) => known.includes(w)), `seulement des mots acquis dans la phrase (« ${ph.say} » ; acquis : ${known.join(', ')})`, JSON.stringify({ ph: ph.say, known }));
+      check(await g.page.evaluate(() => window.__se.progress().sincePhrase) === 0, 'après une phrase, le compte repart à zéro (une phrase sur 10 au plus)');
       check(/^Une boîte à bonbons géante ! Elle s’ouvre avec une petite phrase\. Écoute : /.test(ph.said) && ph.said.endsWith(ph.say), 'la consigne et la phrase sont lues avec la bonne intonation', ph.said);
       // A wrong word: only that word is to be written again, the right ones stay.
       const words = ph.word.split(' ');
@@ -2790,25 +2796,25 @@ export const SCENARIOS = [
       check((await visible()) < 30 && islandBefore > 60, 'l’île est mise de côté');
       check(w0.calls <= 160 && w0.tris <= 60000, `budget iPad au pays des bonbons : ${w0.calls} appels de dessin, ${w0.tris} triangles`, JSON.stringify(w0));
       check(!w0.loop && !w0.pain, 'partie 1 : pas encore de looping ni de Pain-Pain', JSON.stringify(w0));
-      check(await saidLater(/Bienvenue au pays des bonbons ! Monte dans le grand huit en guimauve/, 6000, n0), '« Bienvenue au pays des bonbons ! … à chaque gare, une petite phrase pour repartir ! » (lu)');
+      check(await saidLater(/Bienvenue au pays des bonbons ! Monte dans le grand huit en guimauve : à chaque gare, ton ticket s’écrit/, 6000, n0), '« Bienvenue au pays des bonbons ! … à chaque gare, ton ticket s’écrit pour repartir ! » (lu)');
       await g.page.evaluate(() => { window.__se.scene.mine.speedK = 2.5; });
       // Station 1: the world is on pause during the sentence.
-      check(await spellOpen('candystation'), 'le grand huit roule tout seul et s’arrête à une gare : une petite phrase (le ticket)');
-      check(/^Une gare ! Ton ticket, c’est une petite phrase\. Écoute : /.test(await g.page.evaluate(() => window.__spoken.slice(-1)[0])), '« Une gare ! Ton ticket, c’est une petite phrase. » (lu)');
+      check(await spellOpen('candystation'), 'le grand huit roule tout seul et s’arrête à une gare : un mot (le ticket)');
+      check(await g.page.evaluate(() => !window.__se.spell().word.phrase) && /^Une gare ! Ton ticket, c’est un mot\. Écoute : /.test(await g.page.evaluate(() => window.__spoken.slice(-1)[0])), 'juste après une phrase, la gare demande un mot : « Une gare ! Ton ticket, c’est un mot. » (lu)');
       const a = await g.page.evaluate(() => ({ p: window.__se.candyWorld().cart.position.toArray(), c: window.__se.scene.clock.elapsedTime }));
       await g.page.waitForTimeout(1000);
       const b = await g.page.evaluate(() => ({ p: window.__se.candyWorld().cart.position.toArray(), c: window.__se.scene.clock.elapsedTime, frozen: window.__se.scene.frozen }));
-      check(b.frozen && a.p.every((v, i) => Math.abs(v - b.p[i]) < 1e-6) && Math.abs(b.c - a.c) < 1e-6, 'pause pendant la phrase : le grand huit ne bouge pas');
+      check(b.frozen && a.p.every((v, i) => Math.abs(v - b.p[i]) < 1e-6) && Math.abs(b.c - a.c) < 1e-6, 'pause pendant le mot : le grand huit ne bouge pas');
       const r1 = await g.spell();
-      check(/Ticket validé|Le grand huit repart|On repart/.test(r1.result), 'phrase juste : « Ticket validé ! En voiture ! »', r1.result);
-      let words1 = 3 + 3;
-      for (let k = 1; k < 3; k++) { if (await spellOpen('candystation')) { await g.spell(); words1 += 3; } else check(false, `gare ${k + 1}`); }
+      check(/Ticket validé|Le grand huit repart|On repart/.test(r1.result), 'mot juste : « Ticket validé ! En voiture ! »', r1.result);
+      let words1 = 2;
+      for (let k = 1; k < 3; k++) { if (await spellOpen('candystation')) { await g.spell(); words1 += 1; } else check(false, `gare ${k + 1}`); }
       check(await saidLater(/Wiiiii ! Ça descend/, 1000) && await saidLater(/Le tunnel de réglisse/, 1000) && await saidLater(/Slurp ! Ton chien lèche une sucette/, 15000), 'en route : la descente, le tunnel de réglisse, le chien lèche une sucette (gag, lu)');
       const off = await g.page.waitForFunction(() => { const w = window.__se.candyWorld(); return w && !w.ride; }, null, { timeout: 30000 }).then(() => true, () => false);
       const c1 = await cs();
       check(off && c1.crown && c1.rides === 1 && /couronne en sucre d’orge/.test(await said()), 'la fontaine de chocolat : la couronne en sucre d’orge (lue), on descend se promener', JSON.stringify(c1));
       check(await g.page.evaluate(() => window.__se.progress().costumes?.current) === 'candyking', 'le héros porte la couronne du roi des bonbons (à montrer)');
-      check(words1 >= 7, `au moins 7 mots en partie 1 (${words1} : 4 petites phrases)`);
+
       // On foot: a marshmallow trampoline throws the hero up.
       await place(-900 + 5.5, 900 + 3.5);
       let up = 0;
@@ -2817,34 +2823,56 @@ export const SCENARIOS = [
       check(await leave() && (await visible()) >= islandBefore * 0.9, 'la boîte « Rentrer » : retour au village, l’île est rendue telle quelle');
       const pos = await g.page.evaluate(() => { const s = window.__se.scene, b = s.candy.base; return { d: +Math.hypot(s.player.position.x - b.x, s.player.position.z - b.z).toFixed(1), scale: +s.player.scale.x.toFixed(2) }; });
       check(pos.d < 4 && pos.scale > 0.9, 'le héros ressort de la boîte, à sa taille', JSON.stringify(pos));
-      // The mini-phrase challenge on the island (it comes by itself; forced here).
-      await g.page.waitForTimeout(500);
+      // A second ride: the box and the stations ask words (the next sentence only after 9 more words).
       n0 = await nSaid();
-      check(await g.page.evaluate(() => window.__se.miniDefi()), 'le défi mini-phrase arrive');
-      for (let k = 0; k < 3; k++) {
-        if (!(await spellOpen('miniphrase'))) { check(false, `défi : phrase ${k + 1}`); continue; }
-        if (k === 0) {
-          // Two wrong signs: the right one is said and placed by itself, then "Continuer" must show.
-          await g.page.evaluate(() => {
-            const c = window.__se.spell(), w = c.word.word;
-            for (const ch of [...w].filter((x) => x !== ' ' && x !== '’')) document.querySelector(`#spell-keyboard .key[aria-label="${ch}"]`)?.click();
-            document.querySelector('#spell-check-btn').click();
-          });
-          await g.page.waitForTimeout(500);
-          const bad = await g.page.evaluate(() => (window.__se.spell().word.punct === '?' ? '.' : '?'));
-          for (let m = 0; m < 2; m++) { await g.page.evaluate((p) => document.querySelector(`.punct-btn[data-punct="${p}"]`)?.click(), bad); await g.page.waitForTimeout(300); }
-          check(await g.page.waitForSelector('#spell-continue-btn', { state: 'visible', timeout: 4000 }).then(() => true, () => false), 'deux mauvais signes : le bon se place tout seul, puis « Continuer » est visible');
-          await g.page.click('#spell-continue-btn');
-        } else await g.spell();
-        await g.page.waitForTimeout(700);
-      }
-      check(/Défi mini-phrase ! Trois petites phrases/.test(await saidSince(n0)) && await saidLater(/Défi réussi : 15 étoiles/, 4000, n0) && (await cs()).defis === 1, 'défi mini-phrase : 3 phrases d’affilée, « Défi réussi : 15 étoiles ! » (lu)');
+      check(await g.use("i.kind === 'candybox'") === 'ok' && await spellOpen('candybox') && await g.page.evaluate(() => !window.__se.spell().word.phrase) && /^Écoute le mot : /.test(await g.page.evaluate(() => window.__spoken.slice(-1)[0])), 'la boîte à nouveau : cette fois un mot (« Écoute le mot : … »)');
+      await g.spell(); words1 += 1;
+      check(await inCandy(), 'retour au pays des bonbons');
+      await g.page.evaluate(() => { window.__se.scene.mine.speedK = 2.5; });
+      words1 += await ride();
+      check(words1 >= 7, `au moins 7 mots en partie 1 (${words1} : une petite phrase, puis des mots)`);
+      check(await leave(), 'retour au village');
+      check((await g.page.evaluate(() => window.__se.progress().sincePhrase)) === 7 && !(await g.page.evaluate(() => window.__se.phraseGate())), 'une phrase sur 10 au plus : 7 mots depuis la phrase, pas encore de nouvelle phrase');
+      // The parent's rules, everywhere a sentence could come.
+      const rules = await g.page.evaluate(() => {
+        const se = window.__se, pr = se.progress(), keep = { age: pr.age, since: pr.sincePhrase, prog: pr.programme, done: pr.phrasesDone };
+        const out = {};
+        // Never at 5, even with a sentence due.
+        pr.age = 5; pr.sincePhrase = 50;
+        out.five = [...Array(12)].map(() => se.candyWord()).filter((w) => w.phrase).length + (se.phraseGate() ? 100 : 0);
+        // The sentence week of the programme: être / avoir / aller until a sentence is allowed.
+        pr.age = 7; pr.programme = 'mini-phrases'; se.programmeAlways = true; pr.sincePhrase = 3;
+        const early = [...Array(12)].map(() => se.pickWord('easy'));
+        out.weekEarly = early.filter((w) => w.phrase).length;
+        out.weekVerb = early.every((w) => w.verb);
+        pr.sincePhrase = 9;
+        const due = se.pickWord('easy');
+        out.weekDue = due.phrase ? due.say : null;
+        out.after = se.pickWord('easy').phrase ? 'phrase' : 'mot';
+        // Only learnt words, also once longer sentences open (after five sentences).
+        pr.phrasesDone = 5;
+        const known = new Set(se.knownWords());
+        const seen = new Set([...Array(30)].map(() => se.knownPhrase().say));
+        out.longer = [...seen];
+        out.unknown = [...seen].filter((t) => !t.toLowerCase().replace(/[.?]/g, '').trim().split(/\s+/).every((w) => known.has(w)));
+        se.programmeAlways = false; pr.age = keep.age; pr.sincePhrase = keep.since; pr.programme = keep.prog; pr.phrasesDone = keep.done;
+        return out;
+      });
+      check(rules.five === 0, 'à 5 ans : jamais de phrase, même quand une phrase serait permise', JSON.stringify(rules));
+      check(rules.weekEarly === 0 && rules.weekVerb, 'semaine des mini-phrases du programme : être, avoir, aller tant qu’une phrase n’est pas permise', JSON.stringify(rules));
+      check(rules.weekDue === 'Elle est blanche.' && rules.after === 'mot', 'au 10e mot, une phrase de mots acquis, puis à nouveau des mots', JSON.stringify(rules));
+      check(rules.longer.includes('Elle a un chat.') && rules.unknown.length === 0, `après 5 phrases, des phrases un peu plus longues, toujours avec des mots acquis (${rules.longer.join(' / ')})`, JSON.stringify(rules));
+      // The three-sentence challenge no longer comes by itself.
+      await g.page.evaluate(() => { window.__se.miniDefiAfter = 0.5; });
+      await g.page.waitForTimeout(2500);
+      check(await g.page.evaluate(() => window.__se.spell()?.type !== 'miniphrase' && document.querySelector('#spell-modal').hidden), 'le défi des trois phrases d’affilée ne vient plus tout seul');
+      await g.page.evaluate(() => { window.__se.miniDefiAfter = 1e9; });
       // Journal.
       await g.page.waitForTimeout(4000);
       await g.click('#news-btn');
       await g.page.waitForTimeout(300);
       const jt = await g.page.evaluate(() => document.querySelector('#journal-today').innerText);
-      check(/Le pays des bonbons — Partie 1 ✓ · Partie 2 : à ton prochain retour/.test(jt) && /Tours de grand huit : 1/.test(jt), 'journal : « Le pays des bonbons — Partie 1 ✓ · Partie 2 : à ton prochain retour ! »', jt);
+      check(/Le pays des bonbons — Partie 1 ✓ · Partie 2 : à ton prochain retour/.test(jt) && /Tours de grand huit : 2/.test(jt), 'journal : « Le pays des bonbons — Partie 1 ✓ · Partie 2 : à ton prochain retour ! »', jt);
       check(/bulle de bande dessinée/.test(jt), 'journal : l’indice de Cocotte (« dans une bulle de bande dessinée »)', jt);
       await g.click('#journal-close');
       const hen = await g.page.evaluate(() => ({ day: window.__se.henRow().day }));
@@ -2861,8 +2889,21 @@ export const SCENARIOS = [
       check(await g.page.evaluate(() => window.__se.releasePart(11)) === 2, 'au retour (30 min plus tard), la partie 2 est ouverte');
       check(await saidLater(/Au pays des bonbons, le grand huit a un looping/, 15000), '« Au pays des bonbons, le grand huit a un looping ! Et Pain-Pain… a besoin de toi ! » (lu)', await said());
       n0 = await nSaid();
-      check(await g.use("i.kind === 'candybox'") === 'ok' && await spellOpen('candybox') && /^Écoute la phrase : /.test(await g.page.evaluate(() => window.__spoken.slice(-1)[0])), 'partie 2 : une petite phrase pour la boîte');
-      await g.spell();
+      await g.page.evaluate(() => { window.__se.progress().sincePhrase = 9; });
+      check(await g.use("i.kind === 'candybox'") === 'ok' && await spellOpen('candybox') && /^Écoute la phrase : /.test(await g.page.evaluate(() => window.__spoken.slice(-1)[0])), 'partie 2 : au 10e mot, une petite phrase pour la boîte');
+      {
+        // Two wrong signs: the right one is said and placed by itself, then "Continuer" must show (bug of 29 Nov).
+        await g.page.evaluate(() => {
+          const c = window.__se.spell(), w = c.word.word;
+          for (const ch of [...w].filter((x) => x !== ' ' && x !== '’')) document.querySelector(`#spell-keyboard .key[aria-label="${ch}"]`)?.click();
+          document.querySelector('#spell-check-btn').click();
+        });
+        await g.page.waitForTimeout(500);
+        const bad = await g.page.evaluate(() => (window.__se.spell().word.punct === '?' ? '.' : '?'));
+        for (let m = 0; m < 2; m++) { await g.page.evaluate((p) => document.querySelector(`.punct-btn[data-punct="${p}"]`)?.click(), bad); await g.page.waitForTimeout(300); }
+        check(await g.page.waitForSelector('#spell-continue-btn', { state: 'visible', timeout: 4000 }).then(() => true, () => false), 'deux mauvais signes : le bon se place tout seul, puis « Continuer » est visible');
+        await g.page.click('#spell-continue-btn');
+      }
       check(await inCandy() && await saidLater(/Le grand huit a un looping maintenant/, 6000, n0), 'au pays des bonbons : « Le grand huit a un looping maintenant ! » (lu)');
       await g.page.evaluate(() => { window.__se.scene.mine.speedK = 2.5; });
       if (await spellOpen('candystation')) await g.spell();
@@ -2882,14 +2923,14 @@ export const SCENARIOS = [
       await g.page.evaluate(() => { const s = window.__se.scene; s.onInteractObject(s.interactables.find((i) => i.kind === 'painpain')); });
       check(await saidLater(/Attrape-moi si tu peux ! .* J’ai glissé sur un caramel/, 3000, n0), 'gag : « Attrape-moi si tu peux ! … Aïe ! J’ai glissé sur un caramel ! » (lu)');
       check(await saidLater(/Mes trois boutons en bonbon sont tombés/, 15000, n0), 'puis : « Mes trois boutons en bonbon sont tombés… Tu m’aides ? » (lu)');
-      let words2 = 3 * 4;
+      let words2 = 1 + 3;
       for (let k = 0; k < 3; k++) {
         const bt = await g.page.evaluate((k) => { const o = window.__se.scene.interactables.find((i) => i.kind === 'candybutton' && i.button === k); return [o.worldPos.x, o.worldPos.z]; }, k);
         await place(bt[0] + 1, bt[1] + 1);
         await g.page.evaluate((k) => { const s = window.__se.scene; s.onInteractObject(s.interactables.find((i) => i.kind === 'candybutton' && i.button === k)); }, k);
-        if (!(await spellOpen('candybutton'))) { check(false, `bouton ${k + 1} : une petite phrase`); continue; }
-        const r = await g.spell(); words2 += 3;
-        check(new RegExp(`Bouton ${k + 1} sur 3`).test(r.result), `bouton ${k + 1} : une petite phrase, il retourne sur le ventre de Pain-Pain`, r.result);
+        if (!(await spellOpen('candybutton'))) { check(false, `bouton ${k + 1} : un mot`); continue; }
+        const r = await g.spell(); words2 += 1;
+        check(new RegExp(`Bouton ${k + 1} sur 3`).test(r.result), `bouton ${k + 1} : un mot, il retourne sur le ventre de Pain-Pain`, r.result);
         await g.page.waitForTimeout(1300);
       }
       check(await saidLater(/Voici un sac de bonbons pour ton chien/, 6000) && (await cs()).bag, 'Pain-Pain offre un sac de bonbons au chien (lu)');

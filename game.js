@@ -25,13 +25,13 @@ import { STX, SURPRISE_EVERY, rollSurprise } from './surprise.js';
 import { SX, PILES, PATCH, SNOWMAN, HITS_PER_WORD, HITS_PER_ROUND, ROUNDS, REV_ROUNDS, PILE_BALLS, HATS, CARROT_WORD, CRYSTAL_WORD } from './snow.js';
 import { MX, RIDES1, RIDES2, GATE as MINE_GATE } from './mine.js';
 import { MineWorld } from './mineworld.js';
-import { isAuto, keptLetters, wrongWords, sentenceOk, SX as PHX } from './sentence.js';
+import { isAuto, keptLetters, wrongWords, sentenceOk, parseSentence, phraseWords, onlyKnownWords, SX as PHX } from './sentence.js';
 import { LX, MoonWorld, PARTS, STARS } from './moon.js';
 import { CX, CandyWorld, BUTTONS } from './candy.js';
 import { CHX, START, PAD, FLY_RINGS, MEDALS, MEDALS1, ALARIC_TIME, ALARIC_SLOWER, FLY_RACE_TIME, medalFor, addTop, fmtTime } from './chrono.js';
 import { PX, PIECES, PIECES1, OYSTERS, BELL_STAND, huntOrder } from './pirate.js';
 import { ReefWorld } from './reef.js';
-import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
+import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, PROGRAMME_WORDS, PHRASE_CANDIDATES, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
 
 const STORAGE_KEY = 'spelling-empires-v2';
 const MAX_TRIES = 3;
@@ -336,10 +336,16 @@ function renderProgrammeCard() {
   };
   const ths = programmeThemes();
   $('#dash-prog-now').textContent = lang !== 'fr' ? t.progFrOnly : ths.length
-    ? t.progNow(ths.map((th) => `${th.emoji} ${th.name} (${th.blurb}) : ${t.progOpen(programmeItems(th).length, themeWords(th).length)}`).join(' · '))
+    ? t.progNow(ths.map((th) => `${th.emoji} ${th.name} (${th.blurb}) : ${th.needs === 'sentences' ? progPhraseNote() : t.progOpen(programmeItems(th).length, themeWords(th).length)}`).join(' · '))
     : t.progNone;
   const day = (d) => d.split('-').reverse().slice(0, 2).join('/');
   $('#dash-prog-list').replaceChildren(...upcomingThemes(todayKey()).map((p) => el('li', '', `${day(p.from)} → ${day(p.to)} : ${p.emoji} ${p.name} (${p.blurb})${p.needs === 'sentences' && !SENTENCES_READY ? ` — ${t.progSoon}` : ''}`)));
+}
+// The sentence week in the parents' corner: the rules, and how many sentences the child's learnt words allow.
+function progPhraseNote() {
+  const n = PHRASE_CANDIDATES.filter((x) => onlyKnownWords(x, knownWords())).length;
+  if (lang === 'en') return (progress.age ?? 6) <= 5 ? 'no sentences at 5: être, avoir, aller instead' : `one sentence every 10 words at most, with learnt words only (${n} possible today), otherwise être, avoir, aller`;
+  return (progress.age ?? 6) <= 5 ? 'pas de phrases à 5 ans : être, avoir, aller à la place' : `une phrase sur 10 au plus, seulement avec des mots acquis (${n} possibles aujourd’hui), sinon être, avoir, aller`;
 }
 // "Bravo" messages: a different one each time, with the child's name now and then (one in three).
 const PRAISE = {
@@ -453,11 +459,55 @@ function programmeDay(theme) {
   return themeDay(theme, today, manual ? (progress.programmeSince ?? today) : undefined);
 }
 function programmeItems(theme) { return themeWords(theme, { day: programmeDay(theme) }); }
+// Little sentences, the parent's rules (29 Nov): none at 5; from 6, one sentence every 10 words at
+// most, to start with; and only sentences whose every word the child has already learnt. A word is
+// learnt when its card has graduated (right first time, then right again when it came back) and has
+// not been missed since. Everywhere a sentence could come (the programme's sentence week, the candy
+// land, the old "phrases" rung), a word comes instead when no sentence is allowed.
+const PHRASE_EVERY = 10;
+const PROG_WRITTEN = new Map(Object.values(PROGRAMME_WORDS).flat().filter((w) => !w.phrase).map((w) => [w.id, w.word]));
+function knownWords() {
+  const known = new Set();
+  for (const [key, st] of Object.entries(progress.wordStats ?? {})) {
+    if (!st || !key.startsWith(`${lang}:`)) continue;
+    if ((st.state ?? ensureCard({ ...st }).state) !== 'review') continue;
+    const id = key.slice(lang.length + 1), w = PROG_WRITTEN.get(id) ?? id;
+    if (!/[\s.?!]/.test(w)) known.add(w.toLocaleLowerCase('fr-FR'));
+  }
+  return known;
+}
+const isSentence = (w) => !!w && (!!w.phrase || /\s/.test(w.word));
+function phraseGateOpen() {
+  if (lang !== 'fr' || (progress.age ?? 6) <= 5) return false;
+  return !!window.__se?.phraseNow || (progress.sincePhrase ?? 0) >= PHRASE_EVERY - 1;
+}
+let recentPhrases = [];
+// A sentence made only of learnt words (null when there is none yet): the shortest ones first (three
+// words), all of them once five sentences have been written.
+function knownPhrase() {
+  const known = knownWords();
+  let pool = PHRASE_CANDIDATES.filter((x) => onlyKnownWords(x, known));
+  if (!pool.length) return null;
+  if ((progress.phrasesDone ?? 0) < 5) { const min = Math.min(...pool.map((x) => phraseWords(x).length)); pool = pool.filter((x) => phraseWords(x).length === min); }
+  const fresh = pool.filter((x) => !recentPhrases.includes(x)), from = fresh.length ? fresh : pool;
+  const text = from[Math.floor(Math.random() * from.length)];
+  recentPhrases = [text, ...recentPhrases].slice(0, Math.max(0, Math.min(6, pool.length - 1)));
+  return { id: `mp:${text}`, level: 'programme', pic: '💬', sentence: text, ...parseSentence(text) };
+}
+// A sentence if one may come now (then the count of words starts again), otherwise null.
+function phraseIfDue() {
+  if (!phraseGateOpen()) return null;
+  const p = knownPhrase();
+  if (p) progress.sincePhrase = 0;
+  return p;
+}
 function programmeWord(stats, opts) {
   const themes = programmeThemes();
   if (!themes.length) return null;
   if (!window.__se?.programmeAlways && Math.random() >= PROGRAMME_SHARE) return null;
-  const items = themes.flatMap((th) => programmeItems(th));
+  // The sentence week: a sentence only when the rules allow one, otherwise être / avoir / aller.
+  if (themes.some((th) => th.needs === 'sentences')) { const p = phraseIfDue(); if (p) return p; }
+  const items = themes.flatMap((th) => (th.needs === 'sentences' ? themeWords(PROGRAMME.find((p) => p.id === th.fallback)) : programmeItems(th)));
   if (!items.length) return null;
   return chooseWord(items, stats, (w) => `${lang}:${w.id}`, { ...opts, newPerDay: 99 })?.w ?? items[Math.floor(Math.random() * items.length)];
 }
@@ -476,6 +526,11 @@ function pickWord(levelId = 'easy', { programme = true } = {}) {
     if (c && (c.why === 'learning' || c.why === 'review')) pick = c.w;
   }
   if (!pick) pick = chooseWord(wordsForLevel(levelId), stats, key, opts)?.w ?? nextQueued(levelId);
+  // The old "phrases" rung follows the sentence rules too: otherwise a word of the rung below.
+  if (isSentence(pick) && !pick.phrase) {
+    if (phraseGateOpen() && onlyKnownWords(pick.word, knownWords())) progress.sincePhrase = 0;
+    else if (i > 0) return pickWord(ladder[i - 1], { programme: false });
+  }
   lastPicked = pick?.word ?? '';
   return pick;
 }
@@ -792,7 +847,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), miniDefi: () => startMiniDefi(), miniPhrase: () => miniPhrase(), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -4539,25 +4594,16 @@ const cxt = () => CX[lang] ?? CX.fr;
 function candyState() { return game ? (game.candy ??= { woke: false, rides: 0, crown: false, loops: 0, buttons: [false, false, false], bag: false, bounces: 0, met: false, phrases: 0, defis: 0 }) : null; }
 const candyPartTwo = () => releasePart(11) === 2;
 const candyWorld = () => (scene3D?.worlds?.current?.id === 'candy' ? scene3D.worlds.current : null);
-let candyMsgs = [], candyLoading = false, candyGame = null, candySaidAt = {}, candyP2Said = false, candyStationSaid = false, recentPhrases = [];
+let candyMsgs = [], candyLoading = false, candyGame = null, candySaidAt = {}, candyP2Said = false, candyStationSaid = false;
 function queueCandyMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null) { candyMsgs.push({ text, say, sfx, show }); }
 function candyOnce(key, ms) { const n = performance.now(); if (n - (candySaidAt[key] ?? -1e9) < ms) return false; candySaidAt[key] = n; return true; }
 function sfxCandyPop() { [784, 988, 1175, 1568].forEach((f, i) => playTone(f, 0.1, 'triangle', 0.05, i * 0.06)); playNoise({ type: 'highpass', freq: 1800, q: 0.7, volume: 0.07, duration: 0.25 }); }
 function sfxClack() { playNoise({ type: 'bandpass', freq: 900, q: 3, volume: 0.06, duration: 0.05 }); }
 function sfxBoingSoft() { playTone(220, 0.28, 'sine', 0.08, 0, 660); }
 function sfxDing() { playTone(1760, 0.12, 'sine', 0.06); playTone(2349, 0.2, 'sine', 0.04, 0.1); }
-// A mini-phrase for the box, a station, a button or the challenge: the programme's sentences of the
-// day (three words at first), never twice in a row.
-function miniPhrase() {
-  const all = themeWords(PROGRAMME.find((p) => p.id === 'mini-phrases'), { sentences: true });
-  const theme = PROGRAMME.find((p) => p.id === 'mini-phrases');
-  const day = Math.max(0, themeDay(theme, today()));
-  let pool = all.filter((w) => (w.day ?? 0) <= day && !recentPhrases.includes(w.id));
-  if (!pool.length) pool = all.filter((w) => (w.day ?? 0) <= day);
-  const w = pool[Math.floor(Math.random() * pool.length)];
-  recentPhrases = [w.id, ...recentPhrases].slice(0, Math.min(6, pool.length));
-  return { ...w };
-}
+// What the box, a station or a button asks: a little sentence when the rules allow one (none at 5,
+// one every 10 words, learnt words only), otherwise a word.
+function candyWord() { return phraseIfDue() ?? pickWord(levelAt(0)); }
 function applyCandyLook() {
   const b = scene3D?.candy, x = cxt();
   if (b && b.obj.labelText !== x.box) { b.obj.labelText = x.box; scene3D.setSpotMaterial(b.obj, 'talk', x.box); }
@@ -4576,8 +4622,9 @@ function candyBoxTouch() {
   const b = scene3D.candy, x = cxt(), w = candyState();
   if (b.riding || candyLoading || scene3D.worlds.current || candyBusy()) return;
   if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
-  spellContext = { type: 'candybox', word: miniPhrase(), tries: 0, lead: w.woke ? x.boxLeadShort : x.boxLead };
-  openSpellModal(`🍭 ${x.boxTitle}`, x.boxInstr, '🍭');
+  const word = candyWord(), ph = !!word.phrase;
+  spellContext = { type: 'candybox', word, tries: 0, lead: w.woke ? (ph ? x.boxLeadShort : x.boxLeadShortWord) : (ph ? x.boxLead : x.boxLeadWord) };
+  openSpellModal(`🍭 ${x.boxTitle}`, ph ? x.boxInstr : x.boxInstrWord, '🍭');
 }
 function enterCandy() {
   const x = cxt(), w = candyState();
@@ -4627,9 +4674,10 @@ function openCandyStation(k) {
   if (!candyWorld()) return;
   if (candyBusy() || spellContext) { setTimeout(() => openCandyStation(k), 800); return; }
   sfxDing();
-  spellContext = { type: 'candystation', k, word: miniPhrase(), tries: 0, lead: candyStationSaid ? x.stationLeadShort : x.stationLead };
+  const word = candyWord(), ph = !!word.phrase;
+  spellContext = { type: 'candystation', k, word, tries: 0, lead: candyStationSaid ? x.stationLeadShort : ph ? x.stationLead : x.stationLeadWord };
   candyStationSaid = true;
-  openSpellModal(`🎢 ${x.stationTitle}`, x.stationInstr, '🎟️');
+  openSpellModal(`🎢 ${x.stationTitle}`, ph ? x.stationInstr : x.stationInstrWord, '🎟️');
 }
 // The chocolate fountain: the crown the first time, then the hero gets off and walks.
 function candyFountain() {
@@ -4660,8 +4708,9 @@ function painTouch() {
 function openCandyButton(k) {
   const x = cxt(), w = candyState();
   if (!candyWorld() || w.buttons[k] || candyBusy() || spellContext) return;
-  spellContext = { type: 'candybutton', k, word: miniPhrase(), tries: 0 };
-  openSpellModal(`🍬 ${x.buttonTitle}`, x.buttonInstr, '🍬');
+  const word = candyWord();
+  spellContext = { type: 'candybutton', k, word, tries: 0 };
+  openSpellModal(`🍬 ${x.buttonTitle}`, word.phrase ? x.buttonInstr : x.buttonInstrWord, '🍬');
 }
 function exitCandy() {
   const x = cxt();
@@ -4670,19 +4719,23 @@ function exitCandy() {
   showWorldLoading(x.loadingBack, '🏡');
   afterPaint(() => { if (candyWorld()) scene3D.worlds.leave(); saveGame(); hideWorldLoading(1100); });
 }
-// The mini-phrase challenge on the island: comes by itself (at least once every 15 minutes of play).
+// The mini-phrase challenge (three sentences in a row): parked since the parent's rules of 29 Nov (one
+// sentence every 10 words at most, to start with), so it no longer comes by itself; it is kept for later.
 let miniDefiPlay = 0, miniDefiLast = performance.now();
+const MINI_DEFI_AUTO = false;
 function startMiniDefi() {
-  const x = cxt();
   if (!game || spellContext || scene3D?.worlds?.current) return false;
+  const word = knownPhrase();
+  if (!word) return false;
   sfxPop();
-  spellContext = { type: 'miniphrase', k: 0, word: miniPhrase(), tries: 0, lead: lang === 'en' ? 'Mini-sentence challenge! Three little sentences. Listen: ' : 'Défi mini-phrase ! Trois petites phrases. Écoute : ' };
+  spellContext = { type: 'miniphrase', k: 0, word, tries: 0, lead: lang === 'en' ? 'Mini-sentence challenge! Three little sentences. Listen: ' : 'Défi mini-phrase ! Trois petites phrases. Écoute : ' };
   openSpellModal(`💬 ${lang === 'en' ? 'Mini-sentence challenge' : 'Défi mini-phrase'} · 1/3`, lang === 'en' ? 'Write the little sentence, word by word!' : 'Écris la petite phrase, mot par mot !', '💬');
   return true;
 }
 function tickMiniDefi() {
   const now = performance.now(), dt = Math.min(1, (now - miniDefiLast) / 1000);
   miniDefiLast = now;
+  if (!MINI_DEFI_AUTO && !window.__se?.miniDefiAuto) return;
   if (!game || !scene3D || scene3D.mode !== 'play' || document.hidden || document.body.dataset.screen !== 'game' || scene3D.worlds?.current) return;
   if (mineBusy() || worldPaused()) return;
   miniDefiPlay += dt;
@@ -4726,7 +4779,7 @@ function candySpelled(ctx) {
     const k = ctx.k + 1;
     return { text: `💬 ${k}/3`, say: lang === 'en' ? 'Well done! Next sentence!' : 'Bravo ! Phrase suivante !', emoji: '💬', after: () => setTimeout(() => {
       if (spellContext || !game) return;
-      spellContext = { type: 'miniphrase', k, word: miniPhrase(), tries: 0 };
+      spellContext = { type: 'miniphrase', k, word: knownPhrase() ?? pickWord(levelAt(0)), tries: 0 };
       openSpellModal(`💬 ${lang === 'en' ? 'Mini-sentence challenge' : 'Défi mini-phrase'} · ${k + 1}/3`, lang === 'en' ? 'Write the little sentence, word by word!' : 'Écris la petite phrase, mot par mot !', '💬');
     }, 500) };
   }
@@ -5632,6 +5685,9 @@ function handleSpellSuccess() {
     if (streak >= 10) gainHeart('streak10');
   } else { streak = 0; }
   const record = firstTry && !copied ? streakRecord(streak) : false;
+  // Sentence rules: words since the last sentence, sentences written.
+  if (isSentence(word)) progress.phrasesDone = (progress.phrasesDone ?? 0) + 1;
+  else progress.sincePhrase = (progress.sincePhrase ?? 0) + 1;
   if (streak > (progress.bestStreak || 0)) progress.bestStreak = streak;
 
   const streakBonus = streak >= 2 ? Math.min(streak - 1, 3) : 0;

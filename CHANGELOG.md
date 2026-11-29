@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.29.2 — Les petites phrases, en douceur (règles du parent)
+
+- 🧒 **Aucune petite phrase à 5 ans** : partout où une phrase pouvait venir (la boîte à bonbons, les gares, les boutons de Pain-Pain, la semaine des mini-phrases du programme), un mot vient à la place.
+- 🔟 **À partir de 6 ans, une phrase sur 10 au plus**, pour commencer : il faut 9 mots entre deux phrases. On pourra accélérer plus tard.
+- ✅ **Seulement des mots acquis** dans les phrases : chaque mot de la phrase doit être un mot que l’enfant a appris (écrit juste du premier coup, puis encore juste quand il est revenu, sans erreur depuis). Plus de « faim », « cinéma » ou « énervé » tant qu’ils ne sont pas acquis. Les phrases se construisent avec ses mots : « Elle est blanche. », « Il a un chat. », « Tu as une pomme ? »… Les phrases de 3 mots d’abord, un peu plus longues après 5 phrases écrites.
+- 🍭 La boîte à bonbons, les gares et les boutons demandent donc **un mot** la plupart du temps (« Une gare ! Ton ticket, c’est un mot. »), la carte d’Alaric du jour est ajustée.
+- ⏸️ Le défi « trois phrases d’affilée » ne vient plus tout seul (gardé pour plus tard).
+- 👨‍👩‍👧 Espace parents : la semaine des mini-phrases affiche la règle et le nombre de phrases possibles avec les mots acquis de l’enfant.
+- 🧪 Le scénario J11 vérifie : pas de phrase à 5 ans, une phrase au 10e mot seulement, uniquement des mots acquis, la semaine du programme qui sert être / avoir / aller le reste du temps.
+
 ## v1.29.1 — Correctif : la fenêtre des petites phrases restait bloquée
 
 - 🐛 **Après le bon « . » ou « ? », la fenêtre des mots restait ouverte** (signalé le 29 nov. avec « Tu as faim ? ») : le bouton « Continuer » ne revenait pas après le choix du signe, on ne pouvait plus retourner dans le monde. Il revient maintenant, aussi quand le jeu pose lui-même le bon signe après deux erreurs. Toutes les petites phrases sont concernées : les gares et les boutons du pays des bonbons, le défi mini-phrase et la semaine des mini-phrases du programme qui commence demain.

@@ -19,6 +19,18 @@ export function parseSentence(text) {
   return { word, punct, say: t, optE: AGREE.test(word), phrase: true };
 }
 
+// The written words of a sentence, as the child knows them ("J’ai un chat." → je, ai, un, chat):
+// an elided little word counts as the word it stands for (j’ → je, l’ → le / la is checked as "l").
+const ELIDED = { j: 'je', d: 'de', n: 'ne', c: 'ce', s: 'se', m: 'me', t: 'te', qu: 'que' };
+export function phraseWords(text) {
+  return text.toLocaleLowerCase('fr-FR').replace(/'/g, '’').replace(/[?!.,]/g, ' ').split(/\s+/).filter(Boolean)
+    .flatMap((w) => { const m = w.match(/^([a-z]+)’(.+)$/); return m ? [ELIDED[m[1]] ?? m[1], m[2]] : [w]; });
+}
+// The parent's rule (29 Nov): a sentence only with words the child has already learnt.
+export function onlyKnownWords(text, known) {
+  return phraseWords(text).every((w) => known.has(w));
+}
+
 // The words of a sentence as index ranges [a, b) (spaces left out, apostrophes inside the word).
 export function wordSpans(target) {
   const spans = [];

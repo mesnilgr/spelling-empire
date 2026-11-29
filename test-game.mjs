@@ -1,7 +1,7 @@
-import { parseSentence, wordSpans, sentenceOk, keptLetters, wrongWords, isAuto } from './sentence.js';
+import { parseSentence, wordSpans, sentenceOk, keptLetters, wrongWords, isAuto, phraseWords, onlyKnownWords } from './sentence.js';
 import { LANGUAGES, LEVELS, WORDS, UI, buildSentence, AGE_LADDER, AGE_START, AGES, frComplexity } from './language-engine.js';
 import { SRS, ensureCard, grade, gradeFromAttempt, chooseWord } from './srs.js';
-import { PROGRAMME, PROGRAMME_WORDS, MINI_PHRASES, SENTENCES_READY, themeFor, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
+import { PROGRAMME, PROGRAMME_WORDS, MINI_PHRASES, PHRASE_CANDIDATES, SENTENCES_READY, themeFor, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
 
 let pass = 0;
 let fail = 0;
@@ -367,6 +367,19 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   assert(fdv['il fait'] && fdv['nous faisons'] && fdv['vous faites'] && fdv['vous dites'] && fdv['tu viens'] && fdv['nous venons'], 'programme: faire, dire, venir in the present');
   const MP = MINI_PHRASES.map((p) => p.text);
   assert(MP.includes('Je vais au cinéma.') && MP.includes('Tu es énervé ?') && MP.includes('Nous avons une maison.'), 'programme: the parent’s example sentences are in the mini-sentence list');
+  // Sentences with learnt words only (the parent's rule, 29 Nov).
+  assert(phraseWords('J’ai un chat.').join() === 'je,ai,un,chat' && phraseWords('Il va à l’école.').join() === 'il,va,à,l,école' && phraseWords('Tu as faim ?').join() === 'tu,as,faim', 'sentences: the written words of a sentence (j’ counts as je)');
+  const kn = new Set(['elle', 'est', 'blanche', 'a', 'un', 'chat']);
+  assert(onlyKnownWords('Elle est blanche.', kn) && onlyKnownWords('Elle a un chat.', kn) && !onlyKnownWords('Tu as faim ?', kn) && !onlyKnownWords('Elle a une pomme.', kn), 'sentences: only those whose every word is learnt');
+  assert(PHRASE_CANDIDATES.length === new Set(PHRASE_CANDIDATES).size && MP.every((t) => PHRASE_CANDIDATES.includes(t)), 'sentences: the list holds the mini-sentences once each');
+  for (const t of ['Il est blanc.', 'Elle est blanche.', 'Elle est rouge.', 'Il est rouge.', 'J’ai un chat.', 'Tu as une pomme ?', 'Nous avons une maison.', 'Vous avez un cheval ?', 'La lune est blanche.']) assert(PHRASE_CANDIDATES.includes(t), `sentences: « ${t} » can be asked`);
+  assert(!PHRASE_CANDIDATES.includes('Il est blanche.') && !PHRASE_CANDIDATES.includes('Elle est blanc.') && !PHRASE_CANDIDATES.some((t) => /une? (lune|soleil|neige)\b/.test(t)), 'sentences: built ones agree (il / elle, un / une, no « un soleil »)');
+  const keysP = new Set([...LANGUAGES.fr.keyRows.join('')]);
+  for (const t of PHRASE_CANDIDATES) {
+    const p = parseSentence(t);
+    assert(/^[A-ZÀ-Ý]/.test(t) && /[.?]$/.test(t) && [...p.word].every((c) => keysP.has(c) || isAuto(c)), `sentences: « ${t} » starts with a capital, ends with . or ?, can be typed`);
+  }
+  assert(PHRASE_CANDIDATES.filter((t) => /^(Tu|Vous) /.test(t) && !t.endsWith('?')).every((t) => MP.includes(t)) && PHRASE_CANDIDATES.filter((t) => /^(Tu|Vous) (as|avez) /.test(t)).every((t) => t.endsWith(' ?')), 'sentences: the built questions with tu / vous end with « ? »');
 }
 for (const w of WORDS.en.filter(x => x.level === 'easy').map(x => x.word)) {
   assert(/^[^aeiou][aeiou][^aeiouwy]$/.test(w) || w === 'yes', `en/easy "${w}": consonant-vowel-consonant`);
