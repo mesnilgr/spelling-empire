@@ -66,6 +66,9 @@ Doc partagé (lecture) : https://claude.ai/artifact/PnaoyWSEkRoXXHy4r5sTeb
   5. **Le jardin géant** (J17, partie 2) : une potion rétrécit le héros dans son propre potager.
   6. **Le pôle Nord en traîneau** (J20, partie 2) : porter la lettre au Père Noël, des cadeaux dans les cheminées.
   7. **Le monde de lave** (J23–J25, le Monde de feu) : radeau de basalte sur la rivière de lave, forteresse, dragon.
+  8. **Le pays des bonbons** (J11, demandé le 29 nov.) : on y entre par une boîte à bonbons ; grand huit en
+     guimauve dont chaque gare demande une mini-phrase, trampolines en guimauve, Pain-Pain le bonhomme de pain
+     d'épices.
 
 ## Retours du parent (à intégrer dans les releases indiquées)
 
@@ -302,25 +305,43 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Le pirate a laissé une carte au trésor ! Écoute bien chaque indice du perroquet : il te dira où aller ensuite. Au bout… il faudra plonger sous la mer pour trouver le coffre ! »
   - Devinette : « Pourquoi les pirates ont-ils du mal à finir l'alphabet ? » — « Parce qu'ils restent bloqués sur le R : Arrr ! »
 
-- [ ] **J11 · lun. 30 nov. · v1.29.0 — Mini-phrases défi.**
-  - Session 1 : la **mise en page des phrases** : la phrase s'écrit mot par mot, chaque mot sur ses cases, avec
-    retour à la ligne entre les mots (jamais au milieu d'un mot) ; la majuscule du début est déjà là (v1.20.2),
-    l'apostrophe se place toute seule ; à la fin, l'enfant choisit « . » ou « ? » après avoir entendu
-    l'intonation. Le **défi mini-phrase** arrive au hasard au moins une fois par tranche de 15 minutes de jeu
-    (comme les défis éclair) : 3 phrases, grosse récompense d'étoiles.
+- [ ] **J11 · lun. 30 nov. · v1.29.0 — Mini-phrases défi et le pays des bonbons 🍭.** (monde ajouté à la demande
+  du parent le 29 nov. : « associer cette release à un nouveau monde super fun »)
+  - Mise en page des phrases (pour les deux sessions) : la phrase s'écrit mot par mot, chaque mot sur ses cases,
+    avec retour à la ligne entre les mots (jamais au milieu d'un mot) ; la majuscule du début est déjà là
+    (v1.20.2), l'apostrophe se place toute seule ; à la fin, Alaric dit la phrase avec son intonation et l'enfant
+    choisit « . » ou « ? » à l'oreille (rien à lire). Une phrase ratée montre seulement les mots à corriger.
+    Accords : accepter les deux formes quand la phrase parle de l'enfant (« énervé » ou « énervée »).
+  - Session 1 : devant la taverne, **une grande boîte à bonbons** rayée rose et blanc (la flèche de « Montre-moi ! »
+    y mène). Son cadenas s'ouvre avec **une mini-phrase** (la première, 3 mots) : le couvercle saute, des bonbons
+    giclent partout, le héros et le chien sautent dedans… écran « On saute dans la boîte à bonbons… » (écrit et
+    lu) et c'est **le pays des bonbons**, un monde chargé à part (`worlds.js`) : sol en chocolat et glaçage rose,
+    arbres-sucettes, barrières en sucre d'orge, maisons en guimauve, une rivière de chocolat. On monte dans
+    **le grand huit en guimauve** (le trajet du wagonnet de la mine, `mineworld.js`, avec un autre décor) : il
+    roule tout seul, descend, tourne, passe dans un tunnel de réglisse, et s'arrête à **3 gares** ; à chaque
+    gare, **une mini-phrase** pour repartir (le ticket). Au bout, **la fontaine de chocolat** : la **couronne en
+    sucre d'orge** (à montrer). Le **défi mini-phrase** au hasard continue sur l'île, au moins une fois par
+    tranche de 15 minutes de jeu (3 phrases, grosse récompense d'étoiles).
   - Session 2 : la **semaine des mini-phrases** du programme : dans `programme.js`, passer `SENTENCES_READY` à
     `true` et remplir `PROGRAMME_WORDS['mini-phrases']` depuis `MINI_PHRASES` (en gardant le champ `day` :
-    3 mots les deux premiers jours, puis 4–5 mots ; le défi au hasard suit la même règle) ; environ un mot sur deux est alors
-    une petite phrase faite des pronoms et d'être, avoir, aller (« Je vais au cinéma. », « Tu es énervé ? »,
-    « Nous avons une maison. »). Une phrase ratée montre seulement les mots à corriger.
-  - Accords : accepter les deux formes quand la phrase parle de l'enfant (« énervé » ou « énervée », « content »
-    ou « contente »).
-  - Plus fun : chaque mot réussi tombe en place avec un petit bruit de bloc ; la phrase finie est lue par Alaric
-    avec la bonne intonation ; pendant le « ? », le chien penche la tête.
+    3 mots les deux premiers jours, puis 4–5 mots ; le défi au hasard suit la même règle) ; environ un mot sur deux
+    est alors une petite phrase faite des pronoms et d'être, avoir, aller (« Je vais au cinéma. », « Tu es
+    énervé ? », « Nous avons une maison. »). Dans le pays des bonbons, **le grand huit gagne son looping** et on
+    peut descendre se promener (comme sur la Lune) : **trampolines en guimauve** (on rebondit très haut) et
+    **Pain-Pain**, le bonhomme de pain d'épices, a perdu ses 3 boutons en bonbon : une mini-phrase par bouton
+    retrouvé ; à la fin, il offre un sac de bonbons pour le chien.
+  - Plus fun : chaque mot réussi tombe en place avec un petit bruit de bloc ; pendant le « ? », le chien penche la
+    tête ; **le looping du grand huit** (le moment waouh de la partie 2) ; Pain-Pain s'enfuit en criant
+    « Attrape-moi si tu peux ! »… et glisse sur un caramel (gag) ; le chien lèche une sucette et sa langue
+    devient rose.
   - Cocotte : dans une bulle de bande dessinée au-dessus de la taverne.
-  - Réduite : le point final est mis tout seul (pas de choix) ; défi de 2 phrases.
-  - S'appuie sur : programme de la semaine (v1.21.1), majuscule au début (v1.20.2), défis éclair.
-  - Texte lu : « Nouveau défi : les mini-phrases ! Écris une petite phrase mot par mot, puis choisis : un point, ou un point d'interrogation ? Écoute bien la voix d'Alaric pour savoir ! »
+  - iPad : le pays des bonbons garde le budget des mondes (viser ≤ 160 appels de dessin) ; décor fusionné en
+    couleurs de sommets, comme la mine.
+  - Réduite : le point final est mis tout seul (pas de choix) ; le pays des bonbons seulement en grand huit
+    (3 gares, sans promenade ni Pain-Pain) ; le looping en partie 2 ; défi de 2 phrases.
+  - S'appuie sur : programme de la semaine (v1.21.1), majuscule au début (v1.20.2), défis éclair, système de mondes
+    (`worlds.js`), le trajet du wagonnet (`mineworld.js`) et la marche sur la Lune (`moon.js`).
+  - Texte lu : « Nouveau défi : les mini-phrases ! Devant la taverne, une boîte à bonbons géante est fermée par une petite phrase. Écris-la mot par mot, puis choisis : un point, ou un point d'interrogation ? Et saute dans le pays des bonbons ! »
   - Devinette : « Quel signe pose toujours des questions ? » — « Le point d'interrogation ! »
 
 - [ ] **J12 · mar. 1er déc. · v1.30.0 — L'hiver et le calendrier de l'Avent.**
