@@ -1,4 +1,4 @@
-# Plan des 31 releases (20 novembre → 19 décembre 2026)
+# Plan des 31 releases (20 novembre → 20 décembre 2026)
 
 Source de vérité pour la release automatique quotidienne. Une release par jour, week-ends compris.
 Doc partagé (lecture) : https://claude.ai/artifact/PnaoyWSEkRoXXHy4r5sTeb
@@ -157,9 +157,10 @@ Une release ne change le programme que si sa ligne le demande (J11). Un nouveau 
 
 ## Les 31 releases
 
-> **Plan avancé d'un jour le 29 nov.** (demande du parent : « avance le plan de release d'un jour et fais la
-> release de demain aujourd'hui ») : J11 sort le dim. 29 nov., chaque release suivante un jour plus tôt, J31 le
-> sam. 19 déc. Le calendrier du programme de la semaine (les thèmes et leurs dates) ne bouge pas.
+> **Plan avancé d'un jour le 29 nov., puis reculé d'un jour le 30 nov.** (le 29 : J11 sort un jour plus tôt, à
+> la demande du parent ; le 30 : la release automatique J12 n'a pas tourné, limite d'utilisation atteinte, et le
+> parent accepte de glisser d'un jour). J11 est sortie le dim. 29 nov. ; J12 sort le mar. 1er déc., puis une
+> release par jour jusqu'à J31 le dim. 20 déc. Le calendrier du programme de la semaine ne bouge pas.
 
 Statut : `[x]` publiée · `[ ]` à faire. Version : J1 = v1.19.0, puis +1 en mineure par jour (J2 = v1.20.0…).
 Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17).
@@ -375,7 +376,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Nouveau défi : les mini-phrases ! Devant la taverne, une boîte à bonbons géante est fermée par une petite phrase. Écris-la mot par mot, puis choisis : un point, ou un point d'interrogation ? Et saute dans le pays des bonbons ! »
   - Devinette : « Quel signe pose toujours des questions ? » — « Le point d'interrogation ! »
 
-- [ ] **J12 · lun. 30 nov. · v1.30.0 — L'hiver et le calendrier de l'Avent.**
+- [ ] **J12 · mar. 1er déc. · v1.30.0 — L'hiver et le calendrier de l'Avent.**
   - Session 1 : la neige tombe sur le monde (sol blanc, traces de pas du héros et du chien) ; **case 1 du
     calendrier** : un mot de Noël à épeler et un cadeau (boules de sapin pour J21, décorations, étoiles).
   - Session 2 : **luge des lettres** sur la pente de la montagne : en glissant, on attrape les lettres du mot dans
@@ -388,7 +389,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Il neige sur l'Empire des Mots ! Chaque jour jusqu'à Noël, ouvre une case du calendrier : épelle le mot caché et découvre ton cadeau. Et attrape les lettres en luge ! »
   - Devinette : « Qu'est-ce qui tombe tout le temps sans jamais se faire mal ? » — « La neige ! »
 
-- [ ] **J13 · mar. 1er déc. · v1.31.0 — Le nid du dragon.**
+- [ ] **J13 · mer. 2 déc. · v1.31.0 — Le nid du dragon.**
   - Session 1 : au sommet de la montagne, le **nid de Zéphyr**, un dragon des nuages (dessin à nous : bleu-vert,
     petites ailes rondes, très gentil ; pas une copie d'un dragon connu). Défi : 3 mini-phrases d'affilée
     (personne ne bouge pendant les phrases). Récompense : **45 secondes de vol** sur le dos de Zéphyr, l'enfant
@@ -410,7 +411,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Au sommet de la montagne vit Zéphyr, le dragon des nuages ! Écris trois mini-phrases et il t'emmènera voler au-dessus de l'île… et même jusqu'aux îles dans les nuages ! Accroche-toi : à la fin, il faut sauter ! »
   - Devinette : « Je vole sans ailes et je pleure sans yeux. Qui suis-je ? » — « Un nuage ! »
 
-- [ ] **J14 · mer. 2 déc. · v1.32.0 — Laine et couleurs.**
+- [ ] **J14 · jeu. 3 déc. · v1.32.0 — Laine et couleurs.**
   - Session 1 : recette des ciseaux ; **tondre les moutons** (laine de leur couleur) ; la laine repousse en 10 min.
   - Session 2 : **teindre** : donner une fleur à un mouton lui donne sa couleur, en épelant la couleur (ROUGE,
     BLEU, JAUNE…), avec les phrases du fil « couleurs » du programme quand il tourne (« Le mouton est blanc. »,
@@ -426,7 +427,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
 
 ### Semaine 3 — Mes amis, ma maison, mon village
 
-- [ ] **J15 · jeu. 3 déc. · v1.33.0 — Mode construction.**
+- [ ] **J15 · ven. 4 déc. · v1.33.0 — Mode construction.**
   - Session 1 : terrain près de la chaumière ; poser, empiler, retirer des blocs (bois, pierre, verre, laine colorée
     de J14) ; chaque bloc coûte un matériau (un petit stock offert pour démarrer) ; sauvegardé. Défi d'Alaric :
     « Construis une tour de 5 blocs ».
@@ -441,7 +442,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « À toi de construire ! Pose des blocs de bois, de pierre, de verre ou de laine sur ton terrain. Tour, château ou cabane : tout est possible… même le bloc qui explose en confettis ! »
   - Devinette : « Qu'est-ce qui a une tête et un pied, mais pas de corps ? » — « Un lit ! »
 
-- [ ] **J16 · ven. 4 déc. · v1.34.0 — Chats et loups apprivoisables.**
+- [ ] **J16 · sam. 5 déc. · v1.34.0 — Chats et loups apprivoisables.**
   - Session 1 : des chats au village ; on les apprivoise avec un poisson + un mot ; on donne un **nom** à son chat
     en l'épelant (3 noms au choix) ; il ronronne quand on le caresse.
   - Session 2 : des loups dans la forêt ; on les apprivoise avec un os + un mot ; on choisit qui accompagne (le
@@ -458,7 +459,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Les chats et les loups peuvent devenir tes amis ! Épelle un mot pour les apprivoiser, donne-leur un nom, puis choisis qui part à l'aventure avec toi. »
   - Devinette : « Quel est le comble pour un chat ? » — « D'avoir un chat dans la gorge ! »
 
-- [ ] **J17 · sam. 5 déc. · v1.35.0 — Le potager.**
+- [ ] **J17 · dim. 6 déc. · v1.35.0 — Le potager.**
   - Session 1 : des carrés de potager devant la chaumière ; graines de carotte, pomme de terre et citrouille ;
     planter, puis arroser en épelant EAU ; les légumes poussent pendant le jeu (environ 10 min).
   - Session 2 : la **récolte** ; une graine sur dix donne un **légume géant** ; donner une carotte au cheval. Puis
@@ -476,7 +477,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Ton potager t'attend devant la maison ! Plante des graines, arrose-les, et reviens les récolter. Et avec la potion de rapetissement, tu pourras te promener dans ton jardin… tout petit ! »
   - Devinette : « Pourquoi les carottes sont-elles bonnes pour les yeux ? » — « As-tu déjà vu un lapin avec des lunettes ? »
 
-- [ ] **J18 · dim. 6 déc. · v1.36.0 — La cuisine.**
+- [ ] **J18 · lun. 7 déc. · v1.36.0 — La cuisine.**
   - Session 1 : une marmite dans la chaumière ; on cuisine en **épelant les ingrédients dans l'ordre** ; soupe
     (+1 cœur temporaire) ; un livre de recettes à remplir.
   - Session 2 : gâteau (donne un pouvoir de J5), **carotte dorée** (cheval plus rapide, à essayer sur la course
@@ -489,7 +490,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « À la cuisine ! Avec tes légumes, prépare une soupe qui donne des forces ou un gâteau magique plein de pouvoirs. Épelle bien chaque ingrédient… sinon, burp ! »
   - Devinette : « Qu'est-ce qui est jaune et qui attend ? » — « Jonathan ! »
 
-- [ ] **J19 · lun. 7 déc. · v1.37.0 — Tableau des quêtes.**
+- [ ] **J19 · mar. 8 déc. · v1.37.0 — Tableau des quêtes.**
   - Session 1 : à la taverne, un tableau avec 3 demandes de villageois, chacune avec une petite histoire drôle
     (« Le boulanger a perdu sa moustache ! ») : légumes, laine, poissons, plats.
   - Session 2 : 3 nouvelles demandes + une **demande mystère** dont on ne découvre la récompense qu'à la fin ;
@@ -504,7 +505,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Les villageois ont besoin de toi ! Regarde le tableau de la taverne : chaque demande réussie rapporte des étoiles et des surprises. »
   - Devinette : « Qu'est-ce qui est à toi, mais que les autres utilisent plus que toi ? » — « Ton prénom ! »
 
-- [ ] **J20 · mar. 8 déc. · v1.38.0 — Lettres et facteur.**
+- [ ] **J20 · mer. 9 déc. · v1.38.0 — Lettres et facteur.**
   - Session 1 : un sac de facteur ; écrire une courte lettre (phrase dictée, niveau adapté à l'âge) et la porter à
     Fer, au boulanger ou au golem de neige.
   - Session 2 : un **pigeon voyageur** apporte les réponses (chacun répond avec sa personnalité) ; on écrit une
@@ -520,7 +521,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Tu deviens le facteur du village ! Écris une petite lettre, porte-la à son destinataire… et la lettre au Père Noël, tu la porteras en traîneau, jusqu'au pôle Nord ! »
   - Devinette : « Qu'est-ce qui commence par E, finit par E, et ne contient qu'une seule lettre ? » — « Une enveloppe ! »
 
-- [ ] **J21 · mer. 9 déc. · v1.39.0 — Le sapin du village.**
+- [ ] **J21 · jeu. 10 déc. · v1.39.0 — Le sapin du village.**
   - Session 1 : un immense sapin arrive sur la place ; on y accroche les boules et guirlandes gagnées en épelant
     et dans le calendrier ; secouer le sapin fait tomber la neige.
   - Session 2 : poser l'**étoile** au sommet en montant une échelle de mots (un mot par barreau) ; allumer le sapin
@@ -535,7 +536,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
 
 ### Semaine 4 — Le Monde de feu et le grand final
 
-- [ ] **J22 · jeu. 10 déc. · v1.40.0 — Grand rallye et journée des farces.**
+- [ ] **J22 · ven. 11 déc. · v1.40.0 — Grand rallye et journée des farces.**
   - Session 1 : **journée des farces** (24 h) : les moutons portent des lunettes, Fer danse, les zombies ont un nez
     de clown la nuit ; trouver 10 fausses Cocottes en carton (une seule est la vraie).
   - Session 2 : **grand rallye de l'Empire** : 8 balises dans les nouveautés des semaines 1 à 3 (wagonnet, album,
@@ -548,7 +549,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Aujourd'hui, c'est la journée des farces ! Regarde bien les moutons et Fer… Et lance-toi dans le grand rallye de l'Empire pour gagner ton diplôme ! »
   - Devinette : « Qu'est-ce qui devient de plus en plus mouillé quand il sèche ? » — « Une serviette ! »
 
-- [ ] **J23 · ven. 11 déc. · v1.41.0 — Le Monde de feu (le monde de lave).**
+- [ ] **J23 · sam. 12 déc. · v1.41.0 — Le Monde de feu (le monde de lave).**
   - Session 1 : le portail mène au **monde de lave**, un **monde séparé, chargé avec le système de mondes**
     (`worlds.js`, comme la mine et la Lune ; le 6e monde demandé par le parent) : sol rouge, rivières et
     cascades de lave, volcans qui crachent des étincelles, pierre lumineuse, champignons géants ; un **radeau de
@@ -564,7 +565,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Le portail s'ouvre sur un monde de flammes : le Monde de feu ! Rivières de lave et pierres qui brillent… Explore-le, mais garde ton seau près de toi ! »
   - Devinette : « Qu'est-ce qui est rouge, très chaud, et fait glouglou ? » — « Une rivière de lave qui a soif ! »
 
-- [ ] **J24 · sam. 12 déc. · v1.42.0 — Les habitants du Monde de feu.**
+- [ ] **J24 · dim. 13 déc. · v1.42.0 — Les habitants du Monde de feu.**
   - Session 1 : les **Groins d’or** marchands : on leur donne de l'or et ils l'échangent contre des objets rares ; un mot
     pour chaque échange.
   - Session 2 : recette du seau d'eau ; mission « éteins les 6 petits monstres de feu de la forteresse » ; un Groin d’or
@@ -578,7 +579,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Dans le Monde de feu vivent les Groins d’or : ils adorent l'or ! Échange avec eux, et éteins les petits monstres de feu avec ton seau d'eau. »
   - Devinette : « Où les cochons rangent-ils leurs pièces ? » — « Dans une tirelire… cochon ! »
 
-- [ ] **J25 · dim. 13 déc. · v1.43.0 — Le Dragon de lave.**
+- [ ] **J25 · lun. 14 déc. · v1.43.0 — Le Dragon de lave.**
   - Session 1 : préparer le combat : trouver 3 **écailles de courage** dans le Monde de feu (un mot chacune) ;
     approcher du dragon endormi sur la pointe des pieds ; phase 1 : il se réveille et s'enfuit plus loin.
   - Session 2 : son repaire profond ; phases 2 et 3, 5 mots plus difficiles, pouvoirs + seau d'eau ; victoire.
@@ -591,7 +592,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Au fond du Monde de feu dort le Dragon de lave, le plus grand boss de l'Empire ! Il faudra du courage, cinq mots et tous tes pouvoirs pour le vaincre. Chut… il dort ! »
   - Devinette : « Comment appelle-t-on un dragon enrhumé ? » — « Un cracheur de mouchoirs ! »
 
-- [ ] **J26 · lun. 14 déc. · v1.44.0 — Le tournoi des mots d'Alaric.**
+- [ ] **J26 · mar. 15 déc. · v1.44.0 — Le tournoi des mots d'Alaric.**
   - Session 1 : manches 1 à 3 (coupe de bronze), de plus en plus difficiles ; un **mot doré** bonus qui double
     les points.
   - Session 2 : manches 4 à 6 (argent, puis or) avec les mots ratés ce mois-ci (révision espacée) ; la coupe
@@ -604,7 +605,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Grand tournoi des mots ! Tous tes amis sont dans les gradins. Chaque manche est un peu plus difficile : arriveras-tu jusqu'à la coupe d'or ? »
   - Devinette : « Quel est le mot le plus long ? » — « Élastique : il s'étire tant qu'on veut ! »
 
-- [ ] **J27 · mar. 15 déc. · v1.45.0 — Duel à deux (ou contre le chien).**
+- [ ] **J27 · mer. 16 déc. · v1.45.0 — Duel à deux (ou contre le chien).**
   - Session 1 : **duel sur le même iPad** : chacun son animal-avatar, tour à tour, chacun avec les mots de son âge.
     Seul ? **Duel contre le chien**, qui « épelle » en aboyant (niveau réglé pour que l'enfant gagne souvent).
   - Session 2 : **mode équipe** : à deux (ou avec le chien), ensemble contre une vague de zombies de nuit, chacun
@@ -617,7 +618,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Invite un frère, une sœur ou un copain : c'est l'heure du duel ! Tu es seul ? Défie ton chien… il aboie les lettres ! »
   - Devinette : « Combien de lettres y a-t-il dans "l'alphabet" ? » — « Huit : A, L, P, H, A, B, E, T ! »
 
-- [ ] **J28 · mer. 16 déc. · v1.46.0 — Bulletin et médailles.**
+- [ ] **J28 · jeu. 17 déc. · v1.46.0 — Bulletin et médailles.**
   - Session 1 : le **bulletin** arrive par le pigeon voyageur (mots appris, zombies, lieux) ; Alaric le lit avec une
     petite fanfare ; médailles rigolotes (« Ami des moutons », « Roi des mots longs », « Le plus gourmand ») ;
     résumé dans l'espace parents. Ensuite, chaque dimanche.
@@ -630,7 +631,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Bravo ! Voici ton bulletin, avec tes médailles. Il en reste à gagner : à toi de jouer ! Montre-le à tes parents : ils seront fiers de toi ! »
   - Devinette : « Que dit le zéro au huit ? » — « Jolie ceinture ! »
 
-- [ ] **J29 · jeu. 17 déc. · v1.47.0 — Le temple des énigmes.**
+- [ ] **J29 · ven. 18 déc. · v1.47.0 — Le temple des énigmes.**
   - Session 1 : un temple englouti sort du marais ; salles 1 et 2 : leviers et anagrammes posées par une statue
     géante.
   - Session 2 : salles 3 et 4 : mots croisés simples, passage secret derrière une lettre à toucher, le trésor
@@ -643,7 +644,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Un temple ancien est sorti du marais ! Ses portes s'ouvrent avec des énigmes de mots. Seras-tu assez malin pour atteindre son trésor ? »
   - Devinette : « Je suis plein de trous, mais je garde l'eau. Qui suis-je ? » — « Une éponge ! »
 
-- [ ] **J30 · ven. 18 déc. · v1.48.0 — La grande fête de Noël.**
+- [ ] **J30 · sam. 19 déc. · v1.48.0 — La grande fête de Noël.**
   - Session 1 : les préparatifs : le pigeon distribue les invitations, l'**œuf de dragon éclot** (un bébé dragon
     devient compagnon), Cocotte arrive avec son chapeau de plumes, le sapin s'illumine.
   - Session 2 : la fête : **feux d'artifice qui écrivent dans le ciel** les mots appris (chaque fusée = un mot
@@ -655,7 +656,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « C'est la grande fête de l'Empire des Mots ! Tous tes amis t'attendent sur la place, et quelqu'un sort de son œuf… Joyeux Noël, champion des mots ! »
   - Devinette : « Que fait le Père Noël quand il fait une roulade ? » — « Ho ho ho… à l'envers : oh oh oh ! »
 
-- [ ] **J31 · sam. 19 déc. · v1.49.0 — Mode Légende.**
+- [ ] **J31 · dim. 20 déc. · v1.49.0 — Mode Légende.**
   - Session 1 : **cérémonie** : Alaric te sacre « Légende des mots » devant tout le village, avec ton bilan du mois.
   - Session 2 : le **mode Légende**, une deuxième sauvegarde (la partie actuelle continue) : on garde le chien, le
     bébé dragon, la maison et les costumes ; mots plus durs ; nouveaux défis ; **modes farfelus** à choisir (tout
