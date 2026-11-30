@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.29.3 — Le méga grand huit du pays des bonbons 🎢
+
+Demande du parent (30 nov.) : « agrandis le grand huit, rends-le encore plus fou et fun ! »
+
+- 🎢 **Un circuit deux fois plus long** (environ 450 m, 520 m en partie 2) dans un pays des bonbons plus grand : la grande montée « clac-clac-clac » jusqu’à 23 m, filmée de côté avec le **gâteau-montagne** derrière ; une pause tout en haut (« Oh là là… c’est haut ! »), la caméra derrière la tête du héros qui regarde en bas ; puis la **descente à pic**.
+- 📸 **La photo souvenir** : à mi-descente, ralenti, flash, clic ! La photo (le héros et son chien face à l’appareil) s’affiche à l’arrivée comme une vraie photo de manège : « Ta photo du grand huit ! Regarde ta tête ! »
+- 🍦 La **spirale** penchée autour d’une **glace géante**, le tunnel de réglisse, puis le **saut par-dessus la rivière de chocolat** : plus de rails, le grand huit vole (filmé de côté), « Boum ! Atterrissage ! ».
+- 🚀 La **gare de la fusée** : le mot allume les réacteurs, « 3… 2… 1… Décollage ! », le grand huit part comme une fusée à travers un **donut géant** (la vue s’élargit avec la vitesse).
+- 🌀 Partie 1 : les bosses qui chatouillent le ventre. Partie 2 : **deux loopings** d’affilée (filmés de côté) et un **tire-bouchon** la tête en bas.
+- 🍫 Le **plongeon dans la rivière de chocolat** : « Splatch ! », des éclaboussures de chocolat coulent sur l’écran, puis le chien lèche le chocolat sur la joue du héros.
+- 🙌 Le héros lève les bras quand ça va vite ; la vitesse vient de la hauteur, comme un vrai grand huit.
+- Toujours un mot à chaque gare (3 par tour, plus la boîte) ; un tour dure environ une minute. Rivière plus visible (berges de crème), nuages en barbe à papa toujours roses, gros sucres d’orge, nouvelle carte d’Alaric et sa devinette (le donut).
+- 🧪 Nouveau scénario « Le méga grand huit » (29 vérifications : chaque moment fou, la photo au ralenti, le saut, la fusée, les loopings, le tire-bouchon, les éclaboussures, la photo à l’arrivée) ; le scénario J11 suit le nouveau circuit.
+
 ## v1.29.2 — Les petites phrases, en douceur (règles du parent)
 
 - 🧒 **Aucune petite phrase à 5 ans** : partout où une phrase pouvait venir (la boîte à bonbons, les gares, les boutons de Pain-Pain, la semaine des mini-phrases du programme), un mot vient à la place.

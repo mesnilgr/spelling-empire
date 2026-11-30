@@ -317,6 +317,14 @@ export function animateCharacter(ch, dt, elapsed) {
   const ease = Math.min(1, dt * 12);
   const lerpTo = (obj, target) => { obj.rotation.x += (target - obj.rotation.x) * ease; };
 
+  // On the big candy coaster: both arms up, waving (wheee!).
+  if (u.armsUp) {
+    lerpTo(p.leftArm, -2.95 + Math.sin(elapsed * 10) * 0.15); lerpTo(p.rightArm, -2.95 - Math.sin(elapsed * 10) * 0.15);
+    p.rightArm.rotation.z += (0 - p.rightArm.rotation.z) * ease;
+    lerpTo(p.leftLeg, 0); lerpTo(p.rightLeg, 0);
+    p.rig.position.y = 0;
+    return;
+  }
   // Under the hang-glider: both hands up on the bar, legs trailing a little behind, swinging gently.
   if (u.hangGlide) {
     lerpTo(p.leftArm, -2.75); lerpTo(p.rightArm, -2.75);

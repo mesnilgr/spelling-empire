@@ -104,6 +104,12 @@ Doc partagé (lecture) : https://claude.ai/artifact/PnaoyWSEkRoXXHy4r5sTeb
   - le défi « trois phrases d'affilée » ne vient plus tout seul (gardé pour plus tard).
   Toute nouvelle source de phrases passe par `phraseIfDue()` (sinon un mot, via `pickWord`).
 
+- **30 nov., après J11** : « Wow trop bien le grand huit du monde des bonbons ! Tu peux l'agrandir et le rendre encore
+  plus fou et FUN ? » → v1.29.3, le méga grand huit (candy.js) : grande montée et photo au ralenti, spirale autour
+  d'une glace géante, saut par-dessus la rivière de chocolat, gare-fusée 3-2-1 à travers un donut, deux loopings et
+  un tire-bouchon (partie 2), plongeon dans le chocolat avec éclaboussures à l'écran. Leçon : les **grands moments
+  filmés** (plans fixes, ralenti, photo souvenir) plaisent ; en remettre dans les mondes qui roulent (traîneau J20).
+
 ## Programme de la semaine (contenu choisi par le parent, en parallèle des releases)
 
 `programme.js` (v1.21.1) sert les thèmes aux dates prévues : environ un mot sur deux (pas pour les boss, les

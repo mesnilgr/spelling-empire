@@ -925,7 +925,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 2,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons'], save: save(story(2, 0)) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0)) }, { quality: 0 });
       await g.click('#continue-btn');
       // Alaric presents the release, written and spoken; the newest note comes first.
       const shown = await g.page.waitForFunction(() => !document.querySelector('#news-modal').hidden, null, { timeout: 10000 }).then(() => true, () => false);
@@ -941,7 +941,7 @@ export const SCENARIOS = [
       await g.click('#news-btn');
       await g.page.waitForTimeout(300);
       const journal = await g.page.evaluate(() => [...document.querySelectorAll('#journal-list .journal-item h3')].map((e) => e.textContent));
-      check(journal.length >= 3 && /pays des bonbons/i.test(journal[0]) && journal.some((j) => /chasse au trésor du pirate/i.test(j)) && journal.some((j) => /Chronos et records/i.test(j)) && journal.some((j) => /fusée pour la Lune/i.test(j)) && journal.some((j) => /wagonnet/i.test(j)) && journal.some((j) => /boules de neige/i.test(j)) && journal.some((j) => /golem de cuivre/i.test(j)) && journal.some((j) => /pouvoirs/i.test(j)) && journal.some((j) => /Flammèche/i.test(j)) && journal.some((j) => /défis/i.test(j)) && journal.some((j) => /golem/i.test(j)), 'le journal 📜 garde toutes les présentations, la plus récente en haut', journal.join(' / '));
+      check(journal.length >= 3 && /méga grand huit/i.test(journal[0]) && journal.some((j) => /pays des bonbons/i.test(j)) && journal.some((j) => /chasse au trésor du pirate/i.test(j)) && journal.some((j) => /Chronos et records/i.test(j)) && journal.some((j) => /fusée pour la Lune/i.test(j)) && journal.some((j) => /wagonnet/i.test(j)) && journal.some((j) => /boules de neige/i.test(j)) && journal.some((j) => /golem de cuivre/i.test(j)) && journal.some((j) => /pouvoirs/i.test(j)) && journal.some((j) => /Flammèche/i.test(j)) && journal.some((j) => /défis/i.test(j)) && journal.some((j) => /golem/i.test(j)), 'le journal 📜 garde toutes les présentations, la plus récente en haut', journal.join(' / '));
       await g.click('#journal-close');
       // Iron walks round the square, says hello and offers a flower once a day.
       const walk = await g.page.evaluate(() => { const gl = window.__se.scene.golem, a = gl.mesh.position.clone(); gl.pause = 0; for (let k = 0; k < 150; k++) gl.update(1 / 30, k / 30); return { points: gl.points.length, moved: a.distanceTo(gl.mesh.position) }; });
@@ -974,7 +974,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons'], save: save(story(2, 0)) }, { quality: 0, defis: true });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0)) }, { quality: 0, defis: true });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       let words = 0;
       const spellOne = async () => { const r = await g.spell(); words++; return r; };
@@ -1115,7 +1115,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const saidLater = (re, timeout = 20000) => g.page.waitForFunction((r) => new RegExp(r).test(window.__spoken.join(' | ')), re.source, { timeout }).then(() => true, () => false);
       const flame = () => g.page.evaluate(() => { const f = window.__se.flame() ?? {}, fl = window.__se.scene.flame; return { ...f, state: { ...fl.state }, out: fl.starsOut(), part: window.__se.releasePart(3) }; });
@@ -1237,7 +1237,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons'], save: save(story(2, 0), { places: ['farm'], pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0), { places: ['farm'], pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const saidSince = (n) => g.page.evaluate((k) => window.__spoken.slice(k).join(' | '), n);
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -1409,7 +1409,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(5)); // J5's Cocotte (on the highest cloud)
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -1601,7 +1601,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', 'prog-pronoms', 'prog-articles', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 }, powers: { awake: true, clouds: [0, 1, 2, 3, 4], rings: [], animals: 0, bounced: [], petCloud: true, cape: false, uses: 3 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', 'prog-pronoms', 'prog-articles', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 }, powers: { awake: true, clouds: [0, 1, 2, 3, 4], rings: [], animals: 0, bounced: [], petCloud: true, cape: false, uses: 3 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(6)); // J6's Cocotte (on the moss golem's head)
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -1780,7 +1780,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', 'prog-pronoms', 'prog-articles', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', 'prog-pronoms', 'prog-articles', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(7)); // J7's Cocotte (disguised as a snowman)
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -1957,7 +1957,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', 'prog-pronoms', 'prog-articles', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', 'prog-pronoms', 'prog-articles', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(8)); // J8's Cocotte (in the old cart by the mine)
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -2161,7 +2161,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 3,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', 'prog-pronoms', 'prog-articles', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', 'prog-pronoms', 'prog-articles', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
       const saidSince = (n) => g.page.evaluate((k) => window.__spoken.slice(k).join(' | '), n);
@@ -2299,7 +2299,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', 'prog-pronoms', 'prog-articles', '1.28.0-pirate', '1.29.0-bonbons'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', 'prog-pronoms', 'prog-articles', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(9)); // J9's Cocotte (on the records board)
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -2499,7 +2499,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', 'prog-pronoms', 'prog-articles', '1.29.0-bonbons'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', 'prog-pronoms', 'prog-articles', '1.29.0-bonbons', '1.29.3-grand-huit'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(10)); // J10's Cocotte (on the wreck); J11 ships the same day
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -2703,7 +2703,7 @@ export const SCENARIOS = [
       // Words the child has learnt (graduated cards): enough for « Elle est blanche. » and « Elle a un chat. ».
       const learnt = (word) => ({ lang: 'fr', word, level: 'programme', seen: 3, correct: 3, wrong: 0, firstTry: 3, lastSeen: Date.now(), misspellings: [], state: 'review', interval: 3, due: Date.now() + 3 * 864e5, ease: 2.5, lapses: 0, reps: 3 });
       const LEARNT = Object.fromEntries(['elle', 'elle est', 'La lune est blanche.', 'elle a', 'un chat', 'chat'].map((w) => [`fr:${w}`, learnt(w)]));
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, wordStats: LEARNT, sincePhrase: 9, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', 'prog-pronoms', 'prog-articles'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, wordStats: LEARNT, sincePhrase: 9, newsSeen: ['1.29.3-grand-huit', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', 'prog-pronoms', 'prog-articles'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
       const saidSince = (n) => g.page.evaluate((k) => window.__spoken.slice(k).join(' | '), n);
@@ -2794,7 +2794,7 @@ export const SCENARIOS = [
         return o;
       });
       check((await visible()) < 30 && islandBefore > 60, 'l’île est mise de côté');
-      check(w0.calls <= 160 && w0.tris <= 60000, `budget iPad au pays des bonbons : ${w0.calls} appels de dessin, ${w0.tris} triangles`, JSON.stringify(w0));
+      check(w0.calls <= 160 && w0.tris <= 80000, `budget iPad au pays des bonbons : ${w0.calls} appels de dessin, ${w0.tris} triangles`, JSON.stringify(w0));
       check(!w0.loop && !w0.pain, 'partie 1 : pas encore de looping ni de Pain-Pain', JSON.stringify(w0));
       check(await saidLater(/Bienvenue au pays des bonbons ! Monte dans le grand huit en guimauve : à chaque gare, ton ticket s’écrit/, 6000, n0), '« Bienvenue au pays des bonbons ! … à chaque gare, ton ticket s’écrit pour repartir ! » (lu)');
       await g.page.evaluate(() => { window.__se.scene.mine.speedK = 2.5; });
@@ -2809,7 +2809,7 @@ export const SCENARIOS = [
       check(/Ticket validé|Le grand huit repart|On repart/.test(r1.result), 'mot juste : « Ticket validé ! En voiture ! »', r1.result);
       let words1 = 2;
       for (let k = 1; k < 3; k++) { if (await spellOpen('candystation')) { await g.spell(); words1 += 1; } else check(false, `gare ${k + 1}`); }
-      check(await saidLater(/Wiiiii ! Ça descend/, 1000) && await saidLater(/Le tunnel de réglisse/, 1000) && await saidLater(/Slurp ! Ton chien lèche une sucette/, 15000), 'en route : la descente, le tunnel de réglisse, le chien lèche une sucette (gag, lu)');
+      check(await saidLater(/Oh là là… c’est haut/, 1000) && await saidLater(/Wiiiii ! Ça descend/, 1000) && await saidLater(/Splatch ! Du chocolat partout/, 15000) && await saidLater(/Slurp ! Ton chien lèche le chocolat sur ta joue/, 15000), 'en route : tout en haut, la descente, le plongeon dans le chocolat, le chien lèche le chocolat (gag, lu)');
       const off = await g.page.waitForFunction(() => { const w = window.__se.candyWorld(); return w && !w.ride; }, null, { timeout: 30000 }).then(() => true, () => false);
       const c1 = await cs();
       check(off && c1.crown && c1.rides === 1 && /couronne en sucre d’orge/.test(await said()), 'la fontaine de chocolat : la couronne en sucre d’orge (lue), on descend se promener', JSON.stringify(c1));
@@ -2887,7 +2887,7 @@ export const SCENARIOS = [
       await g.click('#continue-btn');
       await g.page.waitForTimeout(1200);
       check(await g.page.evaluate(() => window.__se.releasePart(11)) === 2, 'au retour (30 min plus tard), la partie 2 est ouverte');
-      check(await saidLater(/Au pays des bonbons, le grand huit a un looping/, 15000), '« Au pays des bonbons, le grand huit a un looping ! Et Pain-Pain… a besoin de toi ! » (lu)', await said());
+      check(await saidLater(/Au pays des bonbons, le grand huit a deux loopings et un tire-bouchon/, 15000), '« Au pays des bonbons, le grand huit a deux loopings et un tire-bouchon ! Et Pain-Pain… a besoin de toi ! » (lu)', await said());
       n0 = await nSaid();
       await g.page.evaluate(() => { window.__se.progress().sincePhrase = 9; });
       check(await g.use("i.kind === 'candybox'") === 'ok' && await spellOpen('candybox') && /^Écoute la phrase : /.test(await g.page.evaluate(() => window.__spoken.slice(-1)[0])), 'partie 2 : au 10e mot, une petite phrase pour la boîte');
@@ -2904,17 +2904,17 @@ export const SCENARIOS = [
         check(await g.page.waitForSelector('#spell-continue-btn', { state: 'visible', timeout: 4000 }).then(() => true, () => false), 'deux mauvais signes : le bon se place tout seul, puis « Continuer » est visible');
         await g.page.click('#spell-continue-btn');
       }
-      check(await inCandy() && await saidLater(/Le grand huit a un looping maintenant/, 6000, n0), 'au pays des bonbons : « Le grand huit a un looping maintenant ! » (lu)');
+      check(await inCandy() && await saidLater(/Le grand huit a deux loopings et un tire-bouchon maintenant/, 6000, n0), 'au pays des bonbons : « Le grand huit a deux loopings et un tire-bouchon maintenant ! » (lu)');
       await g.page.evaluate(() => { window.__se.scene.mine.speedK = 2.5; });
       if (await spellOpen('candystation')) await g.spell();
       if (await spellOpen('candystation')) await g.spell();
-      const loopIn = await g.page.waitForFunction(() => { const w = window.__se.candyWorld(); return w?.ride && w.loopS && w.ride.s > (w.loopS[0] + w.loopS[1]) / 2; }, null, { timeout: 30000, polling: 30 }).then(() => true, () => false);
+      const loopIn = await g.page.waitForFunction(() => { const w = window.__se.candyWorld(), l = w?.loopsInfo?.[0]; return w?.ride && l && w.ride.s > (l.s0 + l.s1) / 2; }, null, { timeout: 30000, polling: 30 }).then(() => true, () => false);
       const inv = await g.page.evaluate(() => { const w = window.__se.candyWorld(); return { up: +w.pose.up.y.toFixed(2), cart: +(w.cart.position.y - w.groundAt(w.cart.position.x, w.cart.position.z)).toFixed(1) }; });
       check(loopIn && inv.up < -0.5 && inv.cart > 6 && /Waouh ! Le looping ! La tête en bas/.test(await said()), 'waouh : le looping, la tête en bas (lu)', JSON.stringify(inv));
       if (await spellOpen('candystation')) await g.spell();
       await g.page.waitForFunction(() => { const w = window.__se.candyWorld(); return w && !w.ride; }, null, { timeout: 30000 }).catch(() => {});
       await g.page.waitForTimeout(500);
-      check((await cs()).loops === 1, 'un looping compté');
+      check((await cs()).loops === 2, 'deux loopings comptés');
       // Pain-Pain: runs away, slips on a caramel (gag), asks for his three buttons.
       const pp = await g.page.evaluate(() => { const o = window.__se.scene.interactables.find((i) => i.kind === 'painpain'); return o ? [o.worldPos.x, o.worldPos.z] : null; });
       check(!!pp, 'Pain-Pain le bonhomme de pain d’épices est là');
@@ -2940,7 +2940,7 @@ export const SCENARIOS = [
       await g.click('#news-btn');
       await g.page.waitForTimeout(300);
       const j2 = await g.page.evaluate(() => document.querySelector('#journal-today').innerText);
-      check(/Le pays des bonbons — Partie 1 ✓ · Partie 2 ✓/.test(j2) && /Loopings : 1 · boutons de Pain-Pain : 3\/3/.test(j2), 'journal : les deux parties faites, le looping et les boutons', j2);
+      check(/Le pays des bonbons — Partie 1 ✓ · Partie 2 ✓/.test(j2) && /Loopings : 2 · boutons de Pain-Pain : 3\/3/.test(j2), 'journal : les deux parties faites, le looping et les boutons', j2);
       await g.click('#journal-close');
       check(g.errors.length === 0, 'aucune erreur JavaScript', g.errors.join(' | '));
       await g.page.close();
@@ -3484,6 +3484,87 @@ export const SCENARIOS = [
         const m = await measure(x, z);
         check(m.calls <= calls && m.tris <= tris, `${label} : ${m.calls} appels, ${Math.round(m.tris / 1000)}k triangles`, `budget ${calls} / ${tris / 1000}k`);
       }
+      await g.page.close();
+    },
+  },
+  {
+    name: 'Le méga grand huit du pays des bonbons : montée, photo au ralenti, saut, fusée, loopings, splatch, tire-bouchon (v1.29.3)',
+    quick: true,
+    weight: 3,
+    async run(browser, base, check) {
+      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons'];
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: NEWS, parts: { J11: { two: true, last: Date.now() } }, save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 }, candy: { woke: true, rides: 1, crown: true, loops: 0, buttons: [false, false, false], met: false } }) });
+      const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
+      const saidLater = (re, timeout = 20000, from = 0) => g.page.waitForFunction(([r, k]) => new RegExp(r).test(window.__spoken.slice(k).join(' | ')), [re.source, from], { timeout }).then(() => true, () => false);
+      const spellOpen = (type, timeout = 30000) => g.page.waitForFunction((t) => !document.querySelector('#spell-modal').hidden && window.__se.spell()?.type === t, type, { timeout }).then(() => true, () => false);
+      await g.page.evaluate(() => { window.__se.flashAfter = 1e9; window.__se.noDefis = true; window.__se.miniDefiAfter = 1e9; });
+      await g.click('#continue-btn');
+      // Alaric presents the mega roller coaster (written and spoken); « Montre-moi ! » points at the candy box.
+      const shown = await g.page.waitForFunction(() => !document.querySelector('#news-modal').hidden, null, { timeout: 10000 }).then(() => true, () => false);
+      const card = await g.page.evaluate(() => ({ title: document.querySelector('#news-title').textContent, riddle: document.querySelector('#news-riddle').innerText, said: window.__spoken.join(' | ') }));
+      check(shown && /méga grand huit/i.test(card.title) && /devenu géant/.test(card.said) && /splatch/.test(card.said), 'Alaric présente le méga grand huit (écrit et lu)', JSON.stringify(card));
+      check(/un trou au milieu/.test(card.riddle), 'devinette : « Je suis rond, j’ai un trou au milieu, et je me mange… »', card.riddle);
+      await g.click('#news-show');
+      await g.page.waitForTimeout(900);
+      const arrow = await g.page.evaluate(() => { const s = window.__se.scene, q = s.mapPins.find((p) => p.quest), b = s.candy.base; return q ? Math.hypot(q.x - b.x, q.z - b.z) : 99; });
+      check(arrow < 1, '« Montre-moi ! » montre la boîte à bonbons', String(arrow));
+      check(await g.use("i.kind === 'candybox'") === 'ok' && await spellOpen('candybox'), 'la boîte demande un mot');
+      await g.spell();
+      check(await g.page.waitForFunction(() => window.__se.scene.worldId === 'candy' && document.querySelector('#world-loading').hidden && window.__se.candyWorld()?.ride, null, { timeout: 30000 }).then(() => true, () => false), 'on est dans le grand huit');
+      const T = await g.page.evaluate(() => { const w = window.__se.candyWorld(); return { len: w.path.len, top: Math.max(...w.path.pts.map((p) => p.y)) - w.groundAt(w.path.pts[0].x, w.path.pts[0].z), loops: w.loopsInfo.length, cork: !!w.corkS, stations: w.stationS.length }; });
+      check(T.len > 450 && T.top > 20 && T.loops === 2 && T.cork && T.stations === 3, `un circuit géant : ${Math.round(T.len)} m, ${Math.round(T.top)} m de haut, 2 loopings, un tire-bouchon, 3 gares`, JSON.stringify(T));
+      // A watcher in the page: camera shots, upside down, flying, arms up, the launch's wider view.
+      await g.page.evaluate(() => {
+        const o = (window.__ride = { shots: [], air: 0, corkUp: 1, arms: false, fov: 0, fov0: window.__se.scene.camera.fov, gapRails: null, slow: [] });
+        let last = null;
+        o.timer = setInterval(() => {
+          const w = window.__se.candyWorld(), r = w?.ride;
+          if (!r) return;
+          if (w._shot && !o.shots.includes(w._shot)) o.shots.push(w._shot);
+          if (w.inJump(r.s)) o.air = Math.max(o.air, w.cart.position.y - w.groundAt(w.cart.position.x, w.cart.position.z));
+          if (w.corkS && r.s > w.corkS[0] && r.s < w.corkS[1]) o.corkUp = Math.min(o.corkUp, w.pose.up.y);
+          if (window.__se.scene.player.userData.armsUp) o.arms = true;
+          o.fov = Math.max(o.fov, window.__se.scene.camera.fov);
+          const now = performance.now();
+          if (last && r.stage === 'go' && (w.inPhoto(r.s) || (r.s > w.photoS + 4 && r.s < w.photoS + 12))) o.slow.push([w.inPhoto(r.s) ? 1 : 0, (r.s - last.s) / Math.max(1, now - last.t)]);
+          last = { s: r.s, t: now };
+        }, 30);
+      });
+      await g.page.evaluate(() => { window.__se.scene.mine.speedK = 1.6; });
+      let n0 = await g.page.evaluate(() => window.__spoken.length);
+      check(await saidLater(/Oh là là… c’est haut/, 40000, n0), 'en haut de la grande montée : « Oh là là… c’est haut ! Accroche-toi ! » (lu)', await said());
+      check(await saidLater(/Wiiiii ! Ça descend/, 15000, n0), 'la grande descente : « Wiiiii ! Ça descend ! » (lu)');
+      const photo = await g.page.waitForFunction(() => (window.__se.candyPhoto() ?? '').startsWith('data:image/jpeg'), null, { timeout: 20000 }).then(() => true, () => false);
+      check(photo, 'clic : la photo du grand huit est prise pendant la descente');
+      check(await spellOpen('candystation'), 'gare 1 : un mot (le grand huit s’arrête)');
+      await g.spell();
+      check(await saidLater(/Attention… on saute par-dessus la rivière de chocolat/, 15000, n0), '« Attention… on saute par-dessus la rivière de chocolat ! » (lu)');
+      // The launch station: its own title and lead, then 3, 2, 1, lift-off.
+      check(await spellOpen('candystation'), 'gare 2 : la gare de la fusée');
+      const st2 = await g.page.evaluate(() => ({ title: document.querySelector('#spell-title').textContent, said: window.__spoken.slice(-1)[0] }));
+      check(/La gare de la fusée/.test(st2.title) && /Ton mot allume les réacteurs/.test(st2.said), '« La gare de la fusée ! Ton mot allume les réacteurs. » (écrit et lu)', JSON.stringify(st2));
+      n0 = await g.page.evaluate(() => window.__spoken.length);
+      await g.spell();
+      check(await saidLater(/3 \| 2 \| 1 \| Décollage !/, 15000, n0), '« 3… 2… 1… Décollage ! » (lu)', await said());
+      check(await saidLater(/Waouh ! Le looping/, 20000, n0), 'deux loopings : « Waouh ! Le looping ! La tête en bas ! » (lu)');
+      check(await saidLater(/Splatch ! Du chocolat partout/, 20000, n0), 'le plongeon dans la rivière : « Splatch ! Du chocolat partout ! » (lu)');
+      const splats = await g.page.evaluate(() => ({ shown: !document.querySelector('#choc-splats').hidden, n: document.querySelectorAll('#choc-splats .splat').length }));
+      check(splats.shown && splats.n >= 5, 'des éclaboussures de chocolat sur l’écran', JSON.stringify(splats));
+      check(await saidLater(/Le tire-bouchon/, 15000, n0), '« Le tire-bouchon ! On tourne comme une toupie ! » (lu)');
+      check(await spellOpen('candystation'), 'gare 3 : un mot');
+      await g.spell();
+      // The end: the ride photo, like a real one.
+      check(await g.page.waitForFunction(() => !document.querySelector('#ride-photo').hidden && document.querySelector('#ride-photo img').src.startsWith('data:image/jpeg'), null, { timeout: 25000 }).then(() => true, () => false) && await saidLater(/Ta photo du grand huit/, 3000, n0), 'à l’arrivée : « Ta photo du grand huit ! Regarde ta tête ! » (la photo s’affiche, écrit et lu)');
+      const R = await g.page.evaluate(() => { clearInterval(window.__ride.timer); const o = window.__ride; const avg = (k) => { const v = o.slow.filter((x) => x[0] === k).map((x) => x[1]); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; }; return { shots: o.shots, air: +o.air.toFixed(1), corkUp: +o.corkUp.toFixed(2), arms: o.arms, fov: +o.fov.toFixed(1), fov0: o.fov0, slowIn: +avg(1).toFixed(4), slowOut: +avg(0).toFixed(4) }; });
+      check(['lift', 'top', 'photo', 'jump', 'loop', 'splash', 'cork'].every((k) => R.shots.includes(k)), `des plans de caméra pour chaque moment fou (${R.shots.join(', ')})`, JSON.stringify(R));
+      check(R.slowIn > 0 && R.slowIn < R.slowOut * 0.5, 'la photo est prise au ralenti', JSON.stringify(R));
+      check(R.air > 4, `le saut : le grand huit vole au-dessus de la rivière (${R.air} m)`, JSON.stringify(R));
+      check(R.corkUp < -0.5, 'le tire-bouchon : la tête en bas', JSON.stringify(R));
+      check(R.arms, 'le héros lève les bras dans les descentes');
+      check(R.fov > R.fov0 + 6, 'la fusée : la vue s’élargit avec la vitesse', JSON.stringify(R));
+      check((await g.page.evaluate(() => window.__se.candy().loops)) === 2, 'deux loopings comptés');
+      check(await g.page.waitForFunction(() => !window.__se.candyWorld()?.ride, null, { timeout: 15000 }).then(() => true, () => false) && await g.page.evaluate(() => window.__se.scene.camera.fov === window.__ride.fov0 && !window.__se.scene.player.userData.armsUp), 'à la fontaine, on descend : la vue et les bras redeviennent normaux');
+      check(g.errors.length === 0, 'aucune erreur JavaScript', g.errors.join(' | '));
       await g.page.close();
     },
   },

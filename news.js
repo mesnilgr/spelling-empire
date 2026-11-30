@@ -229,4 +229,17 @@ export const NEWS = [
       a: { fr: 'Le point d’interrogation !', en: 'The question mark!' },
     },
   },
+  {
+    // (30 Nov, the parent: « agrandis le grand huit, rends-le encore plus fou et fun ! »)
+    id: '1.29.3-grand-huit', day: 11, date: '2026-11-30', emoji: '🎢', show: 'candybox',
+    title: { fr: 'Le méga grand huit !', en: 'The mega roller coaster!' },
+    text: {
+      fr: 'Le grand huit du pays des bonbons est devenu géant ! Il monte tout en haut, à côté du gâteau-montagne… puis il descend à pic, et clic, une photo ! Il saute par-dessus la rivière de chocolat, il décolle comme une fusée, trois, deux, un… et splatch ! Va vite devant la taverne !',
+      en: 'The candy land roller coaster is now giant! It climbs right to the top, next to the cake mountain… then it drops down, and click, a photo! It jumps over the chocolate river, it takes off like a rocket, three, two, one… and splash! Hurry to the tavern!',
+    },
+    riddle: {
+      q: { fr: 'Je suis rond, j’ai un trou au milieu, et je me mange. Qui suis-je ?', en: 'I am round, I have a hole in the middle, and you can eat me. What am I?' },
+      a: { fr: 'Un beignet, un donut !', en: 'A doughnut!' },
+    },
+  },
 ];

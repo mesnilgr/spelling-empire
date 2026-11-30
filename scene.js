@@ -2681,7 +2681,18 @@ export class GameScene {
     if (this.noRender && (this._skipN = (this._skipN ?? 0) + 1) % 60) { this.scene.updateMatrixWorld(); this.camera.updateMatrixWorld(); return; }
     if (this.quality?.current.bloom) this.composer.render();
     else this.renderer.render(this.scene, this.camera);
+    // A photo of this frame (the candy coaster's ride photo), read right after drawing it.
+    if (this._snapCb) {
+      const cb = this._snapCb; this._snapCb = null;
+      try {
+        const src = this.renderer.domElement, c = document.createElement('canvas'), w = 480;
+        c.width = w; c.height = Math.round((src.height / src.width) * w);
+        c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.82));
+      } catch { cb(null); }
+    }
   }
+  snapshot(cb) { this._snapCb = cb; }
 
   dispose() {
     if (this.animationId) cancelAnimationFrame(this.animationId);

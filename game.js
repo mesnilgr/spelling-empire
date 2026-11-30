@@ -847,7 +847,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -3652,6 +3652,7 @@ let moonMsgs = [], moonLoading = false, moonHome = false, moonVisitStars = 0, mo
 function queueMoonMsg(text, say = text.replace(/^\S+ /, ''), sfx = null) { moonMsgs.push({ text, say, sfx }); }
 function moonOnce(key, ms) { const n = performance.now(); if (n - (moonSaidAt[key] ?? -1e9) < ms) return false; moonSaidAt[key] = n; return true; }
 function sfxMoonBoing() { playTone(196, 0.3, 'sine', 0.09, 0, 523); playTone(294, 0.22, 'triangle', 0.04, 0.06, 784); }
+function sfxShutter() { playTone(2600, 0.02, 'square', 0.05); playNoise({ type: 'highpass', freq: 3000, q: 0.7, volume: 0.12, duration: 0.07, delay: 0.03 }); playTone(1900, 0.02, 'square', 0.04, 0.09); }
 function sfxCountBeep(hi) { playTone(hi ? 1320 : 880, hi ? 0.3 : 0.14, 'square', 0.05); }
 function sfxLaunch() { playNoise({ type: 'lowpass', freq: 160, q: 0.7, volume: 0.22, duration: 2.6 }); playTone(55, 2.4, 'sawtooth', 0.04, 0.8, 90); }
 function sfxRobot() { [1568, 2093, 1760, 2349].forEach((f, i) => playTone(f, 0.07, 'square', 0.03, i * 0.09)); }
@@ -4653,11 +4654,36 @@ function wireCandyWorld(cw) {
   cw.onStation = (k) => openCandyStation(k);
   cw.onEnd = () => candyFountain();
   cw.onClack = () => sfxClack();
+  // The big coaster (30 Nov): the top of the lift hill, the drop and its photo, the helix, the jump, the
+  // launch, the humps or the loops, the splash, the corkscrew. Short sounds; the big moments are also spoken.
+  const float = (t, c = '#ffd84a', h = 2.4) => mineFloat(cw.cart.position, t, c, h);
+  cw.onCrest = () => say(x.crest, 1.0);
   cw.onDrop = () => { sfxWhoosh(); say(x.drop); };
-  cw.onTunnel = () => { say(x.tunnel); };
-  cw.onRiver = () => { say(x.river); };
+  cw.onPhoto = () => {
+    sfxShutter(); float(`📸 ${x.photo}`, '#ffffff');
+    const f = $('#photo-flash'); f.hidden = false; f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); setTimeout(() => { f.hidden = true; }, 700);
+    scene3D.snapshot((url) => { if (url) candyPhoto = url; });
+  };
+  cw.onHelix = () => float(`🍦 ${x.helix}`, '#ffffff');
+  cw.onTunnel = () => float(`🖤 ${x.tunnel}`, '#ffffff');
+  cw.onJumpWarn = () => say(x.jumpWarn, 1.1);
+  cw.onJump = () => { sfxJump(); if (scene3D.pet?.tamed) sfxBark(); };
+  cw.onLand = () => { sfxStomp(); float(`💥 ${x.land}`, '#ffd84a'); scene3D.particleBurst(cw.cart.position.clone(), '#ffd0e4', 18); };
+  cw.onCount = (n) => { sfxCountBeep(); float(`${n}`, '#ff5a8a', 2.6); speak(`${n}`, 1.0); };
+  cw.onLaunch = () => { sfxLaunch(); float(`🚀 ${x.launch}`, '#ffd84a', 2.6); say(x.launch, 1.1); for (let i = 0; i < 3; i++) setTimeout(() => scene3D.particleBurst(cw.cart.position.clone(), i % 2 ? '#ffd84a' : '#ff8ac0', 14), i * 120); };
+  cw.onHumps = () => { sfxWhoosh(); say(x.humps, 1.1); };
+  cw.onRiver = () => {};
+  cw.onSplash = () => {
+    sfxSplash(); say(x.splash, 1.1); chocSplats();
+    for (let i = 0; i < 3; i++) setTimeout(() => cw.ride && scene3D.particleBurst(cw.cart.position.clone().setY(cw.cart.position.y + 0.4), i % 2 ? '#5a2a12' : '#8a5230', 22), i * 90);
+  };
   cw.onLick = () => { if (scene3D.pet?.tamed && candyOnce('lick', 5 * 60 * 1000)) { sfxBark(); queueCandyMsg(`🐶 ${x.dogLick}`); } };
-  cw.onLoop = () => { w.loops++; sfxWhoosh(); launchConfetti(); mineFloat(cw.cart.position, `🎢 ${x.loop}`, '#ffd84a', 2.5); say(x.loop, 1.1); saveGame(); };
+  cw.onCork = () => { sfxWhoosh(); say(x.cork, 1.1); };
+  cw.onLoop = (j) => {
+    w.loops++; sfxWhoosh(); saveGame();
+    if (j) { float(`🎢 ${x.loop2}`); return; }
+    launchConfetti(); float(`🎢 ${x.loop}`, '#ffd84a', 2.5); say(x.loop, 1.1);
+  };
   cw.onBounce = () => { w.bounces++; sfxBoingSoft(); if (candyOnce('boing', 2500)) mineFloat(scene3D.player.position, `☁️ ${x.bounce}`, '#ffffff', 2.2); };
   cw.onPainFall = () => { sfxStomp(); mineFloat(cw.pain.position, '🍪 Aïe !', '#ffd84a', 2.2); };
   cw.onPainUp = () => { const n = w.buttons.filter((b) => !b).length; toast(`🍪 ${x.painHelp}`, 6000); speak(x.painHelp, 1.0); if (!n) bipHappyPain(); };
@@ -4668,21 +4694,47 @@ function wireCandyWorld(cw) {
     scene3D.candy.finish();
   };
 }
+// The ride photo (taken half-way down the big drop): shown like a real one at the end of the ride.
+let candyPhoto = null;
+function showRidePhoto(url) {
+  const x = cxt(), card = $('#ride-photo');
+  if (!card || !url) return;
+  card.querySelector('img').src = url;
+  card.querySelector('p').textContent = `📸 ${x.photoTitle}`;
+  card.hidden = false; card.classList.remove('on'); void card.offsetWidth; card.classList.add('on');
+  sfxShutter(); speak(x.photoSay, 1.0);
+  clearTimeout(showRidePhoto.t); showRidePhoto.t = setTimeout(() => { card.hidden = true; }, 9000);
+  card.onclick = () => { card.hidden = true; };
+}
+// Splatch: chocolate on the screen, dripping down (after the splash).
+function chocSplats() {
+  const box = $('#choc-splats');
+  if (!box) return;
+  box.replaceChildren(...Array.from({ length: 7 }, (_, i) => {
+    const d = document.createElement('span');
+    d.className = 'splat';
+    d.style.left = `${8 + Math.random() * 80}%`; d.style.top = `${5 + Math.random() * 55}%`;
+    d.style.setProperty('--s', `${0.6 + Math.random() * 0.9}`); d.style.animationDelay = `${i * 40}ms`;
+    return d;
+  }));
+  box.hidden = false; clearTimeout(chocSplats.t); chocSplats.t = setTimeout(() => { box.hidden = true; box.replaceChildren(); }, 3200);
+}
 function bipHappyPain() { const x = cxt(); const l = x.painHappy[Math.floor(Math.random() * x.painHappy.length)]; toast(`🍪 ${l}`, 3500); speak(l, 1.05); }
 function openCandyStation(k) {
   const x = cxt();
   if (!candyWorld()) return;
   if (candyBusy() || spellContext) { setTimeout(() => openCandyStation(k), 800); return; }
   sfxDing();
-  const word = candyWord(), ph = !!word.phrase;
-  spellContext = { type: 'candystation', k, word, tries: 0, lead: candyStationSaid ? x.stationLeadShort : ph ? x.stationLead : x.stationLeadWord };
+  const word = candyWord(), ph = !!word.phrase, rocket = k === 1 && !ph; // (station 2: the launch)
+  spellContext = { type: 'candystation', k, word, tries: 0, lead: rocket ? x.stationLeadLaunch : candyStationSaid ? x.stationLeadShort : ph ? x.stationLead : x.stationLeadWord };
   candyStationSaid = true;
-  openSpellModal(`🎢 ${x.stationTitle}`, ph ? x.stationInstr : x.stationInstrWord, '🎟️');
+  openSpellModal(rocket ? `🚀 ${x.stationTitleLaunch}` : `🎢 ${x.stationTitle}`, rocket ? x.stationInstrLaunch : ph ? x.stationInstr : x.stationInstrWord, rocket ? '🚀' : '🎟️');
 }
 // The chocolate fountain: the crown the first time, then the hero gets off and walks.
 function candyFountain() {
   const x = cxt(), w = candyState(), cw = candyWorld();
   w.rides++;
+  if (candyPhoto) setTimeout(() => showRidePhoto(candyPhoto), 3000);
   progress.stars += 3; game.starsEarned += 3;
   sfxVictory();
   if (!w.crown) {
@@ -4759,8 +4811,8 @@ function candySpelled(ctx) {
   if (ctx.type === 'candystation') {
     progress.stars += 1; game.starsEarned += 1;
     saveGame();
-    const l = x.stationGo[Math.floor(Math.random() * x.stationGo.length)];
-    return { text: `🎟️ ${l}`, say: l, emoji: '🎟️', after: () => { sfxDing(); cw?.go(); } };
+    const l = ctx.k === 1 ? x.launchGo : x.stationGo[Math.floor(Math.random() * x.stationGo.length)];
+    return { text: `${ctx.k === 1 ? '🚀' : '🎟️'} ${l}`, say: l, emoji: ctx.k === 1 ? '🚀' : '🎟️', after: () => { sfxDing(); cw?.go(); } };
   }
   if (ctx.type === 'candybutton') {
     w.buttons[ctx.k] = true;
