@@ -9,7 +9,7 @@
 // Spelling only: nothing to read to get on. Merged vertex-coloured meshes, well inside the iPad budget.
 import * as THREE from 'three';
 import { box, beam, merge, MAT, colorize } from './mine.js';
-import { disposeTree } from './worlds.js';
+import { disposeTree, roundBlocked, pushOut } from './worlds.js';
 
 export const ROCKET = { x: 19.5, z: -0.5 }; // the launch pad, east of the mage's tower
 export const MOON_ORIGIN = new THREE.Vector3(900, 0, -900); // far from the island and from the mine
@@ -232,10 +232,10 @@ export class MoonWorld {
   _w(x, z) { return new THREE.Vector3(x + MOON_ORIGIN.x, heightAt(x, z) + MOON_ORIGIN.y, z + MOON_ORIGIN.z); }
   groundAt(x, z) { return heightAt(x - MOON_ORIGIN.x, z - MOON_ORIGIN.z) + MOON_ORIGIN.y; }
   blocked(x, z, y) {
-    const lx = x - MOON_ORIGIN.x, lz = z - MOON_ORIGIN.z;
-    if (Math.hypot(lx, lz) > R_WALK) { this.onEdge?.(); return true; }
-    const high = y !== undefined && y - this.groundAt(x, z) > 1.4;
-    if (!high) for (const c of this.colliders) if (Math.hypot(lx - c.x, lz - c.z) < c.r) return true;
+    const lx = x - MOON_ORIGIN.x, lz = z - MOON_ORIGIN.z, p = this.s.player?.position;
+    if (Math.hypot(lx, lz) > R_WALK && !(p && Math.hypot(lx, lz) < Math.hypot(p.x - MOON_ORIGIN.x, p.z - MOON_ORIGIN.z))) { this.onEdge?.(); return true; }
+    const above = y === undefined ? 0 : y - this.groundAt(x, z);
+    if (roundBlocked(this.colliders, lx, lz, above, p && p.x - MOON_ORIGIN.x, p && p.z - MOON_ORIGIN.z)) return true;
     return y !== undefined && this.groundAt(x, z) - y > 0.9;
   }
 
@@ -249,7 +249,7 @@ export class MoonWorld {
     this.rocket.position.copy(rp).setY(rp.y + 0.05);
     this.rocket.rotation.y = 0.4;
     this.root.add(this.rocket);
-    this.colliders.push({ x: ROCKET_AT[0], z: ROCKET_AT[1], r: 1.0 });
+    this.colliders.push({ x: ROCKET_AT[0], z: ROCKET_AT[1], r: 1.0, h: 9 });
     this.homeObj = this._obj({ kind: 'moonrocket', at: ROCKET_AT, iconY: 5.6, reach: 2.8, hitRadius: 1.6 });
     this._bip();
     this._parts();
@@ -327,7 +327,7 @@ export class MoonWorld {
       const p = this._w(x, z);
       g.translate(p.x, p.y + r * 0.25, p.z);
       geos.push(colorize(g, hash(seed, 6) < 0.5 ? 0x7a7a80 : 0x9a9aa0));
-      if (r > 0.6) this.colliders.push({ x, z, r: r * 0.95 });
+      if (r > 0.6) this.colliders.push({ x, z, r: r * 0.95, h: Math.max(1.4, r * 1.3) });
     };
     for (let i = 0; i < 26; i++) {
       const a = hash(i, 11) * Math.PI * 2, d = 6 + hash(i, 12) * 22, x = Math.cos(a) * d, z = Math.sin(a) * d;
@@ -516,6 +516,8 @@ export class MoonWorld {
   update(dt, elapsed) {
     this.t += dt;
     const s = this.s, p = s.player.position;
+    // Landed inside an obstacle (the parent's bug of 1 Dec): slide out of it.
+    if (s.onGround) pushOut(this.colliders, p, MOON_ORIGIN.x, MOON_ORIGIN.z, p.y - this.groundAt(p.x, p.z), dt);
     if (this.earth) this.earth.rotation.y += dt * 0.05;
     // Jumps: "Boiiing!" (the first one is said).
     if (!s.onGround && this.wasGround && s.playerVY > 2) this.onJump?.();

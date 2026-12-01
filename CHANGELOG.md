@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.30.1 — Correctif : coincé dans le gâteau au chocolat
+
+- 🐛 **Au pays des bonbons, on pouvait rester coincé dans la fontaine en chocolat** (elle ressemble à un gâteau ; signalé le 1er déc.) : un rebond sur un trampoline ou un saut faisait passer le héros par-dessus tous les obstacles, il retombait dedans et chaque pas pour sortir était bloqué. Maintenant :
+  - un obstacle bloque jusqu’à sa hauteur : on saute par-dessus la petite boîte de sortie, pas dans le gâteau-montagne, les sucres d’orge, les maisons ou les glaces ;
+  - si le héros retombe quand même dans un obstacle, il glisse doucement dehors, et un pas vers la sortie est toujours permis ;
+  - poussé au-delà du bord du pays, on peut revenir.
+- 🌙 Même correctif sur la Lune, où les sauts sont très hauts : on ne reste plus coincé dans un gros rocher.
+- 🧪 Le scénario du méga grand huit et celui de la Lune vérifient qu’on ressort de la fontaine, du gâteau-montagne et d’un rocher.
+
 ## v1.30.0 — J12 : L’hiver et le calendrier de l’Avent ❄️🎄
 
 - 🎄 **À côté de la fontaine, un grand calendrier de l’Avent** en bois, avec ses 24 cases mélangées comme un vrai, un petit toit enneigé et une étoile (la flèche de « Montre-moi ! » y mène ; le héros apparaît juste à côté). La case du jour a un cadre doré. On le touche : « Le calendrier de l’Avent ! Case 1. Épelle le mot de Noël caché : sapin. Le sapin de Noël. » Les mots de Noël suivent l’âge (6 ans : sapin, neige, luge, lutin… ; 7 ans et plus : étoile, flocon, guirlande, traîneau… ; 5 ans : la première lettre).

@@ -2203,6 +2203,18 @@ export const SCENARIOS = [
       check(w0.helmet && w0.dogHelmet, 'le héros et le chien portent un casque de verre (à montrer)', JSON.stringify(w0));
       check(await saidLater(/Bienvenue sur la Lune ! Ici, on saute très très haut/, 5000, n0), '« Bienvenue sur la Lune ! Ici, on saute très très haut… » (lu)');
       check(await saidLater(/Je suis Bip, le robot de la Lune ! J’ai perdu trois pièces/, 15000, n0), 'Bip se présente : il a perdu trois pièces (lu)', await saidSince(n0));
+      // Bug of 1 Dec: a big Moon jump could land inside a boulder and the hero could not get out: he slides out.
+      const rock = await g.page.evaluate(async () => {
+        const s = window.__se.scene, w = window.__se.moonWorld(), p = s.player.position, keep = p.clone();
+        const c = w.colliders.reduce((a, b) => (b.r > a.r ? b : a));
+        const wx = c.x + 900, wz = c.z - 900; // (the Moon world's origin is at 900, −900)
+        p.set(wx + c.r * 0.3, w.groundAt(wx + c.r * 0.3, wz), wz); s.playerVY = 0; s.onGround = true;
+        await new Promise((r) => setTimeout(r, 1200));
+        const d = Math.hypot(p.x - wx, p.z - wz);
+        p.copy(keep);
+        return { d: +d.toFixed(2), r: c.r };
+      });
+      check(rock.d >= rock.r, `retombé dans un gros rocher : le héros en ressort (${rock.d} m du centre)`, JSON.stringify(rock));
       // Low gravity: a huge, slow jump.
       n0 = await nSaid();
       const t0 = Date.now();
@@ -3759,6 +3771,36 @@ export const SCENARIOS = [
       check(R.fov > R.fov0 + 6, 'la fusée : la vue s’élargit avec la vitesse', JSON.stringify(R));
       check((await g.page.evaluate(() => window.__se.candy().loops)) === 2, 'deux loopings comptés');
       check(await g.page.waitForFunction(() => !window.__se.candyWorld()?.ride, null, { timeout: 15000 }).then(() => true, () => false) && await g.page.evaluate(() => window.__se.scene.camera.fov === window.__ride.fov0 && !window.__se.scene.player.userData.armsUp), 'à la fontaine, on descend : la vue et les bras redeviennent normaux');
+      // Bug of 1 Dec (« on ne peut pas sortir du gâteau au chocolat »): a bounce or a jump could land the hero inside
+      // an obstacle (the chocolate fountain, the cake mountain), and every step out was blocked.
+      const stuck = await g.page.evaluate(async () => {
+        const s = window.__se.scene, w = window.__se.candyWorld(), O = { x: -900, z: 900 }, p = s.player.position, out = {};
+        const put = (x, z) => { p.set(O.x + x, w.groundAt(O.x + x, O.z + z), O.z + z); s.playerVY = 0; s.onGround = true; };
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        const dist = (c) => Math.hypot(p.x - O.x - c.x, p.z - O.z - c.z);
+        const fountain = w.colliders.find((c) => c.x === 0 && c.z === 0), cake = w.colliders.reduce((a, c) => (c.r > a.r ? c : a));
+        put(0.8, 0.4); await wait(900); out.fountain = +dist(fountain).toFixed(2); out.fountainR = fountain.r;
+        put(cake.x + 3, cake.z + 2); await wait(1600); out.cake = +dist(cake).toFixed(2); out.cakeR = cake.r;
+        // From inside, a step outwards is allowed, a step inwards is not (whatever the push). (Towards the land: the
+        // cake mountain sits on the edge of the walkable land, which also lets one walk back in from past it.)
+        const cx = O.x + cake.x, cz = O.z + cake.z;
+        p.set(cx - 4, w.groundAt(cx - 4, cz), cz);
+        out.outOk = !w.blocked(cx - 4.3, cz, p.y); out.inNo = w.blocked(cx - 3.7, cz, p.y);
+        p.set(cx + 7, w.groundAt(cx + 7, cz - 7), cz - 7); // (past the edge, just outside the cake)
+        { const lx = p.x - O.x, lz = p.z - O.z, d = Math.hypot(lx, lz); out.edgeBack = !w.blocked(p.x - (lx / d) * 0.2, p.z - (lz / d) * 0.2, p.y) && w.blocked(p.x + (lx / d) * 0.2, p.z + (lz / d) * 0.2, p.y); }
+        // Jumping at the cake: it is far too tall to fly over; the little exit box can be jumped over.
+        put(cake.x + cake.r + 0.5, cake.z);
+        out.flyCake = w.blocked(cx + cake.r - 0.3, cz, p.y + 3);
+        const ex = w.colliders.find((c) => c.h === 2.2);
+        out.hopBox = !w.blocked(O.x + ex.x, O.z + ex.z, w.groundAt(O.x + ex.x, O.z + ex.z) + 3);
+        put(-3, -4.2);
+        return out;
+      });
+      check(stuck.fountain >= stuck.fountainR, `retombé dans la fontaine en chocolat : le héros glisse dehors (${stuck.fountain} m du centre)`, JSON.stringify(stuck));
+      check(stuck.cake >= stuck.cakeR, `coincé dans le gâteau-montagne : le héros en ressort (${stuck.cake} m du centre)`, JSON.stringify(stuck));
+      check(stuck.outOk && stuck.inNo, 'dedans, on peut toujours faire un pas vers la sortie', JSON.stringify(stuck));
+      check(stuck.edgeBack, 'poussé au-delà du bord du pays des bonbons : on peut revenir', JSON.stringify(stuck));
+      check(stuck.flyCake && stuck.hopBox, 'on ne saute pas dans le gâteau (trop haut), mais on peut sauter par-dessus la petite boîte', JSON.stringify(stuck));
       check(g.errors.length === 0, 'aucune erreur JavaScript', g.errors.join(' | '));
       await g.page.close();
     },

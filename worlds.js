@@ -11,6 +11,37 @@
 // dispose(), onLeave().
 import * as THREE from 'three';
 
+// Round obstacles in a world (lollipops, houses, rocks, the cake mountain…). The parent's bug of 1 Dec: in candy
+// land a jump let the hero fly over everything, land inside the chocolate cake, and every step out was blocked.
+// Now an obstacle blocks up to its height `h` (one only jumps over low ones), and a hero who is inside one anyway
+// can always walk out of it (a step that takes him further from its middle is allowed).
+// lx, lz: where the hero would go (world-local); above: his height above the ground; cx, cz: where he is now.
+export function roundBlocked(colliders, lx, lz, above, cx, cz) {
+  for (const c of colliders) {
+    if (above >= (c.h ?? 3)) continue;
+    const d = Math.hypot(lx - c.x, lz - c.z);
+    if (d >= c.r) continue;
+    if (cx !== undefined) { const d0 = Math.hypot(cx - c.x, cz - c.z); if (d0 < c.r && d > d0) continue; }
+    return true;
+  }
+  return false;
+}
+
+// A hero who landed inside a round obstacle (bouncing off a trampoline into the chocolate fountain…) slides
+// gently out of it, on the ground, back to its edge.
+export function pushOut(colliders, p, ox, oz, above, dt) {
+  if (dt <= 0 || above > 0.3) return false;
+  for (const c of colliders) {
+    if (above >= (c.h ?? 3)) continue;
+    const dx = p.x - ox - c.x, dz = p.z - oz - c.z, d = Math.hypot(dx, dz);
+    if (d >= c.r) continue;
+    const k = Math.min(c.r - d + 0.05, 7 * dt) / (d || 1);
+    p.x += (d ? dx : 1) * k; p.z += (d ? dz : 0) * k;
+    return true;
+  }
+  return false;
+}
+
 export class WorldManager {
   constructor(scene3D) { this.s = scene3D; this.current = null; this.saved = null; }
   get id() { return this.current?.id ?? 'island'; }

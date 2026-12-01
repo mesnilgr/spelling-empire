@@ -7,7 +7,7 @@
 // his 3 gumdrop buttons (a mini-phrase each). Part 2 also gives the coaster its loop. Spelling only.
 import * as THREE from 'three';
 import { box, beam, merge, MAT, colorize, samplePath, posAt, dirAt } from './mine.js';
-import { disposeTree } from './worlds.js';
+import { disposeTree, roundBlocked, pushOut } from './worlds.js';
 
 export const CANDY_BOX = { x: -9, z: 21 }; // in front of the tavern
 export const CANDY_ORIGIN = new THREE.Vector3(-900, 0, 900);
@@ -256,10 +256,11 @@ export class CandyWorld {
   _w(x, z, y) { return new THREE.Vector3(x + CANDY_ORIGIN.x, (y ?? heightAt(x, z)) + CANDY_ORIGIN.y, z + CANDY_ORIGIN.z); }
   groundAt(x, z) { return heightAt(x - CANDY_ORIGIN.x, z - CANDY_ORIGIN.z) + CANDY_ORIGIN.y; }
   blocked(x, z, y) {
-    const lx = x - CANDY_ORIGIN.x, lz = z - CANDY_ORIGIN.z;
-    if (Math.hypot(lx, lz) > R_WALK) return true;
-    const high = y !== undefined && y - this.groundAt(x, z) > 1.6;
-    if (!high) for (const c of this.colliders) if (Math.hypot(lx - c.x, lz - c.z) < c.r) return true;
+    const lx = x - CANDY_ORIGIN.x, lz = z - CANDY_ORIGIN.z, p = this.s.player?.position;
+    // (Past the edge anyway, e.g. pushed out of the cake mountain: walking back in is allowed.)
+    if (Math.hypot(lx, lz) > R_WALK && !(p && Math.hypot(lx, lz) < Math.hypot(p.x - CANDY_ORIGIN.x, p.z - CANDY_ORIGIN.z))) return true;
+    const above = y === undefined ? 0 : y - this.groundAt(x, z);
+    if (roundBlocked(this.colliders, lx, lz, above, p && p.x - CANDY_ORIGIN.x, p && p.z - CANDY_ORIGIN.z)) return true;
     return y !== undefined && this.groundAt(x, z) - y > 0.9;
   }
   get riding() { return !!this.ride; }
@@ -276,7 +277,7 @@ export class CandyWorld {
     this.root.add(this.cart);
     if (this.painOn) this._painPain();
     this.exitObj = this._obj({ kind: 'candyexit', at: EXIT_AT, iconY: 2.6, reach: 2.6, hitRadius: 1.2 });
-    this.colliders.push({ x: EXIT_AT[0], z: EXIT_AT[1], r: 1.1 });
+    this.colliders.push({ x: EXIT_AT[0], z: EXIT_AT[1], r: 1.1, h: 2.2 });
   }
   _obj(spec) {
     const p = this._w(...spec.at);
@@ -501,7 +502,7 @@ export class CandyWorld {
       const [wx, wz] = W(x, z), g0 = y0(x, z), h = 2.6 + hash(i, 1) * 1.4, r = 0.9 + hash(i, 2) * 0.5, cols = [[PINK, WHITE], [MINT, WHITE], [YEL, RED], [BLUE, WHITE], [PURP, YEL]][i % 5], ry = hash(i, 3) * 3;
       geos.push(at(cylG(0.08, 0.08, h, WHITE, 6), wx, g0 + h / 2, wz));
       for (let k = 0; k < 3; k++) { const d = cylG(r * (1 - k * 0.3), r * (1 - k * 0.3), 0.24 + k * 0.02, cols[k % 2], 14); d.rotateX(Math.PI / 2); d.rotateY(ry); geos.push(at(d, wx, g0 + h + r * 0.9, wz)); }
-      this.colliders.push({ x, z, r: 0.35 });
+      this.colliders.push({ x, z, r: 0.35, h: 4.5 });
     });
     // Gumdrop houses: a round wall, a gumdrop dome, a chocolate door, sugar windows.
     HOUSES.forEach(([x, z], i) => {
@@ -512,7 +513,7 @@ export class CandyWorld {
       const ang = Math.atan2(-x, -z);
       geos.push(box(0.8, 1.3, 0.12, CHOC, wx + Math.sin(ang) * 1.82, g0 + 0.65, wz + Math.cos(ang) * 1.82, 0, ang));
       for (const da of [-0.9, 0.9]) geos.push(box(0.45, 0.45, 0.1, BLUE, wx + Math.sin(ang + da) * 1.78, g0 + 1.3, wz + Math.cos(ang + da) * 1.78, 0, ang + da));
-      this.colliders.push({ x, z, r: 2.1 });
+      this.colliders.push({ x, z, r: 2.1, h: 4.2 });
     });
     // Ice-cream towers: an upside-down cone and three scoops.
     CONES.forEach(([x, z], i) => {
@@ -520,7 +521,7 @@ export class CandyWorld {
       const cone = cylG(1.1, 0.12, 3.0, 0xe0a050, 8); geos.push(at(cone, wx, g0 + 1.5, wz));
       [[PINK, 0], [WHITE, 0.9], [MINT, 1.7]].forEach(([c, dy], k) => geos.push(at(sphG(1.0 - k * 0.15, c, 10, 7), wx, g0 + 3.2 + dy, wz)));
       geos.push(at(sphG(0.22, RED, 6, 4), wx, g0 + 5.5, wz));
-      this.colliders.push({ x, z, r: 1.0 });
+      this.colliders.push({ x, z, r: 1.0, h: 6 });
     });
     // Candy-cane fence round the plaza (open towards the coaster and the exit).
     for (let i = 0; i < 28; i++) {
@@ -541,7 +542,7 @@ export class CandyWorld {
       });
       for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; geos.push(box(0.35, 2.2, 0.35, i % 2 ? BLUE : YEL, wx + Math.cos(a) * 2.8, y + 1.1, wz + Math.sin(a) * 2.8), box(0.3, 0.45, 0.3, 0xffa020, wx + Math.cos(a) * 2.8, y + 2.45, wz + Math.sin(a) * 2.8)); }
       geos.push(at(sphG(1.3, RED, 10, 7), wx, y + 1.1, wz), box(0.5, 0.5, 0.5, 0x4a9a3a, wx, y + 2.4, wz));
-      this.colliders.push({ x: CAKE.x, z: CAKE.z, r: 9.3 });
+      this.colliders.push({ x: CAKE.x, z: CAKE.z, r: 9.3, h: 13 });
     }
     // The giant ice cream in the middle of the helix.
     {
@@ -550,14 +551,14 @@ export class CandyWorld {
       for (let i = 0; i < 6; i++) geos.push(box(0.12, 9.6, 0.2, 0xc08038, wx + Math.cos(i) * 2, g0 + 5.2, wz + Math.sin(i) * 2, 0, -i, 0.3));
       [[PINK, 11.6, 3.6], [WHITE, 15.0, 3.1], [MINT, 18.0, 2.6]].forEach(([c, h, r]) => geos.push(at(sphG(r, c, 12, 8), wx, g0 + h, wz)));
       geos.push(at(sphG(0.7, RED, 8, 6), wx, g0 + 20.8, wz));
-      this.colliders.push({ x: HELIX.x, z: HELIX.z, r: 1.2 });
+      this.colliders.push({ x: HELIX.x, z: HELIX.z, r: 1.2, h: 21 });
     }
     // Giant candy canes, out towards the coaster.
     CANES.forEach(([x, z], i) => {
       const [wx, wz] = W(x, z), g0 = y0(x, z), h = 7 + hash(i, 61) * 3, ry = hash(i, 62) * 6;
       for (let k = 0; k < 6; k++) geos.push(at(cylG(0.45, 0.45, h / 6, k % 2 ? WHITE : RED, 8), wx, g0 + (k + 0.5) * (h / 6), wz));
       for (let k = 0; k <= 6; k++) { const a = (k / 6) * Math.PI, q = new THREE.Vector3(Math.cos(a) * 1.4 - 1.4, Math.sin(a) * 1.4, 0).applyAxisAngle(UP, ry); geos.push(at(sphG(0.5, k % 2 ? WHITE : RED, 7, 5), wx - q.x, g0 + h + q.y, wz - q.z)); }
-      this.colliders.push({ x, z, r: 0.6 });
+      this.colliders.push({ x, z, r: 0.6, h: 10 });
     });
     // Cotton-candy clouds in the pink sky.
     for (let i = 0; i < 9; i++) {
@@ -571,7 +572,7 @@ export class CandyWorld {
   _plaza() {
     const geos = [], p = this._w(0, 0, 0);
     geos.push(at(cylG(2.2, 2.4, 0.6, CHOC_L, 14), p.x, p.y + 0.3, p.z), at(cylG(1.5, 1.7, 0.5, CHOC, 12), p.x, p.y + 1.35, p.z), at(cylG(0.9, 1.0, 0.4, CHOC_L, 10), p.x, p.y + 2.25, p.z), at(cylG(0.18, 0.18, 2.8, 0xc89060, 8), p.x, p.y + 1.6, p.z), at(sphG(0.32, RED, 8, 6), p.x, p.y + 3.2, p.z));
-    this.colliders.push({ x: 0, z: 0, r: 2.5 });
+    this.colliders.push({ x: 0, z: 0, r: 2.5, h: 3.4 }); // (the chocolate fountain: it looks like a cake)
     PADS.forEach(([x, z], i) => { const q = this._w(x, z, 0); geos.push(box(1.8, 0.5, 1.8, i % 2 ? WHITE : 0xffd0e6, q.x, q.y + 0.25, q.z), box(1.6, 0.06, 1.6, i % 2 ? 0xffe8f2 : WHITE, q.x, q.y + 0.53, q.z)); });
     const e = this._w(...EXIT_AT), b = buildCandyBox();
     b.position.copy(e); b.rotation.y = Math.atan2(-EXIT_AT[0], -EXIT_AT[1]); b.userData.lock.visible = false; b.userData.lid.rotation.x = -1.2;
@@ -806,6 +807,8 @@ export class CandyWorld {
   update(dt, elapsed) {
     this.t += dt;
     const s = this.s, p = s.player.position;
+    // Landed inside an obstacle (the parent's bug of 1 Dec): slide out of it.
+    if (!this.ride && s.onGround) pushOut(this.colliders, p, CANDY_ORIGIN.x, CANDY_ORIGIN.z, p.y - this.groundAt(p.x, p.z), dt);
     if (this.flow) { this.flow.scale.set(1 + Math.sin(elapsed * 3) * 0.02, 1, 1 + Math.cos(elapsed * 3) * 0.02); this.flow.rotation.y += dt * 0.6; }
     if (this.riverMat) this.riverMat.emissiveIntensity = 0.55 + Math.sin(elapsed * 1.7) * 0.12;
     // On foot: the marshmallow trampolines throw the hero up (boing!).
