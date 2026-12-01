@@ -11,6 +11,7 @@ import { MineCart } from './mine.js';
 import { WorldManager } from './worlds.js';
 import { MoonRocket } from './moon.js';
 import { CandyBox } from './candy.js';
+import { WinterIsland } from './winter.js';
 import { PetManager } from './pet.js';
 import { DECOR } from './decor.js';
 import { PLACES, buildPlace, buildExtras, buildTrails, buildGroves, buildRegionFillers } from './landmarks.js';
@@ -260,6 +261,8 @@ export class GameScene {
     this.rocket = new MoonRocket(this);
     // The candy box in front of the tavern (J11): the way into candy land.
     this.candy = new CandyBox(this);
+    // Winter (J12): the Advent calendar by the fountain, the letter sled, the snow, the sheep's hats.
+    this.winter = new WinterIsland(this);
     // Chronos et records (J9): the stopwatch arch of the lava course, the records board, Fer at the finish,
     // the take-off pad and the 8 rings of the flight race.
     this.chrono = new ChronoCourse(this);
@@ -2586,7 +2589,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); } this.bosses?.update(dt, elapsed); }

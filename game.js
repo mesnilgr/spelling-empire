@@ -31,6 +31,7 @@ import { CX, CandyWorld, BUTTONS } from './candy.js';
 import { CHX, START, PAD, FLY_RINGS, MEDALS, MEDALS1, ALARIC_TIME, ALARIC_SLOWER, FLY_RACE_TIME, medalFor, addTop, fmtTime } from './chrono.js';
 import { PX, PIECES, PIECES1, OYSTERS, BELL_STAND, huntOrder } from './pirate.js';
 import { ReefWorld } from './reef.js';
+import { WX, SLED_AT, HATS as HAT_N, RUNS, SledWorld, adventDay, noelWord, doorGift } from './winter.js';
 import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, PROGRAMME_WORDS, PHRASE_CANDIDATES, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
 
 const STORAGE_KEY = 'spelling-empires-v2';
@@ -847,7 +848,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -872,7 +873,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -926,6 +927,7 @@ function saveGame() {
     mine: game.mine ?? null,
     moon: game.moon ?? null,
     candy: game.candy ?? null,
+    winter: game.winter ?? null,
     album: game.album ?? null,
     heartsFrom: game.heartsFrom ?? [],
     savedAt: Date.now(),
@@ -966,6 +968,7 @@ function continueGame() {
     mine: s.mine ? JSON.parse(JSON.stringify(s.mine)) : null,
     moon: s.moon ? JSON.parse(JSON.stringify(s.moon)) : null,
     candy: s.candy ? JSON.parse(JSON.stringify(s.candy)) : null,
+    winter: s.winter ? JSON.parse(JSON.stringify(s.winter)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
     heartsFrom: [...(s.heartsFrom ?? [])],
   });
@@ -1095,6 +1098,9 @@ function interactWith(obj) {
   if (obj.kind === 'candyexit') { exitCandy(); return; }
   if (obj.kind === 'painpain') { painTouch(); return; }
   if (obj.kind === 'candybutton') { openCandyButton(obj.button); return; }
+  if (obj.kind === 'advent') { calendarTouch(); return; }
+  if (obj.kind === 'sheephat') { sheepTouch(obj.sheep); return; }
+  if (obj.kind === 'sled') { sledTouch(); return; }
   if (obj.kind === 'pirtrunk') { pirTrunkTouch(); return; }
   if (obj.kind === 'pirdig') { pirDigTouch(); return; }
   if (obj.kind === 'pirbell') { pirBellTouch(); return; }
@@ -1354,7 +1360,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold;
   tickNews();
 }, 300);
@@ -1578,6 +1584,7 @@ function onPartTwo(key) {
   if (key === 'J9') onChronoPartTwo();
   if (key === 'J10') onPiratePartTwo();
   if (key === 'J11') onCandyPartTwo();
+  if (key === 'J12') onWinterPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1777,7 +1784,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1806,6 +1813,7 @@ function renderToday() {
   for (const line of chronoLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of pirateLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of candyLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of winterLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
   const listen = el('button', 'btn btn-ghost btn-small', '🔊');
@@ -4884,6 +4892,351 @@ function candySpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== WINTER AND THE ADVENT CALENDAR (J12) ===== */
+// Session 1: next to the fountain, the Advent calendar. A Christmas word opens the door of the day: it
+// springs open like a jack-in-the-box (Boïng!), and the first time, the snow starts falling: the ground
+// turns white, footprints follow the hero and the dog. Door 1 holds six woolly hats for the farm's
+// shivering sheep: a word each ("Bêêê ! Merci !"… then ATCHOUM, the hat flies off and lands back on).
+// Every day until Christmas a new door: a word, and stars, a golden bauble for the village tree or one of
+// Alaric's jokes. Session 2 (part 2 of J12): the letter sled at the foot of the mountain, a world of its
+// own (winter.js): a word at the top, then catch the letters of that word, in order, sliding down (left,
+// right); three descents, faster and faster, the big snowdrift at the bottom (pouf!), a word for the ski
+// lift. The third descent gives the winter outfit (a bobble hat).
+const wxt = () => WX[lang] ?? WX.fr;
+function winterState() {
+  if (!game) return null;
+  const w = (game.winter ??= { snow: false, open: [], hats: Array(HAT_N).fill(false), sneezes: 0, waxed: false, runs: 0, letters: 0, suit: false, visits: 0, baubles: 0, jokes: 0 });
+  w.hats ??= Array(HAT_N).fill(false); w.open ??= [];
+  return w;
+}
+const winterPartTwo = () => releasePart(12) === 2;
+const winterDone1 = (w = game?.winter) => !!w && w.open.includes(1) && w.hats.every(Boolean);
+const winterDone2 = (w = game?.winter) => !!w && w.runs >= RUNS;
+const sledOpen = () => winterPartTwo() && winterDone1();
+const sledWorld = () => (scene3D?.worlds?.current?.id === 'sled' ? scene3D.worlds.current : null);
+const calDay = () => window.__se?.adventDay ?? adventDay();
+function nextDoor(w = game?.winter) { if (!w) return null; for (let d = 1; d <= calDay(); d++) if (!w.open.includes(d)) return d; return null; }
+let winterMsgs = [], winterGame = null, winterSaidAt = {}, winterP2Said = false, winterLoading = false, sledK = 0, sledWait = 0, sledDwell = 0, sledCool = 0, winterDoorSaid = false;
+function queueWinterMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) winterMsgs = winterMsgs.filter((m) => m.key !== key); winterMsgs.push({ text, say, sfx, show, key }); }
+function winterOnce(key, ms) { const n = performance.now(); if (n - (winterSaidAt[key] ?? -1e9) < ms) return false; winterSaidAt[key] = n; return true; }
+function sfxJackBoing() { playTone(140, 0.32, 'sine', 0.13, 0, 760); for (let i = 0; i < 4; i++) playTone(520 - i * 60, 0.09, 'triangle', 0.05, 0.3 + i * 0.1, 640 - i * 60); }
+function sfxBaa() { animalVoice({ type: 'sawtooth', f0: 430, f1: 380, dur: 0.5, vib: 30, vibRate: 11, filter: 'bandpass', freq: 1300, vol: 0.09 }); }
+function sfxSledPouf() { playNoise({ type: 'lowpass', freq: 900, q: 0.7, volume: 0.3, duration: 0.5 }); playTone(160, 0.4, 'sine', 0.12, 0, 70); }
+function winterFloat(pos, text, color = '#ffffff', dy = 2.2) { const sp = scene3D?.worldToScreen(pos.clone().setY(pos.y + dy)); if (sp) showFloatingText(sp.x, sp.y, text, color); }
+function winterBusy() { return mineBusy(true) || winterLoading; }
+// The Christmas word behind a door (by age: at 5, the first letter of the word).
+function doorWord(d) {
+  const { word, sentence } = noelWord(d, lang, progress.age ?? 6);
+  if ((progress.age ?? 6) <= 5) return { word: word[0], level: 'story', say: `${word}.`, letterOf: word };
+  return { word, level: 'story', say: sentence ? `${word}. ${sentence}` : `${word}.` };
+}
+// The word of a descent: one word of letters only (its letters are caught on the way down).
+function sledWord() {
+  for (let i = 0; i < 10; i++) {
+    const w = pickWord(levelAt(0), { programme: false });
+    if (w && !w.phrase && !w.prefix && !w.suffix && /^[a-zàâäéèêëîïôöùûüç]+$/i.test(w.word) && w.word.length <= 10) return w;
+  }
+  return { word: lang === 'en' ? 'snow' : 'neige', level: 'story', say: lang === 'en' ? 'snow.' : 'neige.' };
+}
+function applyWinterLook() {
+  const W = scene3D?.winter, w = game?.winter, x = wxt();
+  if (!W) return;
+  for (const [o, label] of [[W.calObj, x.cal], [W.sledObj, x.sled], ...W.hatObjs.map((o) => [o, x.hat])]) if (o.labelText !== label) { o.labelText = label; scene3D.setSpotMaterial(o, 'talk', label); }
+  W.draw(w?.open ?? [], calDay());
+  if (!W.whiten && W.snowOn !== !!w?.snow) W.setSnow(!!w?.snow, true);
+  W.setHats(w?.hats ?? [], !!w?.open.includes(1));
+}
+function winterSync() {
+  if (!scene3D?.winter || winterGame === game) return;
+  winterGame = game; winterMsgs = []; winterP2Said = false; winterLoading = false; winterDoorSaid = false;
+  if (sledWorld()) scene3D.worlds.leave();
+  scene3D.winter.setSnow(!!game?.winter?.snow, true);
+  sledHud(false);
+  applyWinterLook();
+}
+// The calendar: a Christmas word opens the next door (today's, or one left from the days before).
+function calendarTouch() {
+  winterSync();
+  const w = winterState(), x = wxt();
+  if (winterBusy()) return;
+  const d = nextDoor(w);
+  if (!d) { sfxPop(); toast(`🎄 ${x.doorDone}`, 4500); speak(x.doorDone, 0.95); return; }
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  const word = doorWord(d);
+  spellContext = { type: 'advent', door: d, word, tries: 0, lead: word.letterOf ? x.doorLetterLead(d) : x.doorLead(d) };
+  openSpellModal(`🎄 ${x.doorTitle(d)}`, x.doorInstr, '🎁');
+}
+function sheepTouch(k) {
+  winterSync();
+  const w = winterState(), x = wxt();
+  if (winterBusy()) return;
+  if (w.hats[k]) { sfxBaa(); toast(`🐑 ${x.sheepWarm}`, 3000); speak(x.sheepWarm, 1.05); return; }
+  if (!w.open.includes(1)) return;
+  sfxBaa();
+  spellContext = { type: 'sheephat', k, word: pickWord(levelAt(0)), tries: 0, lead: x.sheepLead };
+  openSpellModal(`🧶 ${x.sheepTitle}`, x.sheepInstr, '🐑');
+}
+// The letter sled on the island: explains itself until part 2; a word waxes it the first time.
+function sledTouch() {
+  winterSync();
+  const w = winterState(), x = wxt();
+  if (!sledOpen()) { explainSled(); return; }
+  if (winterBusy() || sledWorld()) return;
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  if (!w.waxed) {
+    spellContext = { type: 'sledwax', word: pickWord(levelAt(0)), tries: 0, lead: x.sledLead };
+    openSpellModal(`🛷 ${x.sledTitle}`, x.sledInstr, '🛷');
+    return;
+  }
+  sfxPop(); enterSled();
+}
+function explainSled() {
+  const w = winterState(), x = wxt(), done1 = winterDone1(w);
+  const msg = done1 ? x.sledSoon : x.sledLater;
+  playTone(520, 0.1, 'triangle', 0.06); playTone(660, 0.12, 'triangle', 0.06, 0.1);
+  toast(`🛷 ${msg}`, 6500); speak(msg, 0.95);
+  if (!done1) { newsTarget = { show: !w.open.includes(1) ? 'advent' : (scene3D.winter.nextSheep(w.hats, scene3D.player.position) ?? 'advent'), until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+}
+function enterSled() {
+  const x = wxt(), w = winterState();
+  winterLoading = true;
+  newsTarget = null; updateMapPins();
+  showWorldLoading(x.loading, '🛷');
+  afterPaint(() => {
+    if (!game || !scene3D) { winterLoading = false; $('#world-loading').hidden = true; return; }
+    const sw = new SledWorld(scene3D, { state: w });
+    scene3D.worlds.enter(sw);
+    wireSledWorld(sw);
+    w.visits++;
+    sledK = 0;
+    saveGame();
+    hideWorldLoading(1500, () => {
+      winterLoading = false;
+      toast(`🛷 ${x.arrive}`, 5000); speak(x.arrive, 0.95);
+      setTimeout(() => openSledStart(0), window.__se?.sledFast ? 600 : 3500);
+    });
+  });
+}
+function wireSledWorld(sw) {
+  const x = wxt(), w = winterState();
+  sw.auto = !!window.__se?.sledAuto;
+  const float = (t, c = '#ffffff', h = 2.2) => winterFloat(sw.sledG.position, t, c, h);
+  sw.onCount = (n) => { sfxCountBeep(false); float(`${n}`, '#ffd34a', 2.6); speak(`${n}`, 1.0); };
+  sw.onGo = () => { sfxCountBeep(true); float(`🛷 ${x.go}`, '#ffffff', 2.6); speak(x.goSay, 1.05); sledHud(true); };
+  sw.onLetter = (ch, n, total) => {
+    sfxStar(); speakLetter(ch); float(`✓ ${ch}`, '#ffe36a', 2.0);
+    w.letters++;
+    sledHud(true);
+    if (n >= total) setTimeout(() => { const r = sw.ride; if (r) { sfxVictory(); const l = x.allLetters(r.word); toast(`🎉 ${l}`, 3500); speak(l, 1.05); } }, 700);
+  };
+  sw.onOops = () => { sfxPouet(); float(`❄️ ${x.pouf}`, '#cfe8ff', 2.0); if (winterOnce('oops', 6000)) speak(x.oops, 1.1); sledHud(true); };
+  sw.onBump = () => { sfxJump(); float(`⬆️ ${x.bump}`, '#ffffff', 2.4); if (scene3D.pet?.tamed && Math.random() < 0.5) sfxBark(); };
+  sw.onFinish = (missing) => { sledHud(true, true); if (missing > 0) { toast(`🛷 ${x.almost}`, 3000); speak(x.almost, 1.05); } };
+  sw.onCrash = () => {
+    sfxSledPouf(); scene3D.screenShake?.(0.25);
+    const p = sw.sledG.position.clone();
+    for (let i = 0; i < 4; i++) setTimeout(() => sledWorld() && scene3D.particleBurst(p.clone().setY(p.y + 0.8), '#ffffff', 30), i * 120);
+    const l = scene3D.pet?.tamed ? x.crashDog : x.crash;
+    toast(`❄️ ${l}`, 4500); speak(l, 1.05);
+    if (scene3D.pet?.tamed) setTimeout(sfxBark, 1500);
+    sledHud(false);
+  };
+  sw.onEnd = () => openSledEnd(sledK);
+  // However the sled run is left (the end, the 🏠 button, a new game), the hero is back by the sled.
+  sw.onLeave = () => {
+    winterLoading = false;
+    sledHud(false);
+    if (spellContext && ['sledstart', 'sledend'].includes(spellContext.type)) { spellContext = null; $('#spell-modal').hidden = true; }
+    scene3D.teleport(SLED_AT.x + 1.6, SLED_AT.z + 1.6, Math.PI);
+    scene3D.pet?.catchUp?.();
+  };
+}
+function openSledStart(k) {
+  const x = wxt(), sw = sledWorld();
+  if (!sw || sw.ride?.stage !== 'top') return;
+  if (winterBusy() || spellContext) { setTimeout(() => openSledStart(k), 800); return; }
+  sledK = k; sledWait = 0;
+  spellContext = { type: 'sledstart', k, word: sledWord(), tries: 0, lead: x.startLead(k + 1) };
+  openSpellModal(`🛷 ${x.startTitle(k + 1)}`, x.startInstr, '🛷');
+}
+function openSledEnd(k) {
+  const x = wxt(), sw = sledWorld();
+  if (!sw || sw.ride?.stage !== 'end') return;
+  if (winterBusy() || spellContext) { setTimeout(() => openSledEnd(k), 800); return; }
+  sledWait = 0;
+  spellContext = { type: 'sledend', k, word: pickWord(levelAt(0)), tries: 0, lead: x.endLead };
+  openSpellModal(`🚡 ${x.endTitle}`, x.endInstr, '🚡');
+}
+function exitSled() {
+  const x = wxt();
+  if (!sledWorld() || winterLoading) return;
+  winterLoading = true;
+  showWorldLoading(x.loadingBack, '🏡');
+  afterPaint(() => { if (sledWorld()) scene3D.worlds.leave(); saveGame(); hideWorldLoading(1100); });
+}
+// The sled's controls (◀ ▶, big for small hands) and the word at the top, its caught letters filled in.
+function sledHud(on, full = false) {
+  let box = $('#sled-hud');
+  if (!box && on) {
+    box = el('div', 'sled-hud'); box.id = 'sled-hud';
+    const word = el('div', 'sled-word'); word.id = 'sled-word';
+    const left = el('button', 'sled-steer sled-left', '◀'), right = el('button', 'sled-steer sled-right', '▶');
+    left.type = right.type = 'button'; left.id = 'sled-left'; right.id = 'sled-right';
+    left.setAttribute('aria-label', 'Left'); right.setAttribute('aria-label', 'Right');
+    left.addEventListener('pointerdown', (e) => { e.preventDefault(); sledWorld()?.steer(-1); });
+    right.addEventListener('pointerdown', (e) => { e.preventDefault(); sledWorld()?.steer(1); });
+    box.append(word, left, right);
+    $('#screen-game').append(box);
+  }
+  if (!box) return;
+  const r = sledWorld()?.ride;
+  box.hidden = !on || !r;
+  if (box.hidden) return;
+  box.querySelectorAll('.sled-steer').forEach((b) => { b.hidden = full || r.stage !== 'go'; });
+  const caught = full ? r.seq.length : r.need;
+  $('#sled-word').replaceChildren(...r.seq.map((ch, i) => el('span', i < caught ? 'is-caught' : i === caught ? 'is-next' : '', i < caught ? ch : ' ')));
+}
+// After a word of winter: a door opens, a sheep gets its hat, the sled is waxed, a descent starts or ends.
+function winterSpelled(ctx) {
+  const x = wxt(), w = winterState(), W = scene3D.winter;
+  if (ctx.type === 'advent') {
+    const d = ctx.door, gift = doorGift(d);
+    if (!w.open.includes(d)) w.open.push(d);
+    progress.stars += 2; game.starsEarned += 2;
+    let text = x.gifts[gift] ?? x.boing, joke = null;
+    if (gift === 'hats') text = x.door1;
+    if (gift === 'stars') { progress.stars += 5; game.starsEarned += 5; }
+    if (gift === 'bauble') w.baubles++;
+    if (gift === 'joke') { joke = x.jokes[w.jokes % x.jokes.length]; w.jokes++; }
+    const firstSnow = !w.snow;
+    w.snow = true;
+    saveGame(); updateGameUI();
+    return { text: `🎁 ${text}`, say: text, emoji: gift === 'hats' ? '🧶' : gift === 'bauble' ? '🔴' : gift === 'joke' ? '🤣' : '⭐', after: () => {
+      W.boing(d); sfxJackBoing(); launchConfetti();
+      newsTarget = null; updateMapPins(); playSinceWord = 0;
+      applyWinterLook();
+      if (firstSnow) { W.setSnow(true, false); setTimeout(() => { sfxStarUp(); }, 400); queueWinterMsg(`❄️ ${x.snow}`, undefined, 'pop'); }
+      if (gift === 'hats' && !w.hats.every(Boolean)) queueWinterMsg(`🐑 ${x.hatsGo}`, undefined, null, W.nextSheep(w.hats, scene3D.player.position));
+      if (joke) queueWinterMsg(`🧙 ${joke}`, joke, 'pop');
+    } };
+  }
+  if (ctx.type === 'sheephat') {
+    const wasDone = winterDone1(w);
+    w.hats[ctx.k] = true;
+    progress.stars += 1; game.starsEarned += 1;
+    const n = w.hats.filter(Boolean).length;
+    saveGame(); updateGameUI();
+    return { text: `🐑 ${x.hatOn(n, HAT_N)}`, say: x.hatSay(n, HAT_N), emoji: '🧶', after: () => {
+      applyWinterLook(); sfxBaa(); sfxStar();
+      const a = W.sheep[ctx.k];
+      if (a) for (const c of ['#ffffff', '#ffd34a']) scene3D.particleBurst(a.mesh.position.clone().setY(a.mesh.position.y + 1.3), c, 14);
+      // The gag: aaa… ATCHOUM! The hat flies off… and lands right back on its head.
+      setTimeout(() => {
+        if (!game) return;
+        W.sneeze(ctx.k); sfxSneeze(); w.sneezes++;
+        if (a) winterFloat(a.mesh.position, `🤧 ${x.sneezeFloat}`, '#ffffff', 1.8);
+        if (w.sneezes === 1) { toast(`🤧 ${x.sneeze}`, 5000); speak(x.sneeze, 1.05); } else speak(x.sneezeFloat, 1.1);
+      }, 1300);
+      if (!wasDone && winterDone1(w)) { winterMsgs = winterMsgs.filter((m) => m.key !== 'hats'); queueWinterMsg(`🏆 ${x.done1}`, undefined, 'victory'); if (winterPartTwo()) onWinterPartTwo(true); }
+      else if (n < HAT_N) queueWinterMsg(`🐑 ${x.hatsLeft(HAT_N - n)}`, undefined, null, W.nextSheep(w.hats, scene3D.player.position), 'hats');
+    } };
+  }
+  if (ctx.type === 'sledwax') {
+    w.waxed = true;
+    saveGame();
+    return { text: `🛷 ${x.sledWaxed}`, say: x.sledWaxed, emoji: '🛷', after: () => { sfxStarUp(); scene3D.particleBurst(W.sled.position.clone().setY(W.sled.position.y + 0.6), '#ffe36a', 20); setTimeout(() => enterSled(), 900); } };
+  }
+  if (ctx.type === 'sledstart') {
+    const word = ctx.word.word;
+    return { text: `🛷 ${x.count}`, say: x.count, emoji: '🛷', after: () => { const sw = sledWorld(); if (sw) sw.start(ctx.k, word); } };
+  }
+  // The ski lift word, at the bottom of a descent.
+  w.runs++;
+  progress.stars += 3; game.starsEarned += 3;
+  const last = ctx.k >= RUNS - 1;
+  let text;
+  if (!last) text = x.runDone(ctx.k + 1);
+  else if (!w.suit) {
+    w.suit = true; text = x.allDone;
+    unlockCostume('winter');
+    costumeState().current = 'winter'; applyCostume();
+    progress.stars += 10; game.starsEarned += 10;
+    saveProgress();
+  } else text = x.again;
+  saveGame(); updateGameUI();
+  return { text: `${last ? '🏆' : '🚡'} ${text}`, say: text, emoji: last ? '🛷' : '🚡', after: () => {
+    const sw = sledWorld();
+    if (!sw) return;
+    if (!last) {
+      const fade = $('#sleep-fade');
+      fade.hidden = false; fade.classList.remove('is-out');
+      setTimeout(() => { sw.toTop(); fade.classList.add('is-out'); setTimeout(() => { fade.hidden = true; }, 700); setTimeout(() => openSledStart(ctx.k + 1), 900); }, 700);
+      return;
+    }
+    sfxVictory(); launchConfetti(); setTimeout(launchConfetti, 500);
+    if (scene3D.pet?.tamed) { sfxBark(); scene3D.pet.joy?.(); }
+    setTimeout(() => exitSled(), window.__se?.sledFast ? 1500 : 5000);
+  } };
+}
+function onWinterPartTwo(force = false) {
+  const w = game?.winter;
+  if (!winterDone1(w) || winterP2Said || (winterDone2(w) && !force)) return;
+  winterP2Said = true;
+  if (winterDone2(w)) return;
+  queueWinterMsg(`🛷 ${wxt().partTwo}`, undefined, 'pop', 'sled');
+}
+function tickWinter() {
+  if (!game || !scene3D?.winter || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J12');
+  winterSync();
+  applyWinterLook();
+  if (winterPartTwo()) onWinterPartTwo();
+  const w = winterState(), x = wxt(), sw = sledWorld();
+  // A new day, a new door: the calendar calls (once a session, after the first door).
+  const d = nextDoor(w);
+  if (d && w.open.length && !winterDoorSaid && !sw) { winterDoorSaid = true; queueWinterMsg(`🎄 ${x.doorAgain(d)}`, undefined, 'pop', 'advent'); }
+  // A sled word left without an answer comes back.
+  if (sw?.ride && ['top', 'end'].includes(sw.ride.stage) && !winterBusy() && !spellContext) {
+    sledWait += 0.3;
+    if (sledWait > 7) { sledWait = 0; if (sw.ride.stage === 'top') openSledStart(sledK); else openSledEnd(sledK); }
+  } else sledWait = 0;
+  // Rien de muet: stopping at the sled before it opens says what it is for.
+  sledCool -= 0.3;
+  const p = scene3D.player.position;
+  const atSled = !sw && Math.hypot(p.x - SLED_AT.x, p.z - SLED_AT.z) < 2.6;
+  sledDwell = atSled && !winterBusy() ? sledDwell + 0.3 : 0;
+  if (sledDwell > 0.8 && sledCool <= 0 && !sledOpen()) { sledCool = 25; sledDwell = 0; explainSled(); }
+  if (winterMsgs.length && !mineBusy() && !sw && performance.now() - defiMsgAt > 3800) {
+    defiMsgAt = performance.now();
+    const m = winterMsgs.shift();
+    toast(m.text, 5500);
+    speak(m.say, 0.95);
+    if (m.show) { newsTarget = { show: m.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (m.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (m.sfx === 'pop') sfxPop();
+  }
+}
+// The journal: the two parts, the doors opened, the sheep's hats, the descents, written and read.
+function winterLines() {
+  const w = game?.winter, x = wxt(), dx = dtx();
+  if (!game || !scene3D?.winter) return [];
+  if (!w?.open?.length) return [`🎄 ${x.name} : ${x.notYet}`];
+  const two = winterPartTwo();
+  const p1 = winterDone1(w) ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : winterDone2(w) ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🎄 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(w.open.length, w.hats.filter(Boolean).length)];
+  if (two && winterDone1(w)) l.push(x.lines2(w.runs, w.letters, w.suit));
+  const d = nextDoor(w);
+  if (d) l.push(x.lines3(d));
+  return l;
+}
+function winterSpeech() {
+  const l = winterLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/·/g, '.').replace(/ ✓/g, '').replace(/(\d)\/(\d)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== HORSES ===== */
 const horseArmorKind = () => (game?.crafted?.includes('horse_armor_diamond') ? 'diamond' : game?.crafted?.includes('horse_armor_iron') ? 'iron' : null);
 function applyHorses() {
@@ -5922,6 +6275,13 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (['advent', 'sheephat', 'sledwax', 'sledstart', 'sledend'].includes(type)) {
+    const r = winterSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (['pirtrunk', 'pirdig', 'pirlock', 'pirbell', 'piroyster', 'pirchest'].includes(type)) {
     const r = pirateSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -6459,7 +6819,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');

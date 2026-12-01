@@ -242,4 +242,17 @@ export const NEWS = [
       a: { fr: 'Un beignet, un donut !', en: 'A doughnut!' },
     },
   },
+  {
+    // J12 (v1.30.0): winter, the Advent calendar and the letter sled.
+    id: '1.30.0-hiver', day: 12, date: '2026-12-01', emoji: '❄️', show: 'advent',
+    title: { fr: 'L’hiver et le calendrier de l’Avent', en: 'Winter and the Advent calendar' },
+    text: {
+      fr: 'Bientôt Noël ! À côté de la fontaine, un grand calendrier de l’Avent t’attend. Chaque jour jusqu’à Noël, ouvre une case : épelle le mot caché et découvre ton cadeau. Et à ton prochain retour, attrape les lettres en luge !',
+      en: 'Christmas is coming! Next to the fountain, a big Advent calendar is waiting for you. Every day until Christmas, open a door: spell the hidden word and find your present. And next time you come back, catch the letters on a sled!',
+    },
+    riddle: {
+      q: { fr: 'Qu’est-ce qui tombe tout le temps sans jamais se faire mal ?', en: 'What falls all the time but never gets hurt?' },
+      a: { fr: 'La neige !', en: 'The snow!' },
+    },
+  },
 ];

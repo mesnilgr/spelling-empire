@@ -162,6 +162,7 @@ export class Terrain {
       stone: new THREE.MeshStandardMaterial({ map: stone, roughness: 1 }),
       snow: new THREE.MeshStandardMaterial({ color: 0xf4f8fc, roughness: 0.9 }),
     };
+    this.mats = mats; // (winter, J12: the grass tops become snow)
     for (const m of Object.values(mats)) { if (!m.map) continue; m.map.wrapS = THREE.RepeatWrapping; m.map.wrapT = THREE.RepeatWrapping; }
     // Quads are grouped by material and by 46×46 chunk, so chunks off screen are culled.
     const CH = 46;

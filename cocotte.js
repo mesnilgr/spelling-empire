@@ -88,6 +88,14 @@ export const COCOTTE = [
       en: 'Cocotte is saying a little sentence: "Cluck cluck!" She is in a comic-strip speech bubble, above the tavern door!',
     },
   },
+  {
+    // `drift`: buried in a little snowdrift next to the Advent calendar (J12): only her red comb sticks out.
+    day: 12, pos: { x: 8.4, z: 8.0 }, lift: -0.6, ry: -0.6, pose: 'sit', drift: true,
+    hint: {
+      fr: 'Cocotte joue dans la neige : elle s’est cachée sous un petit tas de neige, à côté du calendrier de l’Avent ! Regarde bien : juste sa crête rouge dépasse.',
+      en: 'Cocotte is playing in the snow: she is hiding under a little snowdrift, next to the Advent calendar! Look closely: only her red comb sticks out.',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).
@@ -144,6 +152,17 @@ function buildDisguise() {
   return m;
 }
 
+// Her snowdrift (J12): a little heap of snow round her, only her red comb sticks out. One mesh.
+function buildDrift() {
+  const W = 0xf6f9ff, B = 0xe2eaf4;
+  const m = new THREE.Mesh(merged([
+    [1.1, 0.3, 1.0, W, 0, 0.72, 0], [0.8, 0.12, 0.8, B, 0, 0.92, 0.02], [0.5, 0.18, 0.4, W, 0.45, 0.7, 0.3], [0.4, 0.16, 0.4, B, -0.45, 0.68, -0.32],
+  ]), MAT);
+  m.castShadow = true;
+  m.userData.dynamic = true;
+  return m;
+}
+
 export class Cocotte {
   constructor(scene3D, row) {
     this.s = scene3D;
@@ -156,6 +175,7 @@ export class Cocotte {
     this.mesh.rotation.y = row.ry ?? 0;
     scene3D.scene.add(this.mesh);
     if (row.snowman) { this.disguise = buildDisguise(); this.mesh.add(this.disguise); }
+    if (row.drift) { this.disguise = buildDrift(); this.mesh.add(this.disguise); } // (J12: under the snow, only her comb shows)
     if (row.pirate) { this.hat = buildPirateHat(); this.mesh.add(this.hat); } // (J10: on the wreck, with a pirate hat)
     // (J11: a white speech bubble with a black outline behind her, its little tail pointing down.)
     if (row.bubble) this.mesh.add(new THREE.Mesh(merged([[1.5, 1.1, 0.12, 0x222222, 0, 0.45, -0.32], [1.4, 1.0, 0.14, 0xffffff, 0, 0.45, -0.3], [1.2, 1.2, 0.14, 0xffffff, 0, 0.45, -0.31], [0.3, 0.3, 0.14, 0xffffff, -0.35, -0.15, -0.3], [0.18, 0.18, 0.14, 0xffffff, -0.5, -0.32, -0.3]]), MAT));

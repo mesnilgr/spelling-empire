@@ -142,6 +142,7 @@ export class VillageBuilder {
     this.tex.grass.repeat.set(size / 1.6, size / 1.6);
     const mat = new THREE.MeshStandardMaterial({ map: this.tex.grass, vertexColors: true, roughness: 0.95 });
     const ground = new THREE.Mesh(geo, mat);
+    this.groundMat = mat; // (winter, J12: its map becomes snow)
     ground.receiveShadow = true;
     this.scene.add(ground);
   }
@@ -463,6 +464,7 @@ export class VillageBuilder {
       grass.setColorAt(i, c);
     });
     this.scene.add(grass);
+    this.grassMesh = grass;
 
     const petals = [0xff6b9d, 0xffd93d, 0xffffff, 0xb07aff, 0xff8a3d];
     const flowerMesh = new THREE.InstancedMesh(this.unitBox, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, emissive: 0x222222 }), flowers.length);
@@ -472,12 +474,14 @@ export class VillageBuilder {
       flowerMesh.setColorAt(i, c.set(petals[k]));
     });
     this.scene.add(flowerMesh);
+    this.flowerMesh = flowerMesh;
     const stems = new THREE.InstancedMesh(this.unitBox, this.mats.leavesDark, flowers.length);
     flowers.forEach(([x, z, , y0], i) => {
       m4.compose(new THREE.Vector3(x, y0 + 0.11, z), q.identity(), new THREE.Vector3(0.035, 0.22, 0.035));
       stems.setMatrixAt(i, m4);
     });
     this.scene.add(stems);
+    this.stemMesh = stems;
   }
 
   update(elapsed) {

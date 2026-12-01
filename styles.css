@@ -1888,3 +1888,18 @@ body[data-world] #minimap, body[data-world] #reset-pos-btn { display: none !impo
 @keyframes ride-photo-in { 0% { transform: translateY(80px) rotate(-12deg) scale(0.5); opacity: 0; } 100% { transform: rotate(4deg); opacity: 1; } }
 .ride-photo img { display: block; width: 100%; border-radius: 3px; background: #ffd6ec; }
 .ride-photo p { margin: 6px 0 4px; text-align: center; font-weight: 800; font-size: 1.05rem; color: #c03070; }
+
+/* The letter sled (J12): the word at the top (caught letters filled in), two big ◀ ▶ buttons. */
+.sled-hud { position: fixed; inset: 0; z-index: 115; pointer-events: none; }
+.sled-hud[hidden] { display: none; }
+.sled-word { position: absolute; top: 74px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.88); border: 3px solid #2a5fb8; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+.sled-word span { width: 40px; height: 50px; display: grid; place-items: center; border-radius: 9px; border: 2px dashed #9ab8e0; font: 900 1.7rem/1 system-ui, sans-serif; color: #1a3a8a; background: #f2f8ff; }
+.sled-word span.is-caught { border-style: solid; border-color: #2a9a5a; background: #e6fbef; animation: sled-pop 0.35s ease-out; }
+.sled-word span.is-next { border-style: solid; border-color: #ffb020; box-shadow: 0 0 0 3px rgba(255, 176, 32, 0.35); }
+.sled-steer { position: absolute; bottom: 34px; width: 120px; height: 120px; border-radius: 50%; border: 4px solid #fff; background: rgba(42, 95, 184, 0.85); color: #fff; font-size: 3.2rem; font-weight: 900; pointer-events: auto; touch-action: none; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+.sled-steer[hidden] { display: none; }
+.sled-steer:active { transform: scale(0.94); background: rgba(255, 176, 32, 0.95); }
+.sled-left { left: 28px; }
+.sled-right { right: 28px; }
+body[data-world="sled"] .touch-controls { display: none; }
+@keyframes sled-pop { from { transform: scale(1.5); } to { transform: scale(1); } }

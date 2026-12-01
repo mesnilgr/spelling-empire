@@ -161,6 +161,13 @@ export class FaunaManager {
         }
         continue;
       }
+      // A sheep waiting for its woolly hat (J12): it stays still and shivers (brrr!), the hero can reach it.
+      if (a.still) {
+        a.target = null; a.flee = 0;
+        m.position.y = s.groundAt(m.position.x, m.position.z);
+        m.rotation.z = a.shiver ? Math.sin(a.t * 42) * 0.05 : 0;
+        continue;
+      }
       // Noise when the hero comes near (not too often).
       a.soundT -= dt;
       if (dHero < 3.2 && a.soundT <= 0 && a.def.sound?.fr) { a.soundT = 6 + Math.random() * 6; this.onSound?.(a); }
