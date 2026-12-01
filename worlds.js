@@ -1,5 +1,5 @@
 // Loadable worlds (v1.26.1). A place on the island can open a world of its own, loaded apart behind a
-// "Loading…" card: the mine first (J8), the fire world later (J23). Entering hides the island's meshes
+// "Loading…" card: the mine first (J8), the fire world later (J24). Entering hides the island's meshes
 // (never its lights: a hidden light makes every material recompile, a long pause on the iPad), stops
 // the island's own systems (scene.worldId is no longer 'island': no zombies, no day and night, no
 // regions), sets the world's light and fog and adds the world's group. Leaving gives everything back
