@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.31.0 — J13 : L’arc et les Clac-Os 🏹💀
+
+Release ajoutée à la demande du parent (1er déc.) : « des squelettes qui tirent à distance, un mode arc avec une visée : le joueur s’immobilise, on vise avec le joystick, 1 mot à chaque flèche ».
+
+- 🎯 **À côté de la forge, un stand de tir** (la flèche de « Montre-moi ! » y mène) : trois cibles en paille, trois ballons qui flottent, et un épouvantail avec une pomme sur la tête. On touche le stand : « Le forgeron va te fabriquer un arc magique ! Aide-le : épelle le mot. » Le mot juste : « Clang ! Clang ! Voici ton arc magique ! »
+- 🏹 **Le mode arc** (le bouton 🏹, ou le stand) : le héros s’immobilise, la caméra passe par-dessus son épaule, un **viseur** apparaît ; **le joystick le déplace** (à partir de 6 ans), ou **on touche la cible du doigt** et le viseur s’y accroche (à tout âge ; à 5 ans, seulement en touchant). Un anneau doré montre la cible visée. Pendant la visée, **tout passe au ralenti**. Le gros bouton « Tirer » ouvre la fenêtre du mot (le monde est figé, comme toujours) ; ✖ range l’arc.
+- ✨ **Le moment waouh** : le mot juste, la flèche part et **la caméra la suit au ralenti** jusqu’à la cible ; le premier tir fait éclater un ballon (« Pop ! »). **Juste du premier coup : une flèche dorée**, qui traverse deux cibles ; un mot corrigé ou recopié : une flèche normale ; **jamais « pas de flèche »**. Aide à la visée : la flèche s’incurve toujours vers la cible la plus proche du viseur.
+- 🍎 **Le gag** : la flèche emporte la pomme, et l’épouvantail tremble et tourne sur lui-même : « Ouf ! Mes cheveux de paille se dressent sur ma tête ! » Les flèches restent plantées dans les cibles, les ballons reviennent en gonflant.
+- 🏆 **Partie 1** : sept flèches au stand de tir donnent **le carquois doré**, porté sur le dos (à montrer). 8 mots.
+- 🌙 **Partie 2** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : **les Clac-Os**, des squelettes archers (dessin à nous : grosses têtes rondes, os ronds, un peu ridicules), sortent de terre au bout du stand de tir, à la lisière de la forêt. Ils ne sortent que la nuit : de jour, un mot au stand fait tomber la nuit (« La nuit tombe… Clac, clac, clac ! ») ; sinon ils viennent à la nuit suivante. **La nuit dure jusqu’à la fin de la bataille.**
+- ⚠️ Leurs tirs se voient venir : **l’arc brille et fait « twang »**, la flèche part lentement (plus lente que le héros qui court). Une flèche reçue **se plante dans le sac du héros : il devient un hérisson** (« Aïe ! Tu ressembles à un hérisson ! ») et perd un cœur (tous les cœurs : retour doux à la maison, comme avec les zombies). Pendant la visée, les zombies ne mordent pas.
+- 💀 **Touché, un Clac-Os s’écroule en tas d’os qui claquent** (« Clac-patatras ! »), **se remonte la tête à l’envers** et s’enfuit dans la forêt ; **le chien lui vole un os** et ne veut pas le rendre. Cinq Clac-Os, puis **le chef Clac-Os** (couronne en os, cape rouge) sur son rocher : trois flèches (il perd sa mâchoire… et la remet). Il laisse **un coffre** : un mot, et c’est **la tenue « Archer de la nuit »** avec sa capuche verte (mise tout de suite), et le jour se lève. 8 à 9 mots.
+- 🗣️ Rien de muet : le stand explique ce qu’il fait (écrit et lu), le bouton 🏹 loin de tout dit « Il n’y a rien à viser ici. Va au stand de tir… » et la flèche montre le chemin ; avant la partie 2, le stand dit que les Clac-Os viendront au prochain retour.
+- 🐔 Cocotte n’a pas peur des flèches : **elle est perchée tout en haut d’une cible du stand de tir**.
+- 📜 Le journal montre les deux parties, l’arc, les flèches (et les dorées), les Clac-Os, le chef et la tenue, écrit et lu. Devinette d’Alaric : « Je suis tout en os, je claque des dents, mais je n’ai jamais froid. Qui suis-je ? ».
+- 🌳 Un arbre du village a été déplacé un peu plus loin pour dégager l’allée du stand de tir.
+- 📏 Au stand de tir : environ 880 appels de dessin (budget 1 300) ; Clac-Os en maillages fusionnés à couleurs de sommets, flèches réutilisées.
+- 🧪 Nouveau scénario « L’arc et les Clac-Os » (71 vérifications : la carte d’Alaric, la flèche, le stand qui s’explique, l’arc, la caméra par-dessus l’épaule et le ralenti, le joystick et le doigt qui visent, le monde figé pendant le mot, la flèche dorée et la caméra qui la suit, le ballon, la flèche normale, la pomme et l’épouvantail, le carquois, Cocotte, les deux parties, la nuit, les Clac-Os, le hérisson, le tas d’os et la tête à l’envers, l’os volé, le chef, le coffre, la tenue, le journal).
+
 ## v1.30.1 — Correctif : coincé dans le gâteau au chocolat
 
 - 🐛 **Au pays des bonbons, on pouvait rester coincé dans la fontaine en chocolat** (elle ressemble à un gâteau ; signalé le 1er déc.) : un rebond sur un trampoline ou un saut faisait passer le héros par-dessus tous les obstacles, il retombait dedans et chaque pas pour sortir était bloqué. Maintenant :

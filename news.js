@@ -255,4 +255,17 @@ export const NEWS = [
       a: { fr: 'La neige !', en: 'The snow!' },
     },
   },
+  {
+    // J13 (v1.31.0, asked for by the parent on 1 Dec): the bow and the Clac-Os.
+    id: '1.31.0-arc', day: 13, date: '2026-12-02', emoji: '🏹', show: 'bowrack',
+    title: { fr: 'L’arc et les Clac-Os', en: 'The bow and the Clackbones' },
+    text: {
+      fr: 'Au stand de tir, à côté de la forge, le forgeron te fabrique un arc magique ! Appuie sur l’arc, vise, et chaque mot bien écrit lance une flèche. Juste du premier coup ? Flèche dorée ! Entraîne-toi bien… car à ton prochain retour, la nuit, les Clac-Os arrivent !',
+      en: 'At the shooting range, next to the forge, the smith makes you a magic bow! Press the bow, aim, and every word you spell right shoots an arrow. Right first time? A golden arrow! Practise well… because next time you come back, at night, the Clackbones are coming!',
+    },
+    riddle: {
+      q: { fr: 'Je suis tout en os, je claque des dents, mais je n’ai jamais froid. Qui suis-je ?', en: 'I am all bones, my teeth go clack, but I am never cold. What am I?' },
+      a: { fr: 'Un squelette !', en: 'A skeleton!' },
+    },
+  },
 ];

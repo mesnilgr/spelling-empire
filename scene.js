@@ -12,6 +12,7 @@ import { WorldManager } from './worlds.js';
 import { MoonRocket } from './moon.js';
 import { CandyBox } from './candy.js';
 import { WinterIsland } from './winter.js';
+import { ArcheryRange } from './archery.js';
 import { PetManager } from './pet.js';
 import { DECOR } from './decor.js';
 import { PLACES, buildPlace, buildExtras, buildTrails, buildGroves, buildRegionFillers } from './landmarks.js';
@@ -263,6 +264,8 @@ export class GameScene {
     this.candy = new CandyBox(this);
     // Winter (J12): the Advent calendar by the fountain, the letter sled, the snow, the sheep's hats.
     this.winter = new WinterIsland(this);
+    // The bow and the Clac-Os (J13): the shooting range next to the forge, the edge of the wood behind it.
+    this.archery = new ArcheryRange(this);
     // Chronos et records (J9): the stopwatch arch of the lava course, the records board, Fer at the finish,
     // the take-off pad and the 8 rings of the flight race.
     this.chrono = new ChronoCourse(this);
@@ -1815,6 +1818,7 @@ export class GameScene {
   _updateDayNight(dt) {
     const CYCLE = 420;
     this.dayTime = ((this.dayTime ?? 60) + dt) % CYCLE;
+    if (this.holdNight && this.dayTime > 0.86 * CYCLE) this.dayTime = 0.86 * CYCLE; // (the Clac-Os' night lasts until the battle is over, J13)
     const t = this.dayTime / CYCLE;
     const ss = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
     let n = t < 0.55 ? 0 : t < 0.65 ? ss(0.55, 0.65, t) : t < 0.9 ? 1 : 1 - ss(0.9, 1, t);
@@ -1973,7 +1977,7 @@ export class GameScene {
   _updatePlayer(dt) {
     let mx = 0, mz = 0;
     // While a word is being spelled (or someone is talking) nobody moves, not even on horseback.
-    if (this.inputLocked) { this.autoWalk = null; }
+    if (this.inputLocked || this.archery?.aiming) { this.autoWalk = null; }
     else if (this.joystick.active) {
       mx = this.joystick.x;
       mz = -this.joystick.y;
@@ -2164,6 +2168,8 @@ export class GameScene {
   _onPointerDown(event) {
     if (!this.onInteractObject) return;
     const rect = this.renderer.domElement.getBoundingClientRect();
+    // Aiming the bow (J13): a touch puts the sight there (it locks on the nearest target).
+    if (this.archery?.aiming) { this.archery.tapAim((event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height); return; }
     const ndc = new THREE.Vector2(
       ((event.clientX - rect.left) / rect.width) * 2 - 1,
       -((event.clientY - rect.top) / rect.height) * 2 + 1,
@@ -2567,7 +2573,7 @@ export class GameScene {
     const frozen = this.mode === 'play' && !!this.isWordOpen?.();
     if (frozen) this.clock.elapsedTime -= rawDt;
     this.frozen = frozen;
-    const realDt = Math.min(rawDt, 0.05), dt = frozen ? 0 : realDt;
+    const realDt = Math.min(rawDt, 0.05), dt = frozen ? 0 : realDt * (this.worlds?.current ? 1 : this.archery?.timeScale ?? 1); // (aiming the bow: slow motion)
     if (this.fpsEl) {
       this._fps.n++;
       const now = performance.now();
@@ -2589,10 +2595,10 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
-      if (!frozen) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); } this.bosses?.update(dt, elapsed); }
+      if (!frozen) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); }
     } else if (this.mode === 'play') world.update(dt, elapsed);
     if (this.mode === 'play') this.pet?.update(dt, elapsed);
     if (this.tweens?.length) this.tweens = this.tweens.filter((f) => f(elapsed));
@@ -2605,7 +2611,7 @@ export class GameScene {
       // In the mine cart (J8) the cart carries the hero (nobody moves while a word is open: dt = 0).
       const rider = this.rider;
       if (rider) rider.rideStep(dt); else this._updatePlayer(dt);
-      if (!world?.updateCamera?.(dt)) this._updateCamera(dt); // (a world's own camera while riding, the usual one on foot)
+      if (!world?.updateCamera?.(dt) && !(!world && this.archery?.updateCamera(realDt))) this._updateCamera(dt); // (a world's own camera while riding, the usual one on foot)
     } else {
       // Title screen: slow orbit around the village at dusk.
       const a = elapsed * 0.05;

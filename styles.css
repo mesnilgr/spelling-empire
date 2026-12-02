@@ -1903,3 +1903,21 @@ body[data-world] #minimap, body[data-world] #reset-pos-btn { display: none !impo
 .sled-right { right: 28px; }
 body[data-world="sled"] .touch-controls { display: none; }
 @keyframes sled-pop { from { transform: scale(1.5); } to { transform: scale(1); } }
+
+/* The bow and the Clac-Os (J13): the 🏹 button, the sight, the ring on the chosen target, "Tirer". */
+.bow-btn { background: radial-gradient(circle at 35% 30%, #c8f0a0, #3a8a3a); box-shadow: 0 6px 0 #22582a, 0 8px 18px rgba(0,0,0,0.35); }
+.bow-btn:active { box-shadow: 0 3px 0 #22582a; transform: translateY(3px); }
+.bow-hud { position: fixed; inset: 0; z-index: 115; pointer-events: none; }
+.bow-hud[hidden] { display: none; }
+.bow-reticle { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.95); box-shadow: 0 0 0 2px rgba(0,0,0,0.35); }
+.bow-reticle::before, .bow-reticle::after { content: ''; position: absolute; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.35); }
+.bow-reticle::before { left: 50%; top: -12px; bottom: -12px; width: 3px; margin-left: -1.5px; }
+.bow-reticle::after { top: 50%; left: -12px; right: -12px; height: 3px; margin-top: -1.5px; }
+.bow-lock { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 4px dashed #ffd34a; animation: bow-lock-spin 2.4s linear infinite; }
+.bow-lock.is-clac { border-color: #ff6a4a; }
+.bow-lock[hidden] { display: none; }
+@keyframes bow-lock-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.bow-fire { position: absolute; right: 26px; bottom: 34px; min-width: 170px; height: 110px; padding: 0 22px; border-radius: 55px; border: 4px solid #fff; background: radial-gradient(circle at 35% 30%, #ffe08a, #e08a20); color: #3a2400; font-size: 1.9rem; font-weight: 900; pointer-events: auto; touch-action: manipulation; box-shadow: 0 7px 0 #9a5a10, 0 10px 20px rgba(0,0,0,0.35); }
+.bow-fire:active { transform: translateY(4px); box-shadow: 0 3px 0 #9a5a10; }
+.bow-exit { position: absolute; right: 28px; bottom: 166px; width: 66px; height: 66px; border-radius: 50%; border: 3px solid #fff; background: rgba(40, 40, 50, 0.75); color: #fff; font-size: 1.7rem; font-weight: 900; pointer-events: auto; touch-action: manipulation; }
+body.is-aiming .action-buttons { visibility: hidden; }

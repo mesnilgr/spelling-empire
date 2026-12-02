@@ -96,6 +96,14 @@ export const COCOTTE = [
       en: 'Cocotte is playing in the snow: she is hiding under a little snowdrift, next to the Advent calendar! Look closely: only her red comb sticks out.',
     },
   },
+  {
+    // On top of a straw target at the shooting range next to the forge (J13).
+    day: 13, pos: { x: -25.4, y: 2.06, z: 1.1 }, ry: Math.PI / 2, pose: 'perch',
+    hint: {
+      fr: 'Cocotte n’a pas peur des flèches : elle est perchée tout en haut d’une cible, au stand de tir, à côté de la forge !',
+      en: 'Cocotte is not afraid of arrows: she is perched right on top of a target, at the shooting range next to the forge!',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).

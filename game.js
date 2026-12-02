@@ -31,6 +31,7 @@ import { CX, CandyWorld, BUTTONS } from './candy.js';
 import { CHX, START, PAD, FLY_RINGS, MEDALS, MEDALS1, ALARIC_TIME, ALARIC_SLOWER, FLY_RACE_TIME, medalFor, addTop, fmtTime } from './chrono.js';
 import { PX, PIECES, PIECES1, OYSTERS, BELL_STAND, huntOrder } from './pirate.js';
 import { ReefWorld } from './reef.js';
+import { AX, RANGE, RACK, SHOTS1, CLACS, CHIEF_HP, CHIEF_AT } from './archery.js';
 import { WX, SLED_AT, HATS as HAT_N, RUNS, SledWorld, adventDay, noelWord, doorGift } from './winter.js';
 import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, PROGRAMME_WORDS, PHRASE_CANDIDATES, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
 
@@ -848,7 +849,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -873,7 +874,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -928,6 +929,7 @@ function saveGame() {
     moon: game.moon ?? null,
     candy: game.candy ?? null,
     winter: game.winter ?? null,
+    archery: game.archery ?? null,
     album: game.album ?? null,
     heartsFrom: game.heartsFrom ?? [],
     savedAt: Date.now(),
@@ -969,6 +971,7 @@ function continueGame() {
     moon: s.moon ? JSON.parse(JSON.stringify(s.moon)) : null,
     candy: s.candy ? JSON.parse(JSON.stringify(s.candy)) : null,
     winter: s.winter ? JSON.parse(JSON.stringify(s.winter)) : null,
+    archery: s.archery ? JSON.parse(JSON.stringify(s.archery)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
     heartsFrom: [...(s.heartsFrom ?? [])],
   });
@@ -1099,6 +1102,8 @@ function interactWith(obj) {
   if (obj.kind === 'painpain') { painTouch(); return; }
   if (obj.kind === 'candybutton') { openCandyButton(obj.button); return; }
   if (obj.kind === 'advent') { calendarTouch(); return; }
+  if (obj.kind === 'bowrack') { rackTouch(); return; }
+  if (obj.kind === 'clacchest') { clacChestTouch(); return; }
   if (obj.kind === 'sheephat') { sheepTouch(obj.sheep); return; }
   if (obj.kind === 'sled') { sledTouch(); return; }
   if (obj.kind === 'pirtrunk') { pirTrunkTouch(); return; }
@@ -1360,7 +1365,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold;
   tickNews();
 }, 300);
@@ -1585,6 +1590,7 @@ function onPartTwo(key) {
   if (key === 'J10') onPiratePartTwo();
   if (key === 'J11') onCandyPartTwo();
   if (key === 'J12') onWinterPartTwo();
+  if (key === 'J13') onArchPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1784,7 +1790,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1814,6 +1820,7 @@ function renderToday() {
   for (const line of pirateLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of candyLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of winterLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of archLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
   const listen = el('button', 'btn btn-ghost btn-small', '🔊');
@@ -5237,6 +5244,377 @@ function winterSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== THE BOW AND THE CLAC-OS (J13) ===== */
+// Session 1 (by day): at the shooting range next to the forge, the smith makes the magic bow (a word).
+// The 🏹 button: the hero stands still, the camera goes over his shoulder, the sight moves with the
+// joystick (from 6) or a touch (it locks on the target); everything is in slow motion. "Tirer" opens the
+// word window (the world is frozen); the right word and the arrow flies, filmed in slow motion. Right
+// first time: a golden arrow (through two targets); a corrected word: a normal arrow; never no arrow.
+// Seven arrows at the range (straw targets, balloons, the scarecrow's apple) give the golden quiver.
+// Session 2 (part 2 of J13, at night): the Clac-Os come out of the wood behind the range (a word at the
+// rack brings the night). Their bows glow before they shoot ("twang"), their arrows fly slowly; one in
+// the bag (a hedgehog!) costs a heart. Hit, a Clac-Os falls into a heap of bones, gets up with its head
+// upside down and runs off; the dog steals a bone. The chief on his rock takes three arrows and leaves
+// a chest (a word): the night archer's outfit. The night lasts until the battle is won.
+const axt = () => AX[lang] ?? AX.fr;
+function archState() {
+  if (!game) return null;
+  const a = (game.archery ??= { bow: false, shots: 0, gold: 0, balloons: 0, apples: 0, clacs: 0, chiefHp: CHIEF_HP, chief: false, suit: false, hits: 0, bones: 0, nights: 0 });
+  a.chiefHp ??= CHIEF_HP;
+  return a;
+}
+const archPartTwo = () => releasePart(13) === 2;
+const archDone1 = (a = game?.archery) => !!a && a.bow && a.shots >= SHOTS1;
+const archDone2 = (a = game?.archery) => !!a && a.suit;
+const archA = () => scene3D?.archery ?? null;
+// The battle is on (part 2, the range done, Clac-Os still to beat); the chest waits on the rock.
+const archFight = (a = game?.archery) => archPartTwo() && archDone1(a) && !archDone2(a) && (a.clacs < CLACS || a.chiefHp > 0);
+const archChest = (a = game?.archery) => archPartTwo() && archDone1(a) && !archDone2(a) && a.clacs >= CLACS && a.chiefHp <= 0;
+let archMsgs = [], archGame = null, archSaidAt = {}, archP2Said = false, archAimSaid = false, archTwangSaid = false, archHedgeSaid = false, archBoneSaid = false, archDone1Said = false, archLock = null, archDwell = 0, archCool = 0, archRaf = 0, archLast = 0, archFrom = null;
+function queueArchMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) archMsgs = archMsgs.filter((m) => m.key !== key); archMsgs.push({ text, say, sfx, show, key }); }
+function archOnce(key, ms) { const n = performance.now(); if (n - (archSaidAt[key] ?? -1e9) < ms) return false; archSaidAt[key] = n; return true; }
+function archFloat(pos, text, color = '#ffffff', dy = 2.2) { const sp = scene3D?.worldToScreen(pos.clone().setY(pos.y + dy)); if (sp) showFloatingText(sp.x, sp.y, text, color); }
+function archBusy() { return mineBusy(true) || winterLoading || !!archA()?.shot; }
+function sfxThock() { playNoise({ type: 'lowpass', freq: 600, q: 1, volume: 0.25, duration: 0.09 }); playTone(220, 0.1, 'triangle', 0.08); }
+function sfxBalloon() { playNoise({ type: 'highpass', freq: 1200, q: 0.6, volume: 0.35, duration: 0.12 }); playTone(900, 0.06, 'square', 0.04); }
+function sfxBones(n = 6) { for (let i = 0; i < n; i++) playTone(500 + Math.random() * 500, 0.04, 'square', 0.05, i * 0.07); }
+function sfxTwang() { playTone(190, 0.35, 'triangle', 0.1, 0, 120); playTone(380, 0.18, 'sawtooth', 0.03); }
+function bowRackLabel() { return axt().rack; }
+// A new game (or the first tick): the range as saved; no Clac-Os, no aiming.
+function archSync() {
+  const A = archA();
+  if (!A || archGame === game) return;
+  archGame = game; archMsgs = []; archP2Said = false; archAimSaid = false; archTwangSaid = false; archHedgeSaid = false; archBoneSaid = false; archDone1Said = !!archDone1();
+  stopAim();
+  A.clearClacs(); A.clearSpikes();
+  scene3D.holdNight = false;
+  wireArchery(A);
+}
+function archLook() {
+  const A = archA(), x = axt();
+  if (!A) return;
+  if (A.rackObj.labelText !== x.rack) { A.rackObj.labelText = x.rack; scene3D.setSpotMaterial(A.rackObj, 'talk', x.rack); }
+  if (A.chestObj.labelText !== x.chest) { A.chestObj.labelText = x.chest; scene3D.setSpotMaterial(A.chestObj, 'talk', x.chest); }
+  const chest = !!game && archChest();
+  if (A.chest.visible !== chest) A.showChest(chest);
+  scene3D.archeryQuiver = !!game && archDone1();
+}
+// The rack: the bow is made here; then it takes you to the shooting line (and at night, in part 2, a
+// word brings the night and the Clac-Os).
+function rackTouch() {
+  archSync();
+  const a = archState(), x = axt();
+  if (archBusy() || spellContext) return;
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  if (!a.bow) {
+    spellContext = { type: 'bowmake', word: pickWord(levelAt(0)), tries: 0, lead: x.makeLead };
+    openSpellModal(`🏹 ${x.makeTitle}`, x.makeInstr, '🔨');
+    return;
+  }
+  if (archFight(a) && (scene3D.night ?? 0) < 0.5) {
+    spellContext = { type: 'bownight', word: pickWord(levelAt(0)), tries: 0, lead: x.nightLead };
+    openSpellModal(`🌙 ${x.nightTitle}`, x.nightInstr, '🌙');
+    return;
+  }
+  if (archDone1(a) && !archPartTwo()) { toast(`💀 ${x.soon}`, 5500); speak(x.soon, 0.95); }
+  toLineAndAim();
+}
+// The chief's chest on his rock (after the battle): a word opens it.
+function clacChestTouch() {
+  archSync();
+  const a = archState(), x = axt();
+  if (archBusy() || spellContext || !archChest(a)) return;
+  stopAim();
+  spellContext = { type: 'clacchest', word: pickWord(levelAt(0)), tries: 0, lead: x.chestLead };
+  openSpellModal(`🎁 ${x.chestTitle}`, x.chestInstr, '🎁');
+}
+function toLineAndAim() {
+  scene3D.teleport(RANGE.x, RANGE.z, -Math.PI / 2);
+  scene3D.pet?.catchUp?.();
+  setTimeout(() => startAim(), 250);
+}
+// Bow mode on and off (the 🏹 button, the ✖ button).
+function startAim() {
+  archSync();
+  const a = archState(), x = axt(), A = archA();
+  if (!A || !game || A.aiming || scene3D.worlds?.current || spellContext) return;
+  if (!a.bow) { toast(`🏹 ${x.noBow}`, 5500); speak(x.noBow, 0.95); newsTarget = { show: 'bowrack', until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); return; }
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  if (!A.enterAim()) { toast(`🏹 ${x.nothing}`, 5500); speak(x.nothing, 0.95); newsTarget = { show: 'bowrack', until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); return; }
+  archFrom = scene3D.player.position.clone();
+  A.firstPick = a.shots === 0 ? 'balloon' : null;
+  bowHud(true);
+  playTone(392, 0.12, 'triangle', 0.06); playTone(523, 0.16, 'triangle', 0.06, 0.1);
+  if (!archAimSaid) { archAimSaid = true; const l = (progress.age ?? 6) <= 5 ? x.aimHelp5 : x.aimHelp; toast(`🎯 ${l}`, 6000); speak(l, 0.95); }
+  archLast = 0;
+  if (!archRaf) archRaf = requestAnimationFrame(archHudLoop);
+}
+function stopAim() {
+  const A = archA();
+  if (A?.aiming) A.exitAim();
+  bowHud(false);
+}
+// "Tirer": the word window (the world freezes); the right word sends the arrow.
+function bowFire() {
+  const A = archA(), x = axt();
+  if (!A?.aiming || A.shot || spellContext || !game) return;
+  const target = A.pickLock() ?? archLock;
+  if (!target) { toast(`🏹 ${x.nothing}`, 4000); speak(x.nothing, 0.95); return; }
+  spellContext = { type: 'arrow', target, word: pickWord(levelAt(0)), tries: 0, lead: x.shotLead };
+  openSpellModal(`🏹 ${x.shotTitle}`, x.shotInstr, '🏹');
+}
+// The aiming overlay: the sight, the ring on the chosen target, "Tirer" and the ✖ to put the bow away.
+function bowHud(on) {
+  let box = $('#bow-hud');
+  if (!box && on) {
+    box = el('div', 'bow-hud'); box.id = 'bow-hud';
+    const ret = el('div', 'bow-reticle'); ret.id = 'bow-reticle';
+    const lock = el('div', 'bow-lock'); lock.id = 'bow-lock';
+    const fire = el('button', 'bow-fire', ''); fire.id = 'bow-fire'; fire.type = 'button';
+    const exit = el('button', 'bow-exit', '✖'); exit.id = 'bow-exit'; exit.type = 'button';
+    fire.addEventListener('click', (e) => { e.preventDefault(); bowFire(); });
+    exit.addEventListener('click', (e) => { e.preventDefault(); stopAim(); });
+    box.append(lock, ret, fire, exit);
+    $('#screen-game').append(box);
+  }
+  document.body.classList.toggle('is-aiming', !!on);
+  if (!box) return;
+  box.hidden = !on;
+  if (on) { $('#bow-fire').textContent = `🏹 ${axt().fire}`; $('#bow-exit').setAttribute('aria-label', axt().exit); }
+}
+function archHudLoop(now) {
+  archRaf = 0;
+  const A = archA(), s = scene3D;
+  if (!A?.aiming || !game || s.mode !== 'play') { if (A?.aiming) stopAim(); else bowHud(false); return; }
+  const dt = archLast ? Math.min(0.05, (now - archLast) / 1000) : 0;
+  archLast = now;
+  // Teleported away (a bed, a travel sign…): the bow goes back on the back.
+  if (archFrom && Math.hypot(s.player.position.x - archFrom.x, s.player.position.z - archFrom.z) > 3) { stopAim(); return; }
+  s.zombies.grace = Math.max(s.zombies.grace, 0.5); // (no zombie bite while aiming)
+  const box = $('#bow-hud');
+  box.hidden = !!spellContext || !!A.shot;
+  if (!spellContext && !A.shot) {
+    let jx = s.joystick.active ? s.joystick.x : 0, jy = s.joystick.active ? s.joystick.y : 0;
+    if (s.keys.arrowleft || s.keys.a || s.keys.q) jx -= 1;
+    if (s.keys.arrowright || s.keys.d) jx += 1;
+    if (s.keys.arrowup || s.keys.w || s.keys.z) jy += 1;
+    if (s.keys.arrowdown || s.keys.s) jy -= 1;
+    if ((progress.age ?? 6) >= 6 && (jx || jy)) A.moveReticle(jx * dt * 0.5, -jy * dt * 0.5);
+    const lock = A.pickLock();
+    archLock = lock;
+    if (lock) {
+      const sp = A.screenOf(lock.pos);
+      // Left alone, the sight hooks onto the chosen target.
+      if (!A.reticle) A.reticle = { x: sp.x, y: sp.y };
+      A.snapT = (A.snapT ?? 0) - dt;
+      if (A.snapT <= 0) { const k = Math.min(1, dt * 8); A.reticle.x += (sp.x - A.reticle.x) * k; A.reticle.y += (sp.y - A.reticle.y) * k; }
+      const cam = s.camera, dist = cam.position.distanceTo(lock.pos);
+      const px = Math.max(34, Math.min(140, (lock.r * 2.4 / (2 * dist * Math.tan((cam.fov * Math.PI) / 360))) * box.clientHeight));
+      const L = $('#bow-lock');
+      L.hidden = false;
+      L.style.left = `${sp.x * 100}%`; L.style.top = `${sp.y * 100}%`; L.style.width = L.style.height = `${px}px`;
+      L.classList.toggle('is-clac', lock.kind === 'clac');
+    } else $('#bow-lock').hidden = true;
+    const R = $('#bow-reticle');
+    if (A.reticle) { R.style.left = `${A.reticle.x * 100}%`; R.style.top = `${A.reticle.y * 100}%`; }
+  }
+  archRaf = requestAnimationFrame(archHudLoop);
+}
+// The scene's callbacks: what the arrows hit, what the Clac-Os do.
+function wireArchery(A) {
+  if (A.wired) return;
+  A.wired = true;
+  A.onImpact = (o, gold, first) => {
+    const x = axt(), a = archState();
+    if (!a) return;
+    if (!first) archFloat(o.pos, '×2 ✨', '#ffd34a', 0.6);
+    if (o.kind === 'balloon') { sfxBalloon(); a.balloons++; archFloat(o.pos, '💥 Pop !', '#ffffff', 0.5); if (first) speak(x.balloon, 1.05); }
+    else if (o.kind === 'target') { sfxThock(); archFloat(o.pos, o.bull ? '🎯' : '✓', '#ffe36a', 1.0); if (first) speak(o.bull ? x.bull : x.target, 1.05); }
+    else if (o.kind === 'apple') {
+      a.apples++; sfxThock(); sfxStar();
+      if (first) speak(x.apple, 1.05);
+      // The gag: the scarecrow shivers, its straw hair standing on end.
+      setTimeout(() => { if (!game) return; sfxPouet(); archFloat(A.scareHead.position, `😱 ${x.scareFloat}`, '#ffffff', 0.8); toast(`🎃 ${x.scare}`, 5000); speak(x.scare, 1.05); }, 1300);
+    }
+    saveGame();
+  };
+  A.onShotDone = (sh) => {
+    const x = axt(), a = archState();
+    if (!a || sh.target.kind === 'clac') return;
+    if (archDone1(a) && !archDone1Said) {
+      archDone1Said = true;
+      setTimeout(() => { if (!game) return; sfxVictory(); launchConfetti(); setTimeout(launchConfetti, 400); toast(`🏆 ${x.done1}`, 7000); speak(x.done1, 0.95); if (archPartTwo()) onArchPartTwo(true); }, 2200);
+    } else if (a.shots < SHOTS1) setTimeout(() => { if (!game || spellContext) return; const l = x.shotsLeft(SHOTS1 - a.shots); toast(`🎯 ${l}`, 3500); if (archOnce('left', 2500)) speak(l, 1.05); }, 2400);
+  };
+  A.onRise = () => { if (archOnce('rise', 1500)) sfxBones(8); };
+  A.onAim = (c) => {
+    const x = axt();
+    playTone(600, 0.6, 'sine', 0.04, 0, 1200);
+    if (!archTwangSaid) { archTwangSaid = true; toast(`⚠️ ${x.twang}`, 5500); speak(x.twang, 1.0); }
+  };
+  A.onTwang = (c) => { sfxTwang(); archFloat(c.g.position, `🏹 ${axt().twangFloat}`, '#ffd34a', c.chief ? 3.4 : 2.4); };
+  A.onMiss = () => { if (archOnce('miss', 9000)) { archFloat(scene3D.player.position, `😅 ${axt().miss}`, '#ffffff', 2.2); } };
+  A.onHeroHit = () => {
+    const a = archState();
+    if (!a) return;
+    a.hits++;
+    archHurt();
+  };
+  A.onClac = (c, down) => {
+    const x = axt(), a = archState();
+    if (!a) return;
+    if (!down) { a.chiefHp = c.hp; sfxBones(4); sfxHit(); const l = x.chiefHit(c.hp); archFloat(c.g.position, '💥', '#ffffff', 3.4); toast(`💀 ${l}`, 4500); speak(l, 1.05); saveGame(); return; }
+    sfxBones(10); sfxHit();
+    archFloat(c.g.position, `💀 ${x.clacFloat}`, '#ffffff', c.chief ? 3.2 : 2.4);
+    if (c.chief) { a.chiefHp = 0; a.chief = true; } else a.clacs = Math.min(CLACS, a.clacs + 1);
+    progress.stars += c.chief ? 5 : 2; game.starsEarned += c.chief ? 5 : 2;
+    if (archOnce('down', 20000)) speak(x.clacDown, 1.05);
+    // The dog steals a bone (the first time, then now and then).
+    if (scene3D.pet?.tamed && (!archBoneSaid || Math.random() < 0.5)) setTimeout(() => {
+      if (!game || !A.dogSteals()) return;
+      a.bones++;
+      sfxBark();
+      if (!archBoneSaid) { archBoneSaid = true; const l = x.dogBone(game.pet?.name ?? ''); toast(`🦴 ${l}`, 4500); speak(l, 1.05); }
+    }, 1400);
+    updateGameUI(); saveGame();
+  };
+  A.onFlee = (c) => {
+    const x = axt(), a = archState();
+    if (!a) return;
+    if (archChest(a) && c.chief) { queueArchMsg(`🎁 ${x.chiefDown}`, undefined, 'victory', { x: CHIEF_AT.x, z: CHIEF_AT.z }, 'clac'); archLook(); return; }
+    if (c.chief) return;
+    const left = CLACS - a.clacs;
+    if (left > 0) queueArchMsg(`💀 ${x.clacsLeft(left)}`, undefined, null, null, 'clac');
+    else if (a.chiefHp > 0) queueArchMsg(`👑 ${x.chiefIntro}`, undefined, 'pop', null, 'clac');
+  };
+}
+// An arrow in the bag: a heart (like the zombies: all of them and it is back home, softly).
+function archHurt() {
+  const x = axt();
+  hearts = Math.min(hearts, maxHearts()) - 1;
+  hurtAt = performance.now();
+  sfxHit();
+  archFloat(scene3D.player.position, `🦔 ${x.hedgeFloat}`, '#ff8a7a', 2.4);
+  if (hearts <= 0) { hearts = maxHearts(); renderHearts(); stopAim(); archA()?.clearSpikes(); knockOut('clacos'); return; }
+  const l = !archHedgeSaid ? `${x.hedgehog} ${x.hurt(hearts)}` : `${x.hedgeFloat} ${x.hurt(hearts)}`;
+  archHedgeSaid = true;
+  toast(`🦔 ${l}`, 4500); speak(l, 1.05);
+  const f = $('#hurt-flash');
+  if (f) { f.hidden = false; f.classList.remove('is-on'); void f.offsetWidth; f.classList.add('is-on'); setTimeout(() => { f.hidden = true; }, 600); }
+  renderHearts();
+}
+// After a word of the range: the bow is made, an arrow flies, the night falls, the chest opens.
+function archerySpelled(ctx) {
+  const x = axt(), a = archState(), A = archA();
+  if (ctx.type === 'bowmake') {
+    a.bow = true;
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `🏹 ${x.made}`, say: x.made, emoji: '🏹', after: () => {
+      sfxClang(); newsTarget = null; updateMapPins(); playSinceWord = 0;
+      for (const c of ['#ffd34a', '#ff8a2a', '#ffffff']) scene3D.particleBurst(A.rackObj.worldPos.clone().setY(1.4), c, 18);
+      setTimeout(() => toLineAndAim(), 700);
+    } };
+  }
+  if (ctx.type === 'arrow') {
+    const gold = !!ctx.firstTry;
+    if (ctx.target?.kind !== 'clac') a.shots++;
+    if (gold) a.gold++;
+    saveGame();
+    return { text: `${gold ? '✨' : '🏹'} ${gold ? x.gold : x.normal}`, say: gold ? x.gold : x.normal, emoji: '🏹', after: () => {
+      playSinceWord = 0;
+      if (!A.aiming) A.enterAim();
+      if (A.shoot(ctx.target, gold)) { sfxWhoosh(); if (gold) sfxStarUp(); } else bowHud(false);
+    } };
+  }
+  if (ctx.type === 'bownight') {
+    a.nights++;
+    saveGame();
+    return { text: `🌙 ${x.nightFalls}`, say: x.nightFalls, emoji: '🌙', after: () => {
+      scene3D.dayTime = 0.68 * 420; scene3D._skyT = 1;
+      sfxBones(8); playTone(220, 0.8, 'sine', 0.06, 0, 110);
+      setTimeout(() => toLineAndAim(), 900);
+    } };
+  }
+  // The chief's chest: the night archer's outfit, and the sun comes up.
+  const first = !a.suit;
+  a.suit = true;
+  progress.stars += 15; game.starsEarned += 15;
+  if (first) { unlockCostume('archer'); costumeState().current = 'archer'; applyCostume(); saveProgress(); }
+  saveGame(); updateGameUI();
+  return { text: `🏆 ${x.chestOpen}`, say: x.chestOpen, emoji: '🏹', after: () => {
+    sfxVictory(); launchConfetti(); setTimeout(launchConfetti, 500);
+    A.showChest(false); scene3D.holdNight = false;
+    scene3D.particleBurst(A.chest.position.clone().setY(A.chest.position.y + 0.8), '#ffd34a', 30);
+    if (scene3D.pet?.tamed) { sfxBark(); scene3D.pet.joy?.(); }
+    setTimeout(() => { scene3D.dayTime = 0.01 * 420; scene3D._skyT = 1; }, 1500);
+  } };
+}
+function onArchPartTwo(force = false) {
+  const a = game?.archery;
+  if (!archDone1(a) || archP2Said || (archDone2(a) && !force)) return;
+  archP2Said = true;
+  if (archDone2(a)) return;
+  queueArchMsg(`💀 ${axt().partTwo}`, undefined, 'pop', 'bowrack', 'p2');
+}
+function tickArchery() {
+  const A = archA();
+  if (!game || !A || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J13');
+  archSync();
+  archLook();
+  if (archPartTwo()) onArchPartTwo();
+  const a = archState(), x = axt(), world = !!scene3D.worlds?.current;
+  $('#bow-btn').hidden = !a.bow || world || A.aiming || !!scene3D.horses?.riding;
+  // The night of the Clac-Os: they come out of the wood, and the night lasts until they are beaten.
+  const fight = archFight(a), night = (scene3D.night ?? 0) > 0.5;
+  if (fight && night && !world && !A.clacs.length) {
+    A.spawnWave(CLACS - a.clacs, a.chiefHp);
+    queueArchMsg(`💀 ${x.wave}`, undefined, 'pop', { x: RANGE.x, z: RANGE.z }, 'wave');
+  }
+  if (A.clacs.length && (scene3D.night ?? 0) < 0.3) A.clearClacs(); // (the sun is up: they hide)
+  if (!fight && A.clacsUp.length) for (const c of A.clacsUp) { c.state = 'flee'; c.t = 0; c.g.rotation.y = -Math.PI / 2; }
+  scene3D.holdNight = fight && A.clacs.length > 0;
+  A.noShoot = !!spellContext || knocking || !!window.__se?.clacPeace;
+  // Rien de muet: stopping at the rack says what it is for.
+  archCool -= 0.3;
+  const p = scene3D.player.position;
+  const atRack = !world && Math.hypot(p.x - RACK.x, p.z - RACK.z) < 2.8;
+  archDwell = atRack && !archBusy() && !spellContext && !A.aiming ? archDwell + 0.3 : 0;
+  if (archDwell > 0.9 && archCool <= 0) {
+    archCool = 30; archDwell = 0;
+    const l = !a.bow ? x.makeLead : archDone1(a) && !archPartTwo() ? x.soon : null;
+    if (l) { toast(`🏹 ${l}`, 5500); speak(l, 0.95); }
+  }
+  if (archMsgs.length && !mineBusy() && !world && !spellContext && !A.shot && performance.now() - defiMsgAt > 3800) {
+    defiMsgAt = performance.now();
+    const m = archMsgs.shift();
+    toast(m.text, 5500);
+    speak(m.say, 0.95);
+    if (m.show) { newsTarget = { show: m.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (m.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (m.sfx === 'pop') sfxPop();
+  }
+}
+// The journal: the two parts, the bow, the arrows, the Clac-Os, written and read.
+function archLines() {
+  const a = game?.archery, x = axt(), dx = dtx();
+  if (!game || !archA()) return [];
+  if (!a?.bow) return [`🏹 ${x.name} : ${x.notYet}`];
+  const two = archPartTwo();
+  const p1 = archDone1(a) ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : archDone2(a) ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🏹 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(a.bow, a.shots, a.gold)];
+  if (two && archDone1(a)) l.push(x.lines2(a.clacs, a.chief, a.suit));
+  return l;
+}
+function archSpeech() {
+  const l = archLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/·/g, '.').replace(/ ✓/g, ' : oui').replace(/ …/g, ' : pas encore').replace(/(\d)\/(\d)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== HORSES ===== */
 const horseArmorKind = () => (game?.crafted?.includes('horse_armor_diamond') ? 'diamond' : game?.crafted?.includes('horse_armor_iron') ? 'iron' : null);
 function applyHorses() {
@@ -5624,7 +6002,7 @@ function knockOut(reason) {
   if (knocking || !scene3D) return;
   knocking = true;
   sfxError();
-  toast(t.ouch[reason] ?? t.ouch.lava);
+  toast(reason === 'clacos' ? `🦔 ${axt().ko}` : t.ouch[reason] ?? t.ouch.lava);
   speak(t.ouchSay, 1);
   const fade = $('#sleep-fade');
   fade.hidden = false; fade.classList.remove('is-out');
@@ -6275,6 +6653,14 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (['bowmake', 'arrow', 'bownight', 'clacchest'].includes(type)) {
+    spellContext.firstTry = firstTry;
+    const r = archerySpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (['advent', 'sheephat', 'sledwax', 'sledstart', 'sledend'].includes(type)) {
     const r = winterSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -6819,7 +7205,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' ? '🎁' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');
@@ -7335,6 +7721,7 @@ $('#use-btn')?.addEventListener('click', useEquipped);
 $('#attack-btn')?.addEventListener('click', (e) => { e.preventDefault(); attackButton(); });
 $('#snow-btn')?.addEventListener('pointerdown', (e) => { e.preventDefault(); snowThrow(); });
 $('#horn-btn')?.addEventListener('pointerdown', (e) => { e.preventDefault(); mineHorn(); });
+$('#bow-btn')?.addEventListener('pointerdown', (e) => { e.preventDefault(); startAim(); });
 $('#pirate-hud')?.addEventListener('click', (e) => { e.preventDefault(); sayPirClueNow(); });
 $('#jump-btn')?.addEventListener('pointerdown', (e) => { e.preventDefault(); scene3D?.jump(); });
 $('#continue-btn')?.addEventListener('click', () => { initAudio(); beforePlay(() => continueGame()); });

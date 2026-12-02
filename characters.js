@@ -331,6 +331,14 @@ export function animateCharacter(ch, dt, elapsed) {
     p.rig.position.y = 0;
     return;
   }
+  // Aiming the bow (J13): both arms forward, the bow hand straight, the other one drawing the string.
+  if (u.bowAim) {
+    lerpTo(p.leftArm, -1.57); lerpTo(p.rightArm, -1.5);
+    p.rightArm.rotation.z += (-0.35 - p.rightArm.rotation.z) * ease;
+    lerpTo(p.leftLeg, 0); lerpTo(p.rightLeg, 0);
+    p.rig.position.y = 0;
+    return;
+  }
   // Under the hang-glider: both hands up on the bar, legs trailing a little behind, swinging gently.
   if (u.hangGlide) {
     lerpTo(p.leftArm, -2.75); lerpTo(p.rightArm, -2.75);
@@ -403,6 +411,7 @@ export const COSTUMES = [
   { id: 'miner', price: 65, emoji: '⛏️', name: { fr: 'Mineur', en: 'Miner' }, spec: { ...HERO, shirt: 0xe8862a, trim: 0xf2d24a, pants: 0x3a4a6a, shoes: 0x4a3020, cape: null, hat: { type: 'miner', color: 0xf2c84b } } },
   { id: 'candyking', price: 75, emoji: '🍭', name: { fr: 'Roi des bonbons', en: 'Candy king' }, spec: { ...HERO, shirt: 0xf78ac0, trim: 0xffffff, pants: 0x7a4a2a, shoes: 0xe8304a, cape: 0xffd84a, hat: { type: 'candycrown' } } },
   { id: 'winter', price: 80, emoji: '🛷', name: { fr: 'Champion de luge', en: 'Sled champion' }, spec: { ...HERO, shirt: 0x2a5fb8, trim: 0xffffff, pants: 0x3a3a46, shoes: 0x6a3a20, cape: 0xd8302a, hat: { type: 'pompom' } } },
+  { id: 'archer', price: 85, emoji: '🏹', name: { fr: 'Archer de la nuit', en: 'Night archer' }, spec: { ...HERO, shirt: 0x3a7a3a, trim: 0xd8b04a, pants: 0x5a4a2a, shoes: 0x4a3020, cape: 0x2a5a2a, hat: { type: 'hood', color: 0x2f6a32 } } },
   { id: 'astronaut', price: 85, emoji: '🧑‍🚀', name: { fr: 'Astronaute', en: 'Astronaut' }, spec: { ...HERO, shirt: 0xf2f2f4, trim: 0x4a8af0, pants: 0xe2e2e8, shoes: 0x8a909a, cape: null, hat: { type: 'astro' } } },
   { id: 'racer', price: 90, emoji: '🏁', name: { fr: 'Champion', en: 'Champion' }, spec: { ...HERO, shirt: 0xd8302a, trim: 0xffffff, pants: 0xf2f2f4, shoes: 0x2a2a2e, cape: 0xf2c84b, hat: { type: 'cap', color: 0xd8302a } } },
   { id: 'king', price: 80, emoji: '👑', name: { fr: 'Roi', en: 'Royal' }, spec: { ...HERO, shirt: 0xa8302a, trim: 0xf2c84b, pants: 0x3a2a5a, cape: 0x6a2a9a, hat: { type: 'crown' } } },

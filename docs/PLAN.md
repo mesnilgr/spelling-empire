@@ -391,7 +391,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Il neige sur l'Empire des Mots ! Chaque jour jusqu'à Noël, ouvre une case du calendrier : épelle le mot caché et découvre ton cadeau. Et attrape les lettres en luge ! »
   - Devinette : « Qu'est-ce qui tombe tout le temps sans jamais se faire mal ? » — « La neige ! »
 
-- [ ] **J13 · mer. 2 déc. · v1.31.0 — L'arc et les Clac-Os 🏹💀.** (release ajoutée à la demande du parent le
+- [x] **J13 · mer. 2 déc. · v1.31.0 — L'arc et les Clac-Os 🏹💀.** (complète : le stand de tir est à l’ouest de la forge (ligne de tir x −16,4, z 0 ; le stand x −14,3, z −2,7), on tire vers l’ouest ; partie 1 = l’arc (1 mot) + 7 flèches (cibles, ballons, pomme de l’épouvantail), carquois doré ; partie 2 = 5 Clac-Os + le chef sur son rocher (3 flèches) + le coffre, tenue « Archer de la nuit » ; de jour, un mot au stand fait venir la nuit, la nuit dure jusqu’à la fin de la bataille ; à 5 ans on vise seulement en touchant ; l’arbre fixe (−22, −2) du village déplacé en (−30, 8) pour dégager l’allée) (release ajoutée à la demande du parent le
   1er déc. : « des squelettes qui tirent à distance, un mode arc avec une visée comme dans Astro's Playroom :
   le joueur s'immobilise, on vise avec le joystick, 1 mot à chaque flèche, si le mot est bon ça part »)
   - Session 1 (de jour) : le forgeron fabrique **l'arc magique**. **Mode arc** : un gros bouton 🏹 ; le héros
