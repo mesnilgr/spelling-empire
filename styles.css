@@ -1907,7 +1907,7 @@ body[data-world="sled"] .touch-controls { display: none; }
 /* The bow and the Clac-Os (J13): the 🏹 button, the sight, the ring on the chosen target, "Tirer". */
 .bow-btn { background: radial-gradient(circle at 35% 30%, #c8f0a0, #3a8a3a); box-shadow: 0 6px 0 #22582a, 0 8px 18px rgba(0,0,0,0.35); }
 .bow-btn:active { box-shadow: 0 3px 0 #22582a; transform: translateY(3px); }
-.bow-hud { position: fixed; inset: 0; z-index: 115; pointer-events: none; }
+#screen-game > .bow-hud { position: fixed; inset: 0; z-index: 115; pointer-events: none; } /* (touches go through to the game: a finger aims) */
 .bow-hud[hidden] { display: none; }
 .bow-reticle { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.95); box-shadow: 0 0 0 2px rgba(0,0,0,0.35); }
 .bow-reticle::before, .bow-reticle::after { content: ''; position: absolute; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.35); }

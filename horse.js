@@ -96,7 +96,7 @@ export class HorseManager {
     const p = this.s.player;
     p.position.set(h.mesh.position.x, h.mesh.position.y, h.mesh.position.z);
     p.rotation.y = h.mesh.rotation.y;
-    for (const c of p.children) c.position.y += RIDE.lift;
+    p.userData.rideLift = RIDE.lift; // (the animation puts the hero up there: animateCharacter)
     p.userData.riding = true;
     h.obj.active = false;
     h.obj.iconHolder.visible = false;
@@ -107,7 +107,6 @@ export class HorseManager {
     if (!h) return false;
     this.riding = null;
     const p = this.s.player;
-    for (const c of p.children) c.position.y -= RIDE.lift;
     p.userData.riding = false;
     // Step off to the side.
     const a = p.rotation.y + Math.PI / 2;

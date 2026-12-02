@@ -1809,6 +1809,7 @@ export class GameScene {
     this.characters = this.characters.filter((c) => c !== old);
     this.characters.push(hero);
     this.player = hero;
+    if (old.userData.riding) { hero.userData.riding = true; hero.userData.rideLift = old.userData.rideLift; }
     const held = old.userData.held;
     this.heldItem = null;
     if (held) this.setHeldItem(held);
@@ -2690,14 +2691,21 @@ export class GameScene {
     if (this.noRender && (this._skipN = (this._skipN ?? 0) + 1) % 60) { this.scene.updateMatrixWorld(); this.camera.updateMatrixWorld(); return; }
     if (this.quality?.current.bloom) this.composer.render();
     else this.renderer.render(this.scene, this.camera);
-    // A photo of this frame (the candy coaster's ride photo), read right after drawing it.
+    // A photo of this frame (the candy coaster's ride photo), taken right after drawing it. Without stopping the
+    // game (the parent, 2 Dec: a little lag after the photo): the frame is copied on the graphics side
+    // (createImageBitmap), made small, and the picture is encoded later, off the main thread (toBlob).
     if (this._snapCb) {
       const cb = this._snapCb; this._snapCb = null;
+      const src = this.renderer.domElement, w = 480, h = Math.round((src.height / src.width) * w);
+      const encode = (img) => {
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        img.close?.();
+        if (c.toBlob) c.toBlob((b) => cb(b ? URL.createObjectURL(b) : null), 'image/jpeg', 0.82); else cb(c.toDataURL('image/jpeg', 0.82));
+      };
       try {
-        const src = this.renderer.domElement, c = document.createElement('canvas'), w = 480;
-        c.width = w; c.height = Math.round((src.height / src.width) * w);
-        c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
-        cb(c.toDataURL('image/jpeg', 0.82));
+        if (window.createImageBitmap) createImageBitmap(src).then((bmp) => setTimeout(() => { try { encode(bmp); } catch { cb(null); } }, 60), () => cb(null));
+        else encode(src);
       } catch { cb(null); }
     }
   }

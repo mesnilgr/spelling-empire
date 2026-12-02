@@ -4677,7 +4677,7 @@ function wireCandyWorld(cw) {
   cw.onPhoto = () => {
     sfxShutter(); float(`📸 ${x.photo}`, '#ffffff');
     const f = $('#photo-flash'); f.hidden = false; f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); setTimeout(() => { f.hidden = true; }, 700);
-    scene3D.snapshot((url) => { if (url) candyPhoto = url; });
+    scene3D.snapshot((url) => { if (!url) return; if (candyPhoto?.startsWith('blob:')) URL.revokeObjectURL(candyPhoto); candyPhoto = url; });
   };
   cw.onHelix = () => float(`🍦 ${x.helix}`, '#ffffff');
   cw.onTunnel = () => float(`🖤 ${x.tunnel}`, '#ffffff');
@@ -5399,7 +5399,7 @@ function archHudLoop(now) {
     if (s.keys.arrowright || s.keys.d) jx += 1;
     if (s.keys.arrowup || s.keys.w || s.keys.z) jy += 1;
     if (s.keys.arrowdown || s.keys.s) jy -= 1;
-    if ((progress.age ?? 6) >= 6 && (jx || jy)) A.moveReticle(jx * dt * 0.5, -jy * dt * 0.5);
+    if (jx || jy) A.moveReticle(jx * dt * 0.5, -jy * dt * 0.5); // (at every age: the parent, 2 Dec)
     const lock = A.pickLock();
     archLock = lock;
     if (lock) {

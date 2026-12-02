@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.31.1 — Correctifs : le cheval, le viseur de l’arc, la photo du grand huit
+
+- 🐴 **À cheval, le héros n’était pas sur le cheval** (signalé le 2 déc.) : il restait par terre, dans le cheval. Il est maintenant assis sur son dos, les jambes de chaque côté, et il garde sa place s’il change de tenue en selle.
+- 🏹 **Au stand de tir, on ne pouvait pas déplacer le viseur avec le doigt** : l’écran de visée attrapait tous les touchers. Toucher une cible y accroche le viseur, comme prévu. Et le **joystick déplace le viseur à tout âge** (à 5 ans aussi).
+- 📸 **Petit à-coup après la photo du grand huit** : la photo est maintenant copiée sans arrêter le jeu, puis préparée en arrière-plan.
+- 🧪 Le scénario du cheval vérifie que le héros est assis en selle ; celui de l’arc touche l’écran comme un doigt (sur ce qui est au-dessus), ce qui aurait attrapé le bug du viseur.
+
 ## v1.31.0 — J13 : L’arc et les Clac-Os 🏹💀
 
 Release ajoutée à la demande du parent (1er déc.) : « des squelettes qui tirent à distance, un mode arc avec une visée : le joueur s’immobilise, on vise avec le joystick, 1 mot à chaque flèche ».

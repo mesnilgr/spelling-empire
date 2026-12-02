@@ -871,6 +871,10 @@ export const SCENARIOS = [
       await g.use("i.kind === 'horse' && i.horseId === 'h1'");
       const ride = await g.page.evaluate(() => { const s = window.__se.scene; s.onGround = true; s.lastGroundAt = s.clock.elapsedTime; s.jump(); return { riding: !!s.horses.riding, btn: !document.querySelector('#dismount-btn').hidden, vy: s.playerVY, house: s._blocked(0, 14, 0) }; });
       check(ride.riding && ride.btn, 'on monte à cheval (bouton pour descendre)', JSON.stringify(ride));
+      // Bug of 2 Dec: the hero stayed on the ground, inside the horse.
+      await g.page.waitForTimeout(400);
+      const seat = await g.page.evaluate(() => { const s = window.__se.scene, rig = s.player.userData.parts.rig; return { rig: +rig.position.y.toFixed(2) }; });
+      check(seat.rig > 0.8, 'à cheval, le héros est assis sur le dos du cheval', JSON.stringify(seat));
       check(ride.vy > 10, 'à cheval, on saute plus haut', JSON.stringify(ride));
       check(ride.house, 'pas de cheval dans les maisons', JSON.stringify(ride));
       // A flash challenge on horseback: the horse stops until the word is spelled.
@@ -3176,8 +3180,9 @@ export const SCENARIOS = [
       const tapOn = (expr) => g.page.evaluate((e) => {
         const A = window.__se.archA(), s = window.__se.scene, o = new Function('A', `return ${e}`)(A);
         s.camera.updateMatrixWorld();
-        const sp = A.screenOf(o), r = s.renderer.domElement.getBoundingClientRect();
-        s.renderer.domElement.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: r.left + sp.x * r.width, clientY: r.top + sp.y * r.height }));
+        const sp = A.screenOf(o), r = s.renderer.domElement.getBoundingClientRect(), x = r.left + sp.x * r.width, y = r.top + sp.y * r.height;
+        // (Like a finger: on whatever is on top there. Bug of 2 Dec: the aiming overlay swallowed every touch.)
+        (document.elementFromPoint(x, y) ?? s.renderer.domElement).dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: x, clientY: y }));
       }, expr);
       const M = await g.page.evaluate(async () => { const m = await import('/archery.js'); return { RACK: m.RACK, RANGE: m.RANGE, TARGETS: m.TARGETS, CHIEF: m.CHIEF_AT, SHOTS1: m.SHOTS1, CLACS: m.CLACS }; });
       await g.click('#continue-btn');
@@ -3985,7 +3990,7 @@ export const SCENARIOS = [
       let n0 = await g.page.evaluate(() => window.__spoken.length);
       check(await saidLater(/Oh là là… c’est haut/, 40000, n0), 'en haut de la grande montée : « Oh là là… c’est haut ! Accroche-toi ! » (lu)', await said());
       check(await saidLater(/Wiiiii ! Ça descend/, 15000, n0), 'la grande descente : « Wiiiii ! Ça descend ! » (lu)');
-      const photo = await g.page.waitForFunction(() => (window.__se.candyPhoto() ?? '').startsWith('data:image/jpeg'), null, { timeout: 20000 }).then(() => true, () => false);
+      const photo = await g.page.waitForFunction(() => /^(data:image\/jpeg|blob:)/.test(window.__se.candyPhoto() ?? ''), null, { timeout: 20000 }).then(() => true, () => false);
       check(photo, 'clic : la photo du grand huit est prise pendant la descente');
       check(await spellOpen('candystation'), 'gare 1 : un mot (le grand huit s’arrête)');
       await g.spell();
@@ -4005,7 +4010,7 @@ export const SCENARIOS = [
       check(await spellOpen('candystation'), 'gare 3 : un mot');
       await g.spell();
       // The end: the ride photo, like a real one.
-      check(await g.page.waitForFunction(() => !document.querySelector('#ride-photo').hidden && document.querySelector('#ride-photo img').src.startsWith('data:image/jpeg'), null, { timeout: 25000 }).then(() => true, () => false) && await saidLater(/Ta photo du grand huit/, 3000, n0), 'à l’arrivée : « Ta photo du grand huit ! Regarde ta tête ! » (la photo s’affiche, écrit et lu)');
+      check(await g.page.waitForFunction(() => !document.querySelector('#ride-photo').hidden && /^(data:image\/jpeg|blob:)/.test(document.querySelector('#ride-photo img').src), null, { timeout: 25000 }).then(() => true, () => false) && await saidLater(/Ta photo du grand huit/, 3000, n0), 'à l’arrivée : « Ta photo du grand huit ! Regarde ta tête ! » (la photo s’affiche, écrit et lu)');
       const R = await g.page.evaluate(() => { clearInterval(window.__ride.timer); const o = window.__ride; const avg = (k) => { const v = o.slow.filter((x) => x[0] === k).map((x) => x[1]); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; }; return { shots: o.shots, air: +o.air.toFixed(1), corkUp: +o.corkUp.toFixed(2), arms: o.arms, fov: +o.fov.toFixed(1), fov0: o.fov0, slowIn: +avg(1).toFixed(4), slowOut: +avg(0).toFixed(4) }; });
       check(['lift', 'top', 'photo', 'jump', 'loop', 'splash', 'cork'].every((k) => R.shots.includes(k)), `des plans de caméra pour chaque moment fou (${R.shots.join(', ')})`, JSON.stringify(R));
       check(R.slowIn > 0 && R.slowIn < R.slowOut * 0.5, 'la photo est prise au ralenti', JSON.stringify(R));
