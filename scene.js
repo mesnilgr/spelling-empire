@@ -12,6 +12,7 @@ import { WorldManager } from './worlds.js';
 import { MoonRocket } from './moon.js';
 import { CandyBox } from './candy.js';
 import { WinterIsland } from './winter.js';
+import { DragonNest } from './dragon.js';
 import { ArcheryRange } from './archery.js';
 import { PetManager } from './pet.js';
 import { DECOR } from './decor.js';
@@ -266,6 +267,8 @@ export class GameScene {
     this.winter = new WinterIsland(this);
     // The bow and the Clac-Os (J13): the shooting range next to the forge, the edge of the wood behind it.
     this.archery = new ArcheryRange(this);
+    // The dragon's nest (J14): Zéphyr asleep on the mountain, east of the summit; his flight over the island.
+    this.dragon = new DragonNest(this);
     // Chronos et records (J9): the stopwatch arch of the lava course, the records board, Fer at the finish,
     // the take-off pad and the 8 rings of the flight race.
     this.chrono = new ChronoCourse(this);
@@ -975,6 +978,7 @@ export class GameScene {
     if (this.mine?.riding) this.mine.stop(); // (finish() leaves the cart before teleporting)
     if (this.rocket?.riding) this.rocket.stop();
     if (this.candy?.riding) this.candy.stop();
+    if (this.dragon?.riding) this.dragon.stop();
     if (this.horses?.riding) { this.horses.dismount(); this.onDismount?.(); }
     this.autoWalk = null;
     this.playerVY = 0;
@@ -2314,6 +2318,7 @@ export class GameScene {
     if (this.mine?.riding) return this.mine;
     if (this.pirate?.riding) return this.pirate;
     if (this.candy?.riding) return this.candy;
+    if (this.dragon?.riding) return this.dragon;
     return this.rocket?.riding ? this.rocket : null;
   }
   // A world's own things to touch go away with it.
@@ -2596,7 +2601,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); }
@@ -2612,7 +2617,7 @@ export class GameScene {
       // In the mine cart (J8) the cart carries the hero (nobody moves while a word is open: dt = 0).
       const rider = this.rider;
       if (rider) rider.rideStep(dt); else this._updatePlayer(dt);
-      if (!world?.updateCamera?.(dt) && !(!world && this.archery?.updateCamera(realDt))) this._updateCamera(dt); // (a world's own camera while riding, the usual one on foot)
+      if (!world?.updateCamera?.(dt) && !(!world && (this.dragon?.updateCamera(dt) || this.archery?.updateCamera(realDt)))) this._updateCamera(dt); // (a world's own camera while riding, the usual one on foot)
     } else {
       // Title screen: slow orbit around the village at dusk.
       const a = elapsed * 0.05;

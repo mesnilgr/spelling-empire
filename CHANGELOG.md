@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.32.0 — J14 : Le nid du dragon 🐉☁️
+
+- 🐉 **En haut de la montagne, à l’est du sommet, le nid de Zéphyr**, un dragon des nuages (dessin à nous : bleu-vert, une grosse tête ronde, des petites ailes rondes, une selle rouge, très gentil). On y monte à pied, sans escalier ni sort (la flèche de « Montre-moi ! » y mène). Il fait la sieste : en s’arrêtant devant le nid, « Chut… Zéphyr fait la sieste. Touche-le et épelle un mot pour le réveiller ! » (écrit et lu).
+- ✨ **Le moment waouh et le gag** : le mot juste, Zéphyr s’étire, bat des ailes, fait un petit bond dans des étincelles et des confettis… et pousse son plus terrible rugissement : **un tout petit « Couic ! »** (« Oh pardon… C’est mon rugissement le plus terrible ! »).
+- 🔤 **Trois mots d’affilée** (« 1/3, 2/3, 3/3 », sans mini-phrase), et Zéphyr emmène l’enfant **voler 45 secondes au-dessus de l’île** : ses ailes soufflent les feuilles, **le joystick le dirige** (gauche, droite, monter, descendre), et si on ne touche à rien il vole tout seul vers l’étoile suivante. On attrape des **étoiles filantes** (une étoile chacune), un compteur montre les étoiles et les secondes. Retour au nid en douceur, le chien attendait (« Ouaf ! Ouaf ! »).
+- ⭐ **Partie 1** : trois étoiles filantes sont tombées autour du nid ; un mot renvoie chacune dans le ciel. 7 mots.
+- ☁️ **Partie 2** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : un mot, et Zéphyr monte en spirale **jusqu’aux îles dans les nuages**, un monde à part : des îles flottantes à l’herbe très verte, une mer de nuages en dessous. Sur chaque île, **une pierre arc-en-ciel : un mot fait pousser un pont arc-en-ciel** vers l’île suivante (3 ponts). Au bord du vide, le jeu explique qu’il faut un pont, et la flèche montre la pierre.
+- 🐑 **Le gag de la partie 2** : les **moutons-nuages** veulent un câlin (un mot) : « Bêêê… POUF ! », ils éclatent en nuage et envoient le héros en l’air, puis se refont tout seuls.
+- 🎁 Sur la dernière île, **le coffre de nuage** (un mot) : **la tenue « Dompteur de dragon »** (mise tout de suite, à montrer). Puis Zéphyr vient chercher l’enfant : **un looping**, « Maintenant… saute ! », **le deltaplane s’ouvre**, et atterrissage en douceur à côté du nid : « Pouf ! », le chien court vers lui en aboyant. 7 mots.
+- 🐔 Cocotte veut couver un œuf de dragon : **elle est assise dans le nid de Zéphyr, sur un « œuf »… qui est une pierre ronde**.
+- 📜 Le journal montre les deux parties, Zéphyr, le vol, les étoiles filantes, les étoiles renvoyées, les ponts, les moutons-nuages et la tenue, écrit et lu. Devinette d’Alaric : « Je vole sans ailes et je pleure sans yeux. Qui suis-je ? ».
+- 📏 iPad : en vol, la caméra voit moins loin (brume, distance d’affichage) : environ 420 appels de dessin en plein vol (budget 1 300) ; les îles dans les nuages : environ 40 appels (budget 160). Zéphyr : 4 maillages fusionnés à couleurs de sommets.
+- ✂️ Version **réduite pour la partie 2** : pas encore d’anneaux à traverser en deltaplane entre les îles (le deltaplane sert à la descente finale). Le vol de la partie 1 est complet (joystick).
+- 🧪 Nouveau scénario « Le nid du dragon » (70 vérifications : la carte d’Alaric, la flèche, le nid qui s’explique, le réveil et le « Couic ! », les trois mots, le vol, le joystick, le budget en vol, les étoiles filantes, l’atterrissage, les étoiles tombées, Cocotte, les deux parties, les îles, le bord du vide, les ponts, les moutons-nuages, le coffre, la tenue, le looping, le deltaplane, le journal).
+
 ## v1.31.1 — Correctifs : le cheval, le viseur de l’arc, la photo du grand huit
 
 - 🐴 **À cheval, le héros n’était pas sur le cheval** (signalé le 2 déc.) : il restait par terre, dans le cheval. Il est maintenant assis sur son dos, les jambes de chaque côté, et il garde sa place s’il change de tenue en selle.

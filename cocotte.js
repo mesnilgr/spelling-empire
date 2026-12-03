@@ -104,6 +104,14 @@ export const COCOTTE = [
       en: 'Cocotte is not afraid of arrows: she is perched right on top of a target, at the shooting range next to the forge!',
     },
   },
+  {
+    // In Zéphyr's nest on the mountain (J14), sitting on an "egg"… which is a round stone.
+    day: 14, pos: { x: 16.5, z: -64.25 }, lift: 0.5, ry: -0.4, pose: 'sit',
+    hint: {
+      fr: 'Cocotte veut couver un œuf de dragon : elle est assise dans le nid de Zéphyr, en haut de la montagne… sur un « œuf » qui est une pierre ronde !',
+      en: 'Cocotte wants to hatch a dragon egg: she is sitting in Zéphyr’s nest, at the top of the mountain… on an "egg" that is a round stone!',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).

@@ -424,7 +424,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Le forgeron t'a fabriqué un arc magique ! Appuie sur l'arc, vise, et chaque mot bien écrit lance une flèche. Juste du premier coup ? Flèche dorée ! Entraîne-toi au stand de tir… car cette nuit, les Clac-Os arrivent ! »
   - Devinette : « Je suis tout en os, je claque des dents, mais je n'ai jamais froid. Qui suis-je ? » — « Un squelette ! »
 
-- [ ] **J14 · jeu. 3 déc. · v1.32.0 — Le nid du dragon.**
+- [x] **J14 · jeu. 3 déc. · v1.32.0 — Le nid du dragon.** (réduite pour la partie 2 : pas d’anneaux en deltaplane entre les îles, le deltaplane sert à la descente finale ; le vol de la partie 1 est complet, au joystick, avec pilote automatique vers l’étoile suivante si l’enfant ne dirige pas. Le nid est sur la pente à l’est du sommet (x 15, z −65,3), accessible à pied sans le sort de la pierre ; partie 1 = réveil (1 mot, « Couic ! ») + 3 mots d’affilée + vol de 45 s + 3 étoiles filantes tombées autour du nid (3 mots) ; partie 2 = 1 mot pour monter, 3 ponts arc-en-ciel, 2 moutons-nuages (gag « POUF ! »), coffre de nuage = tenue « Dompteur de dragon », puis looping, saut, deltaplane et « pouf » à côté du nid (`dragon.js`))
   - Session 1 : au sommet de la montagne, le **nid de Zéphyr**, un dragon des nuages (dessin à nous : bleu-vert,
     petites ailes rondes, très gentil ; pas une copie d'un dragon connu). Défi : 3 mots d'affilée
     (personne ne bouge pendant les mots ; pas de mini-phrases : règles du parent du 29 nov.). Récompense : **45 secondes de vol** sur le dos de Zéphyr, l'enfant

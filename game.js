@@ -32,6 +32,7 @@ import { CHX, START, PAD, FLY_RINGS, MEDALS, MEDALS1, ALARIC_TIME, ALARIC_SLOWER
 import { PX, PIECES, PIECES1, OYSTERS, BELL_STAND, huntOrder } from './pirate.js';
 import { ReefWorld } from './reef.js';
 import { AX, RANGE, RACK, SHOTS1, CLACS, CHIEF_HP, CHIEF_AT } from './archery.js';
+import { ZX, NEST, LAND_AT, CHAIN, FLIGHT_S, FALLEN, BRIDGES, SkyWorld } from './dragon.js';
 import { WX, SLED_AT, HATS as HAT_N, RUNS, SledWorld, adventDay, noelWord, doorGift } from './winter.js';
 import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, PROGRAMME_WORDS, PHRASE_CANDIDATES, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
 
@@ -849,7 +850,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -874,7 +875,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -930,6 +931,7 @@ function saveGame() {
     candy: game.candy ?? null,
     winter: game.winter ?? null,
     archery: game.archery ?? null,
+    dragon: game.dragon ?? null,
     album: game.album ?? null,
     heartsFrom: game.heartsFrom ?? [],
     savedAt: Date.now(),
@@ -972,6 +974,7 @@ function continueGame() {
     candy: s.candy ? JSON.parse(JSON.stringify(s.candy)) : null,
     winter: s.winter ? JSON.parse(JSON.stringify(s.winter)) : null,
     archery: s.archery ? JSON.parse(JSON.stringify(s.archery)) : null,
+    dragon: s.dragon ? JSON.parse(JSON.stringify(s.dragon)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
     heartsFrom: [...(s.heartsFrom ?? [])],
   });
@@ -1104,6 +1107,12 @@ function interactWith(obj) {
   if (obj.kind === 'advent') { calendarTouch(); return; }
   if (obj.kind === 'bowrack') { rackTouch(); return; }
   if (obj.kind === 'clacchest') { clacChestTouch(); return; }
+  if (obj.kind === 'zephyr') { zephyrTouch(); return; }
+  if (obj.kind === 'dragonstar') { dragonStarTouch(obj.star); return; }
+  if (obj.kind === 'skystone') { skyStoneTouch(obj.stone); return; }
+  if (obj.kind === 'skysheep') { skySheepTouch(obj.sheep); return; }
+  if (obj.kind === 'skychest') { skyChestTouch(); return; }
+  if (obj.kind === 'skyzephyr') { goHomeSky(); return; }
   if (obj.kind === 'sheephat') { sheepTouch(obj.sheep); return; }
   if (obj.kind === 'sled') { sledTouch(); return; }
   if (obj.kind === 'pirtrunk') { pirTrunkTouch(); return; }
@@ -1365,7 +1374,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold;
   tickNews();
 }, 300);
@@ -1591,6 +1600,7 @@ function onPartTwo(key) {
   if (key === 'J11') onCandyPartTwo();
   if (key === 'J12') onWinterPartTwo();
   if (key === 'J13') onArchPartTwo();
+  if (key === 'J14') onDragonPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1790,7 +1800,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1821,6 +1831,7 @@ function renderToday() {
   for (const line of candyLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of winterLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of archLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of dragonLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
   const listen = el('button', 'btn btn-ghost btn-small', '🔊');
@@ -5615,6 +5626,382 @@ function archSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== THE DRAGON'S NEST (J14) ===== */
+// Session 1: on the mountain, east of the summit, Zéphyr the cloud dragon is asleep in his nest. A word
+// wakes him (his terrible roar: "couic!"). Three words in a row, and he takes the hero for a 45-second
+// flight over the island: the joystick steers, shooting stars to catch, his wings blow the leaves away.
+// Back at the nest, three shooting stars have fallen around it: a word sends each one back into the sky.
+// Session 2 (part 2 of J14): a word and Zéphyr climbs up to the islands in the clouds (a world of its own,
+// dragon.js): a word on each rainbow stone for a bridge (3), cloud sheep that go POUF and bounce the hero
+// up (a word each), the cloud chest (a word: the dragon rider outfit). Then the ride home: a looping,
+// the jump, the hang-glider, "pouf" by the nest, and the dog runs over barking.
+const zxt = () => ZX[lang] ?? ZX.fr;
+function dragonState() {
+  if (!game) return null;
+  const d = (game.dragon ??= { awake: false, flights: 0, caught: 0, fallen: [false, false, false], back: 0, skyVisits: 0, bridges: 0, sheep: 0, chest: false, suit: false });
+  d.fallen ??= [false, false, false];
+  return d;
+}
+const dragonPartTwo = () => releasePart(14) === 2;
+const dragonDone1 = (d = game?.dragon) => !!d && d.flights >= 1 && d.back >= FALLEN;
+const dragonDone2 = (d = game?.dragon) => !!d && d.suit;
+const dragonN = () => scene3D?.dragon ?? null;
+const skyWorld = () => (scene3D?.worlds?.current?.id === 'sky' ? scene3D.worlds.current : null);
+const dfast = () => !!window.__se?.dragonFast;
+let dragonMsgs = [], dragonGame = null, dragonSaidAt = {}, dragonP2Said = false, dragonLoading = false, dragonDwell = 0, dragonCool = 0;
+function queueDragonMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) dragonMsgs = dragonMsgs.filter((m) => m.key !== key); dragonMsgs.push({ text, say, sfx, show, key }); }
+function dragonOnce(key, ms) { const n = performance.now(); if (n - (dragonSaidAt[key] ?? -1e9) < ms) return false; dragonSaidAt[key] = n; return true; }
+function dragonFloat(pos, text, color = '#ffffff', dy = 2.2) { const sp = scene3D?.worldToScreen(pos.clone().setY(pos.y + dy)); if (sp) showFloatingText(sp.x, sp.y, text, color); }
+function dragonBusy() { return mineBusy(true) || dragonLoading || winterLoading; }
+function sfxCouic() { playTone(1900, 0.09, 'square', 0.06, 0, 2600); playTone(2400, 0.12, 'triangle', 0.05, 0.08, 1700); }
+function sfxWings() { for (let i = 0; i < 3; i++) playNoise({ type: 'lowpass', freq: 420, q: 0.7, volume: 0.16, duration: 0.18, delay: i * 0.22 }); }
+function sfxRainbow() { [784, 988, 1175, 1319, 1568, 1976].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.06, i * 0.07)); }
+const dogName = () => game?.pet?.name || (lang === 'en' ? 'Your dog' : 'Ton chien');
+// A new game (or the first tick): the nest as saved, nobody in the air.
+function dragonSync() {
+  const N = dragonN();
+  if (!N || dragonGame === game) return;
+  dragonGame = game; dragonMsgs = []; dragonP2Said = false; dragonLoading = false;
+  if (skyWorld()) scene3D.worlds.leave();
+  if (N.riding) N._endRide(false);
+  dragonHud(false);
+  const d = game?.dragon;
+  N.setAwake(!!d?.awake);
+  N.setFallen(d?.fallen ?? [false, false, false]);
+  wireDragon(N);
+}
+function dragonLook() {
+  const N = dragonN(), x = zxt();
+  if (!N) return;
+  if (N.obj.labelText !== x.zephyr) { N.obj.labelText = x.zephyr; scene3D.setSpotMaterial(N.obj, 'talk', x.zephyr); }
+  for (const o of N.fallObjs) if (o.labelText !== x.star) { o.labelText = x.star; scene3D.setSpotMaterial(o, 'talk', x.star); o.iconHolder.visible = false; }
+  N.fallObjs.forEach((o, i) => { if (o.labelEl) o.labelEl.style.display = o.active ? '' : 'none'; void i; });
+}
+// Zéphyr in his nest: wakes up, the three words, the flight; part 2: up to the clouds.
+function zephyrTouch() {
+  dragonSync();
+  const d = dragonState(), x = zxt(), N = dragonN();
+  if (dragonBusy() || spellContext || N.riding || N.wakeT >= 0) return;
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  if (!d.awake) {
+    spellContext = { type: 'zwake', word: pickWord(levelAt(0)), tries: 0, lead: x.wakeLead };
+    openSpellModal(`🐉 ${x.wakeTitle}`, x.wakeInstr, '🐉');
+    return;
+  }
+  if (d.flights === 0) { openDragonChain(0); return; }
+  if (!dragonDone1(d)) { sfxCouic(); toast(`⭐ ${x.starsFirst}`, 5000); speak(x.starsFirst, 0.95); const i = d.fallen.findIndex(Boolean); if (i >= 0) { newsTarget = { show: N.fallObjs[i].worldPos, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); } return; }
+  if (!dragonPartTwo()) { sfxCouic(); toast(`🐉 ${x.soon}`, 5500); speak(x.soon, 0.95); return; }
+  spellContext = { type: 'zsoar', word: pickWord(levelAt(0)), tries: 0, lead: x.soarLead };
+  openSpellModal(`☁️ ${x.soarTitle}`, x.soarInstr, '🐉');
+}
+function openDragonChain(k) {
+  const x = zxt();
+  if (!game || spellContext || dragonN()?.riding) return;
+  spellContext = { type: 'zchain', k, word: pickWord(levelAt(0)), tries: 0, lead: x.chainLead(k + 1) };
+  openSpellModal(`🐉 ${x.chainTitle(k + 1)}`, x.chainInstr, '🐉');
+}
+function dragonStarTouch(i) {
+  dragonSync();
+  const d = dragonState(), x = zxt();
+  if (dragonBusy() || spellContext || !d.fallen[i]) return;
+  spellContext = { type: 'zstar', star: i, word: pickWord(levelAt(0)), tries: 0, lead: x.starLead };
+  openSpellModal(`⭐ ${x.starTitle}`, x.starInstr, '⭐');
+}
+function startDragonFlight() {
+  const d = dragonState(), x = zxt(), N = dragonN();
+  if (!N || N.riding) return;
+  d.flights++;
+  saveGame();
+  newsTarget = null; updateMapPins();
+  sfxWings(); sfxCouic();
+  N.startFlight({ seconds: window.__se?.dragonFlight ?? FLIGHT_S, auto: !!window.__se?.dragonAuto });
+  dragonHud(true);
+  void x;
+}
+// The scene's callbacks: the leaves, the stars caught, the way home, the landing.
+function wireDragon(N) {
+  if (N.wired) return;
+  N.wired = true;
+  N.onLeaves = () => { const x = zxt(); sfxWings(); dragonFloat(N.base.clone(), `🍃 ${x.leaves}`, '#c8f0a0', 2.6); };
+  N.onFly = () => { const x = zxt(); toast(`🐉 ${x.takeoff}`, 6000); speak(x.takeoff, 1.0); };
+  N.onStar = (n, pos) => {
+    const x = zxt(), d = dragonState();
+    sfxStar(); d.caught++;
+    progress.stars += 1; game.starsEarned += 1;
+    dragonFloat(pos, '+1 ⭐', '#ffe36a', 0.5);
+    scene3D.particleBurst(pos, '#ffe36a', 16);
+    if (n === 1 || n % 3 === 0) speak(x.starGot(n), 1.05);
+    updateGameUI();
+  };
+  N.onTen = () => speak(zxt().tenLeft, 1.05);
+  N.onHome = () => { const x = zxt(); toast(`🏡 ${x.goHome}`, 3000); speak(x.goHome, 1.0); };
+  N.onLanded = (caught) => {
+    const x = zxt(), d = dragonState();
+    dragonHud(false);
+    sfxBoingSoft(); sfxWings();
+    const dog = scene3D.pet?.tamed;
+    const l = dog ? `${x.landed} ${x.dogWaits(dogName())}` : x.landed;
+    toast(`🐉 ${l}`, 5000); speak(l, 1.0);
+    if (dog) setTimeout(() => { sfxBark(); scene3D.pet?.joy?.(); }, 700);
+    if (!dragonDone1(d) && d.back < FALLEN && !d.fallen.some(Boolean)) {
+      d.fallen = [true, true, true];
+      setTimeout(() => {
+        if (!game) return;
+        N.setFallen(d.fallen, true); sfxStarUp();
+        queueDragonMsg(`⭐ ${x.fallen}`, undefined, 'pop', N.fallObjs[0].worldPos, 'fallen');
+      }, dfast() ? 300 : 2500);
+    }
+    saveGame(); updateGameUI();
+    void caught;
+  };
+}
+// The flight's little display: stars caught and seconds left.
+function dragonHud(on) {
+  let box = $('#dragon-hud');
+  if (!box && on) { box = el('div', 'dragon-hud'); box.id = 'dragon-hud'; $('#screen-game').append(box); }
+  if (!box) return;
+  const f = dragonN()?.fly;
+  box.hidden = !on || !f || f.stage === 'soar';
+  document.body.classList.toggle('is-flying', !box.hidden);
+  if (!box.hidden) box.textContent = zxt().hud(f.caught ?? 0, Math.max(0, Math.ceil(f.left ?? 0)));
+}
+// ----- the islands in the clouds -----
+function enterSky() {
+  const x = zxt(), d = dragonState();
+  dragonLoading = true;
+  newsTarget = null; updateMapPins();
+  showWorldLoading(x.loading, '☁️');
+  afterPaint(() => {
+    if (!game || !scene3D) { dragonLoading = false; $('#world-loading').hidden = true; return; }
+    const first = !d.skyVisits;
+    const sw = new SkyWorld(scene3D, { state: d, first });
+    dragonN().park();
+    scene3D.worlds.enter(sw);
+    wireSky(sw);
+    d.skyVisits++;
+    saveGame();
+    hideWorldLoading(1500, () => {
+      dragonLoading = false;
+      const l = first ? x.arrive : x.arriveAgain;
+      toast(`☁️ ${l}`, 6500); speak(l, 0.95);
+      skyPoint();
+    });
+  });
+}
+// The golden arrow: the next rainbow stone, or the chest.
+function skyPoint() {
+  const sw = skyWorld();
+  if (!sw) return;
+  const k = sw.open.findIndex((o) => !o);
+  const pos = k >= 0 ? sw.stoneObjs[k].worldPos : sw.chestObj.active ? sw.chestObj.worldPos : null;
+  newsTarget = pos ? { show: pos, until: performance.now() + 4 * 60 * 1000 } : null;
+  updateMapPins();
+}
+function wireSky(sw) {
+  const x = zxt();
+  sw.onEdge = () => { if (dragonOnce('edge', 7000)) { toast(`🌈 ${x.edge}`, 5000); speak(x.edge, 1.0); skyPoint(); } };
+  sw.onCatch = () => { sfxWings(); sfxCouic(); };
+  sw.onSheepBack = () => { for (const sh of sw.sheep) if (sh.pouf < 0) sh.o.active = !sw.ride; if (dragonOnce('sheepback', 15000)) speak(x.sheepBack, 1.05); sfxBaa(); };
+  sw.onLeave = () => {
+    dragonLoading = false;
+    if (spellContext && ['skystone', 'skysheep', 'skychest'].includes(spellContext.type)) { spellContext = null; $('#spell-modal').hidden = true; }
+    const N = dragonN();
+    N.setAwake(true);
+    if (sw.homeGlide) {
+      N.glideDown(() => {
+        const l = scene3D.pet?.tamed ? `${x.pouf} ${x.dogRuns(dogName())}` : x.pouf;
+        sfxPouf(); toast(`🪂 ${l}`, 5000); speak(l, 1.0);
+        if (scene3D.pet?.tamed) { setTimeout(sfxBark, 400); setTimeout(sfxBark, 1100); }
+      });
+    } else scene3D.player.position.set(LAND_AT.x, scene3D.groundAt(LAND_AT.x, LAND_AT.z), LAND_AT.z);
+  };
+}
+function skyStoneTouch(k) {
+  const sw = skyWorld(), x = zxt();
+  if (!sw || dragonBusy() || spellContext || sw.ride || sw.open[k]) return;
+  spellContext = { type: 'skystone', k, word: pickWord(levelAt(0)), tries: 0, lead: x.stoneLead };
+  openSpellModal(`🌈 ${x.stoneTitle}`, x.stoneInstr, '🌈');
+}
+function skySheepTouch(k) {
+  const sw = skyWorld(), x = zxt();
+  if (!sw || dragonBusy() || spellContext || sw.ride || sw.sheep[k].pouf >= 0) return;
+  sfxBaa();
+  spellContext = { type: 'skysheep', k, word: pickWord(levelAt(0)), tries: 0, lead: x.sheepLead };
+  openSpellModal(`☁️ ${x.sheepTitle}`, x.sheepInstr, '🐑');
+}
+function skyChestTouch() {
+  const sw = skyWorld(), x = zxt();
+  if (!sw || dragonBusy() || spellContext || sw.ride || !sw.chestObj.active) return;
+  spellContext = { type: 'skychest', word: pickWord(levelAt(0)), tries: 0, lead: x.chestLead };
+  openSpellModal(`🎁 ${x.chestTitle}`, x.chestInstr, '🎁');
+}
+// Home: Zéphyr comes, a looping, the jump, the hang-glider.
+function goHomeSky() {
+  const sw = skyWorld(), x = zxt();
+  if (!sw || sw.ride || dragonBusy() || spellContext) return;
+  newsTarget = null; updateMapPins();
+  sfxWings(); sfxCouic();
+  toast(`🐉 ${x.homeAsk}`, 3500); speak(x.homeAsk, 1.0);
+  sw.rideHome(() => exitSky(true), {
+    onLoop: () => { sfxWhoosh(); toast(`🎢 ${x.loop}`, 3000); speak(x.loop, 1.1); },
+    onJump: () => { sfxWhoosh(); toast(`🪂 ${x.jump}`, 3500); speak(x.jump, 1.05); },
+  });
+}
+function exitSky(glide = false) {
+  const x = zxt(), sw = skyWorld();
+  if (!sw || dragonLoading) return;
+  sw.homeGlide = glide;
+  dragonLoading = true;
+  showWorldLoading(x.loadingBack, '🏡');
+  afterPaint(() => { if (skyWorld()) scene3D.worlds.leave(); saveGame(); hideWorldLoading(1100, () => { dragonLoading = false; }); });
+}
+// After a word of the dragon: he wakes up, one of the three words, a star goes back up, the clouds.
+function dragonSpelled(ctx) {
+  const x = zxt(), d = dragonState(), N = dragonN(), sw = skyWorld();
+  if (ctx.type === 'zwake') {
+    d.awake = true;
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `🐉 ${x.woke}`, say: x.woke, emoji: '🐉', after: () => {
+      newsTarget = null; updateMapPins(); playSinceWord = 0;
+      sfxWings();
+      N.wake(() => {
+        sfxCouic(); launchConfetti(); scene3D.screenShake?.(0.08);
+        const l = d.flights === 0 ? `${x.couic} ${x.chainAsk}` : x.couic;
+        toast(`🐉 ${l}`, 7000); speak(l, 1.0);
+        if (d.flights === 0) setTimeout(() => { if (game && !spellContext) openDragonChain(0); }, dfast() ? 1200 : 9000);
+      });
+    } };
+  }
+  if (ctx.type === 'zchain') {
+    progress.stars += 1; game.starsEarned += 1;
+    saveGame(); updateGameUI();
+    const last = ctx.k >= CHAIN - 1;
+    return { text: `${last ? '🐉' : '✨'} ${x.chainOk(ctx.k + 1)}`, say: x.chainOk(ctx.k + 1), emoji: last ? '🐉' : '⭐', after: () => {
+      playSinceWord = 0;
+      if (!last) { sfxCouic(); setTimeout(() => openDragonChain(ctx.k + 1), 500); return; }
+      launchConfetti();
+      setTimeout(() => startDragonFlight(), 600);
+    } };
+  }
+  if (ctx.type === 'zstar') {
+    const wasDone = dragonDone1(d);
+    d.fallen[ctx.star] = false; d.back++;
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    const k = Math.min(d.back, FALLEN);
+    return { text: `⭐ ${x.starBack(k, FALLEN)}`, say: x.starBack(k, FALLEN), emoji: '⭐', after: () => {
+      playSinceWord = 0;
+      N.sendStar(ctx.star); sfxStarUp();
+      if (!wasDone && dragonDone1(d)) { dragonMsgs = dragonMsgs.filter((m) => m.key !== 'left' && m.key !== 'fallen'); queueDragonMsg(`🏆 ${x.done1}`, undefined, 'victory'); if (dragonPartTwo()) onDragonPartTwo(true); }
+      else { const i = d.fallen.findIndex(Boolean); if (i >= 0) queueDragonMsg(`⭐ ${x.starsLeft(d.fallen.filter(Boolean).length)}`, undefined, null, N.fallObjs[i].worldPos, 'left'); }
+    } };
+  }
+  if (ctx.type === 'zsoar') {
+    saveGame();
+    return { text: `☁️ ${x.soar}`, say: x.soar, emoji: '🐉', after: () => {
+      playSinceWord = 0; newsTarget = null; updateMapPins();
+      sfxWings(); sfxCouic(); launchConfetti();
+      dragonLoading = true;
+      N.soar(() => { dragonLoading = false; enterSky(); });
+    } };
+  }
+  if (ctx.type === 'skystone') {
+    sw?.openBridge(ctx.k);
+    const n = sw ? sw.open.filter(Boolean).length : ctx.k + 1;
+    d.bridges = Math.max(d.bridges, n);
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `🌈 ${x.bridge(n, BRIDGES)}`, say: x.bridge(n, BRIDGES), emoji: '🌈', after: () => {
+      playSinceWord = 0; sfxRainbow(); launchConfetti();
+      const w = skyWorld();
+      if (w) for (const c of ['#ff4a4a', '#ffe14a', '#4aa8ff', '#a86aff']) scene3D.particleBurst(w.stoneObjs[ctx.k].worldPos.clone().setY(w.stoneObjs[ctx.k].worldPos.y + 1.4), c, 14);
+      skyPoint();
+    } };
+  }
+  if (ctx.type === 'skysheep') {
+    d.sheep++;
+    progress.stars += 1; game.starsEarned += 1;
+    saveGame(); updateGameUI();
+    return { text: `☁️ ${x.sheepPouf}`, say: x.sheepPouf, emoji: '☁️', after: () => {
+      playSinceWord = 0;
+      const w = skyWorld();
+      if (!w) return;
+      w.pouf(ctx.k); w.sheep[ctx.k].o.active = false;
+      sfxPouf(); sfxBaa();
+      // The gag: POUF! The hero is sent up in the air (and lands back softly on the island).
+      setTimeout(() => { if (skyWorld()) { sfxBoing(); scene3D.playerVY = 13; scene3D.onGround = false; } }, 200);
+    } };
+  }
+  // The cloud chest: the dragon rider outfit (the first time), then Zéphyr comes to take the hero home.
+  const first = !d.suit;
+  d.chest = true; d.suit = true;
+  progress.stars += first ? 15 : 5; game.starsEarned += first ? 15 : 5;
+  if (first) { unlockCostume('dragon'); costumeState().current = 'dragon'; applyCostume(); saveProgress(); }
+  saveGame(); updateGameUI();
+  const l = first ? x.chestOpen : x.chestAgain;
+  return { text: `🏆 ${l}`, say: l, emoji: '🐉', after: () => {
+    sfxVictory(); launchConfetti(); setTimeout(launchConfetti, 500);
+    skyWorld()?.openChest();
+    if (scene3D.pet?.tamed) { sfxBark(); scene3D.pet.joy?.(); }
+    setTimeout(() => goHomeSky(), dfast() ? 1200 : 4000);
+  } };
+}
+function onDragonPartTwo(force = false) {
+  const d = game?.dragon;
+  if (!dragonDone1(d) || dragonP2Said || (dragonDone2(d) && !force)) return;
+  dragonP2Said = true;
+  if (dragonDone2(d)) return;
+  queueDragonMsg(`☁️ ${zxt().partTwo}`, undefined, 'pop', 'zephyr', 'p2');
+}
+function tickDragon() {
+  const N = dragonN();
+  if (!game || !N || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J14');
+  dragonSync();
+  dragonLook();
+  if (dragonPartTwo()) onDragonPartTwo();
+  const d = dragonState(), x = zxt(), sw = skyWorld();
+  if (N.fly) dragonHud(true);
+  // Rien de muet: stopping by the nest says what Zéphyr needs.
+  dragonCool -= 0.3;
+  const p = scene3D.player.position;
+  const atNest = !scene3D.worlds?.current && !N.riding && Math.hypot(p.x - NEST.x, p.z - NEST.z) < 4.6;
+  dragonDwell = atNest && !dragonBusy() && !spellContext ? dragonDwell + 0.3 : 0;
+  if (dragonDwell > 0.9 && dragonCool <= 0) {
+    dragonCool = 30; dragonDwell = 0;
+    const l = !d.awake ? x.sleep : dragonDone1(d) && !dragonPartTwo() ? x.soon : null;
+    if (l) { if (!d.awake) sfxSnore(); toast(`🐉 ${l}`, 6000); speak(l, 0.95); }
+  }
+  if (dragonMsgs.length && !mineBusy() && !N.riding && !sw?.ride && !dragonLoading && !spellContext && performance.now() - defiMsgAt > 3800) {
+    defiMsgAt = performance.now();
+    const m = dragonMsgs.shift();
+    toast(m.text, 5500);
+    speak(m.say, 0.95);
+    if (m.show) { newsTarget = { show: m.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (m.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (m.sfx === 'pop') sfxPop();
+  }
+}
+// The journal: the two parts, Zéphyr, the flight, the stars, the bridges, the outfit, written and read.
+function dragonLines() {
+  const d = game?.dragon, x = zxt(), dx = dtx();
+  if (!game || !dragonN()) return [];
+  if (!d?.awake) return [`🐉 ${x.name} : ${x.notYet}`];
+  const two = dragonPartTwo();
+  const p1 = dragonDone1(d) ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : dragonDone2(d) ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🐉 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(d.awake, d.flights, d.caught, Math.min(d.back, FALLEN))];
+  if (two && dragonDone1(d)) l.push(x.lines2(d.bridges, d.sheep, d.suit));
+  return l;
+}
+function dragonSpeech() {
+  const l = dragonLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/·/g, '.').replace(/ ✓/g, (lang === 'en' ? ' yes' : ' oui')).replace(/ …/g, (lang === 'en' ? ' not yet' : ' pas encore')).replace(/(\d)\/(\d)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== HORSES ===== */
 const horseArmorKind = () => (game?.crafted?.includes('horse_armor_diamond') ? 'diamond' : game?.crafted?.includes('horse_armor_iron') ? 'iron' : null);
 function applyHorses() {
@@ -6661,6 +7048,13 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (['zwake', 'zchain', 'zstar', 'zsoar', 'skystone', 'skysheep', 'skychest'].includes(type)) {
+    const r = dragonSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (['advent', 'sheephat', 'sledwax', 'sledstart', 'sledend'].includes(type)) {
     const r = winterSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -7205,7 +7599,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' ? '🎁' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');

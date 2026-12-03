@@ -1921,3 +1921,8 @@ body[data-world="sled"] .touch-controls { display: none; }
 .bow-fire:active { transform: translateY(4px); box-shadow: 0 3px 0 #9a5a10; }
 .bow-exit { position: absolute; right: 28px; bottom: 166px; width: 66px; height: 66px; border-radius: 50%; border: 3px solid #fff; background: rgba(40, 40, 50, 0.75); color: #fff; font-size: 1.7rem; font-weight: 900; pointer-events: auto; touch-action: manipulation; }
 body.is-aiming .action-buttons { visibility: hidden; }
+
+/* The dragon's nest (J14): the flight's little display (stars caught, seconds left). */
+.dragon-hud { position: fixed; top: 182px; right: 14px; z-index: 110; padding: 8px 22px; border-radius: 999px; border: 3px solid #fff; background: rgba(42, 154, 142, 0.88); color: #fff; font-size: 1.6rem; font-weight: 900; pointer-events: none; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+.dragon-hud[hidden] { display: none; }
+body.is-flying .action-buttons { visibility: hidden; }

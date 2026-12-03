@@ -268,4 +268,17 @@ export const NEWS = [
       a: { fr: 'Un squelette !', en: 'A skeleton!' },
     },
   },
+  {
+    // J14 (v1.32.0): the dragon's nest, the flight on Zéphyr, the islands in the clouds.
+    id: '1.32.0-dragon', day: 14, date: '2026-12-03', emoji: '🐉', show: 'zephyr',
+    title: { fr: 'Le nid du dragon', en: 'The dragon’s nest' },
+    text: {
+      fr: 'En haut de la montagne vit Zéphyr, le dragon des nuages ! Réveille-le avec un mot, puis écris trois mots d’affilée : il t’emmènera voler au-dessus de l’île… Et à ton prochain retour, jusqu’aux îles dans les nuages ! Accroche-toi : à la fin, il faut sauter !',
+      en: 'At the top of the mountain lives Zephyr, the cloud dragon! Wake him up with a word, then write three words in a row: he will take you flying over the island… And next time you come back, right up to the islands in the clouds! Hold on tight: at the end, you have to jump!',
+    },
+    riddle: {
+      q: { fr: 'Je vole sans ailes et je pleure sans yeux. Qui suis-je ?', en: 'I fly without wings and I cry without eyes. What am I?' },
+      a: { fr: 'Un nuage !', en: 'A cloud!' },
+    },
+  },
 ];
