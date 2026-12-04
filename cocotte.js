@@ -112,6 +112,14 @@ export const COCOTTE = [
       en: 'Cocotte wants to hatch a dragon egg: she is sitting in Zéphyr’s nest, at the top of the mountain… on an "egg" that is a round stone!',
     },
   },
+  {
+    // `pink`: in the middle of the farm's sheep, all pink (she got too close to the magic flowers, J15).
+    day: 15, pos: { x: 34.6, z: 48.4 }, ry: 0.8, pose: 'sit', pink: true,
+    hint: {
+      fr: 'Cocotte voulait être aussi belle que les moutons : elle est au milieu des moutons de la ferme… toute rose !',
+      en: 'Cocotte wanted to be as pretty as the sheep: she is in the middle of the farm’s sheep… all pink!',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).
@@ -136,8 +144,9 @@ function merged(boxes) {
 }
 
 // A plump white hen with a big red comb: one mesh (one draw call).
-export function buildCocotte() {
-  const white = 0xfaf6ee, red = 0xe0352b, beak = 0xf2b33a, leg = 0xe89a2a, eye = 0x1a1a1a, wing = 0xe8e0d0;
+// `pink`: all pink (J15, she was dyed with the sheep).
+export function buildCocotte(pink = false) {
+  const white = pink ? 0xff9ccc : 0xfaf6ee, red = 0xe0352b, beak = 0xf2b33a, leg = 0xe89a2a, eye = 0x1a1a1a, wing = pink ? 0xff7ab8 : 0xe8e0d0;
   const mesh = new THREE.Mesh(merged([
     [0.5, 0.42, 0.62, white, 0, 0.42, 0], // body
     [0.08, 0.3, 0.42, wing, -0.28, 0.44, -0.02], [0.08, 0.3, 0.42, wing, 0.28, 0.44, -0.02], // wings
@@ -183,7 +192,7 @@ export class Cocotte {
   constructor(scene3D, row) {
     this.s = scene3D;
     this.row = row;
-    this.mesh = buildCocotte();
+    this.mesh = buildCocotte(!!row.pink);
     const { x, z } = row.pos;
     const y = row.pos.y ?? scene3D.groundAt(x, z) + (row.lift ?? 0);
     this.base = new THREE.Vector3(x, y, z);

@@ -33,6 +33,7 @@ import { PX, PIECES, PIECES1, OYSTERS, BELL_STAND, huntOrder } from './pirate.js
 import { ReefWorld } from './reef.js';
 import { AX, RANGE, RACK, SHOTS1, CLACS, CHIEF_HP, CHIEF_AT } from './archery.js';
 import { ZX, NEST, LAND_AT, CHAIN, FLIGHT_S, FALLEN, BRIDGES, SkyWorld } from './dragon.js';
+import { WOOLX, BENCH, BED, SHEEP_N as WOOL_N, HERD, CSHEAR, REGROW_S as WOOL_REGROW, COLORS as WOOL_COLORS, NATURAL as WOOL_NATURAL, SUBJECT as WOOL_SUBJECT, colorById, woolName } from './wool.js';
 import { WX, SLED_AT, HATS as HAT_N, RUNS, SledWorld, adventDay, noelWord, doorGift } from './winter.js';
 import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, PROGRAMME_WORDS, PHRASE_CANDIDATES, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
 
@@ -850,7 +851,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -875,7 +876,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -932,6 +933,7 @@ function saveGame() {
     winter: game.winter ?? null,
     archery: game.archery ?? null,
     dragon: game.dragon ?? null,
+    wool: game.wool ?? null,
     album: game.album ?? null,
     heartsFrom: game.heartsFrom ?? [],
     savedAt: Date.now(),
@@ -975,6 +977,7 @@ function continueGame() {
     winter: s.winter ? JSON.parse(JSON.stringify(s.winter)) : null,
     archery: s.archery ? JSON.parse(JSON.stringify(s.archery)) : null,
     dragon: s.dragon ? JSON.parse(JSON.stringify(s.dragon)) : null,
+    wool: s.wool ? JSON.parse(JSON.stringify(s.wool)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
     heartsFrom: [...(s.heartsFrom ?? [])],
   });
@@ -1108,6 +1111,10 @@ function interactWith(obj) {
   if (obj.kind === 'bowrack') { rackTouch(); return; }
   if (obj.kind === 'clacchest') { clacChestTouch(); return; }
   if (obj.kind === 'zephyr') { zephyrTouch(); return; }
+  if (obj.kind === 'shearbench') { shearBenchTouch(); return; }
+  if (obj.kind === 'woolsheep') { woolSheepTouch(obj.sheep); return; }
+  if (obj.kind === 'dyeflower') { dyeFlowerTouch(obj.col); return; }
+  if (obj.kind === 'rainbowsheep') { rainbowSheepTouch(); return; }
   if (obj.kind === 'dragonstar') { dragonStarTouch(obj.star); return; }
   if (obj.kind === 'skystone') { skyStoneTouch(obj.stone); return; }
   if (obj.kind === 'skysheep') { skySheepTouch(obj.sheep); return; }
@@ -1374,7 +1381,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold;
   tickNews();
 }, 300);
@@ -1601,6 +1608,7 @@ function onPartTwo(key) {
   if (key === 'J12') onWinterPartTwo();
   if (key === 'J13') onArchPartTwo();
   if (key === 'J14') onDragonPartTwo();
+  if (key === 'J15') onWoolPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1800,7 +1808,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1832,6 +1840,7 @@ function renderToday() {
   for (const line of winterLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of archLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of dragonLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of woolLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
   const listen = el('button', 'btn btn-ghost btn-small', '🔊');
@@ -6002,6 +6011,318 @@ function dragonSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== WOOL AND COLOURS (J15) ===== */
+// Session 1: at the farm, next to the sheep, the shepherd's bench: a word and he makes the shears
+// ("Clic-clac !"). A word for each of the six farm sheep: the big shears snip, the wool flies off in a
+// puff of tufts (its colour goes into the bag)… and the sheep is all skinny and pink, shivering ("Brrr !")
+// until its wool grows back (10 minutes of play). Six sheep shorn: the shepherd knits a jumper for the dog.
+// Session 2 (part 2 of J15): the shepherd's magic flowers. Pick a flower, give it to a sheep and write its
+// colour in a little sentence started in grey (« Le mouton est… rouge. », « La brebis est… verte. »); at 5,
+// the first letter. Five colours = the rainbow flock, and Arc-en-ciel the magic sheep comes along (a word:
+// the rainbow shepherd outfit, the dog's jumper turns rainbow). Then shear two coloured sheep (coloured
+// wool, kept for building in colours, J16).
+const wox = () => WOOLX[lang] ?? WOOLX.fr;
+function woolState() {
+  if (!game) return null;
+  const w = (game.wool ??= { shears: false, sheared: Array(WOOL_N).fill(false), regrow: Array(WOOL_N).fill(0), dyed: Array(WOOL_N).fill(null), colors: [], rb: false, cshorn: 0, bag: {}, jumper: false, gags: 0, grown2: false });
+  w.sheared ??= Array(WOOL_N).fill(false); w.regrow ??= Array(WOOL_N).fill(0); w.dyed ??= Array(WOOL_N).fill(null); w.colors ??= []; w.bag ??= {};
+  return w;
+}
+const woolPartTwo = () => releasePart(15) === 2;
+const woolDone1 = (w = game?.wool) => !!w && w.shears && w.sheared.every(Boolean);
+const woolDone2 = (w = game?.wool) => !!w && w.colors.length >= HERD && w.rb && w.cshorn >= CSHEAR;
+const woolP2 = (w = game?.wool) => woolPartTwo() && woolDone1(w);
+const woolW = () => scene3D?.wool ?? null;
+let woolMsgs = [], woolGame = null, woolSaidAt = {}, woolP2Said = false, benchDwell = 0, benchCool = 0, bedDwell = 0, bedCool = 0, woolSaveT = 0;
+function queueWoolMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) woolMsgs = woolMsgs.filter((m) => m.key !== key); woolMsgs.push({ text, say, sfx, show, key }); }
+function woolOnce(key, ms) { const n = performance.now(); if (n - (woolSaidAt[key] ?? -1e9) < ms) return false; woolSaidAt[key] = n; return true; }
+function woolFloat(pos, text, color = '#ffffff', dy = 2.0) { const sp = scene3D?.worldToScreen(pos.clone().setY(pos.y + dy)); if (sp) showFloatingText(sp.x, sp.y, text, color); }
+function sfxSnip() { for (let i = 0; i < 4; i++) { playNoise({ type: 'highpass', freq: 3200, q: 1.2, volume: 0.12, duration: 0.05, delay: i * 0.16 }); playTone(2600, 0.04, 'square', 0.03, i * 0.16 + 0.02); } }
+function sfxColour() { [659, 784, 988, 1319].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.06, i * 0.06)); playNoise({ type: 'lowpass', freq: 700, q: 0.8, volume: 0.12, duration: 0.25 }); }
+const woolDogOn = () => !!game?.pet?.tamed && !!scene3D?.pet?.tamed;
+const sheepFlags = (k) => { const w = game?.wool; return { shorn: (w?.regrow[k] ?? 0) > 0, dyed: w?.dyed[k] ?? null }; };
+// A new game (or the first tick): the sheep as saved; the wool grew back while the game was closed.
+function woolSync() {
+  const W = woolW();
+  if (!W || woolGame === game) return;
+  woolGame = game; woolMsgs = []; woolP2Said = false;
+  W.hold(null);
+  const w = game?.wool;
+  if (w && progress.save?.savedAt) { const away = Math.max(0, (Date.now() - progress.save.savedAt) / 1000); w.regrow = w.regrow.map((r) => Math.max(0, r - away)); }
+  applyWoolLook();
+}
+function applyWoolLook() {
+  const W = woolW(), w = game?.wool, x = wox();
+  if (!W) return;
+  if (W.benchObj.labelText !== x.bench) { W.benchObj.labelText = x.bench; scene3D.setSpotMaterial(W.benchObj, 'talk', x.bench); }
+  W.flowerObjs.forEach((o, i) => { const l = x.flower(WOOL_COLORS[i]); if (o.labelText !== l) { o.labelText = l; scene3D.setSpotMaterial(o, 'talk', l); } });
+  for (const o of W.sheepObjs) if (o.labelText !== x.sheep) { o.labelText = x.sheep; scene3D.setSpotMaterial(o, 'talk', x.sheep); }
+  if (W.rbObj.labelText !== x.rainbow) { W.rbObj.labelText = x.rainbow; scene3D.setSpotMaterial(W.rbObj, 'talk', x.rainbow); }
+  W.benchMade(!!w?.shears);
+  const p2 = woolP2(w);
+  W.sheep.forEach((a, k) => {
+    const f = sheepFlags(k);
+    // (While the shears snip, the sheep keeps its wool until it flies off.)
+    if (!W.snips.some((sn) => sn.k === k && !sn.burst)) W.setLook(k, f.shorn ? 'shorn' : f.dyed ?? 'natural');
+    if (!w?.shears) W.setActive(k, false);
+    else if (f.shorn) W.setActive(k, true, false);
+    else if (p2) W.setActive(k, true, W.held !== null || !!f.dyed);
+    else W.setActive(k, true, true);
+  });
+  W.setFlowers(p2);
+  W.setRainbow(!!w && w.colors.length >= HERD);
+  W.dressDog(!w?.jumper ? null : w.rb ? WOOL_COLORS.map((c) => c.hex) : [0xf4f1ea, 0xffa8cc, 0xf4f1ea, 0x8a5a32, 0xf4f1ea]);
+}
+const woolBusy = () => mineBusy(true) || !!spellContext || !!scene3D?.dragon?.riding;
+// The bench: a word and the shepherd makes the shears.
+function shearBenchTouch() {
+  woolSync();
+  const w = woolState(), x = wox();
+  if (woolBusy()) return;
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  if (!w.shears) {
+    spellContext = { type: 'shears', word: pickWord(levelAt(0)), tries: 0, lead: x.shearsLead };
+    openSpellModal(`✂️ ${x.shearsTitle}`, x.shearsInstr, '✂️');
+    return;
+  }
+  sfxSnip();
+  const l = !woolDone1(w) ? x.shornLeft(w.sheared.filter((s) => !s).length) : !woolPartTwo() ? x.soon : woolDone2(w) ? x.done2 : woolP2Said ? x.partTwo : x.partTwo;
+  toast(`✂️ ${l}`, 5000); speak(l, 0.95);
+  pointNextWool();
+}
+// Where the arrow goes next.
+function pointNextWool() {
+  const w = game?.wool, W = woolW();
+  if (!w || !W) return;
+  const from = scene3D.player.position;
+  let show = null;
+  if (!w.shears) show = 'shearbench';
+  else if (!woolDone1(w)) show = W.nearest((k) => !w.sheared[k] && !sheepFlags(k).shorn, from);
+  else if (woolP2(w)) {
+    if (w.colors.length < HERD) show = W.held !== null ? W.nearest((k) => !sheepFlags(k).shorn, from) : { x: BED.x, z: BED.z };
+    else if (!w.rb) show = W.rbObj.worldPos;
+    else if (w.cshorn < CSHEAR) show = W.nearest((k) => !!sheepFlags(k).dyed && !sheepFlags(k).shorn, from) ?? { x: BED.x, z: BED.z };
+  }
+  if (show) { newsTarget = { show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+}
+function woolSheepTouch(k) {
+  woolSync();
+  const w = woolState(), x = wox(), W = woolW();
+  if (woolBusy() || !w.shears) return;
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  const f = sheepFlags(k);
+  if (f.shorn) { sfxBaa(); sfxBrrr(); toast(`🐑 ${x.regrow}`, 3500); speak(x.regrow, 1.05); return; }
+  if (woolP2(w)) {
+    if (W.held !== null) {
+      spellContext = { type: 'dye', k, col: W.held, word: dyeWord(k, W.held), tries: 0 };
+      spellContext.lead = spellContext.word.letterOf ? x.dyeLetterLead : x.dyeLead;
+      openSpellModal(`🌸 ${x.dyeTitle}`, x.dyeInstr, '🐑');
+      return;
+    }
+    if (!f.dyed) { sfxBaa(); toast(`🌸 ${x.needFlower}`, 5000); speak(x.needFlower, 0.95); newsTarget = { show: { x: BED.x, z: BED.z }, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); return; }
+  }
+  sfxBaa();
+  spellContext = { type: 'shear', k, word: pickWord(levelAt(0)), tries: 0, lead: x.shearLead };
+  openSpellModal(`✂️ ${x.shearTitle}`, x.shearInstr, '🐑');
+}
+// The colour to write: « Le mouton est… rouge. » (the start in grey); at 5, the first letter.
+function dyeWord(k, i) {
+  const W = woolW(), a = W.sheep[k], c = WOOL_COLORS[i], sub = WOOL_SUBJECT[a?.kind] ?? WOOL_SUBJECT.sheep;
+  const en = lang === 'en';
+  const word = en ? c.en : sub.g === 'f' ? c.f : c.m;
+  const start = en ? sub.en : sub.fr;
+  const sentence = `${start[0].toUpperCase()}${start.slice(1)} ${word}.`;
+  if ((progress.age ?? 6) <= 5) return { word: word[0], level: 'story', say: wox().letter(word[0].toUpperCase(), word), letterOf: word, sentence };
+  return { word, level: 'story', prefix: start, suffix: '.', pic: '🐑', who: '', say: sentence, sentence };
+}
+function dyeFlowerTouch(i) {
+  woolSync();
+  const W = woolW(), x = wox();
+  if (woolBusy() || !woolP2()) return;
+  W.hold(i);
+  playTone(880, 0.08, 'triangle', 0.06); playTone(1175, 0.12, 'triangle', 0.06, 0.08);
+  scene3D.particleBurst(W.flowerObjs[i].worldPos.clone().setY(W.flowerObjs[i].worldPos.y + 1), `#${WOOL_COLORS[i].hex.toString(16).padStart(6, '0')}`, 14);
+  const l = x.pick(WOOL_COLORS[i]);
+  toast(`🌸 ${l}`, 4500); speak(l, 1.0);
+  applyWoolLook();
+  pointNextWool();
+}
+function rainbowSheepTouch() {
+  woolSync();
+  const w = woolState(), x = wox(), W = woolW();
+  if (woolBusy()) return;
+  if (w.rb) {
+    sfxBaa(); sfxColour();
+    for (const c of ['#ff4a4a', '#ffe14a', '#4aa8ff', '#a86aff']) scene3D.particleBurst(W.rb.position.clone().setY(W.rb.position.y + 1.2), c, 10);
+    toast(`🌈 ${x.rbHello}`, 3500); speak(x.rbHello, 1.05);
+    return;
+  }
+  if (w.colors.length < HERD) { toast(`🌈 ${x.rbFirst}`, 4000); speak(x.rbFirst, 0.95); return; }
+  sfxBaa();
+  spellContext = { type: 'rainbow', word: pickWord(levelAt(0)), tries: 0, lead: x.rbLead };
+  openSpellModal(`🌈 ${x.rbTitle}`, x.rbInstr, '🌈');
+}
+function woolSpelled(ctx) {
+  const x = wox(), w = woolState(), W = woolW();
+  if (ctx.type === 'shears') {
+    w.shears = true;
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `✂️ ${x.shearsMade}`, say: x.shearsMade, emoji: '✂️', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      sfxSnip(); sfxCraft(); launchConfetti();
+      const p = W.bench.position.clone().setY(W.bench.position.y + 1.4);
+      for (const c of ['#ffe36a', '#ffffff', '#d8dce2']) scene3D.particleBurst(p, c, 16);
+      applyWoolLook();
+      pointNextWool();
+    } };
+  }
+  if (ctx.type === 'shear') {
+    const k = ctx.k, a = W.sheep[k], wasDone = woolDone1(w), wasDone2 = woolDone2(w);
+    const dyed = w.dyed[k], woolId = dyed ?? WOOL_NATURAL[a?.kind ?? 'sheep'].id;
+    const hex = dyed ? colorById(dyed).hex : WOOL_NATURAL[a?.kind ?? 'sheep'].hex;
+    w.bag[woolId] = (w.bag[woolId] ?? 0) + 1;
+    w.sheared[k] = true;
+    w.regrow[k] = window.__se?.woolRegrow ?? WOOL_REGROW;
+    const coloured = !!dyed && woolP2(w);
+    if (coloured) w.cshorn++;
+    w.dyed[k] = null;
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    const n = w.sheared.filter(Boolean).length;
+    const text = coloured ? x.cshorn(woolName(woolId, lang), w.cshorn) : x.shorn(woolName(woolId, lang), n, WOOL_N);
+    return { text: `✂️ ${text}`, say: text, emoji: '🧶', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      sfxSnip();
+      W.snip(k, hex, () => {
+        if (!game) return;
+        applyWoolLook();
+        sfxPouf(); sfxBaa(); setTimeout(sfxBrrr, 500);
+        if (a) { woolFloat(a.mesh.position, `🧶 +1`, '#ffffff', 2.2); setTimeout(() => game && woolFloat(a.mesh.position, `🥶 ${x.brrr}`, '#cfe8ff', 1.6), 900); }
+        // The gag: the sheep is all skinny without its wool, and shivers (brrr!).
+        if (!w.gags) { w.gags = 1; saveGame(); setTimeout(() => { if (game) { toast(`🥶 ${x.gag}`, 6000); speak(x.gag, 1.0); defiMsgAt = performance.now(); } }, 1400); }
+      });
+      if (!wasDone && woolDone1(w)) {
+        w.jumper = true; saveGame();
+        woolMsgs = woolMsgs.filter((m) => m.key !== 'left');
+        queueWoolMsg(`🧶 ${woolDogOn() ? x.done1(dogName()) : x.done1NoDog}`, undefined, 'victory', null, 'done1');
+        if (woolDogOn()) queueWoolMsg(`🐶 ${x.jumperDog(dogName())}`, undefined, 'dog', null, 'dog');
+        if (woolPartTwo()) onWoolPartTwo(true);
+      } else if (!woolDone1(w)) {
+        const left = w.sheared.filter((s) => !s).length;
+        queueWoolMsg(`🐑 ${x.shornLeft(left)}`, undefined, null, 'nextsheep', 'left');
+      } else if (!wasDone2 && woolDone2(w)) queueWoolMsg(`🏆 ${x.done2}`, undefined, 'victory', null, 'done2');
+    } };
+  }
+  if (ctx.type === 'dye') {
+    const k = ctx.k, c = WOOL_COLORS[ctx.col], wasHerd = w.colors.length >= HERD;
+    w.dyed[k] = c.id;
+    const isNew = !w.colors.includes(c.id);
+    if (isNew) w.colors.push(c.id);
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    W.hold(null);
+    const text = isNew && w.colors.length <= HERD ? x.dyed(ctx.word.sentence, w.colors.length) : x.dyedMore(ctx.word.sentence);
+    return { text: `🌈 ${text}`, say: text, emoji: '🐑', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      applyWoolLook();
+      sfxColour(); sfxBaa();
+      W.hop(k);
+      const a = W.sheep[k];
+      if (a) for (const col of [`#${c.hex.toString(16).padStart(6, '0')}`, '#ffffff', '#ffe36a']) scene3D.particleBurst(a.mesh.position.clone().setY(a.mesh.position.y + 1), col, 16);
+      if (!wasHerd && w.colors.length >= HERD) { launchConfetti(); queueWoolMsg(`🌈 ${x.herdDone}`, undefined, 'victory', 'rainbowsheep', 'herd'); }
+      else if (w.colors.length < HERD) queueWoolMsg(`🌸 ${x.herdLeft(HERD - w.colors.length)}`, undefined, null, { x: BED.x, z: BED.z }, 'left');
+    } };
+  }
+  // Arc-en-ciel, the magic sheep: the rainbow shepherd outfit, the dog's jumper turns rainbow.
+  const wasDone2 = woolDone2(w);
+  w.rb = true;
+  progress.stars += 10; game.starsEarned += 10;
+  unlockCostume('shepherd'); costumeState().current = 'shepherd'; applyCostume();
+  saveProgress(); saveGame(); updateGameUI();
+  const l = x.rbMet(woolDogOn() && w.jumper ? dogName() : null);
+  return { text: `🌈 ${l}`, say: l, emoji: '🌈', after: () => {
+    playSinceWord = 0; newsTarget = null;
+    sfxVictory(); launchConfetti(); setTimeout(launchConfetti, 500);
+    applyWoolLook();
+    if (woolDogOn()) { sfxBark(); scene3D.pet.joy?.(); }
+    if (!wasDone2 && woolDone2(w)) queueWoolMsg(`🏆 ${x.done2}`, undefined, 'victory', null, 'done2');
+    else if (w.cshorn < CSHEAR) queueWoolMsg(`✂️ ${x.cshearAsk}`, undefined, 'pop', 'nextcolour', 'cshear');
+  } };
+}
+function onWoolPartTwo(force = false) {
+  const w = game?.wool;
+  // Part 2: the wool of every sheep has grown back (once).
+  if (w && !w.grown2 && woolPartTwo()) { w.grown2 = true; w.regrow = w.regrow.map(() => 0); saveGame(); applyWoolLook(); }
+  if (!woolDone1(w) || woolP2Said || (woolDone2(w) && !force)) return;
+  woolP2Said = true;
+  if (woolDone2(w)) return;
+  queueWoolMsg(`🌸 ${wox().partTwo}`, undefined, 'pop', { x: BED.x, z: BED.z }, 'p2');
+}
+function tickWool(dt) {
+  const W = woolW();
+  if (!game || !W || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J15');
+  woolSync();
+  const w = woolState(), x = wox();
+  // The wool grows back (10 minutes of play).
+  if (w.regrow.some((r) => r > 0)) {
+    w.regrow = w.regrow.map((r) => Math.max(0, r - dt));
+    woolSaveT += dt;
+    if (woolSaveT > 10 || w.regrow.every((r) => r <= 0)) { woolSaveT = 0; saveGame(); }
+  }
+  if (woolPartTwo()) onWoolPartTwo();
+  applyWoolLook();
+  // Rien de muet: the bench and the flower bed say what they are for.
+  benchCool -= dt; bedCool -= dt;
+  const p = scene3D.player.position, world = !!scene3D.worlds?.current;
+  const atBench = !world && Math.hypot(p.x - BENCH.x, p.z - BENCH.z) < 3.4;
+  benchDwell = atBench && !woolBusy() ? benchDwell + dt : 0;
+  if (benchDwell > 0.8 && benchCool <= 0) {
+    benchCool = 30; benchDwell = 0;
+    const l = !w.shears ? x.benchSay : woolDone1(w) && !woolPartTwo() ? x.soon : null;
+    if (l) { toast(`✂️ ${l}`, 6000); speak(l, 0.95); }
+  }
+  const atBed = !world && Math.hypot(p.x - BED.x, p.z - BED.z) < 3.4;
+  bedDwell = atBed && !woolBusy() ? bedDwell + dt : 0;
+  if (bedDwell > 0.8 && bedCool <= 0 && !woolP2(w)) {
+    bedCool = 30; bedDwell = 0;
+    const l = woolDone1(w) ? x.bedSoon : x.bedLater;
+    toast(`🌸 ${l}`, 6000); speak(l, 0.95);
+    if (!woolDone1(w)) { newsTarget = { show: 'shearbench', until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+  }
+  if (woolMsgs.length && !mineBusy() && !spellContext && !world && performance.now() - defiMsgAt > 3800) {
+    defiMsgAt = performance.now();
+    const m = woolMsgs.shift();
+    toast(m.text, 5500);
+    speak(m.say, 0.95);
+    if (m.show === 'nextsheep' || m.show === 'nextcolour') pointNextWool();
+    else if (m.show) { newsTarget = { show: m.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (m.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (m.sfx === 'pop') sfxPop(); else if (m.sfx === 'dog') { sfxBark(); scene3D.pet?.joy?.(); }
+  }
+}
+// The journal: the two parts, the shears, the sheep shorn, the rainbow flock, the wool, written and read.
+function woolLines() {
+  const w = game?.wool, x = wox(), dx = dtx();
+  if (!game || !woolW()) return [];
+  if (!w?.shears) return [`🐑 ${x.name} : ${x.notYet}`];
+  const two = woolPartTwo();
+  const p1 = woolDone1(w) ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : woolDone2(w) ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🐑 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(w.shears, w.sheared.filter(Boolean).length, w.jumper)];
+  if (two && woolDone1(w)) l.push(x.lines2(w.colors.length, w.rb, w.cshorn));
+  const bag = Object.entries(w.bag).filter(([, n]) => n > 0).map(([id, n]) => `${woolName(id, lang)} ${n}`).join(' · ');
+  if (bag) l.push(`🧶 ${x.bag(bag)}`);
+  return l;
+}
+function woolSpeech() {
+  const l = woolLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/·/g, '.').replace(/ ✓/g, (lang === 'en' ? ' yes' : ' oui')).replace(/ …/g, (lang === 'en' ? ' not yet' : ' pas encore')).replace(/(\d)\/(\d)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== HORSES ===== */
 const horseArmorKind = () => (game?.crafted?.includes('horse_armor_diamond') ? 'diamond' : game?.crafted?.includes('horse_armor_iron') ? 'iron' : null);
 function applyHorses() {
@@ -7055,6 +7376,13 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (['shears', 'shear', 'dye', 'rainbow'].includes(type)) {
+    const r = woolSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (['advent', 'sheephat', 'sledwax', 'sledstart', 'sledend'].includes(type)) {
     const r = winterSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -7599,7 +7927,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');

@@ -281,4 +281,17 @@ export const NEWS = [
       a: { fr: 'Un nuage !', en: 'A cloud!' },
     },
   },
+  {
+    // J15 (v1.33.0): wool and colours: the shears, the shorn sheep, the magic flowers, Arc-en-ciel.
+    id: '1.33.0-laine', day: 15, date: '2026-12-04', emoji: '🐑', show: 'shearbench',
+    title: { fr: 'Laine et couleurs', en: 'Wool and colours' },
+    text: {
+      fr: 'Tes moutons ont une belle laine ! À la ferme, le berger te fabrique des ciseaux : tonds les moutons… attention, sans leur laine, ils ont un peu froid ! À ton prochain retour, donne-leur une fleur magique et écris sa couleur pour les colorer. Tu vas pouvoir construire en couleurs !',
+      en: 'Your sheep have lovely wool! At the farm, the shepherd makes you shears: shear the sheep… careful, without their wool they get a bit cold! Next time you come back, give them a magic flower and write its colour to colour them. You will be able to build in colours!',
+    },
+    riddle: {
+      q: { fr: 'Que compte un mouton pour s’endormir ?', en: 'What does a sheep count to fall asleep?' },
+      a: { fr: 'Des enfants !', en: 'Children!' },
+    },
+  },
 ];

@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.33.0 — J15 : Laine et couleurs 🐑🌈
+
+- ✂️ **À la ferme, à côté des moutons, l’établi du berger** (la flèche de « Montre-moi ! » y mène) : une table en bois, un panier de pelotes, un petit panneau avec un mouton, et de grands ciseaux. En s’arrêtant devant : « Voici l’établi du berger ! Touche-le et épelle un mot : il te fabrique des ciseaux pour tondre les moutons. » (écrit et lu). Le mot juste : « Clic-clac ! Voici tes ciseaux de berger ! » (étincelles, confettis).
+- 🐑 **Partie 1 : tondre les six moutons de la ferme** (les mêmes que ceux des bonnets de l’hiver), un mot chacun. **Le moment waouh** : les grands ciseaux font clic-clac au-dessus du mouton… et **toute la laine s’envole en gros flocons** qui retombent dans l’herbe. La laine va dans le sac, de sa couleur : blanche, rose (la brebis rose) ou marron.
+- 🥶 **Le gag** : sans sa laine, le mouton est **tout maigre et tout rose**, avec une petite mèche sur la tête, et il **grelotte** (« Brrr ! », il tremble et claque des dents). « Ne t’inquiète pas, sa laine va repousser » : elle repousse en 10 minutes de jeu.
+- 🧶 **Six moutons tondus : le berger tricote un pull en laine pour le chien** (rayé blanc, rose et marron, à montrer). 7 mots.
+- 🌸 **Partie 2** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : la laine de tous les moutons a repoussé, et **les fleurs magiques du berger** s’ouvrent, à côté des moutons (six couleurs : rouge, orange, jaune, vert, bleu, violet). On cueille une fleur (elle est dans la main du héros), on la donne à un mouton, et **on écrit sa couleur**, dans une petite phrase commencée en gris comme les phrases du programme des couleurs : « Le mouton est… **rouge**. », « La brebis est… **verte**. », « L’agneau est… **bleu**. » (à 5 ans, la première lettre). Pouf : le mouton prend la couleur, saute de joie dans des étincelles. Sans fleur, le mouton explique qu’il en faut une (écrit et lu) et la flèche montre les fleurs.
+- 🌈 **Le troupeau arc-en-ciel** (5 couleurs) fait venir **le secret : Arc-en-ciel, le mouton magique**, qui change de couleur sans arrêt. Un mot pour lui dire bonjour : **la tenue « Berger arc-en-ciel »** (un bonnet rayé des six couleurs, mise tout de suite) et **le pull du chien devient arc-en-ciel**.
+- ✂️ Pour finir, **tondre deux moutons de couleur** : de la laine rouge, verte, bleue… gardée dans le sac pour **construire en couleurs** (le mode construction, J16). 8 mots.
+- 🐔 Cocotte voulait être aussi belle que les moutons : **elle est au milieu des moutons de la ferme… toute rose**.
+- 📜 Le journal montre les deux parties, les ciseaux, les moutons tondus, le pull, le troupeau arc-en-ciel, Arc-en-ciel et la laine de chaque couleur, écrit et lu. Devinette d’Alaric : « Que compte un mouton pour s’endormir ? ».
+- 📏 iPad : l’établi et les fleurs sont deux maillages fusionnés à couleurs de sommets ; les flocons de laine, un seul maillage (caché au repos) ; les moutons gardent un seul maillage chacun.
+- ✂️ Les ciseaux sont fabriqués par le berger à son établi (un mot), pas par une recette de la fabrication : pas de matériaux à chercher avant de tondre.
+- 🧪 Nouveau scénario « Laine et couleurs » (52 vérifications : la carte d’Alaric, la flèche, l’établi qui s’explique, les ciseaux, les six moutons, les flocons de laine, le mouton qui grelotte, le pull du chien, la laine qui repousse, les fleurs avant la partie 2, Cocotte, les deux parties, la fleur dans la main, les phrases en gris et l’accord, Arc-en-ciel qui change de couleur, la tenue, la laine de couleur, le journal).
+
 ## v1.32.0 — J14 : Le nid du dragon 🐉☁️
 
 - 🐉 **En haut de la montagne, à l’est du sommet, le nid de Zéphyr**, un dragon des nuages (dessin à nous : bleu-vert, une grosse tête ronde, des petites ailes rondes, une selle rouge, très gentil). On y monte à pied, sans escalier ni sort (la flèche de « Montre-moi ! » y mène). Il fait la sieste : en s’arrêtant devant le nid, « Chut… Zéphyr fait la sieste. Touche-le et épelle un mot pour le réveiller ! » (écrit et lu).

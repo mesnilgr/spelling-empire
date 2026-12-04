@@ -446,7 +446,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Au sommet de la montagne vit Zéphyr, le dragon des nuages ! Écris trois mots d'affilée et il t'emmènera voler au-dessus de l'île… et même jusqu'aux îles dans les nuages ! Accroche-toi : à la fin, il faut sauter ! »
   - Devinette : « Je vole sans ailes et je pleure sans yeux. Qui suis-je ? » — « Un nuage ! »
 
-- [ ] **J15 · ven. 4 déc. · v1.33.0 — Laine et couleurs.**
+- [x] **J15 · ven. 4 déc. · v1.33.0 — Laine et couleurs.** (complète : l’établi du berger est à côté des moutons de la ferme (x 29,6, z 47,6) ; les ciseaux sont fabriqués par le berger à l’établi (un mot) plutôt que par une recette de la fabrication ; partie 1 = ciseaux + les 6 moutons de la ferme (ceux des bonnets de J12), flocons de laine, mouton tout maigre qui grelotte, laine qui repousse en 10 min de jeu, pull du chien (7 mots) ; partie 2 = toute la laine a repoussé, les fleurs magiques (x 40,6, z 51,2), 6 couleurs, la couleur écrite dans une phrase commencée en gris avec l’accord (« La brebis est… verte. », première lettre à 5 ans), 5 couleurs = troupeau arc-en-ciel et Arc-en-ciel le mouton magique (un mot, tenue « Berger arc-en-ciel », pull arc-en-ciel), puis 2 moutons de couleur tondus (8 mots). Pour J16 : `game.wool.bag` compte la laine de chaque couleur (blanc, rose, marron, rouge, orange, jaune, vert, bleu, violet))
   - Session 1 : recette des ciseaux ; **tondre les moutons** (laine de leur couleur) ; la laine repousse en 10 min.
   - Session 2 : **teindre** : donner une fleur à un mouton lui donne sa couleur, en épelant la couleur (ROUGE,
     BLEU, JAUNE…), avec les phrases du fil « couleurs » du programme quand il tourne (« Le mouton est blanc. »,
