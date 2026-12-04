@@ -7,7 +7,7 @@
 // colour, in a little sentence started in grey ("Le mouton est… rouge.", "La brebis est… verte."): pouf,
 // the sheep takes the colour. Five colours = the rainbow flock, and Arc-en-ciel, the magic sheep who
 // changes colour all the time, comes along (a word: the rainbow shepherd outfit, the dog's jumper turns
-// rainbow). Then shear two coloured sheep: coloured wool, kept for building in colours (J16).
+// rainbow). Then shear two coloured sheep: coloured wool, kept for building in colours (J17).
 // Spelling only; merged, vertex-coloured meshes (the bench, the flower bed: one draw call each; the wool
 // tufts: one instanced mesh, hidden when idle).
 import * as THREE from 'three';

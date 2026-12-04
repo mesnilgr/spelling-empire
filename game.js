@@ -6020,7 +6020,7 @@ function dragonSpeech() {
 // colour in a little sentence started in grey (« Le mouton est… rouge. », « La brebis est… verte. »); at 5,
 // the first letter. Five colours = the rainbow flock, and Arc-en-ciel the magic sheep comes along (a word:
 // the rainbow shepherd outfit, the dog's jumper turns rainbow). Then shear two coloured sheep (coloured
-// wool, kept for building in colours, J16).
+// wool, kept for building in colours, J17).
 const wox = () => WOOLX[lang] ?? WOOLX.fr;
 function woolState() {
   if (!game) return null;
