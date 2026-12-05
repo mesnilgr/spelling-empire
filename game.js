@@ -34,6 +34,7 @@ import { ReefWorld } from './reef.js';
 import { AX, RANGE, RACK, SHOTS1, CLACS, CHIEF_HP, CHIEF_AT } from './archery.js';
 import { ZX, NEST, LAND_AT, CHAIN, FLIGHT_S, FALLEN, BRIDGES, SkyWorld } from './dragon.js';
 import { WOOLX, BENCH, BED, SHEEP_N as WOOL_N, HERD, CSHEAR, REGROW_S as WOOL_REGROW, COLORS as WOOL_COLORS, NATURAL as WOOL_NATURAL, SUBJECT as WOOL_SUBJECT, colorById, woolName } from './wool.js';
+import { VX, FireWorld, STAR_CAP } from './volcano.js';
 import { WX, SLED_AT, HATS as HAT_N, RUNS, SledWorld, adventDay, noelWord, doorGift } from './winter.js';
 import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, PROGRAMME_WORDS, PHRASE_CANDIDATES, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
 
@@ -851,7 +852,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -876,7 +877,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -934,6 +935,7 @@ function saveGame() {
     archery: game.archery ?? null,
     dragon: game.dragon ?? null,
     wool: game.wool ?? null,
+    fire: game.fire ?? null,
     album: game.album ?? null,
     heartsFrom: game.heartsFrom ?? [],
     savedAt: Date.now(),
@@ -978,6 +980,7 @@ function continueGame() {
     archery: s.archery ? JSON.parse(JSON.stringify(s.archery)) : null,
     dragon: s.dragon ? JSON.parse(JSON.stringify(s.dragon)) : null,
     wool: s.wool ? JSON.parse(JSON.stringify(s.wool)) : null,
+    fire: s.fire ? JSON.parse(JSON.stringify(s.fire)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
     heartsFrom: [...(s.heartsFrom ?? [])],
   });
@@ -1112,6 +1115,7 @@ function interactWith(obj) {
   if (obj.kind === 'clacchest') { clacChestTouch(); return; }
   if (obj.kind === 'zephyr') { zephyrTouch(); return; }
   if (obj.kind === 'shearbench') { shearBenchTouch(); return; }
+  if (obj.kind === 'lavawagon') { fireWagonTouch(); return; }
   if (obj.kind === 'woolsheep') { woolSheepTouch(obj.sheep); return; }
   if (obj.kind === 'dyeflower') { dyeFlowerTouch(obj.col); return; }
   if (obj.kind === 'rainbowsheep') { rainbowSheepTouch(); return; }
@@ -1381,7 +1385,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickFire(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold;
   tickNews();
 }, 300);
@@ -1609,6 +1613,7 @@ function onPartTwo(key) {
   if (key === 'J13') onArchPartTwo();
   if (key === 'J14') onDragonPartTwo();
   if (key === 'J15') onWoolPartTwo();
+  if (key === 'J16') onFirePartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1808,7 +1813,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1841,6 +1846,7 @@ function renderToday() {
   for (const line of archLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of dragonLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of woolLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of fireLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
   const listen = el('button', 'btn btn-ghost btn-small', '🔊');
@@ -4731,13 +4737,13 @@ function wireCandyWorld(cw) {
 }
 // The ride photo (taken half-way down the big drop): shown like a real one at the end of the ride.
 let candyPhoto = null;
-function showRidePhoto(url) {
-  const x = cxt(), card = $('#ride-photo');
+function showRidePhoto(url, title = cxt().photoTitle, sayIt = cxt().photoSay) {
+  const card = $('#ride-photo');
   if (!card || !url) return;
   card.querySelector('img').src = url;
-  card.querySelector('p').textContent = `📸 ${x.photoTitle}`;
+  card.querySelector('p').textContent = `📸 ${title}`;
   card.hidden = false; card.classList.remove('on'); void card.offsetWidth; card.classList.add('on');
-  sfxShutter(); speak(x.photoSay, 1.0);
+  sfxShutter(); speak(sayIt, 1.0);
   clearTimeout(showRidePhoto.t); showRidePhoto.t = setTimeout(() => { card.hidden = true; }, 9000);
   card.onclick = () => { card.hidden = true; };
 }
@@ -6323,6 +6329,327 @@ function woolSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== THE VOLCANO ROLLER COASTER AND THE FLAMMÈCHES (J16) ===== */
+// Session 1: in front of the fire portal, a lava wagon (open to everyone). A word and it dives into the Fire World
+// (volcano.js), ridden as a roller coaster: the eruption throws the wagon into the air (slow motion), then the
+// Flammèches. At each one the coaster stops, everything goes into slow motion, the sight and "Arroser": a word per
+// jet of water; right first time = a golden jet; never no jet. A Flammèche put out turns into a little cloud that
+// sulks and sneezes. A fireball that hits costs nothing: a black face and smoking hair (the gag), the dog sneezes
+// ash. Seven Flammèches a ride (8 words with the wagon); a star each, two with the golden jet (at most 10 a ride);
+// the record of golden jets to beat. The first ride gives the firefighter's helmet (the outfit, to show).
+// Session 2 (part 2 of J16): the lift up the volcano, the Queen of the Flammèches at the top (three jets), the drop
+// through the lava tunnel and the ride photo (taken in the eruption, in slow motion). 5 Flammèches + the queen.
+const vxt = () => VX[lang] ?? VX.fr;
+function fireState() { return game ? (game.fire ??= { woke: false, rides: 0, out: 0, gold: 0, best: 0, helmet: false, queen: false, soots: 0 }) : null; }
+const firePartTwo = () => releasePart(16) === 2;
+const fireDone1 = (f = game?.fire) => !!f && f.rides >= 1;
+const fireDone2 = (f = game?.fire) => !!f && f.queen;
+const fireWorld = () => (scene3D?.worlds?.current?.id === 'fire' ? scene3D.worlds.current : null);
+let fireMsgs = [], fireGame = null, fireSaidAt = {}, fireP2Said = false, fireLoading = false, fireDwell = 0, fireCool = 0, fireWowDone = false, firePhoto = null, fireRaf = 0, fireLast = 0, fireAimSaid = false, fireIdle = 0, fireEndT = null;
+function queueFireMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) fireMsgs = fireMsgs.filter((m) => m.key !== key); fireMsgs.push({ text, say, sfx, show, key }); }
+function fireOnce(key, ms) { const n = performance.now(); if (n - (fireSaidAt[key] ?? -1e9) < ms) return false; fireSaidAt[key] = n; return true; }
+function fireBusy() { return mineBusy(true) || fireLoading; }
+function sfxBoom() { playNoise({ type: 'lowpass', freq: 220, q: 0.7, volume: 0.35, duration: 0.9 }); playTone(90, 0.8, 'sine', 0.12, 0, 40); }
+function sfxRumble() { for (let i = 0; i < 4; i++) playNoise({ type: 'lowpass', freq: 160, q: 0.6, volume: 0.16, duration: 0.3, delay: i * 0.22 }); }
+function sfxPschh() { playNoise({ type: 'highpass', freq: 2400, q: 0.5, volume: 0.22, duration: 0.6 }); }
+function sfxGrr() { playTone(150, 0.35, 'sawtooth', 0.05, 0, 110); playTone(190, 0.25, 'square', 0.03, 0.08, 140); }
+function sfxFireball() { playNoise({ type: 'bandpass', freq: 500, q: 0.6, volume: 0.12, duration: 0.5 }); playTone(300, 0.4, 'triangle', 0.04, 0, 200); }
+function fireSync() {
+  const W = scene3D?.fireWagon;
+  if (!W || fireGame === game) return;
+  fireGame = game; fireMsgs = []; fireLoading = false; fireP2Said = false; fireEndT = null;
+  if (fireWorld()) scene3D.worlds.leave();
+  W.stop();
+  fireHud(false);
+}
+function fireLook() {
+  const W = scene3D?.fireWagon, x = vxt();
+  if (W && W.obj.labelText !== x.label) { W.obj.labelText = x.label; scene3D.setSpotMaterial(W.obj, 'talk', x.label); }
+}
+// The wagon: a word, and it dives into the Fire World.
+function fireWagonTouch() {
+  fireSync();
+  const W = scene3D.fireWagon, x = vxt(), f = fireState();
+  if (W.riding || fireLoading || scene3D.worlds.current || fireBusy() || spellContext) return;
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  spellContext = { type: 'fireboard', word: pickWord(levelAt(0)), tries: 0, lead: f.woke ? x.boardLeadShort : x.boardLead };
+  openSpellModal(`🌋 ${x.boardTitle}`, x.boardInstr, '🌋');
+}
+function enterFire() {
+  const x = vxt(), f = fireState();
+  showWorldLoading(x.loading, '🌋');
+  afterPaint(() => {
+    if (!game || !scene3D) { fireLoading = false; $('#world-loading').hidden = true; return; }
+    const two = firePartTwo() && fireDone1(f), first = !f.rides;
+    const fw = new FireWorld(scene3D, { state: f, queen: two });
+    fw.firstThrow = first;
+    scene3D.worlds.enter(fw);
+    wireFire(fw);
+    scene3D.fireWagon.park();
+    fireIdle = 0; fireEndT = null;
+    saveGame();
+    hideWorldLoading(1500, () => {
+      fireLoading = false;
+      const say = first ? x.arriveFirst : two ? x.arriveQueen : x.arrive;
+      toast(`🌋 ${say}`, 5000); speak(say, 0.95);
+      defiMsgAt = performance.now() + 2500;
+    });
+  });
+}
+function fireFloat(pos, text, color = '#ffffff', dy = 2.2) { mineFloat(pos, text, color, dy); }
+function wireFire(fw) {
+  const x = vxt(), f = fireState(), say = (t, rate = 1.05) => speak(t, rate);
+  fw.onClack = () => sfxClack();
+  fw.onRumble = () => { sfxRumble(); scene3D.screenShake?.(0.25); say(x.rumble, 1.05); };
+  fw.onErupt = () => {
+    sfxBoom(); launchConfetti(); scene3D.screenShake?.(0.5); say(x.erupt, 1.1);
+    fireFloat(fw.cart.position, `🌋 ${x.erupt.split('!')[0]} !`, '#ffc23a', 2.6);
+    for (let i = 0; i < 3; i++) setTimeout(() => fw.ride && scene3D.particleBurst(fw.cart.position.clone(), i % 2 ? '#ffc23a' : '#ff5a12', 18), i * 140);
+  };
+  // Part 2: the ride photo, at the top of the eruption (in slow motion).
+  fw.onApex = () => {
+    if (!fw.queenOn) return;
+    sfxShutter(); fireFloat(fw.cart.position, `📸 ${x.photo}`, '#ffffff');
+    const fl = $('#photo-flash'); fl.hidden = false; fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); setTimeout(() => { fl.hidden = true; }, 700);
+    scene3D.snapshot((url) => { if (!url) return; if (firePhoto?.startsWith('blob:')) URL.revokeObjectURL(firePhoto); firePhoto = url; });
+  };
+  fw.onLand = () => { sfxStomp(); fireFloat(fw.cart.position, `💥 ${x.land}`, '#ffd84a'); scene3D.particleBurst(fw.cart.position.clone(), '#ff8a2a', 16); };
+  fw.onRiver = () => fireFloat(fw.cart.position, `🔥 ${x.river}`, '#ffc23a');
+  fw.onMushrooms = () => fireFloat(fw.cart.position, `🍄 ${x.mushrooms}`, '#ffffff');
+  fw.onTunnel = () => { sfxWhoosh(); say(x.tunnel, 1.1); };
+  fw.onAttack = (t, scripted) => {
+    sfxGrr(); fireIdle = 0;
+    fireFloat(t.pos, `😠 ${x.grr}`, '#ffc23a', t.queen ? 3.6 : 1.4);
+    if (t.queen) { toast(`👑 ${x.queenIntro}`, 5500); say(x.queenIntro, 1.0); }
+    else if (!scripted) { const l = fireAimSaid ? x.aimHelpShort : x.aimHelp; fireAimSaid = true; toast(`💦 ${l}`, 5000); say(l, 1.0); }
+    else say(x.flame, 1.05);
+    fireHud(true);
+    if (!fireRaf) { fireLast = 0; fireRaf = requestAnimationFrame(fireHudLoop); }
+  };
+  fw.onThrow = () => sfxFireball();
+  fw.onSoot = (t, scripted) => {
+    f.soots = (f.soots ?? 0) + 1;
+    sfxPouf(); fireFloat(scene3D.player.position, `💨 ${x.sootFloat}`, '#ffffff', 2.4);
+    const first = f.soots === 1, dog = !!scene3D.pet?.tamed && (first || fireOnce('ash', 60000));
+    const l = first ? x.sootFirst : x.soot;
+    toast(`😵 ${l}`, 5000); speak(dog ? `${l} ${x.dogAsh(dogName())}` : l, 1.05); // (one sentence: speak() cuts the one before)
+    setTimeout(() => { if (!fireWorld()) return; sfxHic(); fireFloat(t.pos, `😆 ${x.giggle}`, '#ffc23a', t.queen ? 3.6 : 1.4); }, 900);
+    if (scene3D.pet?.tamed) setTimeout(() => {
+      if (!fireWorld()) return;
+      sfxSneeze(); scene3D.particleBurst(scene3D.pet.mesh.position.clone().setY(scene3D.pet.mesh.position.y + 0.5), '#5a5654', 14);
+      fireFloat(scene3D.pet.mesh.position, '🐶 Atchoum !', '#ffffff', 1.4);
+    }, 3000);
+    // After the very first fireball (the gag), it is the child's turn: the sight and the water cannon.
+    if (scripted) {
+      fw.holdAim = true;
+      setTimeout(() => { if (!fireWorld()) return; fw.holdAim = false; fireAimSaid = true; toast(`💦 ${x.aimHelp}`, 6000); speak(x.aimHelp, 1.0); }, dog ? 7600 : 5200);
+    }
+    saveGame();
+  };
+  fw.onSteam = () => sfxPschh();
+  fw.onHit = (t, gold, down) => {
+    sfxPschh(); if (gold) sfxStarUp();
+    if (!down) { const l = x.queenHit(t.hp); fireFloat(t.pos, `💦 ${x.puffFloat}`, '#bfefff', 3.6); toast(`👑 ${l}`, 4000); speak(l, 1.05); return; }
+    if (t.queen) {
+      launchConfetti(); setTimeout(launchConfetti, 500); sfxVictory();
+      toast(`👑 ${x.queenDown}`, 6500); speak(x.queenDown, 0.95);
+      return;
+    }
+    const r = fw.ride, n = fw.flameS.length;
+    fireFloat(t.pos, `💦 ${x.puffFloat}`, '#bfefff', 1.4);
+    if (r.out === 1 && fireOnce('puff', 20 * 60 * 1000)) { toast(`☁️ ${x.puff}`, 5000); speak(x.puff, 1.05); }
+    else { const l = x.count(r.out, n); toast(`🔥 ${l}`, 3500); speak(l, 1.05); }
+  };
+  fw.onSneeze = (t) => { sfxSneeze(); setTimeout(() => fireWorld() && fireFloat(t.smoke.position, `🤧 ${vxt().sneeze}`, '#ffffff', t.queen ? 2.6 : 1.0), 900); };
+  fw.onEnd = () => fireEnd();
+  // However the Fire World is left (the end, the 🏠 button, a new game), the hero is back by the wagon.
+  fw.onLeave = () => {
+    fireLoading = false; fireEndT = null;
+    if (spellContext && ['firejet', 'firequeen'].includes(spellContext.type)) { spellContext = null; $('#spell-modal').hidden = true; }
+    fireHud(false);
+    scene3D.fireWagon.finish();
+  };
+}
+// "Arroser": the word window (the world freezes); the right word sends the jet.
+function fireShoot() {
+  const fw = fireWorld(), x = vxt();
+  if (!fw?.aiming || spellContext || !game) return;
+  const q = fw.target.queen;
+  spellContext = { type: q ? 'firequeen' : 'firejet', word: pickWord(levelAt(0)), tries: 0, lead: q ? x.queenLead : x.jetLead };
+  openSpellModal(q ? `👑 ${x.queenTitle}` : `💦 ${x.jetTitle}`, q ? x.queenInstr : x.jetInstr, '💦');
+}
+// The aiming overlay (like the bow's): the sight, the ring on the Flammèche, "Arroser", and the count.
+function fireHud(on) {
+  let box = $('#fire-hud');
+  if (!box && on) {
+    box = el('div', 'bow-hud fire-hud'); box.id = 'fire-hud';
+    const ret = el('div', 'bow-reticle'); ret.id = 'fire-reticle';
+    const lock = el('div', 'bow-lock is-fire'); lock.id = 'fire-lock';
+    const fire = el('button', 'bow-fire fire-fire', ''); fire.id = 'fire-fire'; fire.type = 'button';
+    fire.addEventListener('click', (e) => { e.preventDefault(); fireShoot(); });
+    box.append(lock, ret, fire);
+    $('#screen-game').append(box);
+  }
+  document.body.classList.toggle('is-aiming', !!on);
+  if (box) { box.hidden = !on; if (on) $('#fire-fire').textContent = `💦 ${vxt().fire}`; }
+  let cnt = $('#fire-count');
+  if (!cnt && on) { cnt = el('div', 'dragon-hud fire-count'); cnt.id = 'fire-count'; $('#screen-game').append(cnt); }
+  if (cnt) cnt.hidden = !fireWorld()?.ride;
+}
+function fireHudLoop(now) {
+  fireRaf = 0;
+  const fw = fireWorld(), s = scene3D;
+  if (!fw?.ride || !game || s.mode !== 'play') { fireHud(false); return; }
+  const dt = fireLast ? Math.min(0.05, (now - fireLast) / 1000) : 0;
+  fireLast = now;
+  const r = fw.ride, cnt = $('#fire-count');
+  if (cnt) { cnt.hidden = false; cnt.textContent = fw.queenOn && r.k >= fw.flameS.length ? `👑 ${fw.queen.hp > 0 ? '🔥'.repeat(fw.queen.hp) : '☁️'}` : `🔥 ${r.out}/${fw.flameS.length} · ⭐ ${r.stars}`; }
+  const aim = fw.aiming && !spellContext;
+  if (!$('#fire-hud')) fireHud(true);
+  const box = $('#fire-hud');
+  if (box) box.hidden = !aim;
+  document.body.classList.toggle('is-aiming', aim);
+  if (aim) {
+    let jx = s.joystick.active ? s.joystick.x : 0, jy = s.joystick.active ? s.joystick.y : 0;
+    if (s.keys.arrowleft || s.keys.a || s.keys.q) jx -= 1;
+    if (s.keys.arrowright || s.keys.d) jx += 1;
+    if (s.keys.arrowup || s.keys.w || s.keys.z) jy += 1;
+    if (s.keys.arrowdown || s.keys.s) jy -= 1;
+    if (jx || jy) fw.moveReticle(jx * dt * 0.5, -jy * dt * 0.5);
+    const t = fw.target, sp = fw.screenOf(t.pos.clone().setY(t.pos.y + (t.queen ? 1.0 : 0.3)));
+    // Left alone, the sight hooks onto the Flammèche (the aim always helps).
+    if (!fw.reticle) fw.reticle = { x: 0.5, y: 0.5 };
+    fw.snapT = (fw.snapT ?? 0) - dt;
+    if (fw.snapT <= 0) { const k = Math.min(1, dt * 6); fw.reticle.x += (sp.x - fw.reticle.x) * k; fw.reticle.y += (sp.y - fw.reticle.y) * k; }
+    const L = $('#fire-lock'), R = $('#fire-reticle');
+    const cam = s.camera, dist = cam.position.distanceTo(t.pos);
+    const px = Math.max(40, Math.min(160, (t.r * 2.6 / (2 * dist * Math.tan((cam.fov * Math.PI) / 360))) * box.clientHeight));
+    L.style.left = `${sp.x * 100}%`; L.style.top = `${sp.y * 100}%`; L.style.width = L.style.height = `${px}px`;
+    R.style.left = `${fw.reticle.x * 100}%`; R.style.top = `${fw.reticle.y * 100}%`;
+    fw.locked = Math.hypot(fw.reticle.x - sp.x, fw.reticle.y - sp.y) < 0.08;
+    L.classList.toggle('is-locked', fw.locked);
+  }
+  fireRaf = requestAnimationFrame(fireHudLoop);
+}
+// The end of the ride: the count, the record, the helmet (first ride), the queen (part 2), the photo; then home.
+function fireEnd() {
+  const fw = fireWorld(), x = vxt(), f = fireState();
+  if (!fw || !f) return;
+  const r = fw.ride, first = !f.rides;
+  f.rides++; f.out += r.out; f.gold += r.gold;
+  const best0 = f.best ?? 0, rec = r.gold > best0;
+  if (rec) f.best = r.gold;
+  progress.stars += 3; game.starsEarned += 3;
+  sfxVictory(); launchConfetti();
+  let l = x.end(r.out, r.gold);
+  l += ` ${rec && f.rides > 1 ? x.record(r.gold) : best0 && !rec ? x.toBeat(best0) : ''}`;
+  toast(`🏁 ${l.trim()}`, 6000); speak(l.trim(), 0.95);
+  if (first) {
+    f.helmet = true;
+    progress.stars += 10; game.starsEarned += 10;
+    unlockCostume('firefighter'); costumeState().current = 'firefighter'; applyCostume();
+    saveProgress(); renderCraftMenu();
+    setTimeout(() => { if (!game) return; launchConfetti(); sfxStarUp(); toast(`🚒 ${x.helmet}`, 7000); speak(x.helmetSay, 0.95); }, 4200);
+  }
+  if (fw.queenOn && !f.queen && fw.queen?.hp <= 0) {
+    f.queen = true;
+    progress.stars += 15; game.starsEarned += 15;
+  }
+  if (fw.queenOn && firePhoto) setTimeout(() => showRidePhoto(firePhoto, x.photoTitle, x.photoSay), first ? 9000 : 4200);
+  updateGameUI(); saveGame();
+  fireEndT = performance.now() + (first ? 13000 : fw.queenOn ? 11000 : 6500);
+}
+function exitFire() {
+  const x = vxt();
+  if (!fireWorld() || fireLoading) return;
+  fireLoading = true;
+  showWorldLoading(x.loadingBack, '🏡');
+  afterPaint(() => {
+    if (fireWorld()) scene3D.worlds.leave();
+    saveGame();
+    hideWorldLoading(1100, () => { const f = game?.fire; if (f && !fireOnce('again', 20 * 60 * 1000)) return; queueFireMsg(`🌋 ${vxt().again}`); });
+  });
+}
+// After a word: the wagon leaves, a jet of water flies.
+function fireSpelled(ctx) {
+  const x = vxt(), f = fireState(), fw = fireWorld();
+  if (ctx.type === 'fireboard') {
+    f.woke = true;
+    fireLoading = true;
+    saveGame();
+    return { text: `🌋 ${x.board}`, say: x.board, emoji: '🌋', after: () => {
+      sfxBoom(); scene3D.fireWagon.puff(); launchConfetti();
+      newsTarget = null; updateMapPins(); playSinceWord = 0;
+      setTimeout(() => { if (scene3D.pet?.tamed) sfxBark(); scene3D.fireWagon.jumpIn(() => enterFire()); }, 900);
+    } };
+  }
+  // A jet: golden when right first time; never no jet. A star per Flammèche, two with the golden jet (capped).
+  const gold = !!ctx.firstTry, r = fw?.ride;
+  if (r) {
+    if (gold) r.gold++;
+    const add = Math.max(0, Math.min(gold ? 2 : 1, STAR_CAP - r.stars));
+    r.stars += add; progress.stars += add; game.starsEarned += add;
+  }
+  saveGame(); updateGameUI();
+  return { text: `${gold ? '✨' : '💦'} ${gold ? x.jetGold : x.jetNormal}`, say: gold ? x.jetGold : x.jetNormal, emoji: '💦', after: () => { playSinceWord = 0; fireIdle = 0; fw?.shoot(gold); } };
+}
+function onFirePartTwo(force = false) {
+  const f = game?.fire;
+  if (!fireDone1(f) || fireP2Said || (fireDone2(f) && !force)) return;
+  fireP2Said = true;
+  if (fireDone2(f)) return;
+  queueFireMsg(`👑 ${vxt().partTwo}`, undefined, 'pop', 'lavawagon', 'p2');
+}
+function tickFire() {
+  const W = scene3D?.fireWagon;
+  if (!game || !W || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J16');
+  fireSync();
+  fireLook();
+  if (firePartTwo()) onFirePartTwo();
+  const f = fireState(), x = vxt(), fw = fireWorld();
+  // At a Flammèche, a word comes by itself if the child waits a long time (never more than 2 minutes without one).
+  if (fw?.aiming && !spellContext && !fireBusy()) { fireIdle += 0.3; if (fireIdle > (window.__se?.fireIdle ?? 25)) { fireIdle = 0; fireShoot(); } } else fireIdle = 0;
+  if (fw && fireEndT && performance.now() > fireEndT && !spellContext) { fireEndT = null; exitFire(); }
+  // Rien de muet: stopping at the wagon says what it is for (the first time with the wow: it spits sparks and hops).
+  fireCool -= 0.3;
+  const p = scene3D.player.position;
+  const atWagon = !fw && !W.riding && Math.hypot(p.x - W.base.x, p.z - W.base.z) < 3.6;
+  fireDwell = atWagon && !fireBusy() && !spellContext ? fireDwell + 0.3 : 0;
+  if (fireDwell > 0.6 && fireCool <= 0) {
+    fireCool = 30; fireDwell = 0;
+    if (!fireWowDone) { fireWowDone = true; W.puff(); sfxBoom(); launchConfetti(); toast(`🌋 ${x.wow}`, 4000); speak(`${x.wow} ${x.lead}`, 0.95); }
+    else { toast(`🌋 ${x.lead}`, 5000); speak(x.lead, 0.95); }
+  }
+  if (fireMsgs.length && !mineBusy() && !fw && performance.now() - defiMsgAt > 3800) {
+    defiMsgAt = performance.now();
+    const m = fireMsgs.shift();
+    toast(m.text, 5500);
+    speak(m.say, 0.95);
+    if (m.show) { newsTarget = { show: m.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (m.sfx === 'pop') sfxPop();
+  }
+}
+// The journal: the two parts, the rides, the Flammèches, the record, the queen, written and read.
+function fireLines() {
+  const f = game?.fire, x = vxt(), dx = dtx();
+  if (!game || !scene3D?.fireWagon) return [];
+  if (!f?.woke) return [`🌋 ${x.name} : ${x.notYet}`];
+  const two = firePartTwo();
+  const p1 = fireDone1(f) ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : fireDone2(f) ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🌋 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(f.rides, f.out, f.best ?? 0, f.helmet)];
+  if (two && fireDone1(f)) l.push(x.lines2(f.queen));
+  return l;
+}
+function fireSpeech() {
+  const l = fireLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/·/g, '.').replace(/ ✓/g, (lang === 'en' ? ' yes' : ' oui')).replace(/ …/g, (lang === 'en' ? ' not yet' : ' pas encore')).replace(/(\d)\/(\d)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== HORSES ===== */
 const horseArmorKind = () => (game?.crafted?.includes('horse_armor_diamond') ? 'diamond' : game?.crafted?.includes('horse_armor_iron') ? 'iron' : null);
 function applyHorses() {
@@ -7376,6 +7703,14 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (['fireboard', 'firejet', 'firequeen'].includes(type)) {
+    spellContext.firstTry = firstTry;
+    const r = fireSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (['shears', 'shear', 'dye', 'rainbow'].includes(type)) {
     const r = woolSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -7927,7 +8262,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');

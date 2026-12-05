@@ -1922,6 +1922,13 @@ body[data-world="sled"] .touch-controls { display: none; }
 .bow-exit { position: absolute; right: 28px; bottom: 166px; width: 66px; height: 66px; border-radius: 50%; border: 3px solid #fff; background: rgba(40, 40, 50, 0.75); color: #fff; font-size: 1.7rem; font-weight: 900; pointer-events: auto; touch-action: manipulation; }
 body.is-aiming .action-buttons { visibility: hidden; }
 
+/* The volcano roller coaster (J16): the water cannon's sight, the ring on the Flammèche, "Arroser", the count. */
+.bow-lock.is-fire { border-color: #ff8a2a; }
+.bow-lock.is-fire.is-locked { border-color: #7ad8ff; border-style: solid; }
+.fire-fire { background: radial-gradient(circle at 35% 30%, #bff0ff, #2a8ad8); color: #08243a; box-shadow: 0 7px 0 #1a5a9a, 0 10px 20px rgba(0,0,0,0.35); }
+.fire-fire:active { box-shadow: 0 3px 0 #1a5a9a; }
+.fire-count { background: rgba(200, 70, 20, 0.88); }
+
 /* The dragon's nest (J14): the flight's little display (stars caught, seconds left). */
 .dragon-hud { position: fixed; top: 182px; right: 14px; z-index: 110; padding: 8px 22px; border-radius: 999px; border: 3px solid #fff; background: rgba(42, 154, 142, 0.88); color: #fff; font-size: 1.6rem; font-weight: 900; pointer-events: none; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
 .dragon-hud[hidden] { display: none; }

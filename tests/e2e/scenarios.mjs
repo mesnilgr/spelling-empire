@@ -929,7 +929,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 2,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0)) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0)) }, { quality: 0 });
       await g.click('#continue-btn');
       // Alaric presents the release, written and spoken; the newest note comes first.
       const shown = await g.page.waitForFunction(() => !document.querySelector('#news-modal').hidden, null, { timeout: 10000 }).then(() => true, () => false);
@@ -945,7 +945,7 @@ export const SCENARIOS = [
       await g.click('#news-btn');
       await g.page.waitForTimeout(300);
       const journal = await g.page.evaluate(() => [...document.querySelectorAll('#journal-list .journal-item h3')].map((e) => e.textContent));
-      check(journal.length >= 3 && /Laine et couleurs/i.test(journal[0]) && journal.some((j) => /Le nid du dragon/i.test(j)) && journal.some((j) => /L’arc et les Clac-Os/i.test(j)) && journal.some((j) => /calendrier de l’Avent/i.test(j)) && journal.some((j) => /méga grand huit/i.test(j)) && journal.some((j) => /pays des bonbons/i.test(j)) && journal.some((j) => /chasse au trésor du pirate/i.test(j)) && journal.some((j) => /Chronos et records/i.test(j)) && journal.some((j) => /fusée pour la Lune/i.test(j)) && journal.some((j) => /wagonnet/i.test(j)) && journal.some((j) => /boules de neige/i.test(j)) && journal.some((j) => /golem de cuivre/i.test(j)) && journal.some((j) => /pouvoirs/i.test(j)) && journal.some((j) => /Flammèche/i.test(j)) && journal.some((j) => /défis/i.test(j)) && journal.some((j) => /golem/i.test(j)), 'le journal 📜 garde toutes les présentations, la plus récente en haut', journal.join(' / '));
+      check(journal.length >= 3 && /Le grand huit du volcan/i.test(journal[0]) && journal.some((j) => /Laine et couleurs/i.test(j)) && journal.some((j) => /Le nid du dragon/i.test(j)) && journal.some((j) => /L’arc et les Clac-Os/i.test(j)) && journal.some((j) => /calendrier de l’Avent/i.test(j)) && journal.some((j) => /méga grand huit/i.test(j)) && journal.some((j) => /pays des bonbons/i.test(j)) && journal.some((j) => /chasse au trésor du pirate/i.test(j)) && journal.some((j) => /Chronos et records/i.test(j)) && journal.some((j) => /fusée pour la Lune/i.test(j)) && journal.some((j) => /wagonnet/i.test(j)) && journal.some((j) => /boules de neige/i.test(j)) && journal.some((j) => /golem de cuivre/i.test(j)) && journal.some((j) => /pouvoirs/i.test(j)) && journal.some((j) => /Flammèche/i.test(j)) && journal.some((j) => /défis/i.test(j)) && journal.some((j) => /golem/i.test(j)), 'le journal 📜 garde toutes les présentations, la plus récente en haut', journal.join(' / '));
       await g.click('#journal-close');
       // Iron walks round the square, says hello and offers a flower once a day.
       const walk = await g.page.evaluate(() => { const gl = window.__se.scene.golem, a = gl.mesh.position.clone(); gl.pause = 0; for (let k = 0; k < 150; k++) gl.update(1 / 30, k / 30); return { points: gl.points.length, moved: a.distanceTo(gl.mesh.position) }; });
@@ -978,7 +978,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0)) }, { quality: 0, defis: true });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0)) }, { quality: 0, defis: true });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       let words = 0;
       const spellOne = async () => { const r = await g.spell(); words++; return r; };
@@ -1119,7 +1119,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.22.0-album', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const saidLater = (re, timeout = 20000) => g.page.waitForFunction((r) => new RegExp(r).test(window.__spoken.join(' | ')), re.source, { timeout }).then(() => true, () => false);
       const flame = () => g.page.evaluate(() => { const f = window.__se.flame() ?? {}, fl = window.__se.scene.flame; return { ...f, state: { ...fl.state }, out: fl.starsOut(), part: window.__se.releasePart(3) }; });
@@ -1241,7 +1241,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0), { places: ['farm'], pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', 'prog-pronoms', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0), { places: ['farm'], pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const saidSince = (n) => g.page.evaluate((k) => window.__spoken.slice(k).join(' | '), n);
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -1413,7 +1413,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', 'prog-pronoms', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(5)); // J5's Cocotte (on the highest cloud)
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -1605,7 +1605,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', 'prog-pronoms', 'prog-articles', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 }, powers: { awake: true, clouds: [0, 1, 2, 3, 4], rings: [], animals: 0, bounced: [], petCloud: true, cape: false, uses: 3 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', 'prog-pronoms', 'prog-articles', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 }, powers: { awake: true, clouds: [0, 1, 2, 3, 4], rings: [], animals: 0, bounced: [], petCloud: true, cape: false, uses: 3 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(6)); // J6's Cocotte (on the moss golem's head)
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -1784,7 +1784,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', 'prog-pronoms', 'prog-articles', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.26.1-wagonnet', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', 'prog-pronoms', 'prog-articles', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(7)); // J7's Cocotte (disguised as a snowman)
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -1961,7 +1961,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', 'prog-pronoms', 'prog-articles', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', 'prog-pronoms', 'prog-articles', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(8)); // J8's Cocotte (in the old cart by the mine)
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -2165,7 +2165,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 3,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', 'prog-pronoms', 'prog-articles', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', 'prog-pronoms', 'prog-articles', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
       const saidSince = (n) => g.page.evaluate((k) => window.__spoken.slice(k).join(' | '), n);
@@ -2315,7 +2315,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', 'prog-pronoms', 'prog-articles', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', 'prog-pronoms', 'prog-articles', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(9)); // J9's Cocotte (on the records board)
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -2515,7 +2515,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', 'prog-pronoms', 'prog-articles', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', 'prog-pronoms', 'prog-articles', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(10)); // J10's Cocotte (on the wreck); J11 ships the same day
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -2719,7 +2719,7 @@ export const SCENARIOS = [
       // Words the child has learnt (graduated cards): enough for « Elle est blanche. » and « Elle a un chat. ».
       const learnt = (word) => ({ lang: 'fr', word, level: 'programme', seen: 3, correct: 3, wrong: 0, firstTry: 3, lastSeen: Date.now(), misspellings: [], state: 'review', interval: 3, due: Date.now() + 3 * 864e5, ease: 2.5, lapses: 0, reps: 3 });
       const LEARNT = Object.fromEntries(['elle', 'elle est', 'La lune est blanche.', 'elle a', 'un chat', 'chat'].map((w) => [`fr:${w}`, learnt(w)]));
-      const g = await openGame(browser, base, { lang: 'fr', age: 7, wordStats: LEARNT, sincePhrase: 9, newsSeen: ['1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', 'prog-pronoms', 'prog-articles'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, wordStats: LEARNT, sincePhrase: 9, newsSeen: ['1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan', '1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', 'prog-pronoms', 'prog-articles'], save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => window.__se.henDayUse(11)); // J11's Cocotte (in a speech bubble); J12 has its own
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
@@ -2968,7 +2968,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', 'prog-pronoms', 'prog-articles'];
+      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan', 'prog-pronoms', 'prog-articles'];
       const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: NEWS, save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => { window.__se.adventDay = 1; });
       await g.page.evaluate(() => window.__se.henDayUse(12)); // J12's Cocotte (under a snowdrift); J13 has its own
@@ -3163,7 +3163,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', 'prog-pronoms', 'prog-articles', '1.32.0-dragon', '1.33.0-laine'];
+      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', 'prog-pronoms', 'prog-articles', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'];
       const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: NEWS, save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => { window.__se.adventDay = 2; window.__se.henDayUse(13); }); // J13's Cocotte (on a target); J14 has its own
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
@@ -3407,7 +3407,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.33.0-laine', 'prog-pronoms', 'prog-articles'];
+      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.33.0-laine', '1.34.0-volcan', 'prog-pronoms', 'prog-articles'];
       const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: NEWS, save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
       await g.page.evaluate(() => { window.__se.adventDay = 2; window.__se.dragonFast = true; window.__se.dragonFlight = 16; window.__se.henDayUse(14); }); // J14's Cocotte (in the nest); J15 has its own
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
@@ -3621,9 +3621,9 @@ export const SCENARIOS = [
     quick: true,
     weight: 4,
     async run(browser, base, check) {
-      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', 'prog-pronoms', 'prog-articles'];
+      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.34.0-volcan', 'prog-pronoms', 'prog-articles'];
       const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: NEWS, save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
-      await g.page.evaluate(() => { window.__se.adventDay = 2; });
+      await g.page.evaluate(() => { window.__se.adventDay = 2; window.__se.henDayUse(15); }); // J15's Cocotte (all pink among the sheep); J16 has its own
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const nSaid = () => g.page.evaluate(() => window.__spoken.length);
       const saidSince = (n) => g.page.evaluate((k) => window.__spoken.slice(k).join(' | '), n);
@@ -3787,6 +3787,231 @@ export const SCENARIOS = [
       await g.page.waitForTimeout(300);
       const j2 = await g.page.evaluate(() => document.querySelector('#journal-today').innerText);
       check(/Laine et couleurs — Partie 1 ✓ · Partie 2 ✓/.test(j2) && /Troupeau arc-en-ciel : 5\/5 couleurs · Arc-en-ciel : ✓ · laine de couleur : 2\/2/.test(j2) && /rouge 1/.test(j2), 'journal : les deux parties faites, 5 couleurs, Arc-en-ciel, la laine de couleur', j2);
+      await g.click('#journal-close');
+      check(g.errors.length === 0, 'aucune erreur JavaScript', g.errors.join(' | '));
+      await g.page.close();
+    },
+  },
+  {
+    name: 'Le grand huit du volcan et les Flammèches : wagon de lave, éruption, canon à eau et viseur, jet doré, figure pleine de suie, record, casque de pompier, reine des Flammèches, tunnel de lave, photo (J16)',
+    quick: true,
+    weight: 5,
+    async run(browser, base, check) {
+      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', 'prog-pronoms', 'prog-articles'];
+      const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: NEWS, save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      await g.page.evaluate(() => { window.__se.adventDay = 2; });
+      const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
+      const nSaid = () => g.page.evaluate(() => window.__spoken.length);
+      const saidSince = (n) => g.page.evaluate((k) => window.__spoken.slice(k).join(' | '), n);
+      const saidLater = (re, timeout = 20000, from = 0) => g.page.waitForFunction(([r, k]) => new RegExp(r).test(window.__spoken.slice(k).join(' | ')), [re.source, from], { timeout }).then(() => true, () => false);
+      const spellOpen = (type, timeout = 25000) => g.page.waitForFunction((t) => !document.querySelector('#spell-modal').hidden && window.__se.spell()?.type === t, type, { timeout }).then(() => true, () => false);
+      const arrowTo = () => g.page.evaluate(() => { const q = window.__se.scene.mapPins.find((p) => p.quest); return q ? { x: q.x, z: q.z } : null; });
+      const near = (a, b, r = 1.5) => !!a && !!b && Math.hypot(a.x - b.x, a.z - b.z) < r;
+      const fs = () => g.page.evaluate(() => JSON.parse(JSON.stringify(window.__se.fire() ?? null)));
+      const waitFn = (fn, arg, timeout = 30000) => g.page.waitForFunction(fn, arg, { timeout, polling: 50 }).then(() => true, () => false);
+      const M = await g.page.evaluate(async () => { const m = await import('/volcano.js'); return { W: m.LAVA_WAGON, F1: m.FLAMES1, F2: m.FLAMES2, CAP: m.STAR_CAP }; });
+      await g.click('#continue-btn');
+      // Alaric presents J16, written and spoken, with his riddle.
+      const shown = await g.page.waitForFunction(() => !document.querySelector('#news-modal').hidden, null, { timeout: 10000 }).then(() => true, () => false);
+      const card = await g.page.evaluate(() => ({ title: document.querySelector('#news-title').textContent, riddle: document.querySelector('#news-riddle').innerText, said: window.__spoken.join(' | ') }));
+      check(shown && /Le grand huit du volcan et les Flammèches/.test(card.title) && /Un wagon de lave t’attend devant le portail/.test(card.said) && /pschhh, une Flammèche éteinte et une étoile/.test(card.said) && /reine des Flammèches/.test(card.said), 'Alaric présente le grand huit du volcan et les Flammèches (écrit et lu)', JSON.stringify(card));
+      check(/Plus je mange, plus je grandis, mais si je bois, je m’éteins/.test(card.riddle) && /Plus je mange/.test(card.said), 'la devinette d’Alaric est écrite et lue', card.riddle);
+      await g.page.evaluate(() => document.querySelector('#news-riddle .news-answer').click());
+      await g.page.waitForTimeout(200);
+      check(/Le feu/.test(await g.page.evaluate(() => window.__spoken.slice(-1)[0])), '« La réponse ? » lit « Le feu ! »');
+      const t0 = Date.now();
+      await g.click('#news-show');
+      await g.page.waitForTimeout(900);
+      check(near(await arrowTo(), M.W, 1.5), '« Montre-moi ! » pointe la flèche vers le wagon de lave, devant le portail de feu', JSON.stringify([await arrowTo(), M.W]));
+      check(Math.hypot(M.W.x - 40, M.W.z + 25) < 7, 'le wagon de lave est devant le portail de feu (ouvert même si le portail est éteint)', JSON.stringify(M.W));
+      // The wow (within 30 s): stopping at the wagon, it spits sparks and hops; it says what it is for.
+      let n0 = await nSaid();
+      await g.page.evaluate((w) => window.__se.scene.teleport(w.x + 1.8, w.z + 1.8), M.W);
+      const hop = await waitFn(() => window.__se.fireWagon().hop >= 0, null, 6000);
+      check(hop && Date.now() - t0 < 30000 && await saidLater(/Boum ! Le wagon de lave crache des étincelles ! .*Touche-le et épelle un mot : direction le Monde de feu/, 4000, n0), `waouh : le wagon de lave crache des étincelles et saute sur ses rails (${Math.round((Date.now() - t0) / 1000)} s après « Montre-moi ! »), et il dit ce qu’il fait (lu)`, await saidSince(n0));
+      // Session 1: a word, and the wagon dives into the Fire World.
+      let words = 0;
+      check(await g.use("i.kind === 'lavawagon'") === 'ok' && await spellOpen('fireboard'), 'on touche le wagon : un mot pour partir');
+      const r0 = await g.spell(); words++;
+      check(/Tchou ! Le wagon de lave plonge dans le Monde de feu/.test(r0.result), '« Tchou ! Le wagon de lave plonge dans le Monde de feu ! »', r0.result);
+      check(await waitFn(() => window.__se.scene.worldId === 'fire' && document.querySelector('#world-loading').hidden && window.__se.fireWorld()?.ride), 'on est dans le grand huit du Monde de feu (un monde à part)');
+      check(await saidLater(/On part au Monde de feu/, 2000) && await saidLater(/Bienvenue au Monde de feu ! Le grand huit roule tout seul/, 8000), '« On part au Monde de feu… », « Bienvenue au Monde de feu ! … ton wagon a un canon à eau ! » (lu)', await said());
+      const T = await g.page.evaluate(() => { const w = window.__se.fireWorld(); return { len: Math.round(w.path.len), flames: w.flameS.length, queen: !!w.queen, mush: w.mushS > 0 }; });
+      check(T.flames === M.F1 && !T.queen && T.len > 200, `un circuit dans le cratère : ${T.len} m, ${T.flames} Flammèches (pas encore de reine)`, JSON.stringify(T));
+      // iPad budget in the world.
+      const calls = await g.page.evaluate(() => { const s = window.__se.scene, r = s.renderer; r.info.autoReset = false; r.info.reset(); r.render(s.scene, s.camera); const i = r.info.render.calls; r.info.autoReset = true; return i; });
+      check(calls > 0 && calls <= 160, `Monde de feu : ${calls} appels de dessin (budget des mondes : 160)`);
+      // A watcher: the camera shots, the eruption's height, slow motion in the air, the hero's face.
+      await g.page.evaluate(() => {
+        const o = (window.__fire = { shots: [], air: 0, slow: [], col: 0 });
+        let last = null;
+        o.timer = setInterval(() => {
+          const w = window.__se.fireWorld(), r = w?.ride;
+          if (!r) return;
+          if (w._shot && !o.shots.includes(w._shot)) o.shots.push(w._shot);
+          if (w.inJump(r.s)) o.air = Math.max(o.air, w.cart.position.y - w.groundAt(w.cart.position.x, w.cart.position.z));
+          if (w.column.visible) o.col = Math.max(o.col, w.column.scale.y);
+          const now = performance.now();
+          if (last && r.stage === 'go' && (w.inJump(r.s) || (r.s > w.jumpS[1] + 3 && r.s < w.jumpS[1] + 14))) o.slow.push([w.inJump(r.s) ? 1 : 0, (r.s - last.s) / Math.max(1, now - last.t)]);
+          last = { s: r.s, t: now };
+        }, 30);
+      });
+      await g.page.evaluate(() => { window.__se.scene.mine.speedK = 1.6; });
+      n0 = await nSaid();
+      check(await saidLater(/Ça gronde… Attention/, 30000, n0), 'ça gronde : « Ça gronde… Attention ! » (lu)', await said());
+      check(await saidLater(/BOUM ! L’éruption ! Le wagon s’envole/, 15000, n0), 'waouh : « BOUM ! L’éruption ! Le wagon s’envole ! » (lu)');
+      // First Flammèche: it throws at once, the fireball hits: the gag.
+      check(await waitFn(() => window.__se.fireWorld()?.ride?.stage === 'attack', null, 40000), 'première Flammèche : le grand huit s’arrête');
+      const E = await g.page.evaluate(() => { const o = window.__fire, avg = (k) => { const v = o.slow.filter((x) => x[0] === k).map((x) => x[1]); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; }; return { air: +o.air.toFixed(1), col: +o.col.toFixed(1), slowIn: avg(1), slowOut: avg(0), shots: o.shots }; });
+      check(E.air > 6 && E.col > 8, `l’éruption : une colonne de lave et le wagon projeté à ${E.air} m`, JSON.stringify(E));
+      check(E.slowIn > 0 && E.slowIn < E.slowOut * 0.6 && E.shots.includes('erupt'), 'l’éruption est filmée au ralenti, avec un plan fixe', JSON.stringify(E));
+      const slow = await g.page.evaluate(() => window.__se.fireWorld().slow);
+      check(slow < 0.6, `pendant l’attaque, tout passe au ralenti (×${slow})`);
+      check(await saidLater(/Ouille ! Une boule de feu ! Tu as la figure toute noire… et les cheveux qui fument ! Atchoum ! Caramel éternue de la cendre/, 12000, n0), 'gag : « Ouille ! … la figure toute noire… et les cheveux qui fument ! Atchoum ! Caramel éternue de la cendre ! » (lu)', await saidSince(n0));
+      const soot = await g.page.evaluate(() => { const w = window.__se.fireWorld(); return { mask: !!w.sootM && w.sootM.parent === window.__se.scene.player.userData.parts.head, shot: w._shot, hearts: document.querySelectorAll('#hearts .heart:not(.empty)').length }; });
+      check(soot.mask && soot.shot === 'soot', 'la figure du héros est toute noire (la caméra se retourne pour la voir)', JSON.stringify(soot));
+      check(await saidLater(/À toi ! Vise la Flammèche avec ton canon à eau, puis appuie sur « Arroser »/, 12000, n0), '« À toi ! Vise la Flammèche avec ton canon à eau, puis appuie sur « Arroser » ! » (lu)');
+      check(await waitFn(() => window.__se.fireWorld()?.aiming && !document.querySelector('#fire-hud').hidden, null, 8000), 'le viseur et le bouton « Arroser » apparaissent');
+      check(/Arroser/.test(await g.page.evaluate(() => document.querySelector('#fire-fire').textContent)) && await g.page.evaluate(() => document.body.classList.contains('is-aiming')), 'le gros bouton « 💦 Arroser »');
+      // The sight: the joystick moves it; a finger puts it; left alone, it hooks back onto the Flammèche.
+      const aim = await g.page.evaluate(async () => {
+        const w = window.__se.fireWorld(), s = window.__se.scene, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        await wait(900);
+        const a = { ...w.reticle };
+        s.joystick.active = true; s.joystick.x = 1; s.joystick.y = 0; await wait(250); s.joystick.active = false; s.joystick.x = 0;
+        const b = { ...w.reticle };
+        const rect = s.renderer.domElement.getBoundingClientRect();
+        s._onPointerDown({ clientX: rect.left + rect.width * 0.15, clientY: rect.top + rect.height * 0.2 });
+        const c = { ...w.reticle };
+        await wait(2200);
+        return { a, b, c, locked: w.locked };
+      });
+      check(aim.b.x > aim.a.x + 0.03, 'le joystick déplace le viseur', JSON.stringify(aim));
+      check(Math.abs(aim.c.x - 0.15) < 0.02 && Math.abs(aim.c.y - 0.2) < 0.02, 'un doigt sur l’écran met le viseur à cet endroit', JSON.stringify(aim));
+      check(aim.locked, 'laissé tranquille, le viseur s’accroche à la Flammèche (aide à la visée)', JSON.stringify(aim));
+      // "Arroser": a word (the world is frozen during the word); right first time: a golden jet.
+      await g.click('#fire-fire');
+      check(await spellOpen('firejet'), '« Arroser » : un mot pour le jet d’eau');
+      const frozen = await g.page.evaluate(async () => { const w = window.__se.fireWorld(), f = w.target, a = f.pos.clone(), t = f.t; await new Promise((r) => setTimeout(r, 400)); return window.__se.scene.frozen && f.t === t && f.pos.distanceTo(a) < 1e-6; });
+      check(frozen, 'pendant le mot, le monde est figé (la Flammèche ne bouge plus)');
+      n0 = await nSaid();
+      const r1 = await g.spell(); words++;
+      check(/Juste du premier coup : jet doré ! Pschhh/.test(r1.result), 'juste du premier coup : « jet doré ! Pschhh ! »', r1.result);
+      const jet = await waitFn(() => { const w = window.__se.fireWorld(); return w.jetM.visible && w.jetMat.color.getHex() === 0xffd34a; }, null, 3000);
+      check(jet, 'le jet d’eau doré part du canon');
+      check(await waitFn(() => window.__se.fireWorld().flames[0].state === 'puff' && window.__se.fireWorld().flames[0].smoke.visible, null, 4000), 'la Flammèche devient un petit nuage de fumée');
+      check(await saidLater(/Pschhh ! La Flammèche devient un petit nuage… qui boude/, 5000, n0), '« Pschhh ! La Flammèche devient un petit nuage… qui boude ! » (lu)', await saidSince(n0));
+      check(await waitFn(() => window.__se.fireWorld().flames[0].sneezed, null, 6000), 'le petit nuage boude… et éternue (« Atchoum ! »)');
+      // The six other Flammèches: one word each (one wrong first: a normal jet, never no jet); one waited for: soot.
+      let outOk = 1, normalOk = false, sootAgain = false;
+      for (let k = 1; k < M.F1; k++) {
+        if (!(await waitFn((i) => { const w = window.__se.fireWorld(); return w?.aiming && w.target === w.flames[i]; }, k, 45000))) { check(false, `Flammèche ${k + 1} : le viseur`); continue; }
+        if (k === 3) {
+          n0 = await nSaid();
+          sootAgain = await waitFn(() => window.__se.fireWorld().sootShot > 0, null, 25000) && await saidLater(/Pouf ! La figure toute noire ! Ce n’est rien, ça part tout seul/, 4000, n0);
+          await waitFn(() => window.__se.fireWorld()?.aiming, null, 8000);
+        }
+        await g.click('#fire-fire');
+        if (!(await spellOpen('firejet'))) { check(false, `Flammèche ${k + 1} : un mot`); continue; }
+        const r = await g.spell({ wrongFirst: k === 2 }); words++;
+        if (k === 2) normalOk = /Pschhh ! Bien visé/.test(r.result) && !/doré/.test(r.result);
+        if (await waitFn((i) => window.__se.fireWorld().flames[i].state === 'puff', k, 5000)) outOk++;
+      }
+      check(sootAgain, 'une Flammèche qu’on laisse faire lance sa boule de feu : « Pouf ! La figure toute noire ! Ce n’est rien… » (on ne perd rien)');
+      check(normalOk, 'un mot corrigé : un jet normal (« Pschhh ! Bien visé ! »), jamais pas de jet');
+      check(outOk === M.F1, `les ${M.F1} Flammèches éteintes (${outOk})`);
+      check(/🔥 7\/7 · ⭐ \d+/.test(await g.page.evaluate(() => document.querySelector('#fire-count')?.textContent ?? '')), 'le compteur : « 🔥 7/7 · ⭐ … »', await g.page.evaluate(() => document.querySelector('#fire-count')?.textContent));
+      // The end: the count, the stars, the firefighter's helmet.
+      n0 = await nSaid();
+      check(await saidLater(/Arrivée ! 7 Flammèches éteintes, et \d jets? dorés?/, 40000), '« Arrivée ! 7 Flammèches éteintes, et … jets dorés ! » (lu)', await said());
+      check(await saidLater(/Voici ton casque de pompier ! Tu es le pompier du volcan ! À ton prochain retour, la reine des Flammèches t’attend en haut du volcan/, 12000), '« Voici ton casque de pompier ! … la reine des Flammèches t’attend en haut du volcan ! » (lu)');
+      const st1 = await fs();
+      const cos = await g.page.evaluate(() => window.__se.progress().costumes);
+      check(cos?.current === 'firefighter' && cos.owned.includes('firefighter'), 'le héros porte la tenue de pompier du volcan avec son casque rouge (à montrer)', JSON.stringify(cos));
+      check(st1.rides === 1 && st1.out === 7 && st1.gold >= 4 && st1.best === st1.gold && st1.helmet && st1.soots >= 2, 'partie 1 faite : un tour, 7 Flammèches, les jets dorés et le record gardés', JSON.stringify(st1));
+      const rideStars = await g.page.evaluate(() => window.__se.fireWorld()?.ride?.stars ?? -1);
+      check(rideStars > 0 && rideStars <= M.CAP, `des étoiles pour les Flammèches, avec un plafond par tour (${rideStars}/${M.CAP})`);
+      check(words >= 7, `au moins 7 mots en session 1 (${words})`);
+      // Back to the village by the wagon.
+      check(await waitFn(() => window.__se.scene.worldId === 'island' && document.querySelector('#world-loading').hidden, null, 25000), 'retour au village tout seul');
+      const back = await g.page.evaluate(() => { const p = window.__se.scene.player.position, w = window.__se.fireWagon(); return { d: Math.hypot(p.x - w.base.x, p.z - w.base.z), soot: !!window.__se.scene.player.userData.parts.head.children.find((c) => c.type === 'Group' && c.children.length === 4) }; });
+      check(back.d < 4 && !back.soot, 'le héros ressort à côté du wagon de lave (sans suie)', JSON.stringify(back));
+      check(await saidLater(/Touche le wagon de lave pour un autre tour… et bats ton record/, 12000), '« Touche le wagon de lave pour un autre tour… et bats ton record ! » (lu)');
+      // Cocotte, with a firefighter's helmet, on the lava wagon (journal hint written and read).
+      await g.page.waitForTimeout(4200);
+      n0 = await nSaid();
+      await g.click('#news-btn');
+      await g.page.waitForTimeout(300);
+      const jh = await g.page.evaluate((n) => ({ txt: document.querySelector('#journal-today').innerText, said: window.__spoken.slice(n).join(' | ') }), n0);
+      check(/perchée sur le wagon de lave, devant le portail de feu… avec un casque de pompier/.test(jh.txt) && /casque de pompier/.test(jh.said), 'journal : l’indice de Cocotte (« perchée sur le wagon de lave… avec un casque de pompier ! ») est écrit et lu', jh.said);
+      check(/Le grand huit du volcan — Partie 1 ✓ · Partie 2 : à ton prochain retour !/.test(jh.txt) && /Tours : 1 · Flammèches éteintes : 7 · record : \d jets? dorés? · casque de pompier : ✓/.test(jh.txt), 'journal : « Le grand huit du volcan — Partie 1 ✓ · Partie 2 : à ton prochain retour ! », les Flammèches, le record, le casque', jh.txt);
+      check(/Flammèches éteintes : 7/.test(jh.said), 'les Flammèches éteintes sont lues', jh.said);
+      await g.click('#journal-close');
+      const hen = await g.page.evaluate(() => { const h = window.__se.scene.cocotte, w = window.__se.fireWagon(), p = h.mesh.position; return { day: window.__se.henRow().day, helmet: !!h.hat, d: +Math.hypot(p.x - w.base.x, p.z - w.base.z).toFixed(2), up: +(p.y - w.base.y).toFixed(2) }; });
+      check(hen.day === 16 && hen.helmet && hen.d < 1.5 && hen.up > 1, 'Cocotte est perchée sur le wagon de lave, avec un casque de pompier', JSON.stringify(hen));
+      check(await g.page.evaluate(() => window.__se.findCocotte()) === 'ok', 'on touche Cocotte');
+      await g.page.waitForTimeout(300);
+      check((await g.page.evaluate(() => window.__se.progress().feathers)).includes(16) && /Cot cot/.test(await said()), 'Cocotte s’envole : une plume dorée (« Cot cot ! »)');
+      // Session 2: the game is opened again 31 minutes later.
+      await g.page.evaluate(() => { document.body.dataset.screen = 'paused'; });
+      await g.page.waitForTimeout(400);
+      await g.page.evaluate((key) => { const p0 = window.__se.progress(); p0.parts.J16.last -= 31 * 60 * 1000; const p = JSON.parse(localStorage.getItem(key)); p.parts.J16.last = p0.parts.J16.last; localStorage.setItem(key, JSON.stringify(p)); }, STORE);
+      await g.page.reload();
+      await g.page.waitForSelector('#loading.is-done', { timeout: 180000 });
+      await g.page.evaluate(() => { window.__se.flashAfter = 1e9; window.__se.noDefis = true; window.__se.adventDay = 2; });
+      await g.click('#continue-btn');
+      await g.page.waitForTimeout(1200);
+      check(await g.page.evaluate(() => window.__se.releasePart(16)) === 2, 'au retour (30 min plus tard), la partie 2 est ouverte');
+      check(await saidLater(/Au Monde de feu, la reine des Flammèches est sortie en haut du volcan ! Prends le wagon de lave/, 15000), '« Au Monde de feu, la reine des Flammèches est sortie en haut du volcan ! … » (lu)', await said());
+      check(near(await arrowTo(), M.W, 1.5), 'la flèche montre le wagon de lave');
+      words = 0;
+      check(await g.use("i.kind === 'lavawagon'") === 'ok' && await spellOpen('fireboard'), 'le wagon : un mot');
+      await g.spell(); words++;
+      check(await waitFn(() => window.__se.scene.worldId === 'fire' && document.querySelector('#world-loading').hidden && window.__se.fireWorld()?.ride), 'retour au Monde de feu');
+      check(await saidLater(/La reine des Flammèches t’attend en haut du volcan ! En voiture/, 8000), '« La reine des Flammèches t’attend en haut du volcan ! En voiture ! » (lu)');
+      const T2 = await g.page.evaluate(() => { const w = window.__se.fireWorld(); return { flames: w.flameS.length, queen: !!w.queen, top: +(Math.max(...w.path.pts.map((p) => p.y)) - w.groundAt(w.path.pts[0].x, w.path.pts[0].z)).toFixed(1), tunnel: !!w.tunnelS }; });
+      check(T2.flames === M.F2 && T2.queen && T2.top > 15 && T2.tunnel, `partie 2 : ${T2.flames} Flammèches, la montée du volcan (${T2.top} m), la reine, le tunnel de lave`, JSON.stringify(T2));
+      await g.page.evaluate(() => { window.__se.scene.mine.speedK = 1.6; });
+      check(await waitFn(() => /^(data:image\/jpeg|blob:)/.test(window.__se.firePhoto() ?? ''), null, 30000), 'clic : la photo souvenir est prise au sommet de l’éruption');
+      let out2 = 0;
+      for (let k = 0; k < M.F2; k++) {
+        if (!(await waitFn((i) => { const w = window.__se.fireWorld(); return w?.aiming && w.target === w.flames[i]; }, k, 45000))) { check(false, `partie 2, Flammèche ${k + 1} : le viseur`); continue; }
+        await g.click('#fire-fire');
+        if (!(await spellOpen('firejet'))) { check(false, `partie 2, Flammèche ${k + 1} : un mot`); continue; }
+        await g.spell(); words++;
+        if (await waitFn((i) => window.__se.fireWorld().flames[i].state === 'puff', k, 5000)) out2++;
+      }
+      check(out2 === M.F2, `les ${M.F2} Flammèches de la partie 2 éteintes (${out2})`);
+      // The queen: three jets.
+      n0 = await nSaid();
+      check(await waitFn(() => { const w = window.__se.fireWorld(); return w?.aiming && w.target?.queen; }, null, 60000), 'en haut du volcan : la reine des Flammèches');
+      check(await saidLater(/La reine des Flammèches ! Elle est énorme ! Il faut trois jets d’eau/, 4000, n0), '« Oh là là ! La reine des Flammèches ! Elle est énorme ! Il faut trois jets d’eau ! » (lu)', await saidSince(n0));
+      const qs = await g.page.evaluate(() => window.__se.fireWorld().queen.mesh.scale.y);
+      check(qs > 2, `la reine est énorme (×${qs.toFixed(1)}) et porte une couronne`);
+      const hits = [];
+      for (let k = 0; k < 3; k++) {
+        if (!(await waitFn(() => window.__se.fireWorld()?.aiming, null, 20000))) { check(false, `reine, jet ${k + 1} : le viseur`); continue; }
+        await g.click('#fire-fire');
+        if (!(await spellOpen('firequeen'))) { check(false, `reine, jet ${k + 1} : un mot`); continue; }
+        n0 = await nSaid();
+        await g.spell(); words++;
+        hits.push(k < 2 ? await saidLater(new RegExp(`Elle rétrécit ! Encore ${2 - k} jets?`), 5000, n0) : await saidLater(/La reine des Flammèches est éteinte ! Elle devient un gros nuage qui boude… Tu es le héros du volcan/, 6000, n0));
+      }
+      check(hits.length === 3 && hits.every(Boolean), 'trois jets : « Elle rétrécit ! Encore 2 jets ! », « Encore 1 jet ! », « La reine des Flammèches est éteinte ! … Tu es le héros du volcan ! » (lu)', await said());
+      check(await saidLater(/Le tunnel de lave ! Accroche-toi/, 30000), 'la descente finale : « Le tunnel de lave ! Accroche-toi ! » (lu)');
+      check(await saidLater(/Arrivée ! 5 Flammèches éteintes/, 30000), '« Arrivée ! 5 Flammèches éteintes… » (lu)');
+      check(await waitFn(() => !document.querySelector('#ride-photo').hidden && /^(data:image\/jpeg|blob:)/.test(document.querySelector('#ride-photo img').src), null, 15000) && await saidLater(/Ta photo du grand huit du volcan ! Regarde ta tête/, 3000), 'à l’arrivée : « Ta photo du grand huit du volcan ! Regarde ta tête ! » (la photo souvenir, écrite et lue)');
+      check(/Ta photo du volcan/.test(await g.page.evaluate(() => document.querySelector('#ride-photo p').textContent)), 'la photo a son titre : « 📸 Ta photo du volcan ! »');
+      const st2 = await fs();
+      check(st2.queen && st2.rides === 2 && st2.out === 12, 'partie 2 faite : la reine des Flammèches éteinte', JSON.stringify(st2));
+      check(words >= 7, `au moins 7 mots en session 2 (${words})`);
+      await g.page.evaluate(() => clearInterval(window.__fire?.timer));
+      check(await waitFn(() => window.__se.scene.worldId === 'island', null, 25000), 'retour au village');
+      await g.page.waitForTimeout(4200);
+      await g.click('#news-btn');
+      await g.page.waitForTimeout(300);
+      const j2 = await g.page.evaluate(() => document.querySelector('#journal-today').innerText);
+      check(/Le grand huit du volcan — Partie 1 ✓ · Partie 2 ✓/.test(j2) && /Reine des Flammèches : ✓/.test(j2) && /Tours : 2 · Flammèches éteintes : 12/.test(j2), 'journal : les deux parties faites, 2 tours, 12 Flammèches, la reine', j2);
       await g.click('#journal-close');
       check(g.errors.length === 0, 'aucune erreur JavaScript', g.errors.join(' | '));
       await g.page.close();
@@ -4338,7 +4563,7 @@ export const SCENARIOS = [
     quick: true,
     weight: 3,
     async run(browser, base, check) {
-      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine'];
+      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan'];
       const g = await openGame(browser, base, { lang: 'fr', age: 7, newsSeen: NEWS, parts: { J11: { two: true, last: Date.now() } }, save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 }, candy: { woke: true, rides: 1, crown: true, loops: 0, buttons: [false, false, false], met: false } }) });
       const said = () => g.page.evaluate(() => window.__spoken.join(' | '));
       const saidLater = (re, timeout = 20000, from = 0) => g.page.waitForFunction(([r, k]) => new RegExp(r).test(window.__spoken.slice(k).join(' | ')), [re.source, from], { timeout }).then(() => true, () => false);

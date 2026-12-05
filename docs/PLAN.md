@@ -462,9 +462,9 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
 
 ### Semaine 3 — Mes amis, ma maison, mon village
 
-- [ ] **J16 · sam. 5 déc. · v1.34.0 — Le grand huit du volcan et les Flammèches 🌋🔥.** (release ajoutée à la
+- [x] **J16 · sam. 5 déc. · v1.34.0 — Le grand huit du volcan et les Flammèches 🌋🔥.** (release ajoutée à la
   demande du parent le 4 déc. : « un univers avec des créatures qui volent et envoient des boules de feu ; un
-  nouveau roller coaster avec une façon de gagner des étoiles ? »)
+  nouveau roller coaster avec une façon de gagner des étoiles ? ») (complète : `volcano.js` ; le wagon de lave est devant le portail, à sa droite (x 40,4, z −19,6) ; partie 1 = le wagon (1 mot) + 7 Flammèches (7 mots), le record = les jets dorés d’un tour, plafond de 10 étoiles par tour, le premier tour donne la tenue « Pompier du volcan » (casque rouge) ; la première Flammèche du premier tour lance sa boule tout de suite (le gag montre que ce n’est pas grave) ; partie 2 = le wagon + 5 Flammèches + la reine (3 jets) = 9 mots, la photo est prise au sommet de l’éruption ; le Monde de feu de J25–J27 pourra reprendre ce cratère)
   - Le monde : le **Monde de feu** arrive en avance, comme un monde chargé (`worlds.js`), parcouru en **grand huit**
     (reprendre le moteur du méga grand huit, `candy.js` v1.29.3 : vitesse par l'énergie, plans de caméra fixes,
     ralenti, photo souvenir) : montée à l'intérieur du cratère, rivières et cascades de lave, une **éruption qui

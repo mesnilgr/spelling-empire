@@ -294,4 +294,17 @@ export const NEWS = [
       a: { fr: 'Des enfants !', en: 'Children!' },
     },
   },
+  {
+    // J16 (v1.34.0, asked for by the parent on 4 Dec): the volcano roller coaster and the Flammèches.
+    id: '1.34.0-volcan', day: 16, date: '2026-12-05', emoji: '🌋', show: 'lavawagon',
+    title: { fr: 'Le grand huit du volcan et les Flammèches', en: 'The volcano roller coaster and the Flammèches' },
+    text: {
+      fr: 'Un wagon de lave t’attend devant le portail : direction le Monde de feu ! Attention, les Flammèches lancent des boules de feu… Vise avec ton canon à eau : chaque mot bien écrit, pschhh, une Flammèche éteinte et une étoile ! Et à ton prochain retour, la reine des Flammèches t’attend en haut du volcan !',
+      en: 'A lava wagon is waiting for you in front of the portal: off to the Fire World! Watch out, the Flammèches throw fireballs… Aim with your water cannon: every word you spell right, pshhh, a Flammèche put out and a star! And next time you come back, the Queen of the Flammèches is waiting at the top of the volcano!',
+    },
+    riddle: {
+      q: { fr: 'Plus je mange, plus je grandis, mais si je bois, je m’éteins. Qui suis-je ?', en: 'The more I eat, the bigger I grow, but if I drink, I go out. What am I?' },
+      a: { fr: 'Le feu !', en: 'Fire!' },
+    },
+  },
 ];

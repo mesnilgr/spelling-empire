@@ -14,6 +14,7 @@ import { CandyBox } from './candy.js';
 import { WinterIsland } from './winter.js';
 import { DragonNest } from './dragon.js';
 import { WoolFarm } from './wool.js';
+import { LavaWagon } from './volcano.js';
 import { ArcheryRange } from './archery.js';
 import { PetManager } from './pet.js';
 import { DECOR } from './decor.js';
@@ -272,6 +273,8 @@ export class GameScene {
     this.dragon = new DragonNest(this);
     // Wool and colours (J15): the shepherd's bench and the magic flowers at the farm, the six sheep to shear and dye.
     this.wool = new WoolFarm(this);
+    // The volcano roller coaster (J16): the lava wagon in front of the fire portal; the Fire World is loaded apart.
+    this.fireWagon = new LavaWagon(this);
     // Chronos et records (J9): the stopwatch arch of the lava course, the records board, Fer at the finish,
     // the take-off pad and the 8 rings of the flight race.
     this.chrono = new ChronoCourse(this);
@@ -981,6 +984,7 @@ export class GameScene {
     if (this.mine?.riding) this.mine.stop(); // (finish() leaves the cart before teleporting)
     if (this.rocket?.riding) this.rocket.stop();
     if (this.candy?.riding) this.candy.stop();
+    if (this.fireWagon?.riding) this.fireWagon.stop();
     if (this.dragon?.riding) this.dragon.stop();
     if (this.horses?.riding) { this.horses.dismount(); this.onDismount?.(); }
     this.autoWalk = null;
@@ -2178,6 +2182,8 @@ export class GameScene {
     const rect = this.renderer.domElement.getBoundingClientRect();
     // Aiming the bow (J13): a touch puts the sight there (it locks on the nearest target).
     if (this.archery?.aiming) { this.archery.tapAim((event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height); return; }
+    // Aiming the water cannon at a Flammèche (J16): the same.
+    if (this.worlds?.current?.aiming) { this.worlds.current.tapAim((event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height); return; }
     const ndc = new THREE.Vector2(
       ((event.clientX - rect.left) / rect.width) * 2 - 1,
       -((event.clientY - rect.top) / rect.height) * 2 + 1,
@@ -2321,6 +2327,7 @@ export class GameScene {
     if (this.mine?.riding) return this.mine;
     if (this.pirate?.riding) return this.pirate;
     if (this.candy?.riding) return this.candy;
+    if (this.fireWagon?.riding) return this.fireWagon;
     if (this.dragon?.riding) return this.dragon;
     return this.rocket?.riding ? this.rocket : null;
   }
@@ -2604,7 +2611,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.fireWagon?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); }
