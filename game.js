@@ -35,6 +35,7 @@ import { AX, RANGE, RACK, SHOTS1, CLACS, CHIEF_HP, CHIEF_AT } from './archery.js
 import { ZX, NEST, LAND_AT, CHAIN, FLIGHT_S, FALLEN, BRIDGES, SkyWorld } from './dragon.js';
 import { BUILDX, MODELS as BUILD_MODELS, TYPES as BUILD_TYPES, TYPE_HEX as BUILD_HEX, START_STOCK as BUILD_STOCK, TOWER as BUILD_TOWER, REBUILD, MORE as BUILD_MORE, SIGN, STAND, FER_AT as BUILD_FER } from './build.js';
 import { WOOLX, BENCH, BED, SHEEP_N as WOOL_N, HERD, CSHEAR, REGROW_S as WOOL_REGROW, COLORS as WOOL_COLORS, NATURAL as WOOL_NATURAL, SUBJECT as WOOL_SUBJECT, colorById, woolName } from './wool.js';
+import { PALX, PALS, NAMES, BASKET, FISH, DEN, POF_GOAL, cap } from './cats.js';
 import { VX, FireWorld, STAR_CAP } from './volcano.js';
 import { WX, SLED_AT, HATS as HAT_N, RUNS, SledWorld, adventDay, noelWord, doorGift } from './winter.js';
 import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, PROGRAMME_WORDS, PHRASE_CANDIDATES, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
@@ -829,6 +830,7 @@ function init3DScene() {
   setupPet();
   if (scene3D.bosses) scene3D.bosses.onGrumble = () => { playNoise({ freq: 120, q: 0.7, volume: 0.12, duration: 0.5 }); playTone(70, 0.45, 'sawtooth', 0.05); };
   setupFauna();
+  setupPals();
   if (scene3D.golem) {
     scene3D.setSpotMaterial(scene3D.golem.obj, 'talk', `🤖 ${t.golemName}`);
     scene3D.golem.onSmash = () => {
@@ -853,7 +855,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -879,7 +881,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -937,6 +939,7 @@ function saveGame() {
     archery: game.archery ?? null,
     dragon: game.dragon ?? null,
     wool: game.wool ?? null,
+    pals: game.pals ?? null,
     build: game.build ?? null,
     fire: game.fire ?? null,
     album: game.album ?? null,
@@ -983,6 +986,7 @@ function continueGame() {
     archery: s.archery ? JSON.parse(JSON.stringify(s.archery)) : null,
     dragon: s.dragon ? JSON.parse(JSON.stringify(s.dragon)) : null,
     wool: s.wool ? JSON.parse(JSON.stringify(s.wool)) : null,
+    pals: s.pals ? JSON.parse(JSON.stringify(s.pals)) : null,
     build: s.build ? JSON.parse(JSON.stringify(s.build)) : null,
     fire: s.fire ? JSON.parse(JSON.stringify(s.fire)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
@@ -1122,6 +1126,11 @@ function interactWith(obj) {
   if (obj.kind === 'buildsign') { buildSignTouch(); return; }
   if (obj.kind === 'lavawagon') { fireWagonTouch(); return; }
   if (obj.kind === 'woolsheep') { woolSheepTouch(obj.sheep); return; }
+  if (obj.kind === 'catbasket') { palsBasketTouch(); return; }
+  if (obj.kind === 'fishcrate') { palsCrateTouch(); return; }
+  if (obj.kind === 'pal') { palTouch(obj.pal); return; }
+  if (obj.kind === 'bonepile') { palsPileTouch(); return; }
+  if (obj.kind === 'palgift') { palsGiftTouch(); return; }
   if (obj.kind === 'dyeflower') { dyeFlowerTouch(obj.col); return; }
   if (obj.kind === 'rainbowsheep') { rainbowSheepTouch(); return; }
   if (obj.kind === 'dragonstar') { dragonStarTouch(obj.star); return; }
@@ -1390,7 +1399,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickPals(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold || buildOn();
   tickNews();
 }, 300);
@@ -1620,6 +1629,7 @@ function onPartTwo(key) {
   if (key === 'J15') onWoolPartTwo();
   if (key === 'J16') onFirePartTwo();
   if (key === 'J17') onBuildPartTwo();
+  if (key === 'J18') onPalsPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1819,7 +1829,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), palsSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1854,6 +1864,7 @@ function renderToday() {
   for (const line of woolLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of fireLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of buildLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of palsLines()) kids.push(el('p', 'journal-copper', line));
   const bph = buildPhotoEl(); if (bph) kids.push(bph);
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
@@ -2456,6 +2467,7 @@ function applyPowersLook() {
 // The power the stone gives now.
 function stonePower() {
   const w = powersState();
+  if (forceReady() && palsNight()) return 'force'; // (J18: at night, the super force)
   if (!powersPartTwo()) return 'jump';
   if (w.animals < ANIMALS_GOAL) return 'giant';
   if (w.rings.length < RINGS.length) return 'glide';
@@ -2575,9 +2587,10 @@ function powersSpelled(ctx, copied) {
 }
 // A hard word right the first time (anywhere): a power as a bonus.
 function powersHardWord(word, wasDifficult, type) {
-  const w = game?.powers;
-  if (!w?.awake || !scene3D?.powers || type === 'powers' || bossFight || scene3D.powers.power) return;
+  const w = game?.powers, force = forceReady() && palsNight(); // (J18: at night, a hard word gives the super force)
+  if ((!w?.awake && !force) || !scene3D?.powers || type === 'powers' || bossFight || scene3D.powers.power) return;
   if (!isHardWord(word, wasDifficult)) return;
+  if (force) { const r = givePower('force', word, { bonus: true }); if (r) setTimeout(() => queuePowerMsg(r.text, r.say, 'pop'), 400); return; }
   const kinds = powersPartTwo() ? ['speed', 'jump', 'giant', 'glide', ...(chronoFlyOpen() ? ['fly'] : [])] : ['speed', 'jump'];
   const kind = kinds[(w.uses + 1) % kinds.length];
   const r = givePower(kind, word, { bonus: true });
@@ -6755,6 +6768,383 @@ function buildPhotoEl() {
   return wrap;
 }
 
+/* ===== CATS AND WOLVES (J18) ===== */
+// Session 1: east of the cottage, the cats' basket. The wow: touch it and three kittens leap out (miaou !).
+// A word at the fishmonger's crate: three fish. A fish and a word: the cat eats, purrs and becomes your
+// friend; choose its name (tap a name: it is read out), then spell it (at 5, its first letter). Touch a
+// tamed cat: it purrs… and the first time (then now and then) it jumps on the hero's head (the gag).
+// Session 2: the wolves' den in the forest: a word at the pile, three bones; a bone and a word: a wolf
+// friend (and its name). Then choose who comes along (touch a cat or a wolf: it follows, with the dog);
+// a wolf companion hunts zombies at night, the wolves howl at the moon, and each morning a cat leaves a
+// present in front of the basket (a fish… or an old boot). The super force (at night: the power stone, or a
+// hard word right the first time): one punch and pof! the zombie spins away; five for the night challenge.
+const CAT_I = PALS.map((d, i) => (d.kind === 'cat' ? i : -1)).filter((i) => i >= 0);
+const WOLF_I = PALS.map((d, i) => (d.kind === 'wolf' ? i : -1)).filter((i) => i >= 0);
+const NAME_EMOJI = { miel: '🍯', lune: '🌙', plume: '🪶', neige: '❄️', pompon: '🧶', moka: '☕', nuit: '🌑', vent: '🌬️', roc: '🪨', orage: '⛈️', flocon: '❄️', tonnerre: '⚡', honey: '🍯', moon: '🌙', feather: '🪶', snow: '❄️', button: '🔘', mocha: '☕', night: '🌑', wind: '🌬️', rock: '🪨', storm: '⛈️', flake: '❄️', thunder: '⚡' };
+const palx = () => PALX[lang] ?? PALX.fr;
+const palsW = () => scene3D?.pals ?? null;
+const palEmoji = (i) => (PALS[i].kind === 'cat' ? '🐱' : '🐺');
+function palsState() {
+  const w = (game.pals ??= { open: false, fish: 0, bone: 0, tamed: PALS.map(() => false), names: PALS.map(() => null), companion: null, gift: null, giftFrom: null, giftF: 0, giftB: 0, pof: 0, pofDone: false, rides: 0, done2Said: false });
+  return w;
+}
+const palsPartTwo = () => releasePart(18) === 2;
+const palsDone1 = (w = game?.pals) => !!w && CAT_I.every((i) => w.tamed[i] && w.names[i]);
+const palsDone2 = (w = game?.pals) => !!w && WOLF_I.every((i) => w.tamed[i] && w.names[i]) && w.pof >= POF_GOAL;
+const palsP2 = (w = game?.pals) => palsPartTwo() && palsDone1(w);
+const forceReady = () => palsP2();
+const palsNight = () => (scene3D?.night ?? 0) > 0.5;
+let palsMsgs = [], palsGame = null, palsP2Said = false, palsSaidAt = 0, palsWasNight = null, basketDwell = 0, basketCool = 0, crateDwell = 0, crateCool = 0, denDwell = 0, denCool = 0, palPick = null;
+function queuePalsMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) palsMsgs = palsMsgs.filter((m) => m.key !== key); palsMsgs.push({ text, say, sfx, show, key }); }
+function sayPals(text, ms = 5000) { toast(text, ms); speak(text.replace(/^\S+ /, ''), 0.95); palsSaidAt = performance.now(); }
+const palsBusy = () => mineBusy(true) || !!spellContext || !!scene3D?.dragon?.riding;
+function sfxPurr() { for (let k = 0; k < 8; k++) playNoise({ type: 'lowpass', freq: 150, q: 1.2, volume: 0.09, duration: 0.09, delay: k * 0.12 }); }
+function sfxPof() { playNoise({ type: 'bandpass', freq: 520, q: 0.7, volume: 0.22, duration: 0.14 }); playTone(880, 0.08, 'square', 0.06); playTone(1320, 0.12, 'triangle', 0.07, 0.06); }
+function palFloat(i, text) { const a = palsW()?.pals[i]; if (!a) return; const sp = scene3D.worldToScreen(a.g.position.clone().setY(a.g.position.y + (PALS[i].kind === 'cat' ? 0.9 : 1.5))); if (sp) showFloatingText(sp.x, sp.y, text, '#ffffff'); }
+// A new game (or the first tick): the animals as saved.
+function palsSync() {
+  const W = palsW();
+  if (!W || palsGame === game) return;
+  palsGame = game; palsMsgs = []; palsP2Said = false; palsWasNight = null; palPick = null;
+  W.endRide();
+  applyPalsLook();
+}
+function applyPalsLook() {
+  const W = palsW(), w = game?.pals, x = palx();
+  if (!W) return;
+  // A name over a friend (shown up close, like the scenery's); no label over a wild animal, just its icon.
+  const lab = (o, l) => { if (o.labelText === l) return; o.labelText = l; if (l) scene3D.setSpotMaterial(o, 'talk', l); else { o.labelEl?.remove(); o.labelEl = null; scene3D.setSpotMaterial(o, 'talk'); } };
+  lab(W.basketObj, x.basket); lab(W.crateObj, x.crate); lab(W.pileObj, x.pile); lab(W.giftObj, x.gift);
+  W.pals.forEach((a, i) => { const nm = w?.tamed?.[i] && w?.names?.[i] ? cap(w.names[i]) : ''; lab(a.obj, nm); a.obj.decor = !!nm; });
+  W.setState({ open: !!w?.open, p2: palsP2(w), tamed: w?.tamed ?? PALS.map(() => false), names: w?.names ?? PALS.map(() => null), companion: palsP2(w) ? w?.companion ?? null : null, gift: w?.gift ?? null, food: { cat: w?.fish ?? 0, wolf: w?.bone ?? 0 } });
+}
+// Where the arrow points next.
+function pointNextPal() {
+  const w = game?.pals, W = palsW();
+  if (!W || !w) return;
+  let show = null;
+  const nearest = (idx) => { const p = scene3D.player.position; let b = null, bd = 1e9; for (const i of idx) { const m = W.pals[i].g.position, d = Math.hypot(m.x - p.x, m.z - p.z); if (d < bd) { bd = d; b = { x: m.x, z: m.z }; } } return b; };
+  if (!w.open) show = 'catbasket';
+  else if (!palsDone1(w)) { const left = CAT_I.filter((i) => !w.tamed[i]); show = left.length ? (w.fish > 0 ? nearest(left) : 'fishcrate') : null; }
+  else if (palsP2(w)) { const left = WOLF_I.filter((i) => !w.tamed[i]); show = left.length ? (w.bone > 0 ? nearest(left) : 'bonepile') : null; }
+  newsTarget = show ? { show, until: performance.now() + 4 * 60 * 1000 } : null;
+  updateMapPins();
+}
+function palsBasketTouch() {
+  palsSync();
+  const w = palsState(), x = palx(), W = palsW();
+  if (palsBusy() || w.open) return;
+  // The wow: miaou! the three kittens leap out of the basket.
+  partState('J18');
+  W.wake();
+  w.open = true;
+  applyPalsLook();
+  [0, 550, 1100].forEach((ms, k) => setTimeout(() => { ANIMAL_CRIES.cat(); scene3D.particleBurst(W.basket.position.clone().setY(W.basket.position.y + 0.8), ['#ff7ab0', '#ffd34a', '#ffffff'][k], 14); }, 350 + ms));
+  setTimeout(() => { sfxVictory(); launchConfetti(); }, 1900);
+  sayPals(`🐱 ${x.wake}`, 7000);
+  playSinceWord = 0;
+  newsTarget = { show: 'fishcrate', until: performance.now() + 4 * 60 * 1000 }; updateMapPins();
+  saveGame();
+}
+function palsCrateTouch() {
+  palsSync();
+  const w = palsState(), x = palx();
+  if (palsBusy()) return;
+  if (!w.open) { sayPals(`🐟 ${x.crateFirst}`, 4000); newsTarget = { show: 'catbasket', until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); return; }
+  spellContext = { type: 'palcrate', word: pickWord(levelAt(0)), tries: 0, lead: x.crateLead };
+  openSpellModal(`🐟 ${x.crateTitle}`, x.crateInstr, '🐟');
+}
+function palsPileTouch() {
+  palsSync();
+  const w = palsState(), x = palx();
+  if (palsBusy()) return;
+  if (!palsP2(w)) { sayPals(`🦴 ${x.denLater}`, 4000); return; }
+  spellContext = { type: 'palpile', word: pickWord(levelAt(0)), tries: 0, lead: x.pileLead };
+  openSpellModal(`🦴 ${x.pileTitle}`, x.pileInstr, '🦴');
+}
+// The names to choose from: three not taken yet (the shortest first at 6 and under).
+function palOffers(i) {
+  const kind = PALS[i].kind, used = new Set((game.pals?.names ?? []).filter(Boolean));
+  let pool = (NAMES[kind][lang] ?? NAMES[kind].fr).filter((n) => !used.has(n));
+  if ((progress.age ?? 6) <= 6) pool = [...pool].sort((a, b) => a.length - b.length);
+  return pool.slice(0, 3);
+}
+// Tap a name: it is read out and chosen (no reading needed); Continue to spell it.
+function palNamePicker(i, offers) {
+  const box = el('div', 'pet-names pal-names');
+  for (const n of offers) {
+    const b = el('button', 'btn btn-accent btn-small', `${NAME_EMOJI[n] ?? ''} ${cap(n)}`);
+    b.type = 'button';
+    b.dataset.name = n;
+    b.addEventListener('click', () => {
+      palPick = { i, name: n };
+      for (const o of box.children) o.classList.toggle('is-picked', o === b);
+      speak(cap(n), 0.95);
+      playTone(880, 0.06, 'triangle', 0.05);
+    });
+    box.append(b);
+  }
+  return box;
+}
+function palNameWord(name) {
+  if ((progress.age ?? 6) <= 5) return { word: name[0], level: 'story', say: palx().letter(name[0].toUpperCase(), name), letterOf: name };
+  return { word: name, level: 'story', say: `${cap(name)}.` };
+}
+function openPalName(i, name) {
+  const x = palx(), word = palNameWord(name), kind = PALS[i].kind;
+  spellContext = { type: 'palname', i, name, word, tries: 0, lead: word.letterOf ? x.nameLetterLead : x.nameLead };
+  openSpellModal(`${palEmoji(i)} ${x.nameTitle[kind]}`, `${word.letterOf ? x.nameLetterInstr : x.nameInstr} ${NAME_EMOJI[name] ?? ''}`.trim(), NAME_EMOJI[name] ?? palEmoji(i));
+}
+function palTouch(i) {
+  palsSync();
+  const w = palsState(), x = palx(), W = palsW(), d = PALS[i];
+  if (palsBusy() || !W) return;
+  if (d.kind === 'wolf' && !palsP2(w)) { sayPals(`🐺 ${x.denLater}`, 4000); return; }
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  const cry = () => (d.kind === 'cat' ? ANIMAL_CRIES.cat() : ANIMAL_CRIES.wolf());
+  if (!w.tamed[i]) {
+    const food = d.kind === 'cat' ? 'fish' : 'bone';
+    cry();
+    if ((w[food] ?? 0) <= 0) {
+      sayPals(`${palEmoji(i)} ${d.kind === 'cat' ? x.needFish : x.needBone}`, 5000);
+      newsTarget = { show: d.kind === 'cat' ? 'fishcrate' : 'bonepile', until: performance.now() + 4 * 60 * 1000 }; updateMapPins();
+      return;
+    }
+    spellContext = { type: 'paltame', i, word: pickWord(levelAt(0)), tries: 0, lead: x.tameLead[d.kind] };
+    openSpellModal(`${palEmoji(i)} ${x.tameTitle[d.kind]}`, x.tameInstr[d.kind], palEmoji(i));
+    return;
+  }
+  if (!w.names[i]) { openPalName(i, palOffers(i)[0]); return; }
+  const name = w.names[i];
+  // Session 2: touch a friend who is not with you: it comes on the adventure (instead of the other one).
+  if (palsP2(w) && w.companion !== i) {
+    w.companion = i;
+    const hunter = d.kind === 'wolf' && !w.hunterSaid;
+    if (hunter) w.hunterSaid = true;
+    saveGame(); applyPalsLook();
+    cry(); W.joy(i);
+    sayPals(`🐾 ${x.comes(name, !!game.pet?.tamed)}`, 5000);
+    if (hunter) queuePalsMsg(`🐺 ${x.hunter}`, undefined, null, null, 'hunter');
+    return;
+  }
+  // Stroke it: it purrs (or wags); a cat sometimes jumps on the hero's head.
+  W.joy(i);
+  if (d.kind === 'cat') {
+    sfxPurr();
+    if ((w.rides === 0 || Math.random() < 0.35) && !W.ride && !scene3D.horses?.riding && W.headRide(i)) {
+      w.rides++; saveGame();
+      setTimeout(sfxBoing, 250);
+      sayPals(`🐱 ${x.onHead(name)}`, 5000);
+      return;
+    }
+    palFloat(i, 'Ronron…');
+    sayPals(`🐱 ${x.purr(name)}`, 3000);
+  } else {
+    cry();
+    sayPals(`🐺 ${x.wag(name)}`, 3000);
+  }
+}
+function palsGiftTouch() {
+  palsSync();
+  const w = palsState(), x = palx(), W = palsW();
+  if (palsBusy() || !w.gift) return;
+  const name = w.names[w.giftFrom] ?? w.names[CAT_I.find((i) => w.names[i])] ?? '';
+  const boot = w.gift === 'boot';
+  scene3D.particleBurst(W.gift.position.clone().setY(W.gift.position.y + 0.5), boot ? '#a8743a' : '#7ae8ff', 16);
+  if (boot) { w.giftB++; sfxBoing(); progress.stars += 1; game.starsEarned += 1; }
+  else { w.giftF++; w.fish += 1; sfxPop(); progress.stars += 2; game.starsEarned += 2; }
+  w.gift = null;
+  updateGameUI(); saveGame(); applyPalsLook();
+  sayPals(`🎁 ${boot ? x.giftBoot(name) : x.giftFish(name)}`, 5500);
+}
+// The morning present (session 2): one tamed cat leaves a fish… or, every third morning, an old boot.
+function palsMorning() {
+  const w = game?.pals;
+  if (!w || !palsP2(w) || w.gift) return false;
+  const cats = CAT_I.filter((i) => w.tamed[i] && w.names[i]);
+  if (!cats.length) return false;
+  w.giftFrom = cats[(w.giftF + w.giftB) % cats.length];
+  w.gift = (w.giftF + w.giftB) % 3 === 1 ? 'boot' : 'fish';
+  saveGame(); applyPalsLook();
+  queuePalsMsg(`🎁 ${palx().giftMorning(w.names[w.giftFrom])}`, undefined, 'pop', 'palgift', 'gift');
+  return true;
+}
+// Super force: each zombie sent flying (pof!) counts for the night challenge (session 2).
+function palsPof(n) {
+  const x = palx(), p = scene3D.player.position;
+  sfxPof();
+  const sp = scene3D.worldToScreen(p.clone().setY(p.y + 2.4));
+  if (sp) showFloatingText(sp.x, sp.y, `💪 ${x.pof}`, '#ffd34a');
+  const w = game?.pals;
+  if (!w || !palsP2(w) || w.pofDone) return;
+  w.pof += n;
+  if (w.pof >= POF_GOAL) {
+    w.pofDone = true;
+    progress.stars += 5; game.starsEarned += 5; updateGameUI();
+    queuePalsMsg(`💪 ${x.pofDone}`, undefined, 'victory', null, 'pof');
+    palsCheckDone2();
+  } else toast(`💪 ${x.pofCount(w.pof)}`, 2500);
+  saveGame();
+}
+function palsCheckDone2() {
+  const w = game?.pals;
+  if (!w || w.done2Said || !palsDone2(w)) return;
+  w.done2Said = true;
+  queuePalsMsg(`🏆 ${palx().done2}`, undefined, 'victory', null, 'done2');
+  saveGame();
+}
+function palsSpelled(ctx) {
+  const x = palx(), w = palsState(), W = palsW();
+  if (ctx.type === 'palcrate' || ctx.type === 'palpile') {
+    const fish = ctx.type === 'palcrate';
+    if (fish) w.fish += 3; else w.bone += 3;
+    saveGame(); applyPalsLook();
+    const text = fish ? x.gotFish(3) : x.gotBones(3);
+    return { text, say: text.replace(/^\S+ /, ''), emoji: fish ? '🐟' : '🦴', after: () => { playSinceWord = 0; pointNextPal(); } };
+  }
+  if (ctx.type === 'paltame') {
+    const i = ctx.i, kind = PALS[i].kind;
+    if (kind === 'cat') w.fish = Math.max(0, w.fish - 1); else w.bone = Math.max(0, w.bone - 1);
+    w.tamed[i] = true;
+    saveGame();
+    const offers = palOffers(i);
+    palPick = null;
+    return { text: x.tamed[kind], say: x.tamed[kind], node: palNamePicker(i, offers), after: () => {
+      playSinceWord = 0;
+      applyPalsLook();
+      W.eat(i);
+      if (kind === 'cat') { sfxPurr(); palFloat(i, 'Miam !'); } else { ANIMAL_CRIES.wolf(); palFloat(i, 'Crac !'); }
+      setTimeout(() => W.joy(i), 1500);
+      const name = palPick?.i === i ? palPick.name : offers[0];
+      setTimeout(() => { if (game && !spellContext && $('#spell-modal').hidden && !w.names[i]) openPalName(i, name); }, 1900);
+    } };
+  }
+  if (ctx.type === 'palname') {
+    const i = ctx.i, kind = PALS[i].kind, was1 = palsDone1(w);
+    w.names[i] = ctx.name;
+    saveGame();
+    const text = x.named[kind](ctx.name);
+    return { text, say: text, emoji: palEmoji(i), after: () => {
+      playSinceWord = 0;
+      applyPalsLook();
+      W.joy(i);
+      if (kind === 'cat') sfxPurr(); else ANIMAL_CRIES.wolf();
+      if (kind === 'cat') {
+        const left = CAT_I.filter((k) => !(w.tamed[k] && w.names[k])).length;
+        if (left) queuePalsMsg(`🐱 ${x.catsLeft(left)}`, undefined, null, 'next', 'left');
+        else if (!was1) { queuePalsMsg(`🐱 ${x.done1}`, undefined, 'victory', null, 'done1'); if (palsPartTwo()) onPalsPartTwo(true); }
+      } else {
+        const left = WOLF_I.filter((k) => !(w.tamed[k] && w.names[k])).length;
+        if (left) queuePalsMsg(`🐺 ${x.wolvesLeft(left)}`, undefined, null, 'next', 'left');
+        else { queuePalsMsg(`🐺 ${x.wolvesDone}`, undefined, 'howl', null, 'wolves'); if (w.companion === null) queuePalsMsg(`🐾 ${x.choose}`, undefined, null, null, 'choose'); palsCheckDone2(); }
+        if (WOLF_I.filter((k) => w.names[k]).length === 1 && w.companion === null) queuePalsMsg(`🐾 ${x.choose}`, undefined, null, null, 'choose');
+      }
+      pointNextPal();
+    } };
+  }
+  return { text: '', say: '' };
+}
+function onPalsPartTwo(force = false) {
+  const w = game?.pals;
+  if (!palsDone1(w) || palsP2Said || (palsDone2(w) && !force)) return;
+  palsP2Said = true;
+  applyPalsLook();
+  if (palsDone2(w) || WOLF_I.some((i) => w.tamed[i])) return;
+  queuePalsMsg(`🐺 ${palx().partTwo}`, undefined, 'pop', 'bonepile', 'p2');
+}
+function tickPals(dt) {
+  const W = palsW();
+  if (!game || !W || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J18');
+  palsSync();
+  const w = palsState(), x = palx();
+  if (palsPartTwo()) onPalsPartTwo();
+  applyPalsLook();
+  // Night and morning (session 2): the super force message at nightfall, the present at dawn.
+  const night = palsNight();
+  if (palsWasNight !== null && night !== palsWasNight && palsP2(w)) {
+    if (night && !w.pofDone) queuePalsMsg(`🌙 ${x.night}`, undefined, 'pop', null, 'night');
+    if (!night) palsMorning();
+  }
+  palsWasNight = night;
+  // Rien de muet: the basket, the crate and the den say what they are for.
+  basketCool -= dt; crateCool -= dt; denCool -= dt;
+  const p = scene3D.player.position, world = !!scene3D.worlds?.current, busy = palsBusy();
+  const at = (q, r = 3.2) => !world && Math.hypot(p.x - q.x, p.z - q.z) < r;
+  basketDwell = at(BASKET) && !busy ? basketDwell + dt : 0;
+  if (basketDwell > 0.8 && basketCool <= 0) {
+    basketCool = 30; basketDwell = 0;
+    const l = !w.open ? x.basketSay : palsDone1(w) && !palsPartTwo() ? x.soon : null;
+    if (l) sayPals(`🐱 ${l}`, 6000);
+  }
+  crateDwell = at(FISH, 2.8) && !busy ? crateDwell + dt : 0;
+  if (crateDwell > 0.8 && crateCool <= 0) {
+    crateCool = 30; crateDwell = 0;
+    const l = !w.open ? x.crateFirst : w.fish <= 0 && CAT_I.some((i) => !w.tamed[i]) ? x.crateSay : null;
+    if (l) sayPals(`🐟 ${l}`, 6000);
+  }
+  denDwell = at(DEN, 4.5) && !busy ? denDwell + dt : 0;
+  if (denDwell > 0.8 && denCool <= 0) {
+    denCool = 30; denDwell = 0;
+    const l = !palsP2(w) ? x.denLater : w.bone <= 0 && WOLF_I.some((i) => !w.tamed[i]) ? x.pileSay : null;
+    if (l) sayPals(`🐺 ${l}`, 6000);
+  }
+  if (palsMsgs.length && !mineBusy() && !spellContext && !world && performance.now() - Math.max(defiMsgAt, palsSaidAt) > 3800) {
+    defiMsgAt = performance.now();
+    const m = palsMsgs.shift();
+    toast(m.text, 5500);
+    speak(m.say, 0.95);
+    palsSaidAt = performance.now();
+    if (m.show === 'next') pointNextPal();
+    else if (m.show) { newsTarget = { show: m.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (m.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (m.sfx === 'pop') sfxPop(); else if (m.sfx === 'howl') { ANIMAL_CRIES.wolf(); for (const i of WOLF_I) W.howl(i); }
+  }
+}
+function setupPals() {
+  const W = palsW();
+  if (!W || W.wired) return;
+  W.wired = true;
+  W.onOut = (i) => { palFloat(i, 'Miaou !'); W.joy(i); };
+  W.onHowl = (i) => {
+    const a = W.pals[i], p = scene3D.player.position;
+    if (Math.hypot(a.g.position.x - p.x, a.g.position.z - p.z) >= 25) return;
+    ANIMAL_CRIES.wolf(); palFloat(i, 'Aouuuh !');
+    // The dog howls at the moon with the wolf who goes on the adventure.
+    const dog = scene3D.pet;
+    if (i === game?.pals?.companion && game.pet?.tamed && dog?.tamed) setTimeout(() => { if (!game) return; sfxBark(); dog.joy?.(); const sp = scene3D.worldToScreen(dog.mesh.position.clone().setY(dog.mesh.position.y + 1.1)); if (sp) showFloatingText(sp.x, sp.y, 'Ouaouh !', '#ffffff'); }, 700);
+  };
+  W.onHunt = (i) => {
+    if (!game) return;
+    sfxHit(); ANIMAL_CRIES.wolf();
+    progress.stars += 1; game.starsEarned += 1; updateGameUI(); saveGame();
+    const n = game.pals?.names?.[i];
+    palFloat(i, 'Aouh !');
+    if (n) toast(`🐺 ${palx().hunt(n)}`, 2500);
+  };
+}
+// The journal: the two parts, the cats, the wolves, the super force, the friend with you, the presents.
+function palsLines() {
+  const w = game?.pals, x = palx(), dx = dtx();
+  if (!game || !palsW()) return [];
+  if (!w?.open) return [`🐱 ${x.name} : ${x.notYet}`];
+  const two = palsPartTwo();
+  const p1 = palsDone1(w) ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : palsDone2(w) ? dx.partDone : `: ${dx.partOpen}`;
+  const names = (idx) => idx.filter((i) => w.names[i]).map((i) => cap(w.names[i])).join(', ');
+  const l = [`🐱 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(CAT_I.filter((i) => w.tamed[i]).length, names(CAT_I))];
+  if (two && palsDone1(w)) l.push(x.lines2(WOLF_I.filter((i) => w.tamed[i]).length, names(WOLF_I), w.pof));
+  if (w.companion !== null && w.names[w.companion] && palsP2(w)) l.push(x.buddy(w.names[w.companion]));
+  if (w.giftF + w.giftB) l.push(x.gifts(w.giftF, w.giftB));
+  return l;
+}
+function palsSpeech() {
+  const l = palsLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/·/g, '.').replace(/ ✓/g, (lang === 'en' ? ' yes' : ' oui')).replace(/ …/g, (lang === 'en' ? ' not yet' : ' pas encore')).replace(/(\d+)\/(\d+)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== THE VOLCANO ROLLER COASTER AND THE FLAMMÈCHES (J16) ===== */
 // Session 1: in front of the fire portal, a lava wagon (open to everyone). A word and it dives into the Fire World
 // (volcano.js), ridden as a roller coaster: the eruption throws the wagon into the air (slow motion), then the
@@ -8144,6 +8534,13 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (['palcrate', 'palpile', 'paltame', 'palname'].includes(type)) {
+    const r = palsSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), ...(r.node ? [r.node] : []), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (['shears', 'shear', 'dye', 'rainbow'].includes(type)) {
     const r = woolSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -8695,7 +9092,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');
@@ -9068,7 +9465,9 @@ function sfxHit() { playNoise({ freq: 300, q: 0.7, volume: 0.12, duration: 0.12 
 function sfxPop() { playTone(660, 0.07, 'triangle', 0.12); playTone(990, 0.12, 'triangle', 0.12, 0.06); }
 function zombieAttack(power = swordPower().power) {
   if (!scene3D?.zombies) return;
+  if (scene3D.power === 'force') power = 'force'; // (super force, J18: pof!)
   const res = scene3D.zombies.hit(power);
+  if (power === 'force' && res.defeated) palsPof(res.defeated);
   if (res.touched) sfxHit();
   if (res.disarmed) { playTone(1200, 0.08, 'square', 0.08); playTone(800, 0.14, 'square', 0.06, 0.05); toast(t.zombieDisarmed, 3200); }
   if (res.defeated) {

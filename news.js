@@ -320,4 +320,17 @@ export const NEWS = [
       a: { fr: 'Un lit !', en: 'A bed!' },
     },
   },
+  {
+    // J18 (v1.36.0): cats and wolves to tame (the basket, the fish, the names), the companion, the super force.
+    id: '1.36.0-chats-loups', day: 18, date: '2026-12-06', emoji: '🐱', show: 'catbasket',
+    title: { fr: 'Chats et loups apprivoisables', en: 'Cats and wolves to tame' },
+    text: {
+      fr: 'Les chats et les loups peuvent devenir tes amis ! Épelle un mot pour les apprivoiser, donne-leur un nom, puis choisis qui part à l’aventure avec toi.',
+      en: 'Cats and wolves can become your friends! Spell a word to tame them, give them a name, then choose who comes on the adventure with you.',
+    },
+    riddle: {
+      q: { fr: 'Quel est le comble pour un chat ?', en: 'Why did the cat sit on the computer?' },
+      a: { fr: 'D’avoir un chat dans la gorge !', en: 'To keep an eye on the mouse!' },
+    },
+  },
 ];

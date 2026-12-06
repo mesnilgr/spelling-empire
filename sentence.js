@@ -3,15 +3,15 @@
 // place themselves; the capital of the first word is already there (showLetter). At the end, Alaric
 // says the sentence with its tune and the child picks "." or "?" by ear (nothing to read). A sentence
 // with mistakes keeps its right words: only the wrong ones are written again. When the sentence is
-// about the child ("Je suis content.", "Tu es énervé ?"), both endings are fine (content / contente).
+// about the child ("Je suis content.", "Es-tu énervé ?"), both endings are fine (content / contente).
 
 // Characters that place themselves (never typed).
 export const isAuto = (ch) => ch === ' ' || ch === '’' || ch === "'" || ch === '-';
 
 // Last words that may take an "e" when they speak about the child (je / tu).
-const AGREE = /^(?:je|tu)\s(?:.*\s)?(?:content|énervé|fatigué|prêt|petit|grand|fâché|perdu|seul|sûr|désolé|malade|fort|occupé)$/;
+const AGREE = /^(?:je|tu|es-tu|suis-je)\s(?:.*\s)?(?:content|énervé|fatigué|prêt|petit|grand|fâché|perdu|seul|sûr|désolé|malade|fort|occupé)$/;
 
-// 'Tu es énervé ?' → { word: 'tu es énervé', punct: '?', say: 'Tu es énervé ?', optE: true }
+// 'Es-tu énervé ?' → { word: 'es-tu énervé', punct: '?', say: 'Es-tu énervé ?', optE: true }
 export function parseSentence(text) {
   const t = text.trim().replace(/'/g, '’');
   const punct = /[?!.]$/.test(t) ? t.slice(-1) : '.';
@@ -23,7 +23,7 @@ export function parseSentence(text) {
 // an elided little word counts as the word it stands for (j’ → je, l’ → le / la is checked as "l").
 const ELIDED = { j: 'je', d: 'de', n: 'ne', c: 'ce', s: 'se', m: 'me', t: 'te', qu: 'que' };
 export function phraseWords(text) {
-  return text.toLocaleLowerCase('fr-FR').replace(/'/g, '’').replace(/[?!.,]/g, ' ').split(/\s+/).filter(Boolean)
+  return text.toLocaleLowerCase('fr-FR').replace(/'/g, '’').replace(/[?!.,]/g, ' ').split(/[\s-]+/).filter(Boolean)
     .flatMap((w) => { const m = w.match(/^([a-z]+)’(.+)$/); return m ? [ELIDED[m[1]] ?? m[1], m[2]] : [w]; });
 }
 // The parent's rule (29 Nov): a sentence only with words the child has already learnt.

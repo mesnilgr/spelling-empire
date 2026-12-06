@@ -29,7 +29,7 @@ export const PROGRAMME = [
   },
   {
     id: 'mini-phrases', strand: 'verbes', from: '2026-11-30', to: '2026-12-06', emoji: '💬', needs: 'sentences', fallback: 'etre-avoir-aller',
-    name: 'Mini-phrases', blurb: 'Je vais au cinéma. Tu es énervé ?',
+    name: 'Mini-phrases', blurb: 'Je vais au cinéma. Es-tu énervé ?',
     intro: 'Cette semaine, tu écris de vraies petites phrases, avec une majuscule au début et un point à la fin !',
   },
   {
@@ -165,12 +165,14 @@ const COULEURS = [
 
 // The sentences of the mini-sentence week (served once SENTENCES_READY is true): three words
 // for the first two days, then four or five.
+// Questions have a real question shape, with the subject after the verb (the parent, 6 Dec: « Tu as un cheval ? »
+// and « Tu as un cheval. » are hard to tell apart by ear; « As-tu un cheval ? » is not).
 export const MINI_PHRASES = [
   { text: 'Je suis là.', day: 0 }, { text: 'Il est là.', day: 0 }, { text: 'Elle va bien.', day: 0 },
-  { text: 'Tu as faim ?', day: 0 }, { text: 'Nous allons jouer.', day: 0 }, { text: 'Vous êtes là ?', day: 0 },
-  { text: 'Je vais au cinéma.', day: 2 }, { text: 'Tu es énervé ?', day: 2 }, { text: 'Nous avons une maison.', day: 2 },
-  { text: 'Il est dans la forêt.', day: 2 }, { text: 'Elle a un chat.', day: 2 }, { text: 'Vous allez à la mine ?', day: 2 },
-  { text: 'Je suis content.', day: 2 }, { text: 'Tu as un chien ?', day: 2 }, { text: 'Nous allons au château.', day: 2 },
+  { text: 'As-tu faim ?', day: 0 }, { text: 'Nous allons jouer.', day: 0 }, { text: 'Êtes-vous là ?', day: 0 },
+  { text: 'Je vais au cinéma.', day: 2 }, { text: 'Es-tu énervé ?', day: 2 }, { text: 'Nous avons une maison.', day: 2 },
+  { text: 'Il est dans la forêt.', day: 2 }, { text: 'Elle a un chat.', day: 2 }, { text: 'Allez-vous à la mine ?', day: 2 },
+  { text: 'Je suis content.', day: 2 }, { text: 'As-tu un chien ?', day: 2 }, { text: 'Nous allons au château.', day: 2 },
   { text: 'Elle va à la plage.', day: 2 }, { text: 'Vous êtes mes amis.', day: 2 }, { text: 'Il a une épée.', day: 2 },
   { text: 'La lune est blanche.', day: 2 }, { text: 'Le mouton est blanc.', day: 2 },
 ];
@@ -178,7 +180,8 @@ export const MINI_PHRASES = [
 // Every little sentence that may be asked (29 Nov, the parent's rules): the list above, plus sentences
 // built from the cards of the programme, so they only hold words the child can have learnt:
 //   « Il est blanc. » / « Elle est blanche. » (3 words: il / elle, est, a colour of the colour cards);
-//   « Elle a un chat. », « Tu as une pomme ? » (a pronoun, avoir, un / une and a noun of the articles);
+//   « Elle a un chat. », « As-tu une pomme ? » (a pronoun, avoir, un / une and a noun of the articles; the
+//   questions with the verb first, « As-tu », « Avez-vous », so they sound like questions);
 //   the colour cards themselves (« La lune est blanche. »).
 // The game keeps only those whose every word the child has learnt (onlyKnownWords).
 const SAME = ['rouge', 'jaune', 'rose']; // the same with il and elle
@@ -188,8 +191,10 @@ const HAVE = ETRE_AVOIR_ALLER.filter((v) => v.verb === 'avoir');
 export const PHRASE_CANDIDATES = [...new Set([
   ...MASC.map((c) => `Il est ${c}.`), ...FEM.map((c) => `Elle est ${c}.`),
   ...HAVE.flatMap((v) => NOUNS.filter((n) => n[5]).map(([n, m]) => {
+    const art = m ? 'un' : 'une';
+    if (['tu', 'vous'].includes(v.prefix)) return `${cap(v.word)}-${v.prefix} ${art} ${n} ?`;
     const start = v.prefix.endsWith('’') ? `${cap(v.prefix)}${v.word}` : `${cap(v.prefix)} ${v.word}`;
-    return `${start} ${m ? 'un' : 'une'} ${n}${['tu', 'vous'].includes(v.prefix) ? ' ?' : '.'}`;
+    return `${start} ${art} ${n}.`;
   })),
   ...COULEURS.map((c) => c.say),
   ...MINI_PHRASES.map((m) => m.text),

@@ -10,6 +10,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildPirateHat } from './pirate.js';
 import { WAGON_BACK } from './volcano.js';
 import { HEN_AT } from './build.js';
+import { BASKET } from './cats.js';
 
 export const COCOTTE = [
   {
@@ -136,6 +137,14 @@ export const COCOTTE = [
     hint: {
       fr: 'Cocotte joue à cache-cache dans un bloc de laine, au bord de ton terrain de construction ! Regarde bien : sa tête dépasse.',
       en: 'Cocotte is playing hide-and-seek in a block of wool, on the edge of your building plot! Look closely: her head sticks out.',
+    },
+  },
+  {
+    // Curled up in the cats' basket (J18), on the red cushion: the kittens no longer know where to sleep.
+    day: 18, pos: { x: BASKET.x, z: BASKET.z }, lift: 0.18, ry: 2.4, pose: 'sit',
+    hint: {
+      fr: 'Cocotte fait la sieste dans le panier des chats, sur le coussin rouge ! Les chatons ne savent plus où dormir…',
+      en: 'Cocotte is having a nap in the cats’ basket, on the red cushion! The kittens don’t know where to sleep any more…',
     },
   },
 ];

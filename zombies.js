@@ -153,15 +153,17 @@ export class ZombieManager {
   hit(power) {
     const s = this.s, p = s.player.position, a = s.player.rotation.y;
     const fx = Math.sin(a), fz = Math.cos(a);
-    const range = power === 'diamond' ? 3.2 : power === 'sword' ? 2.3 : 1.8;
+    const range = power === 'diamond' ? 3.2 : power === 'force' ? 2.8 : power === 'sword' ? 2.3 : 1.8;
     let touched = 0, defeated = 0, disarmed = 0;
     for (const z of this.active) {
       const dx = z.mesh.position.x - p.x, dz = z.mesh.position.z - p.z, d = Math.hypot(dx, dz);
       if (d > range) continue;
-      if (power !== 'diamond' && (dx * fx + dz * fz) / (d || 1) < 0.2) continue;
+      if (power !== 'diamond' && power !== 'force' && (dx * fx + dz * fz) / (d || 1) < 0.2) continue;
       touched++;
       const ux = dx / (d || 1), uz = dz / (d || 1);
-      s.particleBurst(z.mesh.position.clone().add(new THREE.Vector3(0, 1, 0)), power === 'diamond' ? '#7ae8ff' : '#ffffff', 14);
+      s.particleBurst(z.mesh.position.clone().add(new THREE.Vector3(0, 1, 0)), power === 'diamond' ? '#7ae8ff' : power === 'force' ? '#ffd34a' : '#ffffff', 14);
+      // Super force (J18): one punch, armed or not, and pof! the zombie spins away high in the sky.
+      if (power === 'force') { this.defeat(z, ux, uz, 'force'); defeated++; continue; }
       if (power === 'hand') {
         for (const push of [1.6, 1.0, 0.5]) {
           const nx = z.mesh.position.x + ux * push, nz = z.mesh.position.z + uz * push;
@@ -185,7 +187,8 @@ export class ZombieManager {
     if (!z.alive) return;
     z.alive = false;
     z.dyingT = 0;
-    z.fly = { x: ux * 3.5, z: uz * 3.5 };
+    const k = cause === 'force' ? 9 : 3.5;
+    z.fly = { x: ux * k, z: uz * k };
     z.cause = cause;
     this.dying.push(z);
     this.s.screenShake?.(0.1);
@@ -238,10 +241,12 @@ export class ZombieManager {
       const nx = m.position.x + z.fly.x * dt, nz = m.position.z + z.fly.z * dt;
       if (!s._checkCollision(nx, nz)) m.position.set(nx, m.position.y, nz);
       z.fly.x *= 0.9; z.fly.z *= 0.9;
-      m.position.y += (k < 0.25 ? 3 : -3) * dt;
-      m.rotation.y += dt * 18;
-      if (k >= 0.12) m.scale.setScalar(Math.max(0.01, 1.3 - (k - 0.12) * 2.6));
-      if (k > 0.55) {
+      const pof = z.cause === 'force'; // (super force: higher, faster spin, a little longer)
+      m.position.y += (pof ? (k < 0.4 ? 7 : -2) : (k < 0.25 ? 3 : -3)) * dt;
+      m.rotation.y += dt * (pof ? 34 : 18);
+      if (pof) m.rotation.z += dt * 10;
+      if (k >= 0.12) m.scale.setScalar(Math.max(0.01, 1.3 - (k - 0.12) * (pof ? 1.5 : 2.6)));
+      if (k > (pof ? 0.85 : 0.55)) {
         const at = m.position.clone();
         s.particleBurst(at.clone().add(new THREE.Vector3(0, 0.6, 0)), '#cfd8c0', 26);
         s.particleBurst(at.clone().add(new THREE.Vector3(0, 0.6, 0)), z.cause === 'lava' ? '#ff7a1e' : '#ffffff', 12);

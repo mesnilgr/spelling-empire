@@ -8,7 +8,7 @@ const MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 
 const MAT_GLOW = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, emissive: 0x2ad8c8, emissiveIntensity: 0.9 });
 
 // Build one animal from a list of boxes [w, h, d, color, x, y, z].
-function model(boxes) {
+export function model(boxes) {
   const geos = boxes.map(([w, h, d, c, x, y, z]) => {
     const g = new THREE.BoxGeometry(w, h, d).toNonIndexed();
     g.translate(x, y, z);
@@ -24,8 +24,8 @@ function model(boxes) {
   geos.forEach((g) => g.dispose());
   return geo;
 }
-const eyes = (y, z, x = 0.12, c = 0x111111, s = 0.07) => [[s, s, 0.02, c, -x, y, z], [s, s, 0.02, c, x, y, z]];
-const legs4 = (w, h, x, z, c) => [[w, h, w, c, -x, h / 2, z], [w, h, w, c, x, h / 2, z], [w, h, w, c, -x, h / 2, -z], [w, h, w, c, x, h / 2, -z]];
+export const eyes = (y, z, x = 0.12, c = 0x111111, s = 0.07) => [[s, s, 0.02, c, -x, y, z], [s, s, 0.02, c, x, y, z]];
+export const legs4 = (w, h, x, z, c) => [[w, h, w, c, -x, h / 2, z], [w, h, w, c, x, h / 2, z], [w, h, w, c, -x, h / 2, -z], [w, h, w, c, x, h / 2, -z]];
 
 const KINDS = {
   sheep: { speed: 1.0, flee: 2.2, sound: { fr: 'Bêê !', en: 'Baa!' }, tone: [420, 'sawtooth'],

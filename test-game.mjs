@@ -304,12 +304,12 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   if (SENTENCES_READY) {
     const mp = themeWords(themeFor('2026-12-01'));
     assert(mp === PROGRAMME_WORDS['mini-phrases'] && mp.length === MINI_PHRASES.length && mp.every((w) => w.phrase && w.punct && w.say), 'programme: the mini-sentence week serves the sentences (J11)');
-    assert(themeWords(themeFor('2026-11-30'), { day: 0 }).every((w) => w.word.split(' ').length === 3), 'programme: three-word sentences on the first days');
+    assert(themeWords(themeFor('2026-11-30'), { day: 0 }).every((w) => w.word.split(/[\s-]+/).length === 3), 'programme: three-word sentences on the first days');
     assert(mp.every((w) => w.pic === '💬'), 'programme: no ❓ picture (the ending is chosen by ear)');
   }
   // Mini-phrases (J11): parsing, words kept after a try, the optional e.
-  const ps = parseSentence('Tu es énervé ?');
-  assert(ps.word === 'tu es énervé' && ps.punct === '?' && ps.say === 'Tu es énervé ?' && ps.optE && ps.phrase, 'sentence: « Tu es énervé ? » → letters, « ? », optional e');
+  const ps = parseSentence('Es-tu énervé ?');
+  assert(ps.word === 'es-tu énervé' && ps.punct === '?' && ps.say === 'Es-tu énervé ?' && ps.optE && ps.phrase, 'sentence: « Tu es énervé ? » → letters, « ? », optional e');
   assert(!parseSentence('Il est là.').optE && parseSentence('Je suis content.').optE && !parseSentence('Elle va bien.').optE, 'sentence: the optional e only when the sentence speaks about the child (je, tu)');
   assert(JSON.stringify(wordSpans('je vais au cinéma')) === '[[0,2],[3,7],[8,10],[11,17]]', 'sentence: word spans');
   assert(sentenceOk('tu es énervé', 'tu es énervé', true) && sentenceOk('tu es énervée', 'tu es énervé', true) && !sentenceOk('tu es énervée', 'tu es énervé', false) && !sentenceOk('tu ai énervé', 'tu es énervé', true), 'sentence: both endings when the sentence is about the child');
@@ -344,7 +344,7 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   assert(col['La lune est blanche.']?.prefix === 'la lune est' && col['La lune est blanche.'].word === 'blanche' && col['Le mouton est blanc.']?.word === 'blanc' && col['La maison est blanche.'], 'programme: « La lune est blanche. », « Le mouton est blanc. », « La maison est blanche. »');
   assert(n('couleurs', 2) === 9 && n('couleurs', 4) === 13 && n('couleurs', 6) === 17, 'programme: then noir / vert, bleu / gris, rouge / jaune / rose');
   assert(MINI_PHRASES.some((p) => p.text === 'La lune est blanche.'), 'programme: « La lune est blanche. » is also a mini-sentence');
-  assert(MINI_PHRASES.filter((p) => p.day === 0).every((p) => p.text.replace(/[.?!]/g, '').trim().split(/\s+/).length === 3), 'programme: mini-sentences start with three words');
+  assert(MINI_PHRASES.filter((p) => p.day === 0).every((p) => p.text.replace(/[.?!]/g, '').trim().split(/[\s-]+/).length === 3), 'programme: mini-sentences start with three words (« As-tu faim ? » counts as, tu, faim)');
   const keys = new Set([...LANGUAGES.fr.keyRows.join('')]);
   for (const [id, items] of Object.entries(PROGRAMME_WORDS)) {
     const ids = new Set(items.map((w) => w.id));
@@ -366,20 +366,37 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const fdv = Object.fromEntries(PROGRAMME_WORDS['faire-dire-venir'].map((w) => [w.id, w]));
   assert(fdv['il fait'] && fdv['nous faisons'] && fdv['vous faites'] && fdv['vous dites'] && fdv['tu viens'] && fdv['nous venons'], 'programme: faire, dire, venir in the present');
   const MP = MINI_PHRASES.map((p) => p.text);
-  assert(MP.includes('Je vais au cinéma.') && MP.includes('Tu es énervé ?') && MP.includes('Nous avons une maison.'), 'programme: the parent’s example sentences are in the mini-sentence list');
+  assert(MP.includes('Je vais au cinéma.') && MP.includes('Es-tu énervé ?') && MP.includes('Nous avons une maison.'), 'programme: the parent’s example sentences are in the mini-sentence list');
   // Sentences with learnt words only (the parent's rule, 29 Nov).
-  assert(phraseWords('J’ai un chat.').join() === 'je,ai,un,chat' && phraseWords('Il va à l’école.').join() === 'il,va,à,l,école' && phraseWords('Tu as faim ?').join() === 'tu,as,faim', 'sentences: the written words of a sentence (j’ counts as je)');
+  assert(phraseWords('J’ai un chat.').join() === 'je,ai,un,chat' && phraseWords('Il va à l’école.').join() === 'il,va,à,l,école' && phraseWords('As-tu faim ?').join() === 'as,tu,faim', 'sentences: the written words of a sentence (j’ counts as je)');
   const kn = new Set(['elle', 'est', 'blanche', 'a', 'un', 'chat']);
-  assert(onlyKnownWords('Elle est blanche.', kn) && onlyKnownWords('Elle a un chat.', kn) && !onlyKnownWords('Tu as faim ?', kn) && !onlyKnownWords('Elle a une pomme.', kn), 'sentences: only those whose every word is learnt');
+  assert(onlyKnownWords('Elle est blanche.', kn) && onlyKnownWords('Elle a un chat.', kn) && !onlyKnownWords('As-tu faim ?', kn) && !onlyKnownWords('Elle a une pomme.', kn), 'sentences: only those whose every word is learnt');
   assert(PHRASE_CANDIDATES.length === new Set(PHRASE_CANDIDATES).size && MP.every((t) => PHRASE_CANDIDATES.includes(t)), 'sentences: the list holds the mini-sentences once each');
-  for (const t of ['Il est blanc.', 'Elle est blanche.', 'Elle est rouge.', 'Il est rouge.', 'J’ai un chat.', 'Tu as une pomme ?', 'Nous avons une maison.', 'Vous avez un cheval ?', 'La lune est blanche.']) assert(PHRASE_CANDIDATES.includes(t), `sentences: « ${t} » can be asked`);
+  for (const t of ['Il est blanc.', 'Elle est blanche.', 'Elle est rouge.', 'Il est rouge.', 'J’ai un chat.', 'As-tu une pomme ?', 'Nous avons une maison.', 'Avez-vous un cheval ?', 'La lune est blanche.']) assert(PHRASE_CANDIDATES.includes(t), `sentences: « ${t} » can be asked`);
   assert(!PHRASE_CANDIDATES.includes('Il est blanche.') && !PHRASE_CANDIDATES.includes('Elle est blanc.') && !PHRASE_CANDIDATES.some((t) => /une? (lune|soleil|neige)\b/.test(t)), 'sentences: built ones agree (il / elle, un / une, no « un soleil »)');
   const keysP = new Set([...LANGUAGES.fr.keyRows.join('')]);
   for (const t of PHRASE_CANDIDATES) {
     const p = parseSentence(t);
     assert(/^[A-ZÀ-Ý]/.test(t) && /[.?]$/.test(t) && [...p.word].every((c) => keysP.has(c) || isAuto(c)), `sentences: « ${t} » starts with a capital, ends with . or ?, can be typed`);
   }
-  assert(PHRASE_CANDIDATES.filter((t) => /^(Tu|Vous) /.test(t) && !t.endsWith('?')).every((t) => MP.includes(t)) && PHRASE_CANDIDATES.filter((t) => /^(Tu|Vous) (as|avez) /.test(t)).every((t) => t.endsWith(' ?')), 'sentences: the built questions with tu / vous end with « ? »');
+  // Questions have a real question shape (the parent, 6 Dec): the verb first, « As-tu… ? », never « Tu as… ? ».
+  const QS = PHRASE_CANDIDATES.filter((t) => t.endsWith('?'));
+  assert(QS.length >= 10 && QS.every((t) => /^[A-ZÀ-Ý][a-zà-ÿ]*-(tu|vous|je) /.test(t)) && !PHRASE_CANDIDATES.some((t) => /^(Tu|Vous) .*\?$/.test(t)), `sentences: every question puts the verb first (${QS.slice(0, 4).join(' / ')})`);
+  assert(parseSentence('Es-tu énervé ?').optE && phraseWords('Avez-vous un cheval ?').join() === 'avez,vous,un,cheval', 'sentences: « Es-tu énervé ? » keeps the optional e; « Avez-vous » counts avez and vous');
+}
+// Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
+{
+  const { PALX, NAMES, PALS } = await import('./cats.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(PALX.fr) === keys(PALX.en), 'cats: the French and English texts have the same keys');
+  for (const kind of ['cat', 'wolf']) for (const l of ['fr', 'en']) {
+    const n = NAMES[kind][l];
+    assert(n.length >= 6 && new Set(n).size === n.length && n.every((w) => /^[a-zà-ÿ]+$/.test(w)), `cats: ${kind} names (${l}) are six different words in small letters`);
+  }
+  assert(PALS.filter((d) => d.kind === 'cat').length === 3 && PALS.filter((d) => d.kind === 'wolf').length === 3, 'cats: three cats and three wolves');
+  const texts = (o) => Object.values(o).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('miel', true))] : Object.values(v).map((x) => (typeof x === 'function' ? x('miel') : x))));
+  const fr = texts(PALX.fr);
+  assert(fr.length > 60 && !fr.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'cats: no question asked by intonation alone');
 }
 for (const w of WORDS.en.filter(x => x.level === 'easy').map(x => x.word)) {
   assert(/^[^aeiou][aeiou][^aeiouwy]$/.test(w) || w === 'yes', `en/easy "${w}": consonant-vowel-consonant`);

@@ -14,6 +14,7 @@ import { CandyBox } from './candy.js';
 import { WinterIsland } from './winter.js';
 import { DragonNest } from './dragon.js';
 import { WoolFarm } from './wool.js';
+import { PalsManager } from './cats.js';
 import { LavaWagon } from './volcano.js';
 import { ArcheryRange } from './archery.js';
 import { PetManager } from './pet.js';
@@ -274,6 +275,8 @@ export class GameScene {
     this.dragon = new DragonNest(this);
     // Wool and colours (J15): the shepherd's bench and the magic flowers at the farm, the six sheep to shear and dye.
     this.wool = new WoolFarm(this);
+    // Cats and wolves (J18): the cats' basket and the fishmonger's crate in the village, the wolves' den in the forest.
+    this.pals = new PalsManager(this);
     // The volcano roller coaster (J16): the lava wagon in front of the fire portal; the Fire World is loaded apart.
     this.fireWagon = new LavaWagon(this);
     // Building mode (J17): the building plot south of the album, its sign; the blocks the child puts down.
@@ -2616,7 +2619,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.pals?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen && !this.build?.active) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); } // (building: nothing comes to bother the builder)
@@ -2631,7 +2634,7 @@ export class GameScene {
     if (this.mode === 'play') {
       // In the mine cart (J8) the cart carries the hero (nobody moves while a word is open: dt = 0).
       const rider = this.rider;
-      if (rider) rider.rideStep(dt); else this._updatePlayer(dt);
+      if (rider) rider.rideStep(dt); else this._updatePlayer(dt); this.pals?.late(); // (a cat sitting on the hero's head follows it exactly, J18)
       if (!world?.updateCamera?.(dt) && !(!world && (this.build?.updateCamera(realDt) || this.dragon?.updateCamera(dt) || this.archery?.updateCamera(realDt)))) this._updateCamera(dt); // (a world's own camera while riding, the usual one on foot)
     } else {
       // Title screen: slow orbit around the village at dusk.
