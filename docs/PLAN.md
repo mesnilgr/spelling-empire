@@ -495,7 +495,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Un wagon de lave t'attend devant le portail : direction le Monde de feu ! Attention, les Flammèches lancent des boules de feu… Vise avec ton canon à eau : chaque mot bien écrit, pschhh, une Flammèche éteinte et une étoile ! »
   - Devinette : « Plus je mange, plus je grandis, mais si je bois, je m'éteins. Qui suis-je ? » — « Le feu ! »
 
-- [ ] **J17 · dim. 6 déc. · v1.35.0 — Mode construction.**
+- [x] **J17 · dim. 6 déc. · v1.35.0 — Mode construction.** (complète ; le terrain est à côté du champ de blé, devant la tour du mage : sous la chaumière, il y avait le premier nuage des pouvoirs)
   - Session 1 : terrain près de la chaumière ; poser, empiler, retirer des blocs (bois, pierre, verre, laine colorée
     de J15) ; chaque bloc coûte un matériau (un petit stock offert pour démarrer) ; sauvegardé. Défi d'Alaric :
     « Construis une tour de 5 blocs ».

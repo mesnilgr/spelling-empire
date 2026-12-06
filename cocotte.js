@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildPirateHat } from './pirate.js';
 import { WAGON_BACK } from './volcano.js';
+import { HEN_AT } from './build.js';
 
 export const COCOTTE = [
   {
@@ -129,6 +130,14 @@ export const COCOTTE = [
       en: 'Cocotte wants to put out the Flammèches: she is perched on the lava wagon, in front of the fire portal… wearing a firefighter’s helmet!',
     },
   },
+  {
+    // `woolblock`: inside a block of white wool on the border of the building plot (J17), only her head sticks out.
+    day: 17, pos: { x: HEN_AT.x, z: HEN_AT.z }, lift: 0.1, ry: 0.7, pose: 'sit', woolblock: true,
+    hint: {
+      fr: 'Cocotte joue à cache-cache dans un bloc de laine, au bord de ton terrain de construction ! Regarde bien : sa tête dépasse.',
+      en: 'Cocotte is playing hide-and-seek in a block of wool, on the edge of your building plot! Look closely: her head sticks out.',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).
@@ -209,6 +218,18 @@ function buildDrift() {
   return m;
 }
 
+// Her block of wool (J17): a white woolly cube round her body, a few soft tufts; her head sticks out. One mesh.
+function buildWoolBlock() {
+  const W = 0xf4f1ea, B = 0xe2ddd2;
+  const m = new THREE.Mesh(merged([
+    [0.9, 0.66, 0.9, W, 0, 0.33, 0], [0.3, 0.12, 0.3, B, -0.2, 0.66, -0.22], [0.24, 0.1, 0.24, B, 0.24, 0.66, -0.2],
+    [0.2, 0.2, 0.04, B, -0.22, 0.3, 0.46], [0.18, 0.16, 0.04, B, 0.2, 0.46, 0.46], [0.04, 0.2, 0.2, B, 0.46, 0.24, 0.1],
+  ]), MAT);
+  m.castShadow = true;
+  m.userData.dynamic = true;
+  return m;
+}
+
 export class Cocotte {
   constructor(scene3D, row) {
     this.s = scene3D;
@@ -224,6 +245,7 @@ export class Cocotte {
     if (row.drift) { this.disguise = buildDrift(); this.mesh.add(this.disguise); } // (J12: under the snow, only her comb shows)
     if (row.pirate) { this.hat = buildPirateHat(); this.mesh.add(this.hat); } // (J10: on the wreck, with a pirate hat)
     if (row.helmet) { this.hat = buildHelmet(); this.mesh.add(this.hat); } // (J16: on the lava wagon, with a firefighter's helmet)
+    if (row.woolblock) { this.disguise = buildWoolBlock(); this.mesh.add(this.disguise); } // (J17: in a block of wool by the building plot)
     // (J11: a white speech bubble with a black outline behind her, its little tail pointing down.)
     if (row.bubble) this.mesh.add(new THREE.Mesh(merged([[1.5, 1.1, 0.12, 0x222222, 0, 0.45, -0.32], [1.4, 1.0, 0.14, 0xffffff, 0, 0.45, -0.3], [1.2, 1.2, 0.14, 0xffffff, 0, 0.45, -0.31], [0.3, 0.3, 0.14, 0xffffff, -0.35, -0.15, -0.3], [0.18, 0.18, 0.14, 0xffffff, -0.5, -0.32, -0.3]]), MAT));
     this.obj = scene3D._addInteractable({ kind: 'cocotte', day: row.day, worldPos: this.base.clone(), iconY: 1.3, reach: row.cloud ? 6 : 3.4, hitRadius: 0.9 });

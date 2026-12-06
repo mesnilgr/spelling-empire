@@ -33,6 +33,7 @@ import { PX, PIECES, PIECES1, OYSTERS, BELL_STAND, huntOrder } from './pirate.js
 import { ReefWorld } from './reef.js';
 import { AX, RANGE, RACK, SHOTS1, CLACS, CHIEF_HP, CHIEF_AT } from './archery.js';
 import { ZX, NEST, LAND_AT, CHAIN, FLIGHT_S, FALLEN, BRIDGES, SkyWorld } from './dragon.js';
+import { BUILDX, MODELS as BUILD_MODELS, TYPES as BUILD_TYPES, TYPE_HEX as BUILD_HEX, START_STOCK as BUILD_STOCK, TOWER as BUILD_TOWER, REBUILD, MORE as BUILD_MORE, SIGN, STAND, FER_AT as BUILD_FER } from './build.js';
 import { WOOLX, BENCH, BED, SHEEP_N as WOOL_N, HERD, CSHEAR, REGROW_S as WOOL_REGROW, COLORS as WOOL_COLORS, NATURAL as WOOL_NATURAL, SUBJECT as WOOL_SUBJECT, colorById, woolName } from './wool.js';
 import { VX, FireWorld, STAR_CAP } from './volcano.js';
 import { WX, SLED_AT, HATS as HAT_N, RUNS, SledWorld, adventDay, noelWord, doorGift } from './winter.js';
@@ -852,12 +853,13 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
   scene3D.minimapCanvas = $('#minimap');
   scene3D.onStep = (surface) => sfxStep(surface);
+  scene3D.onBuildTap = (u, v) => buildTap(u, v);
   scene3D.isWordOpen = worldPaused; // the world pauses while a word is spelled (and while a window locks the hero)
   scene3D.onJump = () => { sfxJump(); defiEvent('jump'); jumpSurprise(); };
   scene3D.onDayPhase = (phase) => {
@@ -877,7 +879,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -935,6 +937,7 @@ function saveGame() {
     archery: game.archery ?? null,
     dragon: game.dragon ?? null,
     wool: game.wool ?? null,
+    build: game.build ?? null,
     fire: game.fire ?? null,
     album: game.album ?? null,
     heartsFrom: game.heartsFrom ?? [],
@@ -980,6 +983,7 @@ function continueGame() {
     archery: s.archery ? JSON.parse(JSON.stringify(s.archery)) : null,
     dragon: s.dragon ? JSON.parse(JSON.stringify(s.dragon)) : null,
     wool: s.wool ? JSON.parse(JSON.stringify(s.wool)) : null,
+    build: s.build ? JSON.parse(JSON.stringify(s.build)) : null,
     fire: s.fire ? JSON.parse(JSON.stringify(s.fire)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
     heartsFrom: [...(s.heartsFrom ?? [])],
@@ -1115,6 +1119,7 @@ function interactWith(obj) {
   if (obj.kind === 'clacchest') { clacChestTouch(); return; }
   if (obj.kind === 'zephyr') { zephyrTouch(); return; }
   if (obj.kind === 'shearbench') { shearBenchTouch(); return; }
+  if (obj.kind === 'buildsign') { buildSignTouch(); return; }
   if (obj.kind === 'lavawagon') { fireWagonTouch(); return; }
   if (obj.kind === 'woolsheep') { woolSheepTouch(obj.sheep); return; }
   if (obj.kind === 'dyeflower') { dyeFlowerTouch(obj.col); return; }
@@ -1385,8 +1390,8 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickFire(); tickMiniDefi(); }
-  if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold;
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
+  if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold || buildOn();
   tickNews();
 }, 300);
 
@@ -1614,6 +1619,7 @@ function onPartTwo(key) {
   if (key === 'J14') onDragonPartTwo();
   if (key === 'J15') onWoolPartTwo();
   if (key === 'J16') onFirePartTwo();
+  if (key === 'J17') onBuildPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1813,7 +1819,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1847,6 +1853,8 @@ function renderToday() {
   for (const line of dragonLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of woolLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of fireLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of buildLines()) kids.push(el('p', 'journal-copper', line));
+  const bph = buildPhotoEl(); if (bph) kids.push(bph);
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
   const listen = el('button', 'btn btn-ghost btn-small', '🔊');
@@ -6329,6 +6337,424 @@ function woolSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== BUILDING MODE (J17) ===== */
+// Session 1: south of the album, the building plot and its sign. A word and the plot is yours (the wow: a crate
+// falls from the sky, BOUM, it bursts open, the starter blocks fly out). Choose a block at the bottom (wood,
+// stone, glass, the wool of J15 in its colours), touch the plot to put it down, touch a block to put another one
+// on it (or take it away). Each block costs one from the stock; a word gives three more. Alaric's challenge: a
+// tower of 5 (Fer comes to see it), then the confetti TNT block (a word lights the fuse… BOUM, everything flies
+// off in confetti, a block lands on the dog's head like a little square hat: « Bonk ! »). Then build again: 18
+// blocks on the plot. Session 2 (part 2 of J17): the plans (the bridge, then the house) in see-through blocks:
+// fill them, write their name (PONT, MAISON) to validate; the photo button keeps the building in the journal;
+// the builder outfit (with the hard hat).
+const bdx = () => BUILDX[lang] ?? BUILDX.fr;
+function buildState() {
+  if (!game) return null;
+  const b = (game.build ??= { open: false, stock: { ...BUILD_STOCK }, sel: 'wood', wool: 'blanc', blocks: [], placed: 0, tower: false, boom: 0, rebuilt: false, models: {}, photo: null, outfit: false, bonks: 0 });
+  b.stock ??= { ...BUILD_STOCK }; b.blocks ??= []; b.models ??= {};
+  return b;
+}
+const buildPartTwo = () => releasePart(17) === 2;
+const buildDone1 = (b = game?.build) => !!b && b.open && b.tower && b.boom > 0 && b.rebuilt;
+const buildDone2 = (b = game?.build) => !!b && BUILD_MODELS.every((m) => b.models[m.id]) && !!b.photo;
+const buildP2 = (b = game?.build) => buildPartTwo() && buildDone1(b);
+const buildW = () => scene3D?.build ?? null;
+const buildOn = () => !!scene3D?.build?.active;
+const buildModel = (b = game?.build) => (buildP2(b) ? BUILD_MODELS.find((m) => !b.models[m.id]) ?? null : null);
+let buildMsgs = [], buildGame = null, buildSaidAt = 0, buildP2Said = false, signDwell = 0, signCool = 0, buildAnim = false, buildBusyT = 0;
+function queueBuildMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, key = null) { if (key) buildMsgs = buildMsgs.filter((m) => m.key !== key); buildMsgs.push({ text, say, sfx, key }); }
+function sayBuild(text, ms = 5000) { toast(text, ms); speak(text.replace(/^\S+ /, ''), 0.95); buildSaidAt = performance.now(); }
+function sfxBlock() { playTone(330, 0.06, 'square', 0.05); playNoise({ type: 'lowpass', freq: 900, q: 0.8, volume: 0.12, duration: 0.08 }); }
+function sfxUnblock() { playTone(520, 0.05, 'triangle', 0.05); playTone(390, 0.06, 'triangle', 0.05, 0.05); }
+function sfxFuse() { for (let i = 0; i < 10; i++) playNoise({ type: 'highpass', freq: 4000, q: 1, volume: 0.06, duration: 0.12, delay: i * 0.22 }); }
+function sfxBonk() { playTone(880, 0.06, 'square', 0.06); playTone(220, 0.18, 'sine', 0.1, 0.05, 140); }
+const woolHex = (id) => colorById(id)?.hex ?? Object.values(WOOL_NATURAL).find((n) => n.id === id)?.hex ?? 0xf4f1ea;
+const woolChoices = () => ['blanc', ...Object.keys(game?.wool?.bag ?? {}).filter((id) => id !== 'blanc' && (game.wool.bag[id] ?? 0) > 0)];
+const blockName = (t) => bdx().names[t] ?? t;
+function buildSync() {
+  const W = buildW();
+  if (!W || buildGame === game) return;
+  buildGame = game; buildMsgs = []; buildP2Said = false;
+  if (W.active) buildLeave(true);
+  W.setBlocks(game?.build?.blocks ?? []);
+  applyBuildLook();
+}
+function applyBuildLook() {
+  const W = buildW(), x = bdx();
+  if (!W) return;
+  if (W.signObj.labelText !== x.sign) { W.signObj.labelText = x.sign; scene3D.setSpotMaterial(W.signObj, 'talk', x.sign); }
+  const m = buildModel();
+  const want = m ? m.id : null;
+  if (W.planId !== want) { W.planId = want; W.setPlan(m ? m.cells : null); }
+}
+const buildBusy = () => mineBusy(true) || !!spellContext || !!scene3D?.dragon?.riding || !!scene3D?.worlds?.current;
+// The sign: the first time, a word (the plot is yours); then building mode.
+function buildSignTouch() {
+  buildSync();
+  const b = buildState(), x = bdx();
+  if (buildBusy()) return;
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  if (!b.open) {
+    spellContext = { type: 'buildopen', word: pickWord(levelAt(0)), tries: 0, lead: x.openLead };
+    openSpellModal(`🧱 ${x.openTitle}`, x.openInstr, '🧱');
+    return;
+  }
+  buildEnter();
+}
+function buildEnter(say = true) {
+  const W = buildW(), b = buildState();
+  if (!W || !b) return;
+  newsTarget = null; updateMapPins();
+  W.enter();
+  W.mode = 'place';
+  document.body.classList.add('is-building');
+  buildHud(true);
+  if (say) { const l = buildGoalSay(); if (l) sayBuild(`🧱 ${l}`, 6000); }
+}
+function buildLeave(quiet = false) {
+  const W = buildW();
+  if (!W?.active) return;
+  W.leave();
+  document.body.classList.remove('is-building');
+  buildHud(false);
+  if (!quiet) { const x = bdx(); toast(`🧱 ${x.exit}`, 3000); speak(x.exit, 1.0); }
+}
+// What to do now (said when building mode opens).
+function buildGoalSay() {
+  const b = game?.build, x = bdx();
+  if (!b) return '';
+  if (!b.tower) return `${x.howTo} ${x.towerAsk}`;
+  if (!b.boom) return x.tntGift;
+  if (!b.rebuilt) return x.rebuild(REBUILD);
+  if (!buildPartTwo()) return x.soon;
+  const m = buildModel(b);
+  if (m) return x.planShow(x.modelName[m.id]);
+  if (!b.photo) return x.photoAsk;
+  return '';
+}
+function buildGoalText() {
+  const b = game?.build, x = bdx(), W = buildW();
+  if (!b || !W) return '';
+  if (!b.tower) return x.goalTower(W.tallest());
+  if (!b.boom) return '🧨 TNT !';
+  if (!b.rebuilt) return x.goalRebuild(W.blocks.length);
+  const m = buildModel(b);
+  if (m) return x.goalPlan(m.emoji, m.cells.length - W.planLeft(), m.cells.length);
+  if (buildP2(b) && !b.photo) return `📸 ${x.btn.photo} !`;
+  return `🧱 ${W.blocks.length}`;
+}
+// The building panel: the blocks and their stock, put / take away, more blocks, turn, TNT, photo, exit.
+function buildHud(on) {
+  let box = $('#build-hud');
+  const x = bdx();
+  if (!box && on) {
+    box = el('div', 'build-hud'); box.id = 'build-hud';
+    const goal = el('div', 'build-goal'); goal.id = 'build-goal';
+    const bar = el('div', 'build-bar');
+    const btn = (id, cls, fn) => { const e = el('button', `build-btn ${cls}`, ''); e.id = id; e.type = 'button'; e.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); fn(); }); return e; };
+    for (const t of BUILD_TYPES) bar.append(btn(`build-${t}`, 'is-block', () => buildSelect(t)));
+    bar.append(btn('build-tnt', 'is-tnt', () => buildTntTouch()), btn('build-place', 'is-tool', () => buildTool('place')), btn('build-remove', 'is-tool', () => buildTool('remove')), btn('build-more', 'is-more', () => buildMore()));
+    bar.append(btn('build-left', 'is-turn', () => buildW()?.turn(-1)), btn('build-right', 'is-turn', () => buildW()?.turn(1)), btn('build-photo', 'is-photo', () => buildPhoto()), btn('build-exit', 'is-exit', () => buildLeave()));
+    box.append(goal, bar);
+    $('#screen-game').append(box);
+  }
+  if (box) box.hidden = !on;
+  if (on) refreshBuildHud();
+}
+function refreshBuildHud() {
+  const box = $('#build-hud'), b = game?.build, W = buildW(), x = bdx();
+  if (!box || !b || !W) return;
+  box.hidden = !W.active || !!spellContext;
+  const icons = { wood: '🪵', stone: '🪨', glass: '🧊', wool: '🧶' };
+  for (const t of BUILD_TYPES) {
+    const e = $(`#build-${t}`);
+    const txt = `${icons[t]} ${b.stock[t] ?? 0}`;
+    if (e.textContent !== txt) e.textContent = txt;
+    e.classList.toggle('is-on', b.sel === t && W.mode === 'place');
+    e.classList.toggle('is-empty', !(b.stock[t] > 0));
+    e.style.setProperty('--sw', `#${(t === 'wool' ? woolHex(b.wool) : BUILD_HEX[t]).toString(16).padStart(6, '0')}`);
+    e.setAttribute('aria-label', blockName(t));
+  }
+  const set = (id, txt) => { const e = $(id); if (e.textContent !== txt) e.textContent = txt; };
+  set('#build-tnt', `🧨 ${x.btn.tnt}`); $('#build-tnt').classList.toggle('is-locked', !b.tower);
+  set('#build-place', `➕ ${x.btn.place}`); set('#build-remove', `➖ ${x.btn.remove}`); set('#build-more', `📦 ${x.btn.more}`);
+  set('#build-left', '⟲'); set('#build-right', '⟳'); set('#build-photo', `📸 ${x.btn.photo}`); set('#build-exit', `✖ ${x.btn.exit}`);
+  $('#build-place').classList.toggle('is-on', W.mode === 'place'); $('#build-remove').classList.toggle('is-on', W.mode === 'remove');
+  $('#build-photo').hidden = !buildP2(b);
+  set('#build-goal', buildGoalText());
+}
+function buildSelect(t) {
+  const b = buildState(), W = buildW();
+  if (!b || !W) return;
+  // The wool button again: the next colour of wool.
+  if (t === 'wool' && b.sel === 'wool' && W.mode === 'place') { const c = woolChoices(); b.wool = c[(c.indexOf(b.wool) + 1) % c.length]; toast(`🧶 ${woolName(b.wool, lang)}`, 1500); speak(woolName(b.wool, lang), 1.0); }
+  b.sel = t; W.mode = 'place';
+  if (!woolChoices().includes(b.wool)) b.wool = 'blanc';
+  playTone(660, 0.05, 'triangle', 0.05);
+  refreshBuildHud();
+}
+function buildTool(mode) { const W = buildW(); if (!W) return; W.mode = mode; playTone(mode === 'place' ? 660 : 440, 0.05, 'triangle', 0.05); refreshBuildHud(); }
+// "Encore des blocs !": a word, three blocks of the chosen kind.
+function buildMore(empty = false) {
+  const b = buildState(), x = bdx();
+  if (!b || buildBusy() || buildAnim) return;
+  spellContext = { type: 'buildmore', t: b.sel, word: pickWord(levelAt(0)), tries: 0, lead: empty ? `${x.empty(blockName(b.sel))} ${x.moreLead(blockName(b.sel))}` : x.moreLead(blockName(b.sel)) };
+  openSpellModal(`📦 ${x.moreTitle}`, x.moreInstr, '📦');
+}
+// A touch on the plot while building.
+function buildTap(u, v) {
+  const W = buildW(), b = buildState(), x = bdx();
+  if (!W?.active || !b || spellContext || buildAnim) return null;
+  const r = W.pick(u, v, W.mode);
+  if (W.mode === 'remove') {
+    if (!r.block) return 'none';
+    const [i, k, y, t] = r.block;
+    W.remove(i, k, y);
+    b.stock[t] = (b.stock[t] ?? 0) + 1;
+    b.blocks = W.blocks.map((q) => [...q]);
+    sfxUnblock();
+    scene3D.particleBurst(W.cellCenter(i, k, y + 0.5), '#ffffff', 8);
+    saveGame(); refreshBuildHud();
+    return 'removed';
+  }
+  if (r.full) { if (performance.now() - buildSaidAt > 2500) sayBuild(`🧱 ${x.full}`, 2500); return 'full'; }
+  if (r.outside) { if (performance.now() - buildSaidAt > 2500) sayBuild(`🧱 ${x.outside}`, 2500); return 'outside'; }
+  if (!r.cell) return 'none';
+  const t = b.sel;
+  if (!(b.stock[t] > 0)) { buildMore(true); return 'empty'; }
+  const [i, k, y] = r.cell;
+  b.stock[t]--; b.placed++;
+  W.add(i, k, y, t, t === 'wool' ? woolHex(b.wool) : undefined);
+  b.blocks = W.blocks.map((q) => [...q]);
+  sfxBlock();
+  saveGame();
+  buildCheck();
+  refreshBuildHud();
+  return 'placed';
+}
+// After each block: the tower, the rebuilding, the plan.
+function buildCheck() {
+  const b = game?.build, W = buildW(), x = bdx();
+  if (!b || !W) return;
+  if (!b.tower && W.tallest() >= BUILD_TOWER) {
+    b.tower = true;
+    progress.stars += 5; game.starsEarned += 5;
+    saveGame(); updateGameUI();
+    sfxVictory(); launchConfetti();
+    const top = W.blocks.reduce((a, q) => (q[2] > a[2] ? q : a), W.blocks[0]);
+    for (const c of ['#ffd34a', '#ffffff', '#ff8a4a']) scene3D.particleBurst(W.cellCenter(top[0], top[1], top[2] + 1), c, 16);
+    sayBuild(`🗼 ${x.tower}`, 6000);
+    ferVisit(x.ferTower, () => queueBuildMsg(`🧨 ${x.tntGift}`, undefined, 'pop', 'tnt'));
+  }
+  if (b.boom > 0 && !b.rebuilt && W.blocks.length >= REBUILD) {
+    b.rebuilt = true;
+    progress.stars += 5; game.starsEarned += 5;
+    saveGame(); updateGameUI();
+    queueBuildMsg(`🏆 ${x.done1}`, undefined, 'victory', 'done1');
+    if (buildPartTwo()) onBuildPartTwo(true);
+  }
+  const m = buildModel(b);
+  if (m && W.planId === m.id && W.planLeft() === 0) setTimeout(() => buildNameAsk(m), 700);
+}
+// Fer comes to see (and the dog jumps for joy).
+function ferVisit(line, after) {
+  const g = scene3D.golem, to = BUILD_FER;
+  const say = () => { sayBuild(`🤖 ${line}`, 5000); if (scene3D.pet?.tamed) { sfxBark(); scene3D.pet.joy?.(); } after?.(); };
+  if (g?.visit) g.visit(to, () => setTimeout(say, 300)); else setTimeout(say, 2500);
+}
+function buildNameAsk(m) {
+  const x = bdx(), W = buildW();
+  if (!W || spellContext || W.planLeft() > 0 || game?.build?.models[m.id]) return;
+  if (buildBusy()) { setTimeout(() => buildNameAsk(m), 900); return; }
+  const word = buildNameWord(m);
+  spellContext = { type: 'buildname', model: m.id, word, tries: 0, lead: `${x.planFull(x.modelName[m.id])} ${word.letterOf ? x.nameLetterLead : x.nameLead}` };
+  sfxDing();
+  openSpellModal(x.nameTitle(m.emoji), x.nameInstr, m.emoji);
+}
+// The name to write (PONT, MAISON); at 5, its first letter.
+function buildNameWord(m) {
+  const x = bdx(), w = x.word[m.id];
+  if ((progress.age ?? 6) <= 5) return { word: w[0], level: 'story', say: x.letter(w[0].toUpperCase(), w), letterOf: w };
+  return { word: w, level: 'story', say: `${w}.`, pic: m.emoji, who: '' };
+}
+// The confetti TNT: a word lights the fuse.
+function buildTntTouch() {
+  const b = buildState(), W = buildW(), x = bdx();
+  if (!b || !W || buildBusy() || buildAnim) return;
+  if (!b.tower) { sayBuild(`🧨 ${x.tntLocked}`, 4500); return; }
+  if (!W.blocks.length) { sayBuild(`🧨 ${x.tntEmpty}`, 3500); return; }
+  spellContext = { type: 'buildtnt', word: pickWord(levelAt(0)), tries: 0, lead: x.tntLead };
+  openSpellModal(`🧨 ${x.tntTitle}`, x.tntInstr, '🧨');
+}
+function buildBoom() {
+  const b = buildState(), W = buildW(), x = bdx();
+  buildAnim = true;
+  sfxFuse(); sayBuild(`🧨 ${x.fuse}`, 3000);
+  W.lightTnt(() => {
+    sfxBoom(); launchConfetti(); setTimeout(launchConfetti, 400);
+    b.boom = (b.boom ?? 0) + 1; b.blocks = [];
+    saveGame();
+    toast(`🎉 ${x.boom}`, 3500); speak(x.boom, 1.0); buildSaidAt = performance.now();
+    // The gag: a block comes down on the dog's head (or the hero's): a little square hat.
+    setTimeout(() => {
+      if (!game) return;
+      const cols = [BUILD_HEX.wood, 0xe0352b, 0x3a78e0, 0xf6d63a, 0xffa8cc];
+      const who = W.bonk(cols[(b.bonks ?? 0) % cols.length]);
+      b.bonks = (b.bonks ?? 0) + 1;
+      buildAnim = false;
+      if (who) { sfxBonk(); const l = who === 'dog' ? x.bonk(dogName()) : x.bonkHero; sayBuild(`🤕 ${l}`, 5500); if (who === 'dog') setTimeout(sfxBark, 600); }
+      if (!b.rebuilt) queueBuildMsg(`🧱 ${x.rebuild(REBUILD)}`, undefined, 'pop', 'rebuild');
+      refreshBuildHud();
+    }, 1300);
+    refreshBuildHud();
+  });
+}
+// The photo: the building, kept in the journal (a small picture).
+function buildPhoto() {
+  const b = buildState(), x = bdx();
+  if (!b || buildBusy()) return;
+  scene3D.snapshot((url) => {
+    if (!url || !game) return;
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = 320; c.height = Math.round((img.height / img.width) * 320) || 220;
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        const first = !b.photo;
+        b.photo = c.toDataURL('image/jpeg', 0.7);
+        if (first) { progress.stars += 2; game.starsEarned += 2; updateGameUI(); }
+        saveGame();
+        showRidePhoto(url, x.photoTitle, x.photoSay);
+        if (first && buildDone2(b)) setTimeout(buildOutfit, 4500);
+      } catch { /* (the picture could not be kept) */ }
+    };
+    img.src = url;
+  });
+}
+function buildOutfit() {
+  const b = game?.build, x = bdx();
+  if (!b || b.outfit) return;
+  b.outfit = true;
+  progress.stars += 10; game.starsEarned += 10;
+  unlockCostume('builder'); costumeState().current = 'builder'; applyCostume();
+  saveProgress(); saveGame(); updateGameUI();
+  queueBuildMsg(`👷 ${x.done2}`, undefined, 'victory', 'done2');
+}
+function buildSpelled(ctx) {
+  const x = bdx(), b = buildState(), W = buildW();
+  if (ctx.type === 'buildopen') {
+    b.open = true;
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `🧱 ${x.opened}`, say: x.opened, emoji: '🧱', after: () => {
+      playSinceWord = 0; newsTarget = null; updateMapPins();
+      buildEnter(false);
+      buildAnim = true;
+      playNoise({ type: 'bandpass', freq: 1400, q: 2, volume: 0.08, duration: 1.0 });
+      W.dropCrate(() => { sfxBoom(); sfxCraft(); launchConfetti(); buildAnim = false; refreshBuildHud(); setTimeout(() => game && sayBuild(`🧱 ${x.howTo} ${x.towerAsk}`, 7000), 1400); });
+    } };
+  }
+  if (ctx.type === 'buildmore') {
+    b.stock[ctx.t] = (b.stock[ctx.t] ?? 0) + BUILD_MORE;
+    progress.stars += 1; game.starsEarned += 1;
+    saveGame(); updateGameUI();
+    const l = x.more(b.stock[ctx.t], blockName(ctx.t));
+    return { text: `📦 ${l}`, say: l, emoji: { wood: '🪵', stone: '🪨', glass: '🧊', wool: '🧶' }[ctx.t], after: () => { playSinceWord = 0; sfxPop(); refreshBuildHud(); } };
+  }
+  if (ctx.type === 'buildtnt') {
+    progress.stars += 1; game.starsEarned += 1;
+    saveGame(); updateGameUI();
+    return { text: `🧨 ${x.tntLit}`, say: x.tntLit, emoji: '🧨', after: () => { playSinceWord = 0; buildBoom(); } };
+  }
+  // The name of a plan: validated.
+  const m = BUILD_MODELS.find((q) => q.id === ctx.model);
+  b.models[m.id] = true;
+  progress.stars += 5; game.starsEarned += 5;
+  saveGame(); updateGameUI();
+  const l = x.named[m.id];
+  return { text: `${m.emoji} ${l}`, say: l, emoji: m.emoji, after: () => {
+    playSinceWord = 0;
+    sfxVictory(); launchConfetti();
+    for (const [i, k, y] of m.cells) if (Math.random() < 0.5) scene3D.particleBurst(W.cellCenter(i, k, y + 0.5), '#ffd34a', 6);
+    applyBuildLook();
+    ferVisit(m.id === 'pont' ? x.ferPont : x.ferMaison, () => {
+      const next = buildModel(b);
+      if (next) queueBuildMsg(`${next.emoji} ${x.nextPlan}`, undefined, 'pop', 'next');
+      else if (!b.photo) queueBuildMsg(`📸 ${x.photoAsk}`, undefined, 'pop', 'photo');
+      else if (buildDone2(b)) buildOutfit();
+    });
+    refreshBuildHud();
+  } };
+}
+function onBuildPartTwo(force = false) {
+  const b = game?.build;
+  if (!buildDone1(b) || buildP2Said || (buildDone2(b) && !force)) return;
+  buildP2Said = true;
+  applyBuildLook();
+  if (buildDone2(b) || Object.keys(b.models).length) return;
+  queueBuildMsg(`🗺️ ${bdx().partTwo}`, undefined, 'pop', 'p2');
+  if (!buildOn()) { newsTarget = { show: 'buildsign', until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+}
+function tickBuild(dt) {
+  const W = buildW();
+  if (!game || !W || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') { if (W?.active) buildLeave(true); return; }
+  if (game.story?.intro) partState('J17');
+  buildSync();
+  const b = buildState(), x = bdx();
+  if (buildPartTwo()) onBuildPartTwo();
+  applyBuildLook();
+  // Building mode ends if the hero is taken somewhere else.
+  const p = scene3D.player.position;
+  if (W.active && (scene3D.worlds?.current || Math.hypot(p.x - STAND.x, p.z - STAND.z) > 3)) buildLeave(true);
+  if (W.active) refreshBuildHud();
+  // A plan already full (built before it was shown): its name.
+  const pm = buildModel(b);
+  if (W.active && pm && W.planId === pm.id && !W.planLeft() && !spellContext && !buildAnim && (buildBusyT -= dt) <= 0) { buildBusyT = 3; buildNameAsk(pm); }
+  // Rien de muet: the sign says what it is for.
+  signCool -= dt;
+  const world = !!scene3D.worlds?.current;
+  const atSign = !world && !W.active && Math.hypot(p.x - SIGN.x, p.z - SIGN.z) < 3.2;
+  signDwell = atSign && !buildBusy() ? signDwell + dt : 0;
+  if (signDwell > 0.8 && signCool <= 0) {
+    signCool = 30; signDwell = 0;
+    const l = !b.open ? x.signSay : buildDone1(b) && !buildPartTwo() ? x.soon : null;
+    if (l) sayBuild(`🧱 ${l}`, 6000);
+  }
+  if (buildMsgs.length && !mineBusy() && !spellContext && !world && !buildAnim && performance.now() - Math.max(defiMsgAt, buildSaidAt) > 3800) {
+    defiMsgAt = performance.now();
+    const m = buildMsgs.shift();
+    sayBuild(m.text, 5500);
+    if (m.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (m.sfx === 'pop') sfxPop();
+  }
+}
+// The journal: the two parts, the tower, the TNT, the building, the plans, the photo, written and read.
+function buildLines() {
+  const b = game?.build, x = bdx(), dx = dtx();
+  if (!game || !buildW()) return [];
+  if (!b?.open) return [`🧱 ${x.name} : ${x.signSay}`];
+  const two = buildPartTwo();
+  const p1 = buildDone1(b) ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : buildDone2(b) ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🧱 ${x.name} — ${dx.part(p1, p2)}`, '🗼 ' + x.lines1(b.tower, b.boom > 0, b.rebuilt ? REBUILD : b.boom > 0 ? b.blocks.length : 0)];
+  if (two && buildDone1(b)) l.push('🗺️ ' + x.lines2(!!b.models.pont, !!b.models.maison, !!b.photo));
+  return l;
+}
+function buildSpeech() {
+  const l = buildLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/·/g, '.').replace(/ ✓/g, (lang === 'en' ? ' yes' : ' oui')).replace(/ …/g, (lang === 'en' ? ' not yet' : ' pas encore')).replace(/(\d+)\/(\d+)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+function buildPhotoEl() {
+  const b = game?.build;
+  if (!b?.photo) return null;
+  const wrap = el('div', 'journal-build-photo');
+  const img = document.createElement('img'); img.src = b.photo; img.alt = bdx().photoTitle;
+  wrap.append(el('p', 'journal-copper', bdx().photoLine), img);
+  return wrap;
+}
+
 /* ===== THE VOLCANO ROLLER COASTER AND THE FLAMMÈCHES (J16) ===== */
 // Session 1: in front of the fire portal, a lava wagon (open to everyone). A word and it dives into the Fire World
 // (volcano.js), ridden as a roller coaster: the eruption throws the wagon into the air (slow motion), then the
@@ -7711,6 +8137,13 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (['buildopen', 'buildmore', 'buildtnt', 'buildname'].includes(type)) {
+    const r = buildSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (['shears', 'shear', 'dye', 'rainbow'].includes(type)) {
     const r = woolSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -8262,7 +8695,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');

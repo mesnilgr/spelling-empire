@@ -307,4 +307,17 @@ export const NEWS = [
       a: { fr: 'Le feu !', en: 'Fire!' },
     },
   },
+  {
+    // J17 (v1.35.0): building mode: the plot by the cottage, the blocks, the tower, the confetti TNT, the plans.
+    id: '1.35.0-construction', day: 17, date: '2026-12-06', emoji: '🧱', show: 'buildsign',
+    title: { fr: 'Mode construction', en: 'Building mode' },
+    text: {
+      fr: 'À toi de construire ! Pose des blocs de bois, de pierre, de verre ou de laine sur ton terrain, à côté du champ de blé. Tour, château ou cabane : tout est possible… même le bloc qui explose en confettis ! Et à ton prochain retour, Alaric te donnera des plans : un pont et une maison.',
+      en: 'Time to build! Put blocks of wood, stone, glass or wool on your plot, next to the wheat field. A tower, a castle or a hut: anything is possible… even the block that blows up in confetti! And next time you come back, Alaric will give you plans: a bridge and a house.',
+    },
+    riddle: {
+      q: { fr: 'Qu’est-ce qui a une tête et un pied, mais pas de corps ?', en: 'What has a head and a foot, but no body?' },
+      a: { fr: 'Un lit !', en: 'A bed!' },
+    },
+  },
 ];

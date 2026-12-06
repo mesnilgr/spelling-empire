@@ -1933,3 +1933,23 @@ body.is-aiming .action-buttons { visibility: hidden; }
 .dragon-hud { position: fixed; top: 182px; right: 14px; z-index: 110; padding: 8px 22px; border-radius: 999px; border: 3px solid #fff; background: rgba(42, 154, 142, 0.88); color: #fff; font-size: 1.6rem; font-weight: 900; pointer-events: none; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
 .dragon-hud[hidden] { display: none; }
 body.is-flying .action-buttons { visibility: hidden; }
+
+/* Building mode (J17): the panel of blocks at the bottom, the goal at the top, the photo in the journal. */
+#screen-game > .build-hud { position: fixed; inset: auto 0 0 0; z-index: 112; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 10px 14px; }
+.build-hud[hidden] { display: none !important; }
+.build-goal { pointer-events: none; position: fixed; top: 190px; left: 50%; transform: translateX(-50%); padding: 8px 22px; border-radius: 999px; border: 3px solid #fff; background: rgba(176, 106, 48, 0.9); color: #fff; font-size: 1.5rem; font-weight: 900; box-shadow: 0 6px 16px rgba(0,0,0,0.3); white-space: nowrap; }
+.build-goal:empty { display: none; }
+.build-bar { pointer-events: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; padding: 8px; border-radius: 22px; background: rgba(30, 30, 40, 0.55); max-width: 100%; }
+.build-btn { min-width: 64px; height: 64px; padding: 0 10px; border-radius: 16px; border: 3px solid rgba(255,255,255,0.85); background: #f6efe2; color: #2a2016; font-size: 1.3rem; font-weight: 900; touch-action: manipulation; box-shadow: 0 4px 0 rgba(0,0,0,0.3); }
+.build-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.3); }
+.build-btn[hidden] { display: none; }
+.build-btn.is-block { border-bottom: 9px solid var(--sw, #fff); }
+.build-btn.is-on { outline: 4px solid #ffd34a; outline-offset: 1px; background: #fff7d0; }
+.build-btn.is-empty { opacity: 0.6; }
+.build-btn.is-tnt { background: #e0352b; color: #fff; }
+.build-btn.is-tnt.is-locked { filter: grayscale(0.8); opacity: 0.6; }
+.build-btn.is-more { background: #8ad86a; }
+.build-btn.is-photo { background: #ffd6ec; }
+.build-btn.is-exit { background: #50505e; color: #fff; }
+body.is-building .action-buttons, body.is-building .joystick, body.is-building .inventory-bar { visibility: hidden; }
+.journal-build-photo img { display: block; width: min(100%, 320px); border-radius: 6px; border: 6px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,0.25); transform: rotate(-2deg); margin: 4px 0 10px; }

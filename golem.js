@@ -81,6 +81,8 @@ export class IronGolem {
     this.wp = 0; this.t = 0; this.pause = 0; this.cooldown = 0; this.smashT = 0; this.waveT = 0; this.target = null;
   }
   wave() { this.waveT = 1.6; }
+  // A visit (J17: he comes to see what the child built): he walks there, waves, then goes back to his rounds.
+  visit(pos, onArrive) { this.visitTo = { x: pos.x, z: pos.z, onArrive, t: 0 }; }
   update(dt, t) {
     const s = this.s, m = this.mesh, parts = m.userData.parts;
     this.t += dt;
@@ -107,13 +109,21 @@ export class IronGolem {
         }
         m.rotation.y = Math.atan2(z.mesh.position.x - m.position.x, z.mesh.position.z - m.position.z);
       } else { goal = z.mesh.position; speed = GOLEM.chase; }
+    } else if (this.visitTo && this.waveT <= 0) {
+      // Visiting: walk briskly; there (or after 14 s, with a little "pouf"), wave and say it.
+      const v = this.visitTo, d = Math.hypot(v.x - m.position.x, v.z - m.position.z);
+      v.t += dt;
+      if (d < 1.2 || v.t > 14) {
+        if (d >= 1.2) { m.position.x = v.x; m.position.z = v.z; s.particleBurst(m.position.clone().add(new THREE.Vector3(0, 1, 0)), '#ffffff', 16); }
+        this.visitTo = null; this.wave(); this.pause = 6; v.onArrive?.();
+      } else { goal = v; speed = GOLEM.chase; }
     } else if (this.waveT <= 0) {
       if (this.pause > 0) this.pause -= dt;
       else goal = this.points[this.wp];
     }
     if (goal && this.smashT <= 0) {
       const dx = goal.x - m.position.x, dz = goal.z - m.position.z, d = Math.hypot(dx, dz);
-      if (d < 0.4 && !this.target) { this.wp = (this.wp + 1) % this.points.length; this.pause = 1 + Math.random() * 3; }
+      if (d < 0.4 && !this.target && !this.visitTo) { this.wp = (this.wp + 1) % this.points.length; this.pause = 1 + Math.random() * 3; }
       else {
         const nx = m.position.x + (dx / d) * speed * dt, nz = m.position.z + (dz / d) * speed * dt;
         const free = (x, z) => !s._checkCollision(x, z) && !s._insideAnyHouse?.(x, z, 0.6);

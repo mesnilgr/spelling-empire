@@ -44,6 +44,7 @@ import { buildMaterialIcon, buildChest, buildMushroomPatch } from './icons.js';
 import { WordPowers } from './powers.js';
 import { ChronoCourse } from './chrono.js';
 import { PirateHunt } from './pirate.js';
+import { BuildPlot } from './build.js';
 
 // Each building has its own blocks, roof and trim so the village has variety.
 const HOUSE_STYLES = {
@@ -275,6 +276,8 @@ export class GameScene {
     this.wool = new WoolFarm(this);
     // The volcano roller coaster (J16): the lava wagon in front of the fire portal; the Fire World is loaded apart.
     this.fireWagon = new LavaWagon(this);
+    // Building mode (J17): the building plot south of the album, its sign; the blocks the child puts down.
+    this.build = new BuildPlot(this);
     // Chronos et records (J9): the stopwatch arch of the lava course, the records board, Fer at the finish,
     // the take-off pad and the 8 rings of the flight race.
     this.chrono = new ChronoCourse(this);
@@ -2182,6 +2185,8 @@ export class GameScene {
     const rect = this.renderer.domElement.getBoundingClientRect();
     // Aiming the bow (J13): a touch puts the sight there (it locks on the nearest target).
     if (this.archery?.aiming) { this.archery.tapAim((event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height); return; }
+    // Building mode (J17): a touch puts a block down (or takes one away).
+    if (this.build?.active) { this.onBuildTap?.((event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height); return; }
     // Aiming the water cannon at a Flammèche (J16): the same.
     if (this.worlds?.current?.aiming) { this.worlds.current.tapAim((event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height); return; }
     const ndc = new THREE.Vector2(
@@ -2611,10 +2616,10 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.fireWagon?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
-      if (!frozen) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); }
+      if (!frozen && !this.build?.active) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); } // (building: nothing comes to bother the builder)
     } else if (this.mode === 'play') world.update(dt, elapsed);
     if (this.mode === 'play') this.pet?.update(dt, elapsed);
     if (this.tweens?.length) this.tweens = this.tweens.filter((f) => f(elapsed));
@@ -2627,7 +2632,7 @@ export class GameScene {
       // In the mine cart (J8) the cart carries the hero (nobody moves while a word is open: dt = 0).
       const rider = this.rider;
       if (rider) rider.rideStep(dt); else this._updatePlayer(dt);
-      if (!world?.updateCamera?.(dt) && !(!world && (this.dragon?.updateCamera(dt) || this.archery?.updateCamera(realDt)))) this._updateCamera(dt); // (a world's own camera while riding, the usual one on foot)
+      if (!world?.updateCamera?.(dt) && !(!world && (this.build?.updateCamera(realDt) || this.dragon?.updateCamera(dt) || this.archery?.updateCamera(realDt)))) this._updateCamera(dt); // (a world's own camera while riding, the usual one on foot)
     } else {
       // Title screen: slow orbit around the village at dusk.
       const a = elapsed * 0.05;
