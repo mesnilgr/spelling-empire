@@ -398,6 +398,18 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const fr = texts(PALX.fr);
   assert(fr.length > 60 && !fr.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'cats: no question asked by intonation alone');
 }
+// The vegetable garden (J19): texts in both languages, no question by intonation alone, the layout.
+{
+  const { GX, PLOTS, vegName, PUMPKIN, G_SEEDS, ANTHILL } = await import('./garden.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(GX.fr) === keys(GX.en), 'garden: the French and English texts have the same keys');
+  const texts = (o) => Object.values(o).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('une carotte', 2, true, 1))] : []));
+  const fr = texts(GX.fr);
+  assert(fr.length > 70 && !fr.some((t) => /(^|[.!…] )(Tu|Vous|Il|Elle|C’est|Ça) [^.!?]*\?/.test(t)), 'garden: no question asked by intonation alone');
+  assert(PLOTS.length === 6 && ['carrot', 'potato', 'pumpkin'].every((v) => PLOTS.filter((p) => p.veg === v).length === 2), 'garden: six squares, two of each vegetable');
+  assert(['carrot', 'potato', 'pumpkin'].every((v) => /^une /.test(vegName(v, 'fr').a) && /géante$/.test(vegName(v, 'fr').giant)), 'garden: the vegetables are feminine (« une carotte géante »)');
+  assert(G_SEEDS.filter(Boolean).every(([x, z]) => Math.hypot(x - PUMPKIN.x, z - PUMPKIN.z) > PUMPKIN.r + 1 && Math.hypot(x - ANTHILL.x, z - ANTHILL.z) > ANTHILL.r + 1), 'garden: the seeds on the ground are away from the pumpkin and the anthill');
+}
 for (const w of WORDS.en.filter(x => x.level === 'easy').map(x => x.word)) {
   assert(/^[^aeiou][aeiou][^aeiouwy]$/.test(w) || w === 'yes', `en/easy "${w}": consonant-vowel-consonant`);
 }

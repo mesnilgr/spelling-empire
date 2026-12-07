@@ -14,6 +14,7 @@ import { CandyBox } from './candy.js';
 import { WinterIsland } from './winter.js';
 import { DragonNest } from './dragon.js';
 import { WoolFarm } from './wool.js';
+import { GardenPatch } from './garden.js';
 import { PalsManager } from './cats.js';
 import { LavaWagon } from './volcano.js';
 import { ArcheryRange } from './archery.js';
@@ -275,6 +276,8 @@ export class GameScene {
     this.dragon = new DragonNest(this);
     // Wool and colours (J15): the shepherd's bench and the magic flowers at the farm, the six sheep to shear and dye.
     this.wool = new WoolFarm(this);
+    // The vegetable garden (J19): six squares and the garden bench in front of the cottage, the greedy rabbit.
+    this.garden = new GardenPatch(this);
     // Cats and wolves (J18): the cats' basket and the fishmonger's crate in the village, the wolves' den in the forest.
     this.pals = new PalsManager(this);
     // The volcano roller coaster (J16): the lava wagon in front of the fire portal; the Fire World is loaded apart.
@@ -2619,7 +2622,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.pals?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.garden?.update(dt); this.pals?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen && !this.build?.active) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); } // (building: nothing comes to bother the builder)

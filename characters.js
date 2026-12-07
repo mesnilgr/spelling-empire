@@ -265,6 +265,12 @@ export function createBlockyCharacter(specOrName) {
       part(headPivot, 0.54, 0.2, 0.54, lambert({ color: 0xd8302a }), 0, 0.64, 0);
       part(headPivot, 0.36, 0.14, 0.36, lambert({ color: 0xd8302a }), 0, 0.8, 0);
       part(headPivot, 0.2, 0.2, 0.2, lambert({ color: 0xffffff }), 0, 0.95, 0);
+    } else if (kind === 'straw') {
+      // The gardener's straw hat (the vegetable garden, J19): a wide brim, a red ribbon, a little flower.
+      part(headPivot, 0.98, 0.05, 0.98, lambert({ color: 0xe8c86a }), 0, 0.5, 0);
+      part(headPivot, 0.56, 0.24, 0.56, lambert({ color: 0xf0d27a }), 0, 0.64, 0);
+      part(headPivot, 0.58, 0.07, 0.58, lambert({ color: 0xd8302a }), 0, 0.56, 0);
+      part(headPivot, 0.12, 0.12, 0.06, lambert({ color: 0xffe14a }), 0.2, 0.6, 0.3);
     } else if (kind === 'rainbowbeanie') {
       // The rainbow shepherd's woolly hat (wool and colours, J15): stripes of the six magic colours, a white pompom.
       [0xe0352b, 0xff8a2a, 0xf6d63a, 0x3ab85a, 0x3a78e0, 0xa050d8].forEach((c, i) => part(headPivot, 0.58 - i * 0.05, 0.07, 0.58 - i * 0.05, lambert({ color: c }), 0, 0.5 + i * 0.07, 0));
@@ -422,6 +428,7 @@ export const COSTUMES = [
   { id: 'shepherd', price: 85, emoji: '🐑', name: { fr: 'Berger arc-en-ciel', en: 'Rainbow shepherd' }, spec: { ...HERO, shirt: 0xf4f1ea, trim: 0xe0352b, pants: 0x3a78e0, shoes: 0x6a3a20, cape: 0xa050d8, hat: { type: 'rainbowbeanie' } } },
   { id: 'archer', price: 85, emoji: '🏹', name: { fr: 'Archer de la nuit', en: 'Night archer' }, spec: { ...HERO, shirt: 0x3a7a3a, trim: 0xd8b04a, pants: 0x5a4a2a, shoes: 0x4a3020, cape: 0x2a5a2a, hat: { type: 'hood', color: 0x2f6a32 } } },
   { id: 'firefighter', price: 90, emoji: '🚒', name: { fr: 'Pompier du volcan', en: 'Volcano firefighter' }, spec: { ...HERO, shirt: 0x2a3a5a, trim: 0xf2d24a, pants: 0x2a3448, shoes: 0x1e1e24, cape: null, helmet: 0xd8302a } },
+  { id: 'gardener', price: 85, emoji: '🧑‍🌾', name: { fr: 'Jardinier', en: 'Gardener' }, spec: { ...HERO, shirt: 0x6aa84a, trim: 0xf6e6c0, pants: 0x3a5a9a, shoes: 0x6a4428, belt: 0x8a5a32, cape: null, hat: { type: 'straw' } } },
   { id: 'builder', price: 90, emoji: '👷', name: { fr: 'Bâtisseur', en: 'Builder' }, spec: { ...HERO, shirt: 0xf28a2a, trim: 0xf6d63a, pants: 0x3a5a9a, shoes: 0x6a4428, belt: 0x6a4428, cape: null, hat: { type: 'cap', color: 0xf6d63a } } },
   { id: 'astronaut', price: 85, emoji: '🧑‍🚀', name: { fr: 'Astronaute', en: 'Astronaut' }, spec: { ...HERO, shirt: 0xf2f2f4, trim: 0x4a8af0, pants: 0xe2e2e8, shoes: 0x8a909a, cape: null, hat: { type: 'astro' } } },
   { id: 'racer', price: 90, emoji: '🏁', name: { fr: 'Champion', en: 'Champion' }, spec: { ...HERO, shirt: 0xd8302a, trim: 0xffffff, pants: 0xf2f2f4, shoes: 0x2a2a2e, cape: 0xf2c84b, hat: { type: 'cap', color: 0xd8302a } } },

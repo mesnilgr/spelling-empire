@@ -87,6 +87,8 @@ export class HorseManager {
     this.riding = null;
   }
   get(id) { return this.list.find((h) => h.def.id === id); }
+  // A happy jump (a carrot from the garden, J19).
+  hop(id) { const h = this.get(id); if (h) h.hopT = 0.9; }
   setArmor(id, kind) { const h = this.get(id); if (h) { addArmor(h, kind); h.armorKind = kind; } }
   // Get on: the horse moves with the hero, who sits up on its back.
   mount(id) {
@@ -148,6 +150,7 @@ export class HorseManager {
           }
         }
         m.position.y = s.groundAt(m.position.x, m.position.z);
+        if (h.hopT > 0) { h.hopT -= dt; m.position.y += Math.sin(Math.max(0, h.hopT) / 0.9 * Math.PI) * 0.9; parts.neck.rotation.x = -1.1; }
       }
       // Legs, head down to graze when still.
       const sp = this.riding === h ? 16 : 9;

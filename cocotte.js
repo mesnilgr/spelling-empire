@@ -11,6 +11,7 @@ import { buildPirateHat } from './pirate.js';
 import { WAGON_BACK } from './volcano.js';
 import { HEN_AT } from './build.js';
 import { BASKET } from './cats.js';
+import { HEN_AT as GARDEN_HEN } from './garden.js';
 
 export const COCOTTE = [
   {
@@ -145,6 +146,14 @@ export const COCOTTE = [
     hint: {
       fr: 'Cocotte fait la sieste dans le panier des chats, sur le coussin rouge ! Les chatons ne savent plus où dormir…',
       en: 'Cocotte is having a nap in the cats’ basket, on the red cushion! The kittens don’t know where to sleep any more…',
+    },
+  },
+  {
+    // Between the two pumpkin squares of the vegetable garden (J19), waiting for the pumpkins to grow.
+    day: 19, pos: { x: GARDEN_HEN.x, z: GARDEN_HEN.z }, ry: -0.5, pose: 'sit',
+    hint: {
+      fr: 'Cocotte attend que les citrouilles poussent : elle est cachée au potager, entre les deux carrés de citrouilles !',
+      en: 'Cocotte is waiting for the pumpkins to grow: she is hiding in the vegetable garden, between the two pumpkin squares!',
     },
   },
 ];

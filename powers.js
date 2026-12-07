@@ -299,7 +299,7 @@ export class WordPowers {
     }
     // Giant: the hero (and the dog) grow; back to normal size afterwards.
     const kind = this.power?.kind;
-    const target = kind === 'giant' ? 2.4 : kind === 'force' ? 1.3 : 1; // (super force, J18: the hero bulks up a little)
+    const target = (kind === 'giant' ? 2.4 : kind === 'force' ? 1.3 : 1) * (s.playerShrink ?? 1); // (super force, J18: the hero bulks up a little) (the garden's shrinking potion, J19: tiny)
     const sc = s.player.scale.x + (target - s.player.scale.x) * Math.min(1, dt * 4);
     s.player.scale.set(sc * (1 + this.squash * 0.3), sc * (1 - this.squash * 0.35), sc * (1 + this.squash * 0.3));
     this.squash = Math.max(0, this.squash - dt * 3);

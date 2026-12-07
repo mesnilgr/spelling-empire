@@ -333,4 +333,17 @@ export const NEWS = [
       a: { fr: 'D’avoir un chat dans la gorge !', en: 'To keep an eye on the mouse!' },
     },
   },
+  {
+    // J19 (v1.37.0): the vegetable garden: seeds, EAU and the rainbow, the greedy rabbit, the harvest, the giant garden.
+    id: '1.37.0-potager', day: 19, date: '2026-12-07', emoji: '🥕', show: 'gardenbench',
+    title: { fr: 'Le potager', en: 'The vegetable garden' },
+    text: {
+      fr: 'Ton potager t’attend devant la maison ! Plante des graines, arrose-les, et reviens les récolter. Attention au lapin gourmand ! Et avec la potion de rapetissement, tu pourras te promener dans ton jardin… tout petit !',
+      en: 'Your vegetable garden is waiting in front of the house! Plant seeds, water them, and come back to harvest them. Watch out for the greedy rabbit! And with the shrinking potion, you will be able to walk around your garden… tiny!',
+    },
+    riddle: {
+      q: { fr: 'Pourquoi les carottes sont-elles bonnes pour les yeux ?', en: 'Why are carrots good for your eyes?' },
+      a: { fr: 'As-tu déjà vu un lapin avec des lunettes ?', en: 'Have you ever seen a rabbit wearing glasses?' },
+    },
+  },
 ];

@@ -34,6 +34,7 @@ import { ReefWorld } from './reef.js';
 import { AX, RANGE, RACK, SHOTS1, CLACS, CHIEF_HP, CHIEF_AT } from './archery.js';
 import { ZX, NEST, LAND_AT, CHAIN, FLIGHT_S, FALLEN, BRIDGES, SkyWorld } from './dragon.js';
 import { BUILDX, MODELS as BUILD_MODELS, TYPES as BUILD_TYPES, TYPE_HEX as BUILD_HEX, START_STOCK as BUILD_STOCK, TOWER as BUILD_TOWER, REBUILD, MORE as BUILD_MORE, SIGN, STAND, FER_AT as BUILD_FER } from './build.js';
+import { GX, PLOTS, PLOT_N, BENCH as GBENCH, GROW_S, SEEDS_N, GIANT_EVERY, vegName, GiantGarden } from './garden.js';
 import { WOOLX, BENCH, BED, SHEEP_N as WOOL_N, HERD, CSHEAR, REGROW_S as WOOL_REGROW, COLORS as WOOL_COLORS, NATURAL as WOOL_NATURAL, SUBJECT as WOOL_SUBJECT, colorById, woolName } from './wool.js';
 import { PALX, PALS, NAMES, BASKET, FISH, DEN, POF_GOAL, cap } from './cats.js';
 import { VX, FireWorld, STAR_CAP } from './volcano.js';
@@ -855,7 +856,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -881,7 +882,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -939,6 +940,7 @@ function saveGame() {
     archery: game.archery ?? null,
     dragon: game.dragon ?? null,
     wool: game.wool ?? null,
+    garden: game.garden ?? null,
     pals: game.pals ?? null,
     build: game.build ?? null,
     fire: game.fire ?? null,
@@ -986,6 +988,7 @@ function continueGame() {
     archery: s.archery ? JSON.parse(JSON.stringify(s.archery)) : null,
     dragon: s.dragon ? JSON.parse(JSON.stringify(s.dragon)) : null,
     wool: s.wool ? JSON.parse(JSON.stringify(s.wool)) : null,
+    garden: s.garden ? JSON.parse(JSON.stringify(s.garden)) : null,
     pals: s.pals ? JSON.parse(JSON.stringify(s.pals)) : null,
     build: s.build ? JSON.parse(JSON.stringify(s.build)) : null,
     fire: s.fire ? JSON.parse(JSON.stringify(s.fire)) : null,
@@ -1126,6 +1129,13 @@ function interactWith(obj) {
   if (obj.kind === 'buildsign') { buildSignTouch(); return; }
   if (obj.kind === 'lavawagon') { fireWagonTouch(); return; }
   if (obj.kind === 'woolsheep') { woolSheepTouch(obj.sheep); return; }
+  if (obj.kind === 'gardenbench') { gardenBenchTouch(); return; }
+  if (obj.kind === 'gardenplot') { gardenPlotTouch(obj.plot); return; }
+  if (obj.kind === 'gardenrabbit') { gardenRabbitTouch(); return; }
+  if (obj.kind === 'gardentrophy') { gardenTrophyTouch(); return; }
+  if (obj.kind === 'gseed') { gSeedTouch(obj.seed); return; }
+  if (obj.kind === 'gsnail') { gSnailTouch(); return; }
+  if (obj.kind === 'gpotion') { gPotionTouch(); return; }
   if (obj.kind === 'catbasket') { palsBasketTouch(); return; }
   if (obj.kind === 'fishcrate') { palsCrateTouch(); return; }
   if (obj.kind === 'pal') { palTouch(obj.pal); return; }
@@ -1399,7 +1409,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickPals(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold || buildOn();
   tickNews();
 }, 300);
@@ -1630,6 +1640,7 @@ function onPartTwo(key) {
   if (key === 'J16') onFirePartTwo();
   if (key === 'J17') onBuildPartTwo();
   if (key === 'J18') onPalsPartTwo();
+  if (key === 'J19') onGardenPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1829,7 +1840,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), palsSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), palsSpeech(), gardenSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1862,6 +1873,7 @@ function renderToday() {
   for (const line of archLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of dragonLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of woolLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of gardenLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of fireLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of buildLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of palsLines()) kids.push(el('p', 'journal-copper', line));
@@ -7466,6 +7478,536 @@ function fireSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== THE VEGETABLE GARDEN (J19) ===== */
+// Session 1: in front of the cottage, the garden bench (a word: three packets of magic seeds jump out, the
+// wow) and six squares: a word to plant (carrots, potatoes, pumpkins), then water by writing EAU (every
+// other time; a word otherwise): the can pours, a little rainbow, a sprout. They grow while one plays
+// (about 10 minutes). After the third watering, the greedy rabbit nibbles a sprout: write OUSTE (the gag).
+// Session 2 (part 2 of J19): the vegetables are ripe: a word per square to harvest (the third of the first
+// harvest, then one in ten, is GIANT: kept by the garden to show off); a carrot for the horse (a word); the
+// greedy rabbit comes back once. Then Alaric's shrinking potion on the bench: the hero becomes tiny and
+// goes into the giant garden (garden.js): the giant dog licks his head (the wow), three seeds the ants
+// lost (a word each; the last on top of the pumpkin: the snail takes him up, very slowly), the gardener
+// outfit, and the potion to grow back. Then the squares can be planted again (a new harvest, maybe giant).
+const gx = () => GX[lang] ?? GX.fr;
+function gardenState() {
+  if (!game) return null;
+  const g = (game.garden ??= { seeds: false, plots: PLOTS.map(() => ({ st: 'empty', left: 0, nib: false })), planted: 0, watered: 0, waterN: 0, shoo: 0, rabbit2: false, harvested: 0, harvestN: 0, bag: {}, giants: 0, trophy: null, horse: false, visits: 0, back: [false, false, false], hat: false, grown2: false, home: 0 });
+  g.plots ??= PLOTS.map(() => ({ st: 'empty', left: 0, nib: false })); g.bag ??= {}; g.back ??= [false, false, false];
+  return g;
+}
+const gardenPartTwo = () => releasePart(19) === 2;
+const gardenDone1 = (g = game?.garden) => !!g && g.seeds && g.watered >= PLOT_N && g.shoo >= 1;
+const gardenDone2 = (g = game?.garden) => !!g && g.harvested >= PLOT_N && g.horse && g.back.every(Boolean) && g.hat;
+const gardenP2 = (g = game?.garden) => gardenPartTwo() && gardenDone1(g);
+const gardenW = () => scene3D?.garden ?? null;
+const giantWorld = () => (scene3D?.worlds?.current?.id === 'giantgarden' ? scene3D.worlds.current : null);
+let gardenMsgs = [], gardenGame = null, gardenSaidAt = {}, gardenP2Said = false, gBenchDwell = 0, gBenchCool = 0, gardenSaveT = 0, gardenLoading = false, rabbitWait = -1;
+function queueGardenMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) gardenMsgs = gardenMsgs.filter((m) => m.key !== key); gardenMsgs.push({ text, say, sfx, show, key }); }
+function gardenOnce(key, ms) { const n = performance.now(); if (n - (gardenSaidAt[key] ?? -1e9) < ms) return false; gardenSaidAt[key] = n; return true; }
+function gardenFloat(pos, text, color = '#ffffff', dy = 1.6) { const sp = scene3D?.worldToScreen(pos.clone().setY(pos.y + dy)); if (sp) showFloatingText(sp.x, sp.y, text, color); }
+function sayGarden(text, ms = 5000) { toast(text, ms); speak(text.replace(/^\S+ /, ''), 0.95); }
+function sfxPlop() { playTone(320, 0.12, 'sine', 0.12, 0, 140); playNoise({ type: 'lowpass', freq: 600, q: 0.7, volume: 0.1, duration: 0.15 }); }
+function sfxPour() { playNoise({ type: 'bandpass', freq: 1800, q: 0.6, volume: 0.12, duration: 1.2 }); [988, 1175, 1319, 1568].forEach((f, i) => playTone(f, 0.1, 'triangle', 0.04, 0.9 + i * 0.08)); }
+function sfxSlurp() { playNoise({ type: 'bandpass', freq: 700, q: 2, volume: 0.18, duration: 0.35 }); playTone(260, 0.3, 'sine', 0.08, 0, 520); }
+function sfxPouic() { playTone(900, 0.25, 'sine', 0.1, 0, 2400); playTone(1600, 0.15, 'triangle', 0.05, 0.2, 2800); }
+function sfxNeigh() { ANIMAL_CRIES.horse(); }
+const gardenDogOn = () => !!game?.pet?.tamed && !!scene3D?.pet?.tamed;
+// The words: EAU (the whole word; at 5, its first letter), OUSTE.
+function fixedWord(w, pic) {
+  if ((progress.age ?? 6) <= 5) return { word: w[0], level: 'story', say: gx().letter(w[0].toUpperCase(), w), letterOf: w };
+  return { word: w, level: 'story', say: `${w}.`, pic, who: '' };
+}
+const eauWord = () => fixedWord(lang === 'en' ? 'water' : 'eau', '💧');
+const ousteWord = () => fixedWord(lang === 'en' ? 'shoo' : 'ouste', '🐰');
+// A new game (or the first tick): the garden as saved; it grew while the game was closed (part 2 only).
+function gardenSync() {
+  const W = gardenW();
+  if (!W || gardenGame === game) return;
+  gardenGame = game; gardenMsgs = []; gardenP2Said = false; gardenLoading = false; rabbitWait = -1;
+  if (giantWorld()) scene3D.worlds.leave();
+  scene3D.playerShrink = 1;
+  W.rb = null; W.rabbit.visible = false; W.setRabbitSpot(false);
+  W.onArrive = () => { const x = gx(); if (gardenOnce('rabbit', 20000)) queueGardenMsg(`🐰 ${x.rabbitCome}`, undefined, 'pop', 'rabbit', 'rabbit'); };
+  W.onCrunch = (pos) => { sfxCrunch(); gardenFloat(pos, `🥕 ${gx().crunch}`, '#ffe08a', 1.1); };
+  W.onPacket = (i, pos) => { sfxPouf(); for (const c of ['#ffe36a', '#ffffff', '#8ae05a']) scene3D.particleBurst(pos, c, 12); };
+  const g = game?.garden;
+  if (g && gardenPartTwo() && progress.save?.savedAt) { const away = Math.max(0, (Date.now() - progress.save.savedAt) / 1000); for (const p of g.plots) if (p.st === 'grow') p.left = Math.max(0, p.left - away); }
+  applyGardenLook();
+}
+function applyGardenLook() {
+  const W = gardenW(), g = game?.garden, x = gx();
+  if (!W) return;
+  if (W.benchObj.labelText !== x.bench) { W.benchObj.labelText = x.bench; scene3D.setSpotMaterial(W.benchObj, 'talk', x.bench); }
+  for (const o of W.plotObjs) if (o.labelText !== x.plot) { o.labelText = x.plot; scene3D.setSpotMaterial(o, 'talk', x.plot); }
+  if (W.rabbitObj.labelText !== x.rabbit) { W.rabbitObj.labelText = x.rabbit; scene3D.setSpotMaterial(W.rabbitObj, 'talk', x.rabbit); }
+  if (W.trophyObj.labelText !== x.trophy) { W.trophyObj.labelText = x.trophy; scene3D.setSpotMaterial(W.trophyObj, 'talk', x.trophy); }
+  const two = gardenPartTwo();
+  W.setLooks(PLOTS.map((pl, k) => {
+    const p = g?.plots[k];
+    if (!p || p.st === 'empty') return null;
+    if (p.st === 'seed') return { stage: 'seed' };
+    if (p.st === 'ripe') return { stage: 'ripe', nib: !!p.nib };
+    return { stage: 'grow', k: p.left <= 0 ? 4 : Math.min(4, Math.floor((1 - p.left / GROW_S) * 5)), nib: !!p.nib };
+  }));
+  PLOTS.forEach((pl, k) => {
+    const p = g?.plots[k];
+    if (!g?.seeds) { W.setPlot(k, false); return; }
+    const act = p.st === 'empty' || p.st === 'seed' || (p.st === 'ripe' && two);
+    W.setPlot(k, true, act);
+  });
+  W.setPotion(!!g && two && g.harvested >= PLOT_N && !giantWorld());
+  W.setTrophy(g?.trophy ?? null);
+}
+const gardenBusy = () => mineBusy(true) || gardenLoading || !!scene3D?.dragon?.riding || !!scene3D?.build?.active;
+// The arrow: what to do next.
+function pointNextGarden() {
+  const g = game?.garden, W = gardenW();
+  if (!g || !W) return;
+  const from = scene3D.player.position, near = (pred) => {
+    let best = null, bd = 1e9;
+    PLOTS.forEach((p, k) => { if (!pred(g.plots[k], k)) return; const d = Math.hypot(p.x - from.x, p.z - from.z); if (d < bd) { bd = d; best = { x: p.x, z: p.z }; } });
+    return best;
+  };
+  let show = null;
+  if (!g.seeds) show = 'gardenbench';
+  else if (W.rabbitNibbling) show = W.rabbitObj.worldPos.clone();
+  else if (!gardenDone1(g) || !gardenPartTwo()) show = near((p) => p.st === 'seed') ?? (g.watered < PLOT_N ? near((p) => p.st === 'empty') : null);
+  else if (g.plots.some((p) => p.st === 'ripe')) show = near((p) => p.st === 'ripe');
+  else if ((g.bag.carrot ?? 0) > 0 && !g.horse) show = nearestHorsePos();
+  else if (g.harvested >= PLOT_N && !g.hat) show = 'gardenbench';
+  if (show) { newsTarget = { show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+}
+function nearestHorsePos() {
+  const list = scene3D?.horses?.list ?? [], p = scene3D.player.position;
+  const h = [...list].sort((a, b) => (Number(!!game?.horses?.[b.def.id]?.tamed) - Number(!!game?.horses?.[a.def.id]?.tamed)) || (Math.hypot(a.mesh.position.x - p.x, a.mesh.position.z - p.z) - Math.hypot(b.mesh.position.x - p.x, b.mesh.position.z - p.z)))[0];
+  return h ? { x: h.mesh.position.x, z: h.mesh.position.z } : null;
+}
+// The bench: the seeds; in part 2 (all harvested), the shrinking potion.
+function gardenBenchTouch() {
+  gardenSync();
+  const g = gardenState(), x = gx();
+  if (gardenBusy()) return;
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  if (!g.seeds) {
+    spellContext = { type: 'gseeds', word: pickWord(levelAt(0)), tries: 0, lead: x.seedsLead };
+    openSpellModal(`🌱 ${x.seedsTitle}`, x.seedsInstr, '🌱');
+    return;
+  }
+  if (gardenP2(g) && g.harvested >= PLOT_N) {
+    spellContext = { type: 'gpotion', word: pickWord(levelAt(0)), tries: 0, lead: x.potionLead };
+    openSpellModal(`🧪 ${x.potionTitle}`, x.potionInstr, '🧪');
+    return;
+  }
+  const l = !gardenDone1(g) ? (g.planted < PLOT_N ? x.toPlant(PLOT_N - g.plots.filter((p) => p.st !== 'empty').length || 1) : x.toWater(Math.max(1, g.plots.filter((p) => p.st === 'seed').length))) : !gardenPartTwo() ? x.soon : gardenP2(g) && g.harvested < PLOT_N ? x.potionLater : x.benchAgain;
+  sayGarden(`🌱 ${l}`);
+  pointNextGarden();
+}
+function gardenPlotTouch(k) {
+  gardenSync();
+  const g = gardenState(), x = gx(), W = gardenW(), p = g.plots[k], veg = PLOTS[k].veg, n = vegName(veg, lang);
+  if (gardenBusy()) return;
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  if (!g.seeds) { sayGarden(`🌱 ${x.benchSay}`); pointNextGarden(); return; }
+  if (W.rabbitNibbling && W.rb.k === k) { sayGarden(`🐰 ${x.rabbitCome}`); return; }
+  if (p.st === 'empty') {
+    spellContext = { type: 'gplant', k, word: pickWord(levelAt(0)), tries: 0, lead: x.plantLead(n.of) };
+    openSpellModal(`🌱 ${x.plantTitle}`, x.plantInstr, veg === 'carrot' ? '🥕' : veg === 'potato' ? '🥔' : '🎃');
+    return;
+  }
+  if (p.st === 'seed') {
+    const eau = g.waterN % 2 === 0;
+    const word = eau ? eauWord() : pickWord(levelAt(0));
+    spellContext = { type: 'gwater', k, word, tries: 0, lead: eau ? (word.letterOf ? x.eauLetterLead : x.eauLead) : x.waterLead };
+    openSpellModal(`💧 ${x.waterTitle}`, x.waterInstr, '💧');
+    return;
+  }
+  if (p.st === 'ripe' && gardenPartTwo()) {
+    spellContext = { type: 'gharvest', k, word: pickWord(levelAt(0)), tries: 0, lead: x.harvestLead(n.the) };
+    openSpellModal(`🧺 ${x.harvestTitle}`, x.harvestInstr, veg === 'carrot' ? '🥕' : veg === 'potato' ? '🥔' : '🎃');
+    return;
+  }
+  sfxPop();
+  sayGarden(`🌱 ${gardenPartTwo() ? x.growing2 : x.growing}`, 4000);
+}
+function gardenRabbitTouch() {
+  const W = gardenW(), x = gx();
+  if (gardenBusy() || !W?.rabbitNibbling) return;
+  const word = ousteWord();
+  spellContext = { type: 'grabbit', word, tries: 0, lead: word.letterOf ? x.rabbitLetterLead : x.rabbitLead };
+  openSpellModal(`🐰 ${x.rabbitTitle}`, x.rabbitInstr, '🐰');
+}
+function gardenTrophyTouch() {
+  const g = game?.garden, W = gardenW();
+  if (!g?.trophy || gardenBusy()) return;
+  sfxBoing();
+  scene3D.particleBurst(W.trophy.position.clone().setY(W.trophy.position.y + 1.4), '#ffe36a', 14);
+  sayGarden(`🏆 ${gx().trophySay(vegName(g.trophy, lang).giant)}`, 4500);
+}
+// The horse eats a carrot (a word), before being ridden.
+const gardenHorseWants = () => { const g = game?.garden; return !!g && gardenPartTwo() && !g.horse && (g.bag.carrot ?? 0) > 0; };
+function gardenHorseTouch(def) {
+  const x = gx();
+  spellContext = { type: 'ghorse', horseId: def.id, word: pickWord(levelAt(0)), tries: 0, lead: x.horseLead };
+  openSpellModal(`🥕 ${x.horseTitle}`, x.horseInstr, '🐴');
+}
+// The greedy rabbit comes to a square (part 1: after the third watering; part 2: once, to a ripe square).
+function sendRabbit() {
+  const g = game?.garden, W = gardenW();
+  if (!g || !W || W.rb) return;
+  const list = g.plots.map((p, k) => [p, k]).filter(([p]) => p.st === 'grow' || p.st === 'ripe');
+  if (!list.length) return;
+  const k = list.sort((a, b) => PLOTS[b[1]].x - PLOTS[a[1]].x)[0][1]; // (the square nearest to the field it comes from)
+  g.plots[k].nib = true;
+  W.rabbitCome(k);
+  saveGame();
+}
+function gardenSpelled(ctx) {
+  const x = gx(), g = gardenState(), W = gardenW();
+  if (ctx.type === 'gseeds') {
+    g.seeds = true;
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `🌱 ${x.seedsGot}`, say: x.seedsGot, emoji: '🌱', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      sfxCraft(); sfxVictory(); launchConfetti();
+      W.seedsBurst();
+      for (const c of ['#ffe36a', '#ff8a2a', '#8ae05a']) scene3D.particleBurst(W.bench.position.clone().setY(W.bench.position.y + 1.4), c, 16);
+      applyGardenLook();
+      pointNextGarden();
+    } };
+  }
+  if (ctx.type === 'gplant') {
+    const k = ctx.k, veg = PLOTS[k].veg;
+    g.plots[k] = { st: 'seed', left: 0, nib: false };
+    g.planted++;
+    progress.stars += 1; game.starsEarned += 1;
+    saveGame(); updateGameUI();
+    const l = x.planted(vegName(veg, lang).of);
+    return { text: `🌱 ${l}`, say: l, emoji: '🌰', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      sfxPlop();
+      scene3D.particleBurst(W.plotObjs[k].worldPos.clone().setY(W.baseY[k] + 0.5), '#6a4a2e', 14);
+      applyGardenLook();
+      pointNextGarden();
+    } };
+  }
+  if (ctx.type === 'gwater') {
+    const k = ctx.k, first = g.watered < PLOT_N;
+    g.plots[k] = { st: 'grow', left: window.__se?.gardenGrow ?? GROW_S, nib: false };
+    g.waterN++;
+    if (first) g.watered++;
+    progress.stars += 1; game.starsEarned += 1;
+    saveGame(); updateGameUI();
+    const n = g.watered, l = first ? x.watered(n) : x.watered(n).replace(/ (Carré|Square) .*$/, '');
+    return { text: `💧 ${l}`, say: l, emoji: '💧', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      sfxPour();
+      W.pour(k, () => { if (!game) return; applyGardenLook(); sfxRainbow(); scene3D.particleBurst(W.plotObjs[k].worldPos.clone().setY(W.baseY[k] + 0.6), '#8ae05a', 12); });
+      // After the third watering, the greedy rabbit hops in.
+      if (first && n === 3 && !g.shoo) rabbitWait = dfastG() ? 1.5 : 4.5;
+      if (first && n >= PLOT_N && g.shoo) queueGardenMsg(`🌱 ${x.done1}`, undefined, 'victory', null, 'done1');
+      else if (!W.rabbitNibbling && rabbitWait < 0) {
+        const left = g.plots.filter((p) => p.st === 'seed').length, toPlant = g.planted < PLOT_N ? g.plots.filter((p) => p.st === 'empty').length : 0;
+        if (toPlant) queueGardenMsg(`🌱 ${x.toPlant(toPlant)}`, undefined, null, 'next', 'left');
+        else if (left) queueGardenMsg(`💧 ${x.toWater(left)}`, undefined, null, 'next', 'left');
+      }
+      setTimeout(() => game && pointNextGarden(), 2800);
+    } };
+  }
+  if (ctx.type === 'grabbit') {
+    const wasDone = gardenDone1(g);
+    g.shoo++;
+    if (gardenPartTwo()) g.rabbit2 = true;
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `🐰 ${x.shoo}`, say: x.shoo, emoji: '🐰', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      sfxBoing(); setTimeout(sfxBoing, 450); setTimeout(sfxBoing, 900);
+      W.rabbitFlee();
+      gardenMsgs = gardenMsgs.filter((m) => m.key !== 'rabbit');
+      if (gardenDogOn()) { setTimeout(sfxBark, 300); scene3D.pet.joy?.(); }
+      if (!wasDone && gardenDone1(g)) queueGardenMsg(`🌱 ${x.done1}`, undefined, 'victory', null, 'done1');
+      else if (!gardenDone1(g)) { const left = g.plots.filter((p) => p.st === 'seed').length + (g.planted < PLOT_N ? g.plots.filter((p) => p.st === 'empty').length : 0); if (left) queueGardenMsg(`💧 ${g.planted < PLOT_N ? x.toPlant(g.plots.filter((p) => p.st === 'empty').length) : x.toWater(left)}`, undefined, null, 'next', 'left'); }
+      setTimeout(() => game && pointNextGarden(), 2500);
+    } };
+  }
+  if (ctx.type === 'gharvest') {
+    const k = ctx.k, veg = PLOTS[k].veg, first = g.harvested < PLOT_N;
+    g.harvestN++;
+    const giant = (first && g.harvestN === 3 && !g.giants) || (!!window.__se?.gardenGiant) || (!first && Math.random() < 1 / GIANT_EVERY);
+    g.plots[k] = { st: 'empty', left: 0, nib: false };
+    if (first) g.harvested++;
+    g.bag[veg] = (g.bag[veg] ?? 0) + 1;
+    if (giant) { g.giants++; g.trophy = veg; }
+    progress.stars += giant ? 4 : 2; game.starsEarned += giant ? 4 : 2;
+    saveGame(); updateGameUI();
+    const nm = vegName(veg, lang), l = giant ? x.giant(nm.giant) : first ? x.harvested(nm.a, g.harvested) : x.harvestedMore(nm.a);
+    return { text: `🧺 ${l}`, say: l, emoji: veg === 'carrot' ? '🥕' : veg === 'potato' ? '🥔' : '🎃', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      sfxPop();
+      W.popOut(k, veg, giant);
+      applyGardenLook();
+      if (giant) {
+        W.setTrophy(null);
+        sfxBoing(); launchConfetti();
+        setTimeout(() => { if (!game) return; W.setTrophy(g.trophy); sfxStomp(); scene3D.particleBurst(W.trophy.position.clone().setY(W.trophy.position.y + 0.6), '#ffe36a', 24); }, 1900);
+      }
+      if (veg === 'carrot' && !g.horse && gardenOnce('horse', 60000)) queueGardenMsg(`🐴 ${x.horseHint}`, undefined, 'pop', 'horse', 'horse');
+      if (first && g.harvested >= PLOT_N) { queueGardenMsg(`🧪 ${x.harvestDone}`, undefined, 'victory', 'gardenbench', 'potion'); }
+      else if (first) setTimeout(() => game && pointNextGarden(), 2500);
+    } };
+  }
+  if (ctx.type === 'ghorse') {
+    const def = HORSES.find((d) => d.id === ctx.horseId);
+    g.horse = true;
+    g.bag.carrot = Math.max(0, (g.bag.carrot ?? 1) - 1);
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    const l = x.horseFed(def?.name?.[lang] ?? def?.name?.fr ?? '');
+    return { text: `🐴 ${l}`, say: l, emoji: '🥕', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      sfxCrunch(); setTimeout(sfxCrunch, 350); setTimeout(sfxNeigh, 800);
+      scene3D.horses?.hop(ctx.horseId);
+      const h = scene3D.horses?.get(ctx.horseId);
+      if (h) { scene3D.particleBurst(h.mesh.position.clone().setY(h.mesh.position.y + 2.2), '#ff6b9d', 18); gardenFloat(h.mesh.position, '❤️', '#ff6b9d', 2.6); }
+      if (g.harvested >= PLOT_N && !g.hat) queueGardenMsg(`🧪 ${x.potionSay}`, undefined, 'pop', 'gardenbench', 'potion');
+      else setTimeout(() => game && pointNextGarden(), 2500);
+    } };
+  }
+  if (ctx.type === 'gpotion') {
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `🧪 ${x.shrink}`, say: x.shrink, emoji: '🧪', after: () => { playSinceWord = 0; newsTarget = null; enterGiantGarden(); } };
+  }
+  const gw = giantWorld();
+  if (ctx.type === 'gsnail') {
+    progress.stars += 1; game.starsEarned += 1;
+    saveGame(); updateGameUI();
+    return { text: `🐌 ${x.snailGo}`, say: x.snailGo, emoji: '🐌', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      if (!gw) return;
+      gw.rideSnail(() => { if (!game || !giantWorld()) return; sfxPop(); sayGarden(`🐌 ${x.snailTop}`, 4500); giantPoint(); }, () => { if (!game || !giantWorld()) return; sayGarden(`😆 ${x.snailGag(gardenDogOn() ? dogName() : null)}`, 4000); if (gardenDogOn()) sfxBark(); });
+    } };
+  }
+  if (ctx.type === 'gseed') {
+    const k = ctx.k;
+    g.back[k] = true;
+    const n = g.back.filter(Boolean).length, all = n >= SEEDS_N && !g.hat;
+    progress.stars += 2; game.starsEarned += 2;
+    if (all) { g.hat = true; progress.stars += 8; game.starsEarned += 8; unlockCostume('gardener'); costumeState().current = 'gardener'; applyCostume(); saveProgress(); }
+    saveGame(); updateGameUI();
+    const l = x.seedBack(n);
+    return { text: `🌰 ${l}`, say: l, emoji: '🌰', after: () => {
+      playSinceWord = 0; newsTarget = null;
+      if (!gw) return;
+      sfxStar();
+      gw.carrySeed(k, () => {
+        if (!game || !giantWorld()) return;
+        sfxPop();
+        if (all) {
+          sfxVictory(); launchConfetti(); setTimeout(launchConfetti, 500);
+          if (gardenDogOn()) gw.dressDog();
+          sayGarden(`🎩 ${x.seedsDone(gardenDogOn() ? dogName() : null)}`, 7000);
+        }
+        giantPoint();
+      });
+      if (!all && n === 2 && !g.back[2] && gardenOnce('seedtop', 30000)) setTimeout(() => { if (game && giantWorld()) { sayGarden(`🐌 ${x.seedTop}`, 6500); giantPoint(); } }, 2600);
+    } };
+  }
+  // The potion to grow back.
+  progress.stars += 1; game.starsEarned += 1;
+  g.home++;
+  saveGame(); updateGameUI();
+  return { text: `🧪 ${x.growBack}`, say: x.growBack, emoji: '🧪', after: () => { playSinceWord = 0; newsTarget = null; exitGiantGarden(); } };
+}
+const dfastG = () => !!window.__se?.gardenFast;
+// ----- the giant garden -----
+function enterGiantGarden() {
+  const x = gx(), g = gardenState();
+  if (gardenLoading || giantWorld()) return;
+  gardenLoading = true;
+  newsTarget = null; updateMapPins();
+  // The wow on the island: the hero shrinks, tiny, tiny… (the power stone's scale follows playerShrink).
+  sfxPouic();
+  scene3D.playerShrink = 0.12;
+  for (const c of ['#ff6ab0', '#ffffff', '#ffe36a']) scene3D.particleBurst(scene3D.player.position.clone().setY(scene3D.player.position.y + 0.8), c, 16);
+  setTimeout(() => {
+    if (!game || !scene3D) { gardenLoading = false; return; }
+    showWorldLoading(x.loading, '🐜');
+    afterPaint(() => {
+      if (!game || !scene3D) { gardenLoading = false; $('#world-loading').hidden = true; return; }
+      const first = !g.visits;
+      const gw = new GiantGarden(scene3D, { state: g, first, fast: dfastG() });
+      scene3D.worlds.enter(gw);
+      scene3D.playerShrink = 1; scene3D.player.scale.setScalar(1);
+      wireGiant(gw);
+      g.visits++;
+      saveGame();
+      hideWorldLoading(1500, () => {
+        gardenLoading = false;
+        if (!giantWorld()) return;
+        const l = first ? x.arrive : x.arriveAgain;
+        sayGarden(`🐜 ${l}`, 6000);
+        if (gardenDogOn()) setTimeout(() => { if (game && giantWorld()) gw.startLick(); }, dfastG() ? 600 : 2600);
+        else if (!g.back.every(Boolean)) setTimeout(() => { if (game && giantWorld()) { sayGarden(`🌰 ${x.seedsLost}`, 6000); giantPoint(); } }, 3000);
+        giantPoint();
+      });
+    });
+  }, dfastG() ? 500 : 1400);
+}
+function wireGiant(gw) {
+  const x = gx();
+  gw.onEdge = () => { if (gardenOnce('edge', 8000)) sayGarden(`🌿 ${x.edge}`, 3500); };
+  gw.onTooHigh = () => { if (!gw.state.back[2] && gardenOnce('high', 9000)) { sayGarden(`🎃 ${x.tooHigh}`, 4000); newsTarget = { show: gw.snailObj.worldPos, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); } };
+  gw.onDew = (i, pos) => { playTone(330, 0.18, 'sine', 0.1, 0, 620); gardenFloat(pos, '💧 Bloup !', '#bfe8ff', 0.2); if (gardenOnce('dew', 25000)) speak(x.dew, 1.0); };
+  gw.onSlurp = () => {
+    const g = game?.garden;
+    sfxSlurp(); setTimeout(sfxSlurp, 600); setTimeout(sfxBark, 1300);
+    const p = scene3D.player.position;
+    for (const c of ['#bfe8ff', '#ff9cb8', '#ffffff']) scene3D.particleBurst(p.clone().setY(p.y + 2), c, 14);
+    gardenFloat(p, `👅 ${x.slurp}`, '#ff9cb8', 2.4);
+    sayGarden(`🐶 ${x.lick(dogName())}`, 5500);
+    if (g) g.licks = (g.licks ?? 0) + 1;
+    if (g && !g.back.every(Boolean)) setTimeout(() => { if (game && giantWorld()) { sayGarden(`🌰 ${x.seedsLost}`, 6000); giantPoint(); } }, 5200);
+  };
+  gw.onLeave = () => {
+    gardenLoading = false;
+    if (spellContext && ['gseed', 'gsnail', 'ggrow'].includes(spellContext.type)) { spellContext = null; $('#spell-modal').hidden = true; }
+    const at = { x: 4.4, z: 24.4 };
+    scene3D.player.position.set(at.x, scene3D.groundAt(at.x, at.z), at.z);
+    scene3D.player.scale.setScalar(0.12);
+    scene3D.playerShrink = 1; // (and back to his size: the power stone's lerp)
+  };
+}
+// The arrow in the giant garden: the next seed (the snail for the one on the pumpkin), then the potion.
+function giantPoint() {
+  const gw = giantWorld(), g = game?.garden;
+  if (!gw || !g) return;
+  const k = [0, 1, 2].find((i) => !g.back[i] && !(gw.carry?.k === i));
+  let pos = null;
+  if (k === undefined) pos = gw.potionObj.worldPos;
+  else if (k === 2 && scene3D.player.position.y - GARDEN_ORIGIN_Y < 3) pos = gw.snailObj.active ? gw.snailObj.worldPos : gw.seedObjs[2].worldPos;
+  else pos = gw.seedObjs[k].worldPos;
+  newsTarget = pos ? { show: pos, until: performance.now() + 4 * 60 * 1000 } : null;
+  updateMapPins();
+}
+const GARDEN_ORIGIN_Y = 0;
+function gSeedTouch(k) {
+  const gw = giantWorld(), g = game?.garden, x = gx();
+  if (!gw || !g || gardenBusy() || g.back[k] || gw.snail || gw.carry) return;
+  spellContext = { type: 'gseed', k, word: pickWord(levelAt(0)), tries: 0, lead: x.seedLead };
+  openSpellModal(`🌰 ${x.seedTitle}`, x.seedInstr, '🌰');
+}
+function gSnailTouch() {
+  const gw = giantWorld(), g = game?.garden, x = gx();
+  if (!gw || !g || gardenBusy() || gw.snail) return;
+  spellContext = { type: 'gsnail', word: pickWord(levelAt(0)), tries: 0, lead: x.snailLead };
+  openSpellModal(`🐌 ${x.snailTitle}`, x.snailInstr, '🐌');
+}
+function gPotionTouch() {
+  const gw = giantWorld(), g = game?.garden, x = gx();
+  if (!gw || !g || gardenBusy() || gw.snail) return;
+  const left = g.back.filter((b) => !b).length;
+  if (left && gardenOnce('early', 20000)) { sayGarden(`🌰 ${x.growEarly(left)}`, 5000); return; }
+  spellContext = { type: 'ggrow', word: pickWord(levelAt(0)), tries: 0, lead: x.growLead };
+  openSpellModal(`🧪 ${x.growTitle}`, x.growInstr, '🧪');
+}
+function exitGiantGarden() {
+  const x = gx(), g = game?.garden;
+  if (!giantWorld() || gardenLoading) return;
+  gardenLoading = true;
+  showWorldLoading(x.loadingBack, '🌱');
+  afterPaint(() => {
+    if (giantWorld()) scene3D.worlds.leave();
+    saveGame();
+    hideWorldLoading(1100, () => {
+      gardenLoading = false;
+      sfxBoing(); setTimeout(sfxBoingSoft, 300);
+      for (const c of ['#5ad86a', '#ffffff', '#ffe36a']) scene3D.particleBurst(scene3D.player.position.clone().setY(scene3D.player.position.y + 0.8), c, 16);
+      sayGarden(`🌱 ${x.growBack}`, 5000);
+      if (g && gardenDone2(g) && gardenOnce('done2', 600000)) queueGardenMsg(`🏆 ${x.done2}`, undefined, 'victory', null, 'done2');
+      applyGardenLook();
+    });
+  });
+}
+function onGardenPartTwo(force = false) {
+  const g = game?.garden;
+  // Part 2: everything that was growing is ripe (once).
+  if (g && !g.grown2 && gardenPartTwo()) { g.grown2 = true; for (const p of g.plots) if (p.st === 'grow') p.left = 0; saveGame(); }
+  if (!gardenDone1(g) || gardenP2Said || (gardenDone2(g) && !force)) return;
+  gardenP2Said = true;
+  if (gardenDone2(g)) return;
+  if (g.harvested < PLOT_N) queueGardenMsg(`🧺 ${gx().partTwo}`, undefined, 'pop', 'next', 'p2');
+}
+function tickGarden(dt) {
+  const W = gardenW();
+  if (!game || !W || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J19');
+  gardenSync();
+  const g = gardenState(), x = gx(), gw = giantWorld();
+  // The vegetables grow while one plays; in part 2 they ripen.
+  let changed = false;
+  for (const p of g.plots) {
+    if (p.st !== 'grow') continue;
+    if (p.left > 0) { p.left = Math.max(0, p.left - dt); changed = true; }
+    if (p.left <= 0 && gardenPartTwo()) { p.st = 'ripe'; changed = true; }
+  }
+  if (changed) { gardenSaveT += dt; if (gardenSaveT > 10) { gardenSaveT = 0; saveGame(); } }
+  if (gardenPartTwo()) onGardenPartTwo();
+  applyGardenLook();
+  if (gw) return;
+  // The greedy rabbit: after the third watering (part 1), and once in part 2 at a ripe square.
+  if (rabbitWait >= 0) { rabbitWait -= dt; if (rabbitWait < 0) sendRabbit(); }
+  const p = scene3D.player.position, atGarden = Math.hypot(p.x - 5.5, p.z - 21.5) < 9;
+  if (!W.rb && rabbitWait < 0 && atGarden && !gardenBusy()) {
+    if (!g.shoo && g.watered >= 3) sendRabbit();
+    else if (gardenPartTwo() && gardenDone1(g) && !g.rabbit2 && g.harvested >= 1 && g.plots.some((q) => q.st === 'ripe')) sendRabbit();
+  }
+  // Rien de muet: the bench says what it is for.
+  gBenchCool -= dt;
+  const atBench = Math.hypot(p.x - GBENCH.x, p.z - GBENCH.z) < 3.2;
+  gBenchDwell = atBench && !gardenBusy() ? gBenchDwell + dt : 0;
+  if (gBenchDwell > 0.8 && gBenchCool <= 0) {
+    gBenchCool = 30; gBenchDwell = 0;
+    const l = !g.seeds ? x.benchSay : gardenDone1(g) && !gardenPartTwo() ? x.soon : gardenP2(g) && g.harvested >= PLOT_N ? x.potionSay : null;
+    if (l) sayGarden(`🌱 ${l}`, 6000);
+  }
+  if (gardenMsgs.length && !mineBusy() && !spellContext && performance.now() - defiMsgAt > 3800) {
+    defiMsgAt = performance.now();
+    const m = gardenMsgs.shift();
+    toast(m.text, 5500);
+    speak(m.say, 0.95);
+    if (m.show === 'next') pointNextGarden();
+    else if (m.show === 'rabbit') { if (W.rb) { newsTarget = { show: W.rabbitObj.worldPos.clone(), until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); } }
+    else if (m.show === 'horse') { const h = nearestHorsePos(); if (h) { newsTarget = { show: h, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); } }
+    else if (m.show) { newsTarget = { show: m.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (m.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (m.sfx === 'pop') sfxPop();
+  }
+}
+// The journal: the two parts, the squares, the rabbit, the harvest, the giant garden, written and read.
+function gardenLines() {
+  const g = game?.garden, x = gx(), dx = dtx();
+  if (!game || !gardenW()) return [];
+  if (!g?.seeds) return [`🥕 ${x.name} : ${x.notYet}`];
+  const two = gardenPartTwo();
+  const p1 = gardenDone1(g) ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : gardenDone2(g) ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🥕 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(g.seeds, Math.min(g.planted, PLOT_N), Math.min(g.watered, PLOT_N), g.shoo > 0)];
+  if (two && gardenDone1(g)) l.push(x.lines2(g.harvested, g.horse, g.visits > 0, g.back.filter(Boolean).length));
+  const bag = ['carrot', 'potato', 'pumpkin'].filter((v) => (g.bag[v] ?? 0) > 0).map((v) => `${vegName(v, lang).pl} ${g.bag[v]}`);
+  if (g.giants) bag.push(x.giants(g.giants));
+  if (bag.length) l.push(`🧺 ${x.bag(bag.join(' · '))}`);
+  return l;
+}
+function gardenSpeech() {
+  const l = gardenLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/·/g, '.').replace(/ ✓/g, (lang === 'en' ? ' yes' : ' oui')).replace(/ …/g, (lang === 'en' ? ' not yet' : ' pas encore')).replace(/(\d)\/(\d)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== HORSES ===== */
 const horseArmorKind = () => (game?.crafted?.includes('horse_armor_diamond') ? 'diamond' : game?.crafted?.includes('horse_armor_iron') ? 'iron' : null);
 function applyHorses() {
@@ -7488,6 +8030,7 @@ function horseInteract(obj) {
     openSpellModal(`🐴 ${t.horseTitle}`, t.horseInstruction, '🐴');
     return;
   }
+  if (gardenHorseWants()) { gardenHorseTouch(def); return; } // (a carrot from the garden first, J19)
   if (scene3D.horses.mount(def.id)) {
     ANIMAL_CRIES.horse();
     $('#dismount-btn').hidden = false;
@@ -8534,6 +9077,13 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (['gseeds', 'gplant', 'gwater', 'grabbit', 'gharvest', 'ghorse', 'gpotion', 'gsnail', 'gseed', 'ggrow'].includes(type)) {
+    const r = gardenSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (['palcrate', 'palpile', 'paltame', 'palname'].includes(type)) {
     const r = palsSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), ...(r.node ? [r.node] : []), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -9092,7 +9642,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');

@@ -536,7 +536,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Les chats et les loups peuvent devenir tes amis ! Épelle un mot pour les apprivoiser, donne-leur un nom, puis choisis qui part à l'aventure avec toi. »
   - Devinette : « Quel est le comble pour un chat ? » — « D'avoir un chat dans la gorge ! »
 
-- [ ] **J19 · lun. 7 déc. · v1.37.0 — Le potager.**
+- [x] **J19 · lun. 7 déc. · v1.37.0 — Le potager.** (complète ; les six carrés sont devant la chaumière, à droite, sur la pente (x 3,8–7,2, z 20,6–22,3), l’établi à l’ouest (x 2, z 22,6) ; EAU une fois sur deux (un autre mot sinon) ; le premier waouh : trois paquets de graines qui sautent de l’établi ; le lapin revient une fois en partie 2 ; la troisième récolte est géante (puis une sur dix), gardée sur un socle à côté du potager ; la dernière graine des fourmis est en haut de la citrouille, l’escargot y monte ; les gouttes de rosée sont des ballons d’eau qui tremblent (pas de reflet) ; tenue « Jardinier » au chapeau de paille ; pour J20 : `game.garden.bag` compte les légumes (carrot, potato, pumpkin))
   - Session 1 : des carrés de potager devant la chaumière ; graines de carotte, pomme de terre et citrouille ;
     planter, puis arroser en épelant EAU ; les légumes poussent pendant le jeu (environ 10 min).
   - Session 2 : la **récolte** ; une graine sur dix donne un **légume géant** ; donner une carotte au cheval. Puis
