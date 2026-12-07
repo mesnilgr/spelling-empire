@@ -167,6 +167,20 @@
             </div>
           </div>
 
+          <!-- The kitchen (J20): the recipe book (pictures, read aloud) and the candle to blow. -->
+          <div class="modal-overlay recipe-overlay" id="recipe-book" hidden>
+            <div class="modal card recipe-card-box">
+              <h2 id="recipe-book-title">📖</h2>
+              <p class="recipe-instr" id="recipe-book-instr"></p>
+              <div class="recipe-grid" id="recipe-book-grid"></div>
+              <div class="recipe-actions">
+                <button class="btn btn-ghost" id="recipe-close" type="button">✕</button>
+                <button class="btn btn-primary" id="recipe-cook" type="button" disabled>🍲</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary blow-btn" id="blow-btn" type="button" hidden>🌬️</button>
+
           <!-- The big candy coaster (v1.29.3): the photo flash, chocolate on the screen, the ride photo. -->
           <div class="photo-flash" id="photo-flash" hidden></div>
           <div class="choc-splats" id="choc-splats" hidden aria-hidden="true"></div>

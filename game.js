@@ -37,6 +37,7 @@ import { BUILDX, MODELS as BUILD_MODELS, TYPES as BUILD_TYPES, TYPE_HEX as BUILD
 import { GX, PLOTS, PLOT_N, BENCH as GBENCH, GROW_S, SEEDS_N, GIANT_EVERY, vegName, GiantGarden } from './garden.js';
 import { WOOLX, BENCH, BED, SHEEP_N as WOOL_N, HERD, CSHEAR, REGROW_S as WOOL_REGROW, COLORS as WOOL_COLORS, NATURAL as WOOL_NATURAL, SUBJECT as WOOL_SUBJECT, colorById, woolName } from './wool.js';
 import { PALX, PALS, NAMES, BASKET, FISH, DEN, POF_GOAL, cap } from './cats.js';
+import { KX, RECIPES, ING, GOLD_SECS } from './kitchen.js';
 import { VX, FireWorld, STAR_CAP } from './volcano.js';
 import { WX, SLED_AT, HATS as HAT_N, RUNS, SledWorld, adventDay, noelWord, doorGift } from './winter.js';
 import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, PROGRAMME_WORDS, PHRASE_CANDIDATES, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
@@ -832,6 +833,7 @@ function init3DScene() {
   if (scene3D.bosses) scene3D.bosses.onGrumble = () => { playNoise({ freq: 120, q: 0.7, volume: 0.12, duration: 0.5 }); playTone(70, 0.45, 'sawtooth', 0.05); };
   setupFauna();
   setupPals();
+  setupKitchen();
   if (scene3D.golem) {
     scene3D.setSpotMaterial(scene3D.golem.obj, 'talk', `🤖 ${t.golemName}`);
     scene3D.golem.onSmash = () => {
@@ -856,7 +858,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -882,7 +884,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -942,6 +944,7 @@ function saveGame() {
     wool: game.wool ?? null,
     garden: game.garden ?? null,
     pals: game.pals ?? null,
+    kitchen: game.kitchen ?? null,
     build: game.build ?? null,
     fire: game.fire ?? null,
     album: game.album ?? null,
@@ -990,6 +993,7 @@ function continueGame() {
     wool: s.wool ? JSON.parse(JSON.stringify(s.wool)) : null,
     garden: s.garden ? JSON.parse(JSON.stringify(s.garden)) : null,
     pals: s.pals ? JSON.parse(JSON.stringify(s.pals)) : null,
+    kitchen: s.kitchen ? JSON.parse(JSON.stringify(s.kitchen)) : null,
     build: s.build ? JSON.parse(JSON.stringify(s.build)) : null,
     fire: s.fire ? JSON.parse(JSON.stringify(s.fire)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
@@ -1137,6 +1141,8 @@ function interactWith(obj) {
   if (obj.kind === 'gsnail') { gSnailTouch(); return; }
   if (obj.kind === 'gpotion') { gPotionTouch(); return; }
   if (obj.kind === 'catbasket') { palsBasketTouch(); return; }
+  if (obj.kind === 'cauldron') { potTouch(); return; }
+  if (obj.kind === 'recipebook') { bookTouch(); return; }
   if (obj.kind === 'fishcrate') { palsCrateTouch(); return; }
   if (obj.kind === 'pal') { palTouch(obj.pal); return; }
   if (obj.kind === 'bonepile') { palsPileTouch(); return; }
@@ -1402,14 +1408,14 @@ function updateMapPins() {
 // hero could not move there but zombies could still reach him.
 let pauseOverlays = null;
 function worldPaused() {
-  pauseOverlays ??= ['spell-modal', 'dialog', 'news-modal', 'journal-modal', 'quest-modal', 'travel-modal', 'grimoire-modal', 'mine-choice', 'collect-modal', 'name-modal', 'age-modal', 'end-modal', 'world-loading']
+  pauseOverlays ??= ['spell-modal', 'dialog', 'news-modal', 'journal-modal', 'quest-modal', 'travel-modal', 'grimoire-modal', 'mine-choice', 'recipe-book', 'collect-modal', 'name-modal', 'age-modal', 'end-modal', 'world-loading']
     .map((id) => document.getElementById(id)).filter(Boolean);
   return pauseOverlays.some((e) => !e.hidden);
 }
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold || buildOn();
   tickNews();
 }, 300);
@@ -1641,6 +1647,7 @@ function onPartTwo(key) {
   if (key === 'J17') onBuildPartTwo();
   if (key === 'J18') onPalsPartTwo();
   if (key === 'J19') onGardenPartTwo();
+  if (key === 'J20') onKitchenPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1840,7 +1847,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), palsSpeech(), gardenSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1877,6 +1884,7 @@ function renderToday() {
   for (const line of fireLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of buildLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of palsLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of kitchenLines()) kids.push(el('p', 'journal-copper', line));
   const bph = buildPhotoEl(); if (bph) kids.push(bph);
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
@@ -3433,7 +3441,7 @@ function applyMineLook() {
   if (m.gateOpen !== open) m.setGate(open);
 }
 function mineBusy(spellOnly = false) {
-  if (!$('#spell-modal').hidden || spellContext || !$('#mine-choice').hidden || !$('#world-loading').hidden) return true;
+  if (!$('#spell-modal').hidden || spellContext || !$('#mine-choice').hidden || $('#recipe-book')?.hidden === false || !$('#world-loading').hidden) return true;
   if (spellOnly) return false;
   return !$('#dialog').hidden || !$('#news-modal').hidden || !$('#journal-modal').hidden || !$('#collect-modal').hidden || !$('#travel-modal').hidden || $('#quest-modal')?.hidden === false || knocking || bossFight;
 }
@@ -5550,6 +5558,7 @@ function wireArchery(A) {
 // An arrow in the bag: a heart (like the zombies: all of them and it is back home, softly).
 function archHurt() {
   const x = axt();
+  if (absorbBonusHeart()) return; // (a soup's golden heart, J20)
   hearts = Math.min(hearts, maxHearts()) - 1;
   hurtAt = performance.now();
   sfxHit();
@@ -6778,6 +6787,333 @@ function buildPhotoEl() {
   const img = document.createElement('img'); img.src = b.photo; img.alt = bdx().photoTitle;
   wrap.append(el('p', 'journal-copper', bdx().photoLine), img);
   return wrap;
+}
+
+/* ===== THE KITCHEN (J20) ===== */
+// Inside the cottage: the cauldron and the recipe book. The wow: the first touch lights the fire (fwoosh!),
+// the cauldron bubbles, the lid jumps off and spins, and the book opens. A recipe: tap it to hear it (pictures,
+// never words), "Cuisiner", then its three ingredients spelt in order (at 5, their first letters): each one
+// flies into the pot, then ding! the dish jumps out. Session 1: three soups, each one a golden heart (the first
+// hit costs it); the gag: an ingredient not right first time (once per recipe) and the dish is all green: BURP!
+// Session 2: the magic cake (a surprise power), the golden carrot (a tamed horse eats it: three minutes of
+// golden gallop, to try on the lava course), the dog's birthday cake (party hat, a candle blown in three puffs).
+const kx = () => KX[lang] ?? KX.fr;
+const kitW = () => scene3D?.kitchen ?? null;
+const kitchenPartTwo = () => releasePart(20) === 2;
+const SOUPS = RECIPES.filter((r) => r.part === 1), KIT2 = RECIPES.filter((r) => r.part === 2);
+function kitchenState() {
+  return (game.kitchen ??= { lit: false, cooked: {}, failed: {}, burps: 0, gold: 0, goldFed: 0, dogParty: false, done2Said: false });
+}
+const kitchenDone1 = (k = game?.kitchen) => !!k && SOUPS.every((r) => k.cooked[r.id]);
+const kitchenDone2 = (k = game?.kitchen) => !!k && !!k.cooked.gateau && k.goldFed > 0 && k.dogParty;
+const kitchenP2 = (k = game?.kitchen) => kitchenPartTwo() && kitchenDone1(k);
+let kitMsgs = [], kitGame = null, kitP2Said = false, kitSaidAt = 0, kitCook = null, kitPick = null, potDwell = 0, potCool = 0, bonusHeart = 0, goldWas = false;
+function queueKitMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) kitMsgs = kitMsgs.filter((m) => m.key !== key); kitMsgs.push({ text, say, sfx, show, key }); }
+function sayKit(text, ms = 5000) { toast(text, ms); speak(text.replace(/^\S+ /, ''), 0.95); kitSaidAt = performance.now(); }
+const kitBusy = () => mineBusy(true) || !$('#recipe-book').hidden || !!scene3D?.dragon?.riding;
+const ingWord = (id) => ING[id][lang] ?? ING[id].fr;
+function sfxBlop() { playTone(180 + Math.random() * 80, 0.09, 'sine', 0.05, 0, 90); }
+function sfxBurp() { playTone(110, 0.5, 'sawtooth', 0.12, 0, 70); playNoise({ type: 'lowpass', freq: 300, q: 2, volume: 0.15, duration: 0.45 }); }
+function sfxPuff() { playNoise({ type: 'highpass', freq: 900, q: 0.5, volume: 0.16, duration: 0.5 }); }
+function kitchenSync() {
+  const W = kitW();
+  if (!W || kitGame === game) return;
+  kitGame = game; kitMsgs = []; kitP2Said = false; kitCook = null; kitPick = null; bonusHeart = 0;
+  W.setLit(!!game?.kitchen?.lit);
+  W.endParty(scene3D.pet); W.clearDish();
+  if (scene3D.pet) W.hatOn(scene3D.pet, !!game?.kitchen?.dogParty);
+  applyKitchenLook();
+}
+function applyKitchenLook() {
+  const W = kitW(), x = kx();
+  if (!W) return;
+  const lab = (o, l) => { if (o.labelText !== l) { o.labelText = l; scene3D.setSpotMaterial(o, 'talk', l); } };
+  lab(W.potObj, x.pot); lab(W.bookObj, x.book);
+}
+function pointNextKitchen() {
+  const k = game?.kitchen, W = kitW();
+  if (!W) return;
+  const todo = !k?.lit || (!kitchenDone1(k)) || (kitchenP2(k) && !kitchenDone2(k));
+  newsTarget = todo ? { show: 'cauldron', until: performance.now() + 4 * 60 * 1000 } : null;
+  if (kitchenP2(k) && k.gold > 0 && !k.goldFed) newsTarget = { show: nearestHorsePos(), until: performance.now() + 4 * 60 * 1000 };
+  updateMapPins();
+}
+// The golden heart of a soup: the first hit costs it instead of a red heart.
+function absorbBonusHeart() {
+  if (bonusHeart <= 0) return false;
+  bonusHeart = 0;
+  hurtAt = performance.now();
+  sfxHit();
+  toast(kx().goldHeart, 3000);
+  heartShownUntil = performance.now() + 4000;
+  renderHearts();
+  return true;
+}
+function potTouch() {
+  kitchenSync();
+  const k = kitchenState(), x = kx(), W = kitW();
+  if (kitBusy() || kitCook || W.party) return;
+  // Cocotte was having a bath in the cauldron (today's hiding spot): splash, she jumps out.
+  const hen = scene3D.cocotte;
+  if (hen?.row?.day === 20 && hen.obj.active && !henFound()) { cocotteInteract(); sayKit(`🐔 ${x.cocotte}`, 5000); return; }
+  if (!k.lit) {
+    // The wow: fwoosh, the fire lights, blop blop, the lid jumps off, then the book opens.
+    partState('J20');
+    k.lit = true;
+    W.ignite();
+    sfxPowerUp(); playNoise({ type: 'lowpass', freq: 600, q: 0.8, volume: 0.22, duration: 0.7 });
+    sayKit(`🔥 ${x.wow}`, 6000);
+    playSinceWord = 0;
+    saveGame();
+    setTimeout(() => { if (game && !kitBusy()) openRecipeBook(); }, 2600);
+    return;
+  }
+  openRecipeBook();
+}
+function bookTouch() { kitchenSync(); if (kitBusy() || kitCook || kitW()?.party) return; if (!kitchenState().lit) { potTouch(); return; } openRecipeBook(); }
+// The recipe book: each recipe a card (its dish, its ingredients as pictures, a sticker once cooked).
+function recipeState(r) {
+  const k = game.kitchen ?? {};
+  if (r.part === 2 && !kitchenP2(k)) return 'soon';
+  if (r.kind === 'dog' && !(game.pet?.tamed && scene3D?.pet?.tamed)) return 'nodog';
+  return k.cooked?.[r.id] ? 'done' : 'open';
+}
+function openRecipeBook() {
+  const x = kx(), box = $('#recipe-book-grid');
+  kitPick = null;
+  $('#recipe-book-title').textContent = x.bookTitle;
+  $('#recipe-book-instr').textContent = x.bookInstr;
+  const go = $('#recipe-cook');
+  go.textContent = x.cook; go.disabled = true;
+  $('#recipe-close').textContent = x.close;
+  box.replaceChildren(...RECIPES.map((r) => {
+    const st = recipeState(r);
+    const card = el('button', `recipe-card is-${st}`);
+    card.type = 'button';
+    card.dataset.recipe = r.id;
+    card.append(el('span', 'recipe-dish', r.kind === 'gold' ? '🥕✨' : r.kind === 'dog' ? '🐶🎂' : r.kind === 'cake' ? '🎂' : `🥣${r.pic}`),
+      el('span', 'recipe-ings', r.ing.map((i, n) => `${n + 1}. ${ING[i].pic}`).join('  ')),
+      el('span', 'recipe-state', st === 'done' ? '✅' : st === 'soon' ? `🔒 ${x.soon}` : st === 'nodog' ? `🐶 ${x.noDog}` : ''));
+    card.addEventListener('click', () => {
+      const title = x.titles[r.id];
+      speak(st === 'soon' ? `${title}. ${x.soon}` : st === 'nodog' ? x.noDogSay : x.listen(title, r.ing.map(ingWord).join(', '), x.effects[r.kind]), 0.95);
+      for (const c of box.children) c.classList.toggle('is-picked', c === card);
+      kitPick = st === 'open' || st === 'done' ? r.id : null;
+      go.disabled = !kitPick;
+    });
+    return card;
+  }));
+  $('#recipe-book').hidden = false;
+  speak(x.bookInstr, 0.95);
+}
+function closeRecipeBook() { $('#recipe-book').hidden = true; stopSpeaking(); }
+function startCooking(id) {
+  const r = RECIPES.find((q) => q.id === id), W = kitW();
+  if (!r || !W) return;
+  closeRecipeBook();
+  kitCook = { r, k: 0, miss: null };
+  W.setSoup(r.col);
+  setTimeout(() => cookNext(), 350);
+}
+function cookNext() {
+  const c = kitCook, x = kx();
+  if (!c || !game) return;
+  const id = c.r.ing[c.k], pic = ING[id].pic;
+  spellContext = { type: 'cook', recipe: c.r.id, k: c.k, word: fixedWord(ingWord(id), pic), tries: 0, lead: x.ingLead };
+  openSpellModal(`${pic} ${x.ingTitle(c.k + 1, c.r.ing.length)}`, x.ingInstr, pic);
+}
+function kitchenSpelled(ctx, firstTry, copied) {
+  const x = kx(), c = kitCook, W = kitW();
+  if (!c) return { text: '', say: '' };
+  const id = c.r.ing[c.k];
+  if ((!firstTry || copied) && !c.miss) c.miss = ingWord(id);
+  c.k++;
+  const last = c.k >= c.r.ing.length;
+  const text = x.splash(c.r.ing.length, c.k);
+  return { text, say: text, emoji: ING[id].pic, after: () => {
+    playSinceWord = 0;
+    W.throwIn(ING[id].col);
+    setTimeout(sfxBlop, 600);
+    if (!last) { setTimeout(() => { if (game && kitCook === c && !spellContext) cookNext(); }, 1100); return; }
+    W.boil = 2;
+    setTimeout(() => cookServe(c), 1800);
+  } };
+}
+// Ding! The dish jumps out: a good one, or (an ingredient missed, once per recipe) a green one: BURP!
+function cookServe(c) {
+  const x = kx(), k = kitchenState(), W = kitW(), r = c.r;
+  if (!game || !W) return;
+  W.boil = 1;
+  const green = !!c.miss && !k.failed[r.id];
+  sfxDing();
+  W.serve(r.kind, r.col, green);
+  W.setSoup(r.col, green);
+  if (green) {
+    k.failed[r.id] = true; k.burps++;
+    saveGame();
+    kitCook = null;
+    setTimeout(() => {
+      sayKit(`🤢 ${x.fail(c.miss)}`, 5000);
+      setTimeout(() => {
+        sfxBurp();
+        const sp = scene3D.getPlayerScreenPosition?.();
+        if (sp) showFloatingText(sp.x, sp.y - 120, 'BURP !', '#5ad02a');
+        for (let i = 0; i < 3; i++) setTimeout(() => scene3D.particleBurst(scene3D.player.position.clone().setY(scene3D.player.position.y + 1.6), '#8af04a', 10), i * 150);
+        scene3D.pet?.tamed && setTimeout(() => { sfxBark(); scene3D.pet.joy(); }, 500);
+        W.clearDish(); W.setSoup(0x6ab8ff);
+        setTimeout(() => sayKit(`😄 ${x.burp}`, 5000), 900);
+      }, 3800);
+    }, 900);
+    return;
+  }
+  const first = !k.cooked[r.id];
+  k.cooked[r.id] = true;
+  progress.stars += first ? 3 : 1; game.starsEarned += first ? 3 : 1;
+  updateGameUI(); saveGame();
+  kitCook = null;
+  setTimeout(() => {
+    if (r.kind === 'soup') {
+      sfxSlurp();
+      bonusHeart = 1; heartShownUntil = performance.now() + 6000; renderHearts();
+      sayKit(`🥣 ${x.soupOk(x.titles[r.id])}`, 5000);
+      W.clearDish();
+      if (first) {
+        const left = SOUPS.filter((q) => !k.cooked[q.id]).length;
+        queueKitMsg(`📖 ${x.soupBook}`, undefined, 'pop', null, 'book');
+        if (left) queueKitMsg(`🍲 ${x.soupsLeft(left)}`, undefined, null, null, 'left');
+        else { queueKitMsg(`👩‍🍳 ${x.done1}`, undefined, 'victory', null, 'done1'); if (kitchenPartTwo()) onKitchenPartTwo(true); }
+      }
+    } else if (r.kind === 'cake') {
+      const kinds = ['speed', 'jump', 'giant', 'glide'], kind = kinds[(k.cakes = (k.cakes ?? 0) + 1) % kinds.length];
+      W.clearDish();
+      const res = givePower(kind, '', { bonus: true });
+      sayKit(`🎂 ${x.cakeOk(x.powers[kind])}`, 5000);
+      if (res) setTimeout(() => queuePowerMsg(res.text, res.say, 'pop'), 2500);
+    } else if (r.kind === 'gold') {
+      k.gold++;
+      W.clearDish();
+      const tamed = Object.values(game.horses ?? {}).some((h) => h.tamed);
+      sayKit(`✨ ${tamed ? x.goldOk : x.goldNoHorse}`, 6000);
+      pointNextKitchen();
+    } else if (r.kind === 'dog') {
+      W.clearDish();
+      const pet = scene3D.pet, name = game.pet?.name ?? '';
+      if (!pet?.tamed) return;
+      W.party_(pet);
+      sfxBark();
+      sayKit(`🎂 ${x.dogOk(name)}`, 6000);
+      const b = $('#blow-btn'); b.textContent = x.blow; b.hidden = false;
+    }
+    if (first) kitchenCheckDone2();
+  }, 900);
+}
+function blowCandle() {
+  const W = kitW(), x = kx(), k = kitchenState(), pet = scene3D.pet, name = game?.pet?.name ?? '';
+  if (!W?.party) { $('#blow-btn').hidden = true; return; }
+  const n = W.puff();
+  sfxPuff();
+  if (n === 1) sayKit(`🕯️ ${x.puff1}`, 3500);
+  else if (n === 2) sayKit(`🕯️ ${x.puff2}`, 4500);
+  else if (n === 3) {
+    $('#blow-btn').hidden = true;
+    sfxVictory(); launchConfetti(); sfxBark(); pet?.joy();
+    sayKit(`🎉 ${x.puff3(name)}`, 5000);
+    k.dogParty = true;
+    saveGame();
+    setTimeout(() => { if (!game || !W.party) return; W.party.eat = 2.4; pet?.pat(); sayKit(`🐶 ${x.dogEats(name)}`, 4500); }, 3200);
+    setTimeout(() => { W.endParty(pet); kitchenCheckDone2(); }, 6000);
+  }
+}
+// The golden carrot: a tamed horse eats it (no word: the three ingredients were spelt).
+const kitchenHorseWants = () => { const k = game?.kitchen; return !!k && k.gold > 0; };
+function kitchenHorseTouch(def) {
+  const k = kitchenState(), x = kx(), name = def.name[lang] ?? def.name.fr;
+  k.gold--; k.goldFed++;
+  scene3D.goldHorse = { id: def.id, until: scene3D.clock.elapsedTime + GOLD_SECS, name };
+  scene3D.horses.hop(def.id);
+  sfxNeigh(); sfxVictory();
+  const h = scene3D.horses.get(def.id);
+  for (let i = 0; i < 4; i++) setTimeout(() => scene3D.particleBurst(h.mesh.position.clone().setY(h.mesh.position.y + 1.4), i % 2 ? '#ffd84a' : '#ffffff', 16), i * 180);
+  sayKit(`🐴 ${x.goldEat(name)}`, 8000);
+  progress.stars += 2; game.starsEarned += 2; updateGameUI();
+  saveGame();
+  kitchenCheckDone2();
+  newsTarget = null; updateMapPins();
+}
+function kitchenCheckDone2() {
+  const k = game?.kitchen;
+  if (!k || k.done2Said || !kitchenDone2(k)) return;
+  k.done2Said = true;
+  queueKitMsg(`🏆 ${kx().done2}`, undefined, 'victory', null, 'done2');
+  saveGame();
+}
+function onKitchenPartTwo(force = false) {
+  const k = game?.kitchen;
+  if (!kitchenDone1(k) || kitP2Said || (kitchenDone2(k) && !force)) return;
+  kitP2Said = true;
+  if (kitchenDone2(k) || KIT2.some((r) => k.cooked[r.id])) return;
+  queueKitMsg(`📖 ${kx().partTwo}`, undefined, 'pop', 'cauldron', 'p2');
+}
+function tickKitchen(dt) {
+  const W = kitW();
+  if (!game || !W || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J20');
+  kitchenSync();
+  const k = kitchenState(), x = kx();
+  if (kitchenPartTwo()) onKitchenPartTwo();
+  // The golden gallop ends.
+  const gh = scene3D.goldHorse, goldOn = !!gh && scene3D.clock.elapsedTime < gh.until;
+  if (goldWas && !goldOn && gh) { queueKitMsg(`🐴 ${x.goldEnd(gh.name)}`, undefined, null, null, 'goldEnd'); scene3D.goldHorse = null; }
+  goldWas = goldOn;
+  // Rien de muet: the cauldron says what it is for.
+  potCool -= dt;
+  const p = scene3D.player.position, world = !!scene3D.worlds?.current;
+  potDwell = !world && !kitBusy() && Math.hypot(p.x - W.potAt.x, p.z - W.potAt.z) < 2.6 ? potDwell + dt : 0;
+  if (potDwell > 0.8 && potCool <= 0) {
+    potCool = 30; potDwell = 0;
+    const l = !k.lit ? x.potSay : kitchenDone1(k) && !kitchenPartTwo() ? x.soon1 : null;
+    if (l) sayKit(`🍲 ${l}`, 5000);
+  }
+  if (kitMsgs.length && !mineBusy() && !spellContext && !kitCook && !world && $('#recipe-book').hidden && performance.now() - Math.max(defiMsgAt, kitSaidAt) > 3800) {
+    defiMsgAt = performance.now();
+    const m = kitMsgs.shift();
+    toast(m.text, 5500);
+    speak(m.say, 0.95);
+    kitSaidAt = performance.now();
+    if (m.show) { newsTarget = { show: m.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (m.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (m.sfx === 'pop') sfxPop();
+  }
+}
+function setupKitchen() {
+  const W = kitW();
+  if (!W || W.wired) return;
+  W.wired = true;
+  W.onBlop = () => { const p = scene3D.player.position; if (Math.hypot(p.x - W.potAt.x, p.z - W.potAt.z) < 6 && Math.random() < 0.5) sfxBlop(); };
+  W.onSplash = () => { playNoise({ type: 'bandpass', freq: 800, q: 1, volume: 0.15, duration: 0.25 }); };
+  W.onLid = () => { playTone(520, 0.08, 'square', 0.06); playTone(390, 0.1, 'square', 0.05, 0.09); };
+  $('#recipe-cook').addEventListener('click', () => { if (kitPick) startCooking(kitPick); });
+  $('#recipe-close').addEventListener('click', closeRecipeBook);
+  $('#blow-btn').addEventListener('click', blowCandle);
+}
+// The journal: the two parts, the soups, the cake, the golden carrot, the dog's cake, the green dishes.
+function kitchenLines() {
+  const k = game?.kitchen, x = kx(), dx = dtx();
+  if (!game || !kitW()) return [];
+  if (!k?.lit) return [`🍲 ${x.name} : ${x.notYet}`];
+  const two = kitchenPartTwo();
+  const p1 = kitchenDone1(k) ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : kitchenDone2(k) ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🍲 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(SOUPS.filter((r) => k.cooked[r.id]).length, SOUPS.length)];
+  if (two && kitchenDone1(k)) l.push(x.lines2(!!k.cooked.gateau, k.goldFed > 0, k.dogParty));
+  if (k.burps) l.push(x.burps(k.burps));
+  return l;
+}
+function kitchenSpeech() {
+  const l = kitchenLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/·/g, '.').replace(/ ✓/g, (lang === 'en' ? ' yes' : ' oui')).replace(/ …/g, (lang === 'en' ? ' not yet' : ' pas encore')).replace(/(\d+)\/(\d+)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
 /* ===== CATS AND WOLVES (J18) ===== */
@@ -8031,6 +8367,7 @@ function horseInteract(obj) {
     return;
   }
   if (gardenHorseWants()) { gardenHorseTouch(def); return; } // (a carrot from the garden first, J19)
+  if (kitchenHorseWants()) { kitchenHorseTouch(def); return; } // (the golden carrot, J20)
   if (scene3D.horses.mount(def.id)) {
     ANIMAL_CRIES.horse();
     $('#dismount-btn').hidden = false;
@@ -9084,6 +9421,13 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (type === 'cook') {
+    const r = kitchenSpelled(spellContext, firstTry, copied);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (['palcrate', 'palpile', 'paltame', 'palname'].includes(type)) {
     const r = palsSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), ...(r.node ? [r.node] : []), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -9642,7 +9986,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');
@@ -10033,6 +10377,7 @@ const HEART_REGEN = 20000, HEARTS_MAX = 5;
 const maxHearts = () => Math.min(HEARTS_MAX, game?.maxHearts ?? 2);
 let hearts = 2, hurtAt = 0;
 function zombieTouch() {
+  if (absorbBonusHeart()) return 'hurt'; // (a soup's golden heart, J20)
   hearts = Math.min(hearts, maxHearts()) - 1;
   hurtAt = performance.now();
   if (hearts <= 0) { hearts = maxHearts(); renderHearts(); knockOut('zombie'); return 'ko'; }
@@ -10068,7 +10413,8 @@ function renderHearts() {
   const max = maxHearts();
   if (hearts > max || (hearts < max && performance.now() - hurtAt > HEART_REGEN)) hearts = max;
   h.hidden = !(hearts < max || performance.now() < heartShownUntil || (scene3D.zombies.active.length && scene3D.zombies.nearest() < 14));
-  h.textContent = '❤️'.repeat(hearts) + '🤍'.repeat(max - hearts);
+  if (bonusHeart > 0 && performance.now() < heartShownUntil) h.hidden = false;
+  h.textContent = '❤️'.repeat(hearts) + '🤍'.repeat(max - hearts) + '💛'.repeat(bonusHeart);
 }
 function onMeatPickup() {
   game.materials.meat = (game.materials.meat ?? 0) + 1;

@@ -225,7 +225,7 @@ export class PetManager {
       }
       moving = true;
     }
-    if (this.tamed && this.digging <= 0 && !onCourse && !this.lunge) {
+    if (this.tamed && this.digging <= 0 && !onCourse && !this.lunge && !this.hold) {
       const dx = p.x - m.position.x, dz = p.z - m.position.z, d = Math.hypot(dx, dz);
       if (d > 14 || Math.abs(p.y - m.position.y) > 2.5) this.catchUp();
       else if (d > 1.7) {
@@ -276,6 +276,8 @@ export class PetManager {
       parts.body.rotation.x = 0.35;
       if (this.digging <= 0) { parts.body.rotation.x = 0; this.onDig?.(); }
     }
+    // Held in place (J20: sitting in front of its birthday cake).
+    if (this.hold) { m.position.set(this.hold.x, s.groundAt(this.hold.x, this.hold.z), this.hold.z); m.rotation.y = this.hold.ry; }
     // Animation.
     this.still = moving ? 0 : this.still + dt;
     const wag = this.tamed ? (this.joyT > 0 ? 18 : 8) : 3;

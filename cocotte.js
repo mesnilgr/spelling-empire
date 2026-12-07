@@ -12,6 +12,7 @@ import { WAGON_BACK } from './volcano.js';
 import { HEN_AT } from './build.js';
 import { BASKET } from './cats.js';
 import { HEN_AT as GARDEN_HEN } from './garden.js';
+import { POT_L } from './kitchen.js';
 
 export const COCOTTE = [
   {
@@ -154,6 +155,14 @@ export const COCOTTE = [
     hint: {
       fr: 'Cocotte attend que les citrouilles poussent : elle est cachée au potager, entre les deux carrés de citrouilles !',
       en: 'Cocotte is waiting for the pumpkins to grow: she is hiding in the vegetable garden, between the two pumpkin squares!',
+    },
+  },
+  {
+    // In the cauldron of the cottage (J20, the cottage stands at x 0, z 14): she is having a bath (the water is cold).
+    day: 20, pos: { x: POT_L.x, z: 14 + POT_L.z }, lift: 0.5, ry: 1.2, pose: 'sit',
+    hint: {
+      fr: 'Cocotte prend un bain dans la marmite de ta chaumière ! Pas de panique : l’eau est froide.',
+      en: 'Cocotte is having a bath in your cottage’s cauldron! Don’t worry: the water is cold.',
     },
   },
 ];

@@ -346,4 +346,17 @@ export const NEWS = [
       a: { fr: 'As-tu déjà vu un lapin avec des lunettes ?', en: 'Have you ever seen a rabbit wearing glasses?' },
     },
   },
+  {
+    // J20 (v1.38.0): the kitchen in the cottage: the cauldron, the recipe book, soups, the magic cake, the golden carrot, the dog's cake.
+    id: '1.38.0-cuisine', day: 20, date: '2026-12-07', emoji: '🍲', show: 'cauldron',
+    title: { fr: 'La cuisine', en: 'The kitchen' },
+    text: {
+      fr: 'À la cuisine ! Avec tes légumes, prépare une soupe qui donne des forces ou un gâteau magique plein de pouvoirs. Épelle bien chaque ingrédient… sinon, burp !',
+      en: 'To the kitchen! With your vegetables, make a soup that gives you strength or a magic cake full of powers. Spell each ingredient well… or else, burp!',
+    },
+    riddle: {
+      q: { fr: 'Qu’est-ce qui est jaune et qui attend ?', en: 'Why did the cookie go to the doctor?' },
+      a: { fr: 'Jonathan !', en: 'Because it felt crummy!' },
+    },
+  },
 ];

@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.38.0 — J20 : La cuisine 🍲🎂🐶
+
+Release du lendemain faite le jour même, à la demande du parent (7 déc.) : le plan avance encore d'un jour.
+
+- 🍲 **La marmite**, dans la chaumière, contre le mur de la cheminée (la flèche de « Montre-moi ! » y mène ; le toit s'efface quand on entre), et **le livre de recettes** sur son pupitre. En s'arrêtant devant : « La marmite de ta chaumière ! Touche-la : on va cuisiner. » (écrit et lu).
+- 🐔 Cocotte **prend un bain dans la marmite** (l'eau est froide) : on touche la marmite, « Cot cot ! Splash ! », elle s'envole avec sa plume dorée.
+- 🔥 **Le moment waouh** : la première fois, **fwoosh ! le feu s'allume** sous la marmite, ça bouillonne (« blop, blop », des bulles qui montent et éclatent), **le couvercle saute en tournant**, et le livre de recettes s'ouvre.
+- 📖 **Le livre de recettes, en images** : chaque recette montre son plat et ses trois ingrédients **en images, jamais en mots** (💧 🥕 🧂…), pas besoin de savoir lire. Toucher une recette la lit à voix haute (« Soupe de carottes : eau, carotte, sel. Elle donne un cœur doré en plus. »), puis « Cuisiner ». Une recette réussie est collée dans le livre ✅.
+- 🥕 **On cuisine en épelant les ingrédients dans l'ordre** (à 5 ans, leur première lettre) : chacun **saute dans la marmite** (« Plouf ! »), puis la marmite bouillonne et **ding ! le plat saute dehors**.
+- 🥣 **Partie 1 : trois soupes** (carottes : eau, carotte, sel ; citrouille : lait, citrouille, beurre ; tomates : eau, tomate, sel). Chaque soupe donne **un cœur doré** 💛 en plus des cœurs rouges : le premier coup (zombie ou flèche) coûte le cœur doré, pas un cœur rouge. 9 mots.
+- 🤢 **Le gag** : une lettre oubliée dans un ingrédient (une fois par recette), et **le plat sort tout vert**, plein de bulles. « Tu goûtes quand même… **BURP !** » (le chien rit), sans aucun effet négatif ; on recommence, et la deuxième fois ça marche.
+- 🎂 **Partie 2** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : trois nouvelles recettes. **Le gâteau magique** (lait, sucre, farine) donne **un pouvoir surprise** de la pierre des pouvoirs (vitesse, super saut, géant, planer, à tour de rôle).
+- ✨ **La carotte dorée** (carotte, miel, or) : on la donne à un cheval apprivoisé (la flèche le montre). « Croc ! Châtaigne mange la carotte dorée… Hiiii ! Elle brille comme de l'or ! » : **trois minutes de galop doré**, plus rapide, dans des étincelles, à essayer au grand chrono.
+- 🐶 **Le gâteau d'anniversaire du chien** (os, viande, bougie) : le chien s'assoit devant son gâteau, **avec un chapeau de fête**, et un gros bouton « Souffler » apparaît. Trois souffles : la flamme danse, **elle s'éteint… et se rallume** (« C'est une bougie magique ! »), puis elle s'éteint pour de bon : « Joyeux anniversaire, Caramel ! », confettis, le chien mange son gâteau et **garde son chapeau**. 9 mots.
+- 📜 Le journal montre les deux parties, les soupes, le gâteau, la carotte dorée, le gâteau du chien et les plats tout verts, écrit et lu. Devinette d'Alaric : « Qu'est-ce qui est jaune et qui attend ? ».
+- 📏 iPad : la marmite, son feu et le livre en quelques maillages fusionnés à couleurs de sommets, les bulles en un seul maillage instancié, cachés loin de la chaumière.
+- 🧪 Nouveau scénario « La cuisine » (59 vérifications : la carte d'Alaric, la flèche, Cocotte dans la marmite, le feu et le couvercle, le livre en images, les ingrédients dans l'ordre, le cœur doré, le plat vert et le BURP, le livre rempli, les deux parties, le gâteau magique, la carotte dorée et le cheval, le gâteau du chien, le chapeau, les trois souffles, le journal) ; tests unitaires des textes de la cuisine.
+
 ## v1.37.0 — J19 : Le potager 🥕🐰🐜
 
 - 🌱 **Le potager**, devant la chaumière (à droite, sur la pente) : six carrés de terre en bois et **l'établi du potager** (paquets de graines, arrosoir, panneau à carotte). La flèche de « Montre-moi ! » y mène. En s'arrêtant devant : « Voici ton potager ! Touche l'établi et épelle un mot : tu auras des graines magiques. » (écrit et lu). **Le moment waouh** : le mot juste, et **trois paquets de graines magiques sautent de l'établi** en tournant et retombent sur les carrés, pouf ! dans des confettis.

@@ -384,6 +384,17 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   assert(QS.length >= 10 && QS.every((t) => /^[A-ZÀ-Ý][a-zà-ÿ]*-(tu|vous|je) /.test(t)) && !PHRASE_CANDIDATES.some((t) => /^(Tu|Vous) .*\?$/.test(t)), `sentences: every question puts the verb first (${QS.slice(0, 4).join(' / ')})`);
   assert(parseSentence('Es-tu énervé ?').optE && phraseWords('Avez-vous un cheval ?').join() === 'avez,vous,un,cheval', 'sentences: « Es-tu énervé ? » keeps the optional e; « Avez-vous » counts avez and vous');
 }
+// The kitchen (J20): texts in both languages, three ingredients per recipe, each one a word in both languages.
+{
+  const { KX, RECIPES, ING } = await import('./kitchen.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(KX.fr) === keys(KX.en) && keys(KX.fr.titles) === keys(KX.en.titles), 'kitchen: the French and English texts have the same keys');
+  assert(RECIPES.length === 6 && RECIPES.every((r) => r.ing.length === 3 && r.ing.every((i) => ING[i]?.fr && ING[i]?.en && ING[i].pic) && KX.fr.titles[r.id]), 'kitchen: six recipes of three known ingredients, each with a title');
+  assert(Object.values(ING).every((i) => /^[a-zà-ÿ]+$/.test(i.fr) && /^[a-z]+$/.test(i.en)), 'kitchen: every ingredient is one word in small letters');
+  assert(RECIPES.filter((r) => r.part === 1).length === 3 && RECIPES.filter((r) => r.part === 2).length === 3, 'kitchen: three recipes per session (9 words each)');
+  const texts = Object.values(KX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('x', 'y', 'z'))] : Object.values(v)));
+  assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'kitchen: no question asked by intonation alone');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');
