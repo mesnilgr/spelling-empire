@@ -281,6 +281,11 @@ export function createBlockyCharacter(specOrName) {
       const glass = part(headPivot, 0.7, 0.7, 0.7, lambert({ color: 0xbfe6ff, transparent: true, opacity: 0.28, roughness: 0.05, depthWrite: false }), 0, 0.27, 0);
       glass.castShadow = false;
       part(headPivot, 0.14, 0.08, 0.06, lambert({ color: 0x4a8af0 }), 0.22, 0.6, 0.3);
+    } else if (kind === 'laurel') {
+      // The village hero's laurel wreath (the quest board, J21): a ring of green leaves, a little golden star in front.
+      const leaf = lambert({ color: 0x3a9a3a }), leaf2 = lambert({ color: 0x5ac85a });
+      [[-0.27, 0], [0.27, 0], [0, -0.27], [-0.2, -0.2], [0.2, -0.2], [-0.24, 0.16], [0.24, 0.16]].forEach(([x, z], i) => part(headPivot, 0.14, 0.1, 0.14, i % 2 ? leaf : leaf2, x, 0.52, z));
+      part(headPivot, 0.12, 0.12, 0.05, lambert({ color: 0xf2c84b, emissive: 0x6a4a10, emissiveIntensity: 0.4 }), 0, 0.55, 0.3);
     } else if (kind === 'crown') {
       const gold = lambert({ color: 0xf2c84b, metalness: 0.6, roughness: 0.3, emissive: 0x6a4a10, emissiveIntensity: 0.3 });
       part(headPivot, 0.54, 0.1, 0.54, gold, 0, 0.55, 0);
@@ -432,5 +437,6 @@ export const COSTUMES = [
   { id: 'builder', price: 90, emoji: '👷', name: { fr: 'Bâtisseur', en: 'Builder' }, spec: { ...HERO, shirt: 0xf28a2a, trim: 0xf6d63a, pants: 0x3a5a9a, shoes: 0x6a4428, belt: 0x6a4428, cape: null, hat: { type: 'cap', color: 0xf6d63a } } },
   { id: 'astronaut', price: 85, emoji: '🧑‍🚀', name: { fr: 'Astronaute', en: 'Astronaut' }, spec: { ...HERO, shirt: 0xf2f2f4, trim: 0x4a8af0, pants: 0xe2e2e8, shoes: 0x8a909a, cape: null, hat: { type: 'astro' } } },
   { id: 'racer', price: 90, emoji: '🏁', name: { fr: 'Champion', en: 'Champion' }, spec: { ...HERO, shirt: 0xd8302a, trim: 0xffffff, pants: 0xf2f2f4, shoes: 0x2a2a2e, cape: 0xf2c84b, hat: { type: 'cap', color: 0xd8302a } } },
+  { id: 'villagehero', price: 95, emoji: '🌿', name: { fr: 'Héros du village', en: 'Village hero' }, spec: { ...HERO, shirt: 0xf4f0e6, trim: 0xf2c84b, pants: 0x2a4f9a, shoes: 0x6a4428, belt: 0xf2c84b, cape: 0xd8302a, hat: { type: 'laurel' } } },
   { id: 'king', price: 80, emoji: '👑', name: { fr: 'Roi', en: 'Royal' }, spec: { ...HERO, shirt: 0xa8302a, trim: 0xf2c84b, pants: 0x3a2a5a, cape: 0x6a2a9a, hat: { type: 'crown' } } },
 ];

@@ -1969,3 +1969,18 @@ body.is-building .action-buttons, body.is-building .joystick, body.is-building .
 .blow-btn { position: fixed; left: 50%; bottom: 120px; transform: translateX(-50%); z-index: 120; font-size: 1.6rem; padding: 14px 28px; border-radius: 999px; animation: blow-pulse 1s ease-in-out infinite; }
 @keyframes blow-pulse { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.08); } }
 @media (max-width: 560px) { .recipe-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* The quest board (J21): the requests and the travelling merchant's treasures. */
+.qb-box { max-width: 640px; width: calc(100% - 32px); }
+.qb-instr { margin: 4px 0 12px; font-size: 1.05rem; }
+.qb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.qb-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 16px; border: 3px solid #e8d8b8; background: #fffaf0; cursor: pointer; font: inherit; color: #3a2a1a; min-height: 120px; }
+.qb-card.is-picked { border-color: #f2a03a; background: #fff1d8; box-shadow: 0 0 0 3px rgba(242, 160, 58, 0.35); }
+.qb-card.is-active { border-color: #f2c84b; }
+.qb-card.is-mystery { background: #fff3c8; }
+.qb-card.is-done, .qb-card.is-locked { opacity: 0.55; }
+.qb-pics { font-size: 2.4rem; line-height: 1; }
+.qb-name { font-size: 1.1rem; font-weight: 700; }
+.qb-state { font-size: 0.9rem; min-height: 1.2em; }
+.qb-actions { display: flex; justify-content: space-between; margin-top: 14px; gap: 12px; }
+.qb-actions .btn-primary { flex: 1; font-size: 1.2rem; }

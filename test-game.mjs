@@ -395,6 +395,17 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const texts = Object.values(KX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('x', 'y', 'z'))] : Object.values(v)));
   assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'kitchen: no question asked by intonation alone');
 }
+// The quest board (J21): texts in both languages, a story and a thank-you for each request, one-word items and treasures.
+{
+  const { QX, REQUESTS, ITEMS, GOODS, SPOTS, WHO } = await import('./quests.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(QX.fr) === keys(QX.en) && keys(QX.fr.story) === keys(QX.en.story) && keys(QX.fr.thanks) === keys(QX.en.thanks), 'quest board: the French and English texts have the same keys');
+  assert(REQUESTS.every((r) => QX.fr.story[r.id] && QX.en.story[r.id] && (r.mystery || QX.fr.thanks[r.id]) && ITEMS[r.item] && SPOTS[r.spot] && WHO[r.who]), 'quest board: every request has its story, its thank-you, its item, its spot and its villager');
+  assert(Object.values(ITEMS).every((i) => /^[a-zà-ÿ]+$/.test(i.fr) && /^[a-z]+$/.test(i.en) && i.pic) && GOODS.every((g) => /^[a-z]+$/.test(g.fr) && /^[a-z]+$/.test(g.en)), 'quest board: every item and treasure is one word in small letters');
+  assert(REQUESTS.filter((r) => r.part === 1).length === 3 && REQUESTS.filter((r) => r.part === 2).length === 4 && REQUESTS.filter((r) => r.part === 2 && r.mystery).length === 1 && REQUESTS.filter((r) => r.part === 3).length >= 6, 'quest board: three requests in session 1 (6 words), three and the mystery one in session 2 (8 words), extras after');
+  const texts = Object.values(QX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('x', 'y', 'z'))] : Array.isArray(v) ? v.map((f) => (typeof f === 'function' ? f('x', 'y') : f)) : Object.values(v)));
+  assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'quest board: no question asked by intonation alone');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');

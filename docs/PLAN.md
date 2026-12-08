@@ -568,7 +568,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « À la cuisine ! Avec tes légumes, prépare une soupe qui donne des forces ou un gâteau magique plein de pouvoirs. Épelle bien chaque ingrédient… sinon, burp ! »
   - Devinette : « Qu'est-ce qui est jaune et qui attend ? » — « Jonathan ! »
 
-- [ ] **J21 · mar. 8 déc. · v1.39.0 — Tableau des quêtes.**
+- [x] **J21 · mar. 8 déc. · v1.39.0 — Tableau des quêtes.** (complète ; le tableau est devant la taverne, à droite de la porte (x −8,8, z 13,1), tourné vers la caméra ; une demande à la fois : un mot pour le colis (l'objet épelé, près du potager, de la ferme, du panier des chats, du poissonnier, de la marmite ou de la fontaine), un mot pour le donner ; les villageois sont Gaspard, Lili, Bastien, Rosa et Alaric ; le marchand ambulant et ses lamas Pompon et Frisette arrivent après la première demande, à gauche de la porte (l'arbre qui était là est déplacé en x −14, z 25) ; trois trésors par jour à 5 étoiles + un mot (pomme de géant, plume magique, bonbon cœur doré) ; la demande mystère vient de Fer (« BIP. UNE FLEUR. »), récompense : tenue « Héros du village » ; trois nouvelles demandes par jour dès le lendemain de la partie 2, statue sur la place (x −3,1, z 4,7) à 10 de réputation ; pour J24/J28 : `game.qboard.rep` compte les demandes réussies)
   - Session 1 : à la taverne, un tableau avec 3 demandes de villageois, chacune avec une petite histoire drôle
     (« Le boulanger a perdu sa moustache ! ») : légumes, laine, poissons, plats.
   - Session 2 : 3 nouvelles demandes + une **demande mystère** dont on ne découvre la récompense qu'à la fin ;

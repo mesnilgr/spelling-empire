@@ -359,4 +359,17 @@ export const NEWS = [
       a: { fr: 'Jonathan !', en: 'Because it felt crummy!' },
     },
   },
+  {
+    // J21 (v1.39.0): the quest board at the tavern: requests, joy dances, the travelling merchant and his llamas, the mystery request, the statue.
+    id: '1.39.0-quetes', day: 21, date: '2026-12-08', emoji: '📋', show: 'questboard',
+    title: { fr: 'Le tableau des quêtes', en: 'The quest board' },
+    text: {
+      fr: 'Les villageois ont besoin de toi ! Regarde le tableau de la taverne : chaque demande réussie rapporte des étoiles et des surprises. Et attention aux lamas du marchand : ils crachent !',
+      en: 'The villagers need you! Look at the tavern’s board: every request you complete brings stars and surprises. And watch out for the merchant’s llamas: they spit!',
+    },
+    riddle: {
+      q: { fr: 'Qu’est-ce qui est à toi, mais que les autres utilisent plus que toi ?', en: 'What belongs to you, but other people use it more than you do?' },
+      a: { fr: 'Ton prénom !', en: 'Your name!' },
+    },
+  },
 ];

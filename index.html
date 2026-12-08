@@ -181,6 +181,19 @@
           </div>
           <button class="btn btn-primary blow-btn" id="blow-btn" type="button" hidden>🌬️</button>
 
+          <!-- The quest board (J21): the requests (pictures, read aloud) and the travelling merchant's treasures. -->
+          <div class="modal-overlay qb-overlay" id="quest-board" hidden>
+            <div class="modal card qb-box">
+              <h2 id="quest-board-title">📋</h2>
+              <p class="qb-instr" id="quest-board-instr"></p>
+              <div class="qb-grid" id="quest-board-grid"></div>
+              <div class="qb-actions">
+                <button class="btn btn-ghost" id="quest-close" type="button">✕</button>
+                <button class="btn btn-primary" id="quest-go" type="button" disabled>🏃</button>
+              </div>
+            </div>
+          </div>
+
           <!-- The big candy coaster (v1.29.3): the photo flash, chocolate on the screen, the ride photo. -->
           <div class="photo-flash" id="photo-flash" hidden></div>
           <div class="choc-splats" id="choc-splats" hidden aria-hidden="true"></div>

@@ -13,6 +13,7 @@ import { HEN_AT } from './build.js';
 import { BASKET } from './cats.js';
 import { HEN_AT as GARDEN_HEN } from './garden.js';
 import { POT_L } from './kitchen.js';
+import { HEN_AT as BOARD_HEN } from './quests.js';
 
 export const COCOTTE = [
   {
@@ -163,6 +164,14 @@ export const COCOTTE = [
     hint: {
       fr: 'Cocotte prend un bain dans la marmite de ta chaumière ! Pas de panique : l’eau est froide.',
       en: 'Cocotte is having a bath in your cottage’s cauldron! Don’t worry: the water is cold.',
+    },
+  },
+  {
+    // On top of the quest board in front of the tavern (J21), right above her own "wanted" poster.
+    day: 21, pos: { x: BOARD_HEN.x, y: 2.3, z: BOARD_HEN.z }, ry: 0.3, pose: 'perch',
+    hint: {
+      fr: 'Avis de recherche : Cocotte ! Elle est perchée tout en haut du tableau des quêtes, devant la taverne… juste au-dessus de son affiche !',
+      en: 'Wanted: Cocotte! She is perched right on top of the quest board, in front of the tavern… just above her own poster!',
     },
   },
 ];
