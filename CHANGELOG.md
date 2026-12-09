@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.40.0 — J22 : Lettres et facteur ✉️🕊️🛷
+
+- 📬 **La boîte aux lettres**, devant la chaumière, au bord du chemin (la flèche de « Montre-moi ! » y mène). En s'arrêtant devant : « Ta boîte aux lettres ! Touche-la : il y a peut-être du courrier… » (écrit et lu).
+- 🐔 **Cocotte attend le facteur** : elle s'est cachée dans la boîte aux lettres (la petite porte reste ouverte). On touche la boîte : « Cot cot ! », plume dorée.
+- ✉️ **Le moment waouh** : la première fois, **ding ! le drapeau rouge se lève, la petite porte s'ouvre d'un coup et un tourbillon d'enveloppes s'envole**, confettis, puis **le sac de facteur saute sur le côté du héros** (il le garde ensuite). « Tu es le facteur du village ! »
+- ✍️ **Partie 1 : trois lettres.** À la boîte aux lettres, on écrit la lettre : elle est dictée (une petite phrase quand les règles des phrases le permettent, sinon un mot ; à 5 ans, la première lettre). La lettre flotte au-dessus de la tête du héros et la flèche montre à qui la porter ; un mot pour la donner.
+  - 🤖 **Fer** lit comme un robot : « BIP ! UNE LETTRE ! POUR FER ? BIP BIP… FER LIT : MERCI. FER EST CONTENT. BIP ! » (le gag) ;
+  - 🧔 **Gaspard** le tavernier (il remplace le boulanger, qui n'existe pas dans le village) éclate de rire et danse : « « Soupe » ! Ha ha ha ! Une soupe, tout de suite… mais pas sur la tête du chat ! » ;
+  - ⛄ **le golem de neige**, dans l'arène, répond tout de suite… avec **une lettre gelée, un vrai glaçon** 🧊 ! On la porte à **Flammèche**, un mot, « Pschhh ! » la glace fond goutte à goutte : « Ton ami, le golem de neige. P.-S. : ne me mets jamais près du feu ! »
+  - Puis **la tenue de facteur** (bleue, casquette bleue), mise tout de suite. 7 mots.
+- 🕊️ **Partie 2** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : **un pigeon voyageur** arrive en volant et se pose sur la boîte aux lettres, « Rrrou, rrrou ! ». Trois enveloppes, un mot chacune : la réponse de Fer (« BIP. MERCI. FLEUR. BIP. », avec une fleur dedans), celle de Gaspard (le chat a encore renversé la soupe sur sa tête), et **un paquet pour le chien : un bonnet de lutin avec un grelot**, qu'il garde sur la tête (sans chien, c'est le pigeon qui le met). Touché sans courrier, le pigeon gonfle ses plumes, très fier.
+- 🎅 **La lettre au Père Noël** : un mot à la boîte aux lettres, puis **ding, ding, ding ! des grelots dans le ciel**, et **le traîneau tiré par deux rennes** (dont un au nez rouge) descend du ciel en laissant des étincelles et se pose devant la maison.
+- 🌌 **Le pôle Nord en traîneau** (un monde à part, chargé derrière l'écran « En route pour le pôle Nord ! ») : la nuit, des étoiles, **les aurores boréales**, la neige qui tombe. Le traîneau vole tout seul au-dessus de petits villages enneigés, le chien à l'avant avec son bonnet de lutin.
+  - 📸 **Le grand moment filmé** : plan fixe, ralenti, **le traîneau passe devant la pleine lune**, clic ! une photo, montrée au retour.
+  - 🏠 **Quatre cheminées** : le traîneau s'arrête au-dessus de chacune, on épelle le cadeau avec son image (**vélo, ballon, poupée, train** ; à 5 ans, la première lettre), il tombe dans la cheminée au ralenti, « Plouf ! », suie et étincelles, et **une fenêtre s'allume**.
+  - 🤧 **Le gag** : en route, le renne éternue, « ATCHOUM ! », une pluie de flocons, et le traîneau fait un petit saut.
+  - 🎅 **Au pôle Nord**, le Père Noël attend devant sa maison, avec deux lutins. Un mot, la lettre vole jusqu'à lui : « Ho, ho, ho ! Merci pour ta lettre ! Ma réponse arrivera… pour la grande fête du village ! », il fait coucou, feu d'artifice. 9 mots dans la partie 2.
+  - Le traîneau reste garé devant la maison : on peut refaire le voyage.
+- 📜 Le journal montre les deux parties, les lettres, la lettre gelée, les réponses du pigeon, les cadeaux, le Père Noël et le bonnet de lutin, écrit et lu. Devinette d'Alaric : « Qu'est-ce qui commence par E, finit par E, et ne contient qu'une seule lettre ? ».
+- 📏 iPad : la boîte aux lettres, le sac, le pigeon et le traîneau en maillages fusionnés à couleurs de sommets (les enveloppes du waouh : un seul maillage instancié) ; le pôle Nord tient en une vingtaine d'appels de dessin (sol, sapins, villages, fenêtres, étoiles, lune, aurores et neige fusionnés).
+- 🧪 Nouveau scénario « Lettres et facteur » (66 vérifications : la carte d'Alaric, la flèche, Cocotte dans la boîte, la boîte qui s'explique, le tourbillon d'enveloppes, le sac, les trois lettres et leurs réactions, la lettre gelée et Flammèche, la tenue, les deux parties, le pigeon et ses trois enveloppes, le bonnet de lutin, la lettre au Père Noël, le traîneau qui se pose, le monde du pôle Nord, la lune, les quatre cheminées, l'éternuement du renne, le Père Noël, le retour, le journal) ; tests unitaires des textes.
+
 ## v1.39.0 — J21 : Le tableau des quêtes 📋🦙🗿
 
 - 📋 **Le tableau des quêtes**, devant la taverne, à droite de la porte (la flèche de « Montre-moi ! » y mène). En s'arrêtant devant : « Le tableau des quêtes de la taverne ! Touche-le : les villageois ont besoin de toi. » (écrit et lu).

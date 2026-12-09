@@ -39,6 +39,8 @@ import { WOOLX, BENCH, BED, SHEEP_N as WOOL_N, HERD, CSHEAR, REGROW_S as WOOL_RE
 import { PALX, PALS, NAMES, BASKET, FISH, DEN, POF_GOAL, cap } from './cats.js';
 import { KX, RECIPES, ING, GOLD_SECS } from './kitchen.js';
 import { QX, REQUESTS, ITEMS, WHO, SPOTS, GOODS, BOARD, REP_STATUE, SHOP_PRICE } from './quests.js';
+import { MX as MAILX, LETTERS, REPLIES, GIFTS, SANTA_WORD, SLEIGH_AT } from './mail.js';
+import { PoleWorld } from './northpole.js';
 import { VX, FireWorld, STAR_CAP } from './volcano.js';
 import { WX, SLED_AT, HATS as HAT_N, RUNS, SledWorld, adventDay, noelWord, doorGift } from './winter.js';
 import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, PROGRAMME_WORDS, PHRASE_CANDIDATES, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
@@ -836,6 +838,7 @@ function init3DScene() {
   setupPals();
   setupKitchen();
   setupQuests();
+  setupMail();
   if (scene3D.golem) {
     scene3D.setSpotMaterial(scene3D.golem.obj, 'talk', `🤖 ${t.golemName}`);
     scene3D.golem.onSmash = () => {
@@ -860,7 +863,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -886,7 +889,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook', 'questboard', 'qparcel', 'peddler', 'llama', 'qstatue'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook', 'questboard', 'qparcel', 'peddler', 'llama', 'qstatue', 'mailbox', 'pigeon', 'npsleigh'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -948,6 +951,7 @@ function saveGame() {
     pals: game.pals ?? null,
     kitchen: game.kitchen ?? null,
     qboard: game.qboard ?? null,
+    mail: game.mail ?? null,
     build: game.build ?? null,
     fire: game.fire ?? null,
     album: game.album ?? null,
@@ -998,6 +1002,7 @@ function continueGame() {
     pals: s.pals ? JSON.parse(JSON.stringify(s.pals)) : null,
     kitchen: s.kitchen ? JSON.parse(JSON.stringify(s.kitchen)) : null,
     qboard: s.qboard ? JSON.parse(JSON.stringify(s.qboard)) : null,
+    mail: s.mail ? JSON.parse(JSON.stringify(s.mail)) : null,
     build: s.build ? JSON.parse(JSON.stringify(s.build)) : null,
     fire: s.fire ? JSON.parse(JSON.stringify(s.fire)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
@@ -1101,6 +1106,7 @@ function interactWith(obj) {
   if (obj.kind === 'npc' && obj.npcId === 'mage') defiEvent('mage');
   if (obj.kind === 'jumpchest') { jumpChestInteract(); return; }
   if (obj.kind === 'cocotte') { cocotteInteract(); return; }
+  if (obj.kind === 'flame' && mailFlameTouch()) return; // (the snow golem's frozen letter, J22)
   if (obj.kind === 'flame') { flameInteract(); return; }
   if (obj.kind === 'albumstand') { albumStandInteract(); return; }
   if (obj.kind === 'powerstone') { powerStoneInteract(); return; }
@@ -1109,6 +1115,7 @@ function interactWith(obj) {
   if (obj.kind === 'secretchest') { secretChestInteract(); return; }
   if (obj.kind === 'secretbutton') { secretButtonTouch(obj.spot); return; }
   if (obj.kind === 'surprisechest') { surpriseInteract(); return; }
+  if (obj.kind === 'snowgolem' && mailNpcTouch('snowgolem')) return; // (a letter for him, J22)
   if (obj.kind === 'snowgolem') { snowGolemTouch(); return; }
   if (obj.kind === 'snowpile') { snowPileTouch(); return; }
   if (obj.kind === 'snowpatch') { snowPatchTouch(); return; }
@@ -1152,6 +1159,9 @@ function interactWith(obj) {
   if (obj.kind === 'peddler') { peddlerTouch(); return; }
   if (obj.kind === 'llama') { llamaTouch(obj.llama); return; }
   if (obj.kind === 'qstatue') { statueTouch(); return; }
+  if (obj.kind === 'mailbox') { mailboxTouch(); return; }
+  if (obj.kind === 'pigeon') { pigeonTouch(); return; }
+  if (obj.kind === 'npsleigh') { sleighTouch(); return; }
   if (obj.kind === 'fishcrate') { palsCrateTouch(); return; }
   if (obj.kind === 'pal') { palTouch(obj.pal); return; }
   if (obj.kind === 'bonepile') { palsPileTouch(); return; }
@@ -1182,6 +1192,7 @@ function interactWith(obj) {
     if (storyAt('finale')) playScene('finale', () => { advanceStory('finale'); showEnding(); });
     return;
   }
+  if (obj.kind === 'npc' && mailNpcTouch(obj.npcId)) return; // (a letter for this villager, J22)
   if (obj.kind === 'npc' && questNpcTouch(obj.npcId)) return; // (the quest board's parcel, J21)
   if (obj.kind === 'npc' && obj.npcId === 'merchant' && (game.materials.brochette ?? 0) > 0) { giveBrochette(); return; }
   if (obj.kind === 'npc') { openQuest(obj); return; }
@@ -1196,6 +1207,7 @@ function interactWith(obj) {
   if (obj.kind === 'pet') { petInteract(); return; }
   if (obj.kind === 'portal') { usePortal(); return; }
   if (obj.kind === 'horse') { horseInteract(obj); return; }
+  if (obj.kind === 'golem' && mailNpcTouch('fer')) return; // (a letter for Fer, J22)
   if (obj.kind === 'golem') { golemInteract(); return; }
   if (obj.kind === 'page') { scene3D.setStoryActive(obj, false); playScene(obj.scene, () => advanceStory(obj.pageId)); return; }
   if (obj.kind === 'travel') { useTravelSign(obj); return; }
@@ -1425,7 +1437,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickQuests(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickQuests(0.3); tickMail(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold || buildOn();
   tickNews();
 }, 300);
@@ -1659,6 +1671,7 @@ function onPartTwo(key) {
   if (key === 'J19') onGardenPartTwo();
   if (key === 'J20') onKitchenPartTwo();
   if (key === 'J21') onQuestPartTwo();
+  if (key === 'J22') onMailPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1858,7 +1871,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), questSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), questSpeech(), mailSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1897,6 +1910,7 @@ function renderToday() {
   for (const line of palsLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of kitchenLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of questLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of mailLines()) kids.push(el('p', 'journal-copper', line));
   const bph = buildPhotoEl(); if (bph) kids.push(bph);
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
@@ -7572,6 +7586,441 @@ function questSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== LETTERS AND THE POSTMAN (J22) ===== */
+// In front of the cottage, the mailbox. The wow: ding! the flag springs up, the door bursts open, a whirl of
+// envelopes, and the postman's bag jumps onto the hero's side. Session 1: three letters, each written at the mailbox
+// (a sentence when one may come, a word otherwise) and given with a word: Fer (he reads like a robot), Gaspard (he
+// laughs), the snow golem (he answers at once with a frozen letter: a word at Flammèche and it melts). Then the
+// postman outfit. Session 2: the carrier pigeon lands on the mailbox with three envelopes (a word each: Fer's robot
+// letter, Gaspard's, the elf hat for the dog), then the letter to Father Christmas: the reindeer sleigh lands in the
+// meadow and flies to the North Pole (northpole.js): four chimneys, four presents, Father Christmas keeps the letter.
+const mlx = () => MAILX[lang] ?? MAILX.fr;
+const mailW = () => scene3D?.mail ?? null;
+const mailPartTwo = () => releasePart(22) === 2;
+const poleWorld = () => (scene3D?.worlds?.current?.id === 'pole' ? scene3D.worlds.current : null);
+function mailState() {
+  return (game.mail ??= { woke: false, sent: [], letter: null, ice: false, melted: false, suit: false, pigeon: false, replies: [], hat: false, santa: false, sleigh: false, trips: 0, gifts: 0, santaGot: false, done2Said: false });
+}
+const mail1Done = (m = game?.mail) => !!m?.melted;
+const nextLetter = (m) => LETTERS.find((l) => !m.sent.includes(l.id)) ?? null;
+const letterOf = (id) => LETTERS.find((l) => l.id === id) ?? null;
+let mMsgs = [], mGame = null, mP2Said = false, mSaidAt = 0, mBusyUntil = 0, mailLoading = false, poleWait = 0, polePhoto = null, mDwell = { box: 0, pigeon: 0, sleigh: 0 }, mCool = { box: 0, pigeon: 0, sleigh: 0 };
+function queueMMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) mMsgs = mMsgs.filter((m) => m.key !== key); mMsgs.push({ text, say, sfx, show, key }); }
+function sayM(text, ms = 5000) { toast(text, ms); speak(text.replace(/^\S+ /, ''), 0.95); mSaidAt = performance.now(); }
+const mailBusy = () => mineBusy(true) || mailLoading || performance.now() < mBusyUntil;
+function sfxSleighBells() { for (let i = 0; i < 10; i++) playTone(i % 2 ? 2637 : 2349, 0.07, 'triangle', 0.04, i * 0.09); }
+function sfxCoo() { animalVoice({ type: 'sine', f0: 420, mid: 540, f1: 360, dur: 0.55, vib: 24, vibRate: 13, filter: 'lowpass', freq: 1400, vol: 0.09 }); }
+function sfxMelt() { playNoise({ type: 'highpass', freq: 2200, q: 0.6, volume: 0.18, duration: 1.3 }); for (let i = 0; i < 4; i++) setTimeout(sfxDrip, 500 + i * 260); }
+function sfxHoHo() { [0, 0.38, 0.76].forEach((d) => { playTone(160, 0.26, 'sawtooth', 0.05, d, 130); playTone(320, 0.2, 'triangle', 0.03, d); }); }
+function sfxMailDing() { playTone(1568, 0.18, 'sine', 0.09); playTone(2093, 0.3, 'sine', 0.07, 0.12); }
+// Who the letter is for: the name said, the place the arrow shows.
+const letterName = (L) => mlx().who[L.to];
+function letterTarget(L) {
+  if (L.to === 'fer') return 'golem';
+  if (L.to === 'snowgolem') return 'snowgolem';
+  return npcObj(L.to)?.worldPos.clone() ?? null;
+}
+function pointNextMail() {
+  const m = game?.mail, W = mailW();
+  if (!W) return;
+  let show = null;
+  if (!m?.woke) show = 'mailbox';
+  else if (m.letter && m.letter !== 'santa') show = letterTarget(letterOf(m.letter));
+  else if (m.ice && !m.melted) show = 'flame';
+  else if (nextLetter(m)) show = 'mailbox';
+  else if (mailPartTwo() && m.pigeon && m.replies.length < REPLIES.length) show = 'pigeon';
+  else if (mailPartTwo() && m.replies.length >= REPLIES.length && !m.santa) show = 'mailbox';
+  else if (m.santa && W.parked && !m.santaGot) show = 'npsleigh';
+  newsTarget = show ? { show, until: performance.now() + 4 * 60 * 1000 } : null;
+  updateMapPins();
+}
+function mailSync() {
+  const W = mailW();
+  if (!W || mGame === game) return;
+  mGame = game; mMsgs = []; mP2Said = false; mailLoading = false; mBusyUntil = 0;
+  if (poleWorld()) scene3D.worlds.leave();
+  const m = game?.mail;
+  W.setFlag(!!m?.woke && (!!nextLetter(m) || (mailPartTwo() && !m.santa)));
+  W.setBag(!!m?.woke);
+  W.setCarry(m?.ice && !m.melted ? '🧊' : m?.letter ? '✉️' : null);
+  W.showPigeon(!!m?.pigeon);
+  W.setPigeonHat(!!m?.hat && !gardenDogOn());
+  W.setDogHat(scene3D.pet, !!m?.hat && gardenDogOn());
+  W.showSleigh(!!m?.sleigh);
+  applyMailLook();
+}
+function applyMailLook() {
+  const W = mailW(), x = mlx();
+  if (!W) return;
+  const lab = (o, l) => { if (o.labelText !== l) { o.labelText = l; scene3D.setSpotMaterial(o, 'talk', l); } };
+  lab(W.boxObj, x.mailbox); lab(W.pigeonObj, x.pigeon); lab(W.sleighObj, x.sleigh);
+  for (const o of [W.pigeonObj, W.sleighObj]) if (!o.active && o.labelEl) o.labelEl.style.display = 'none';
+  // (the hat follows the dog: put back if the dog's mesh was rebuilt, e.g. when it grew)
+  const m = game?.mail;
+  if (m?.hat && gardenDogOn() && W.dogHat && !W.dogHat.parent?.parent) W.setDogHat(scene3D.pet, true);
+  if (m?.hat && gardenDogOn() && !W.dogHat) W.setDogHat(scene3D.pet, true);
+}
+function mailboxTouch() {
+  mailSync();
+  const m = mailState(), x = mlx(), W = mailW();
+  if (mailBusy()) return;
+  // Cocotte is hiding in the mailbox (today's spot).
+  const hen = scene3D.cocotte;
+  if (hen?.row?.day === 22 && hen.obj.active && !henFound()) { cocotteInteract(); sayM(`🐔 ${x.cocotte}`, 5000); return; }
+  if (!m.woke) {
+    // The wow: ding! the flag, the door, the whirl of envelopes, the bag jumps on the hero.
+    partState('J22');
+    m.woke = true;
+    W.burst();
+    sfxMailDing(); setTimeout(() => sfxWhoosh(), 250);
+    sayM(`📬 ${x.wow}`, 6500);
+    playSinceWord = 0;
+    mBusyUntil = performance.now() + 3200;
+    saveGame();
+    setTimeout(() => { sfxVictory(); launchConfetti(); }, 900);
+    setTimeout(() => { if (game && !spellContext && $('#spell-modal').hidden && nextLetter(m)) openWrite(nextLetter(m)); }, 4200);
+    return;
+  }
+  if (m.letter && m.letter !== 'santa') { sayM(`✉️ ${x.wait(letterName(letterOf(m.letter)))}`); pointNextMail(); return; }
+  if (m.ice && !m.melted) { sayM(`🧊 ${x.iceSay}`); pointNextMail(); return; }
+  const L = nextLetter(m);
+  if (L) { openWrite(L); return; }
+  if (!mailPartTwo()) { sfxPop(); sayM(`📭 ${x.soon1}`); return; }
+  if (m.pigeon && m.replies.length < REPLIES.length) { sayM(`🕊️ ${x.pigeonSay}`); pointNextMail(); return; }
+  if (!m.santa) { openWrite('santa'); return; }
+  sayM(`🛷 ${x.sleighSay}`); pointNextMail();
+}
+// Writing a letter: the dictated sentence (when one may come) or the letter's word.
+function openWrite(L) {
+  const x = mlx(), santa = L === 'santa';
+  const fixed = santa ? (SANTA_WORD[lang] ?? SANTA_WORD.fr) : (L.word[lang] ?? L.word.fr);
+  spellContext = { type: 'mwrite', letter: santa ? 'santa' : L.id, word: phraseIfDue() ?? fixedWord(fixed, santa ? '🎅' : L.pic), tries: 0, lead: x.writeLead[santa ? 'santa' : L.id] };
+  openSpellModal(x.writeTitle(santa ? '🎅' : L.pic), x.writeInstr, '✉️');
+}
+// A villager touched: the letter is for them (a word), or not.
+function mailNpcTouch(who) {
+  const m = game?.mail, L = m?.letter && m.letter !== 'santa' ? letterOf(m.letter) : null;
+  if (!L || L.to !== who || !mailW()) return false;
+  if (mailBusy()) return true;
+  const x = mlx();
+  spellContext = { type: 'mgive', letter: L.id, word: pickWord(levelAt(0)), tries: 0, lead: x.giveLead };
+  openSpellModal(x.giveTitle(L.pic), x.giveInstr, '✉️');
+  return true;
+}
+// Flammèche, with the frozen letter: a word, and it melts.
+function mailFlameTouch() {
+  const m = game?.mail;
+  if (!m?.ice || m.melted || !mailW()) return false;
+  if (mailBusy()) return true;
+  const x = mlx();
+  spellContext = { type: 'mmelt', word: pickWord(levelAt(0)), tries: 0, lead: x.meltLead };
+  openSpellModal(x.meltTitle, x.meltInstr, '🧊');
+  return true;
+}
+function pigeonTouch() {
+  mailSync();
+  const m = mailState(), x = mlx(), W = mailW();
+  if (mailBusy()) return;
+  sfxCoo(); W.flap = 0.7;
+  const id = REPLIES.find((r) => !m.replies.includes(r));
+  if (!id) { W.puffUp(); sayM(`🕊️ ${x.pigeonEmpty}`, 4500); return; }
+  spellContext = { type: 'mreply', reply: id, word: pickWord(levelAt(0)), tries: 0, lead: x.replyLead };
+  openSpellModal(x.replyTitle, x.replyInstr, '🕊️');
+}
+function sleighTouch() {
+  mailSync();
+  const m = mailState(), x = mlx();
+  if (mailBusy() || poleWorld()) return;
+  if (!m.santa) { sayM(`🛷 ${x.sleighLater}`); newsTarget = { show: 'mailbox', until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); return; }
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  sfxSleighBells(); enterPole();
+}
+function mailSpelled(ctx) {
+  const x = mlx(), m = mailState(), W = mailW();
+  if (ctx.type === 'mwrite') {
+    if (ctx.letter === 'santa') {
+      m.santa = true; m.letter = 'santa';
+      saveGame();
+      return { text: `✉️ ${x.santaWritten}`, say: x.santaWritten, emoji: '✉️', after: () => {
+        playSinceWord = 0;
+        W.setCarry('✉️'); W.setFlag(false); sfxPop();
+        // Bells in the sky: the reindeer sleigh lands in the meadow.
+        setTimeout(() => { if (!game) return; m.sleigh = true; saveGame(); W.showSleigh(true, true); sfxSleighBells(); sayM(`🔔 ${x.bells}`, 6000); mBusyUntil = performance.now() + 4800; }, 1200);
+      } };
+    }
+    const L = letterOf(ctx.letter);
+    m.letter = L.id;
+    saveGame();
+    const text = x.written(letterName(L));
+    return { text: `✉️ ${text}`, say: text, emoji: '✉️', after: () => { playSinceWord = 0; W.setCarry('✉️'); W.setFlag(!!LETTERS.find((l) => l.id !== L.id && !m.sent.includes(l.id))); sfxPop(); pointNextMail(); } };
+  }
+  if (ctx.type === 'mgive') {
+    const L = letterOf(ctx.letter);
+    return { text: `📬 ${x.given}`, say: x.given, emoji: L.pic, after: () => { playSinceWord = 0; deliverLetter(L); } };
+  }
+  if (ctx.type === 'mmelt') {
+    return { text: `🔥 ${x.blow}`, say: x.blow, emoji: '🔥', after: () => { playSinceWord = 0; meltLetter(); } };
+  }
+  if (ctx.type === 'mreply') {
+    const id = ctx.reply, dog = gardenDogOn() ? dogName() : null;
+    const text = id === 'r-dog' ? x.replies[id](dog) : x.replies[id];
+    if (!m.replies.includes(id)) m.replies.push(id);
+    if (id === 'r-fer') game.materials.flower = (game.materials.flower ?? 0) + 1;
+    if (id === 'r-dog') m.hat = true;
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `💌 ${text}`, say: text, emoji: id === 'r-dog' ? '🧝' : '💌', after: () => {
+      playSinceWord = 0;
+      sfxPop();
+      if (id === 'r-fer') sfxRobot();
+      if (id === 'r-dog') {
+        // The gag: ding, ding! the elf hat with its little bell, on the dog's head (or the pigeon's).
+        sfxSleighBells();
+        if (dog) { W.setDogHat(scene3D.pet, true); scene3D.pet.trick?.(); scene3D.pet.joy?.(); setTimeout(sfxBark, 600); }
+        else W.setPigeonHat(true);
+      }
+      const left = REPLIES.filter((r) => !m.replies.includes(r)).length;
+      if (left) queueMMsg(`🕊️ ${x.pigeonMore(left)}`, undefined, null, 'pigeon', 'more');
+      else { W.setFlag(true); queueMMsg(`🎅 ${x.santaGo}`, undefined, 'pop', 'mailbox', 'santago'); }
+    } };
+  }
+  if (ctx.type === 'pgift') {
+    const i = ctx.stop, g = GIFTS[i % GIFTS.length];
+    m.gifts++;
+    progress.stars += 2; game.starsEarned += 2;
+    saveGame(); updateGameUI();
+    return { text: `🎁 ${x.falling}`, say: x.falling, emoji: g.pic, after: () => { playSinceWord = 0; poleWorld()?.dropGift(i); sfxWhoosh(); } };
+  }
+  if (ctx.type === 'psanta') {
+    return { text: `🎅 ${lang === 'en' ? 'Ho, ho, ho!' : 'Ho, ho, ho !'}`, say: lang === 'en' ? 'Ho, ho, ho!' : 'Ho, ho, ho !', emoji: '🎅', after: () => { playSinceWord = 0; poleWorld()?.giveLetter(); sfxPop(); } };
+  }
+  return { text: '', say: '' };
+}
+// The letter is given: each one reacts in their own way.
+function deliverLetter(L) {
+  const m = mailState(), x = mlx(), W = mailW();
+  W.setCarry(null);
+  m.letter = null;
+  if (!m.sent.includes(L.id)) m.sent.push(L.id);
+  progress.stars += 3; game.starsEarned += 3;
+  updateGameUI(); saveGame();
+  const at = scene3D.player.position.clone().setY(scene3D.player.position.y + 2);
+  if (L.to === 'fer') {
+    scene3D.golem?.wave(); sfxRobot();
+    animalVoice({ type: 'square', f0: 140, f1: 220, dur: 0.35, filter: 'lowpass', freq: 600, vol: 0.1 });
+    const g = scene3D.golem?.mesh?.position;
+    if (g) for (let i = 0; i < 3; i++) setTimeout(() => scene3D.particleBurst(g.clone().setY(g.y + 3), '#ff6b9d', 12), i * 250);
+  } else if (L.to === 'barkeep') {
+    scene3D.questBoard?.dance(npcObj('barkeep')?.npc, 3);
+    [392, 523, 392, 523].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.07, i * 0.15));
+  } else {
+    scene3D.snow?.wave?.(); sfxBrrr();
+    animalVoice({ type: 'triangle', f0: 260, mid: 360, f1: 220, dur: 0.4, filter: 'lowpass', freq: 900, vol: 0.1 });
+  }
+  sfxStar(); scene3D.particleBurst(at, '#ffe36a', 14);
+  sayM(`${L.pic} ${x.got[L.id]}`, 6500);
+  if (L.to === 'snowgolem') {
+    // He answers at once… with a letter frozen solid.
+    mBusyUntil = performance.now() + 5200;
+    setTimeout(() => {
+      if (!game) return;
+      m.ice = true; mBusyUntil = 0; saveGame();
+      W.setCarry('🧊'); sfxCrunch(); sfxBrrr();
+      for (const c of ['#cfeeff', '#ffffff']) scene3D.particleBurst(scene3D.player.position.clone().setY(scene3D.player.position.y + 2.4), c, 16);
+      sayM(`🧊 ${x.ice}`, 6500);
+      pointNextMail();
+    }, 4600);
+    return;
+  }
+  const L2 = nextLetter(m);
+  if (L2) queueMMsg(`📬 ${x.next(letterName(L2))}`, undefined, null, 'mailbox', 'next');
+}
+function meltLetter() {
+  const m = mailState(), x = mlx(), W = mailW();
+  m.melted = true; m.ice = false;
+  W.setCarry(null);
+  progress.stars += 3; game.starsEarned += 3;
+  saveGame(); updateGameUI();
+  scene3D.flame?.hiccup?.();
+  sfxMelt();
+  const p = scene3D.player.position.clone().setY(scene3D.player.position.y + 2.2);
+  for (let i = 0; i < 5; i++) setTimeout(() => scene3D.particleBurst(p, i % 2 ? '#ffffff' : '#bfe8ff', 14), i * 200);
+  sayM(`💧 ${x.melted}`, 10000);
+  mBusyUntil = performance.now() + 9000;
+  // The postman outfit (the end of session 1).
+  setTimeout(() => {
+    if (!game) return;
+    if (!m.suit) { m.suit = true; unlockCostume('postman'); costumeState().current = 'postman'; applyCostume(); saveProgress(); saveGame(); }
+    sfxVictory(); launchConfetti();
+    queueMMsg(`🧢 ${x.suit}`, undefined, null, null, 'suit');
+    queueMMsg(`🏆 ${x.done1}`, undefined, 'victory', null, 'done1');
+    if (mailPartTwo()) onMailPartTwo(true);
+  }, 8600);
+}
+// The North Pole by sleigh (a world of its own).
+function enterPole() {
+  const x = mlx(), m = mailState();
+  mailLoading = true;
+  newsTarget = null; updateMapPins();
+  showWorldLoading(x.loading, '🛷');
+  afterPaint(() => {
+    if (!game || !scene3D) { mailLoading = false; $('#world-loading').hidden = true; return; }
+    const pw = new PoleWorld(scene3D, { trip: m.trips });
+    pw.noHat = !!mailW()?.dogHat;
+    scene3D.worlds.enter(pw);
+    wirePole(pw);
+    saveGame();
+    hideWorldLoading(1500, () => { mailLoading = false; });
+  });
+}
+function wirePole(pw) {
+  const x = mlx(), m = mailState();
+  const float = (t, c = '#ffffff', h = 2.6) => winterFloat(pw.sleigh.position, t, c, h);
+  pw.onTakeoff = () => { sfxSleighBells(); sfxWhoosh(); toast(`🛷 ${x.takeoff}`, 4500); speak(x.takeoff, 1.0); if (scene3D.pet?.tamed) setTimeout(sfxBark, 900); };
+  pw.onMoon = () => { toast(`🌕 ${x.moon}`, 4000); speak(x.moon, 1.0); };
+  pw.onPhoto = () => {
+    sfxShutter(); float(`📸 ${lang === 'en' ? 'Click!' : 'Clic !'}`, '#ffffff');
+    const f = $('#photo-flash'); if (f) { f.hidden = false; f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); setTimeout(() => { f.hidden = true; }, 700); }
+    scene3D.snapshot((url) => { if (!url) return; if (polePhoto?.startsWith('blob:')) URL.revokeObjectURL(polePhoto); polePhoto = url; });
+  };
+  pw.onStop = (i) => { sfxSleighBells(); toast(`🏠 ${x.chimney(i + 1)}`, 3500); setTimeout(() => openGift(i), window.__se?.poleFast ? 300 : 1200); };
+  pw.onPlouf = (i) => {
+    sfxPlop(); sfxStar(); setTimeout(sfxDing, 250);
+    float(`🎁 ${lang === 'en' ? 'Plop!' : 'Plouf !'}`, '#ffd84a', 1.8);
+    const l = x.plouf[i % x.plouf.length]; toast(`🏠 ${l}`, 3000); speak(l, 1.05);
+  };
+  pw.onSneeze = () => { sfxSneeze(); setTimeout(() => { scene3D.screenShake?.(0.15); float('🤧 ATCHOUM !', '#ffffff', 2.4); }, 950); toast(`🦌 ${x.sneeze}`, 5000); speak(x.sneeze, 1.05); };
+  pw.onLand = () => { sfxSleighBells(); toast(`🎅 ${x.northPole}`, 4500); speak(x.northPole, 1.0); };
+  pw.onSanta = () => openSantaWord();
+  pw.onTaken = () => {
+    sfxHoHo(); setTimeout(() => { sfxVictory(); launchConfetti(); }, 900);
+    const first = !m.santaGot;
+    m.santaGot = true; m.letter = null; m.trips++;
+    progress.stars += 5; game.starsEarned += 5;
+    saveGame(); updateGameUI();
+    mailW()?.setCarry(null);
+    const l = first ? x.santaThanks : x.again;
+    toast(`🎅 ${l}`, 8000); speak(l, 0.95);
+    if (scene3D.pet?.tamed) setTimeout(sfxBark, 1500);
+  };
+  pw.onEnd = () => exitPole();
+  // However the North Pole is left (the end, the 🏠 button, a new game), the hero is back by the sleigh.
+  pw.onLeave = () => {
+    mailLoading = false;
+    if (spellContext && ['pgift', 'psanta'].includes(spellContext.type)) { spellContext = null; $('#spell-modal').hidden = true; }
+    scene3D.teleport(SLEIGH_AT.x + 2.4, SLEIGH_AT.z - 1.6, Math.PI);
+    scene3D.pet?.catchUp?.();
+    const W = mailW();
+    if (W) { W.showSleigh(true); W.setCarry(m.letter ? '✉️' : null); }
+  };
+}
+function openGift(i) {
+  const x = mlx(), pw = poleWorld();
+  if (!pw || pw.ride?.stage !== 'stop' || pw.ride.stop !== i) return;
+  if (mailBusy() || spellContext) { setTimeout(() => openGift(i), 800); return; }
+  poleWait = 0;
+  const g = GIFTS[i % GIFTS.length];
+  spellContext = { type: 'pgift', stop: i, word: fixedWord(g[lang] ?? g.fr, g.pic), tries: 0, lead: x.giftLead(g.a[lang] ?? g.a.fr) };
+  openSpellModal(x.giftTitle(g.pic), x.giftInstr, '🎁');
+}
+function openSantaWord() {
+  const x = mlx(), pw = poleWorld();
+  if (!pw || pw.ride?.stage !== 'santa') return;
+  if (mailBusy() || spellContext) { setTimeout(openSantaWord, 800); return; }
+  poleWait = 0;
+  spellContext = { type: 'psanta', word: pickWord(levelAt(0)), tries: 0, lead: x.santaLead };
+  openSpellModal(x.santaTitle, x.santaInstr, '🎅');
+}
+function exitPole() {
+  const x = mlx(), m = mailState();
+  if (!poleWorld() || mailLoading) return;
+  mailLoading = true;
+  showWorldLoading(x.loadingBack, '🏡');
+  afterPaint(() => {
+    if (poleWorld()) scene3D.worlds.leave();
+    saveGame();
+    hideWorldLoading(1100, () => {
+      if (!game) return;
+      if (polePhoto) setTimeout(() => showRidePhoto(polePhoto, x.photoTitle, x.photoSay), 600);
+      if (!m.done2Said) { m.done2Said = true; saveGame(); queueMMsg(`🏆 ${x.done2}`, undefined, 'victory', null, 'done2'); }
+    });
+  });
+}
+function onMailPartTwo(force = false) {
+  const m = game?.mail, W = mailW();
+  if (!mail1Done(m) || mP2Said || !W) return;
+  mP2Said = true;
+  if (m.pigeon && !force) return;
+  if (!m.pigeon) {
+    // The carrier pigeon flies in and lands on the mailbox.
+    m.pigeon = true; saveGame();
+    setTimeout(() => { if (!game) return; W.showPigeon(true, true); sfxWings(); }, 1500);
+  }
+}
+function tickMail(dt) {
+  const W = mailW();
+  if (!game || !W || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J22');
+  mailSync();
+  const m = mailState(), x = mlx(), pw = poleWorld();
+  if (mailPartTwo()) onMailPartTwo();
+  applyMailLook();
+  const hen = scene3D.cocotte;
+  W.henIn = hen?.row?.day === 22 && hen.obj.active && !henFound();
+  // A word left without an answer at a chimney or in front of Father Christmas comes back.
+  if (pw?.ride && ['stop', 'santa'].includes(pw.ride.stage) && !mailBusy() && !spellContext && $('#spell-modal').hidden) {
+    poleWait += dt;
+    if (poleWait > 7) { poleWait = 0; if (pw.ride.stage === 'stop') openGift(pw.ride.stop); else openSantaWord(); }
+  } else poleWait = 0;
+  // Rien de muet: the mailbox, the pigeon and the sleigh say what they are for.
+  const p = scene3D.player.position, world = !!scene3D.worlds?.current, free = !world && !mailBusy() && !spellContext;
+  const dwell = (key, pos, r, line) => {
+    mCool[key] -= dt;
+    mDwell[key] = free && pos && Math.hypot(p.x - pos.x, p.z - pos.z) < r ? mDwell[key] + dt : 0;
+    if (mDwell[key] > 0.8 && mCool[key] <= 0) { mCool[key] = 30; mDwell[key] = 0; if (line) sayM(line, 5000); }
+  };
+  dwell('box', W.boxObj.worldPos, 2.4, !m.woke ? `📬 ${x.boxSay}` : mail1Done(m) && !mailPartTwo() ? `📭 ${x.soon1}` : null);
+  dwell('pigeon', W.pigeonObj.active ? W.pigeonObj.worldPos : null, 1.6, m.replies.length < REPLIES.length ? `🕊️ ${x.pigeonSay}` : null);
+  dwell('sleigh', W.sleighObj.active ? W.sleighObj.worldPos : null, 3.0, m.santa && !m.santaGot ? `🛷 ${x.sleighSay}` : null);
+  if (mMsgs.length && !mineBusy() && !spellContext && !world && performance.now() > mBusyUntil && performance.now() - Math.max(defiMsgAt, mSaidAt) > 3800) {
+    defiMsgAt = performance.now();
+    const msg = mMsgs.shift();
+    toast(msg.text, 5500);
+    speak(msg.say, 0.95);
+    mSaidAt = performance.now();
+    if (msg.show) { newsTarget = { show: msg.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (msg.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (msg.sfx === 'pop') sfxPop();
+  }
+}
+function setupMail() {
+  const W = mailW();
+  if (!W || W.wired) return;
+  W.wired = true;
+  W.onBag = () => { sfxPop(); for (const c of ['#ffd84a', '#ffffff']) scene3D.particleBurst(scene3D.player.position.clone().setY(scene3D.player.position.y + 1.2), c, 12); };
+  W.onPigeon = () => { const x = mlx(); sfxCoo(); W.setFlag(true); queueMMsg(`🕊️ ${x.partTwo}`, undefined, 'pop', 'pigeon', 'p2'); };
+  W.onSleigh = () => { sfxSleighBells(); for (const c of ['#ffe36a', '#ffffff']) scene3D.particleBurst(W.sleigh.position.clone().setY(W.sleigh.position.y + 0.8), c, 24); queueMMsg(`🛷 ${mlx().sleighSay}`, undefined, 'pop', 'npsleigh', 'sleigh'); };
+}
+// The journal: the two parts, the letters, the frozen letter, the pigeon's answers, the presents, Father Christmas.
+function mailLines() {
+  const m = game?.mail, x = mlx(), dx = dtx();
+  if (!game || !mailW()) return [];
+  if (!m?.woke) return [`✉️ ${x.name} : ${x.notYet}`];
+  const two = mailPartTwo();
+  const p1 = mail1Done(m) ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : m.santaGot ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`✉️ ${x.name} — ${dx.part(p1, p2)}`, x.lines1(m.sent.length, LETTERS.length, m.melted)];
+  if (two && mail1Done(m)) { l.push(x.lines2(m.replies.length, REPLIES.length)); if (m.santa) l.push(x.lines3(m.gifts, m.santaGot)); }
+  if (m.hat && gardenDogOn()) l.push(x.hat(dogName()));
+  return l;
+}
+function mailSpeech() {
+  const l = mailLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/ · \S+ /g, '. ').replace(/·/g, '.').replace(/ ✓/g, (lang === 'en' ? ' yes' : ' oui')).replace(/(\d+)\/(\d+)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== CATS AND WOLVES (J18) ===== */
 // Session 1: east of the cottage, the cats' basket. The wow: touch it and three kittens leap out (miaou !).
 // A word at the fishmonger's crate: three fish. A fish and a word: the cat eats, purrs and becomes your
@@ -9877,6 +10326,13 @@ function handleSpellSuccess() {
     speak(r.say, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (['mwrite', 'mgive', 'mmelt', 'mreply', 'pgift', 'psanta'].includes(type)) {
+    const r = mailSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say || r.text, 0.95);
+    if (r.emoji) flyItem(r.emoji);
+    spellContext.after = r.after;
   } else if (['qfetch', 'qgive', 'qbuy'].includes(type)) {
     const r = questSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -10449,7 +10905,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : obj.kind === 'questboard' ? '📋' : obj.kind === 'qparcel' ? '🎁' : obj.kind === 'peddler' ? '🛒' : obj.kind === 'llama' ? '🦙' : obj.kind === 'qstatue' ? '🗿' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : obj.kind === 'questboard' ? '📋' : obj.kind === 'qparcel' ? '🎁' : obj.kind === 'peddler' ? '🛒' : obj.kind === 'llama' ? '🦙' : obj.kind === 'qstatue' ? '🗿' : obj.kind === 'mailbox' ? '📬' : obj.kind === 'pigeon' ? '🕊️' : obj.kind === 'npsleigh' ? '🛷' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');

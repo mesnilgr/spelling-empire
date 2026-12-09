@@ -14,6 +14,7 @@ import { BASKET } from './cats.js';
 import { HEN_AT as GARDEN_HEN } from './garden.js';
 import { POT_L } from './kitchen.js';
 import { HEN_AT as BOARD_HEN } from './quests.js';
+import { HEN_AT as MAIL_HEN, MAILBOX } from './mail.js';
 
 export const COCOTTE = [
   {
@@ -174,6 +175,14 @@ export const COCOTTE = [
       en: 'Wanted: Cocotte! She is perched right on top of the quest board, in front of the tavern… just above her own poster!',
     },
   },
+  {
+    // In the mailbox in front of the cottage (J22): small, she peeks out of its open door, waiting for the postman.
+    day: 22, pos: { x: MAIL_HEN.x, z: MAIL_HEN.z }, lift: 1.2, ry: MAILBOX.ry, pose: 'sit', scale: 0.62,
+    hint: {
+      fr: 'Cocotte attend le facteur : elle s’est cachée dans la boîte aux lettres, devant ta chaumière !',
+      en: 'Cocotte is waiting for the postman: she is hiding in the mailbox, in front of your cottage!',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).
@@ -276,6 +285,7 @@ export class Cocotte {
     this.base = new THREE.Vector3(x, y, z);
     this.mesh.position.copy(this.base);
     this.mesh.rotation.y = row.ry ?? 0;
+    if (row.scale) this.mesh.scale.setScalar(row.scale); // (J22: small, in the mailbox)
     scene3D.scene.add(this.mesh);
     if (row.snowman) { this.disguise = buildDisguise(); this.mesh.add(this.disguise); }
     if (row.drift) { this.disguise = buildDrift(); this.mesh.add(this.disguise); } // (J12: under the snow, only her comb shows)

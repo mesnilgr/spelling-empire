@@ -406,6 +406,18 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const texts = Object.values(QX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('x', 'y', 'z'))] : Array.isArray(v) ? v.map((f) => (typeof f === 'function' ? f('x', 'y') : f)) : Object.values(v)));
   assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'quest board: no question asked by intonation alone');
 }
+// Letters and the postman (J22): texts in both languages, three letters and three answers, one-word letters and presents.
+{
+  const { MX, LETTERS, REPLIES, GIFTS, SANTA_WORD } = await import('./mail.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(MX.fr) === keys(MX.en) && keys(MX.fr.got) === keys(MX.en.got) && keys(MX.fr.replies) === keys(MX.en.replies) && keys(MX.fr.writeLead) === keys(MX.en.writeLead), 'letters: the French and English texts have the same keys');
+  assert(LETTERS.length === 3 && LETTERS.every((l) => MX.fr.got[l.id] && MX.en.got[l.id] && MX.fr.writeLead[l.id] && MX.fr.who[l.to] && MX.en.who[l.to]), 'letters: three letters (6 words + the frozen one = 7 in session 1), each with its reaction and its reader');
+  assert(REPLIES.length === 3 && REPLIES.every((r) => MX.fr.replies[r] && MX.en.replies[r]) && GIFTS.length === 4, 'letters: three answers, four chimneys (+ the letter to Father Christmas and his word = 9 in session 2)');
+  assert([...LETTERS.map((l) => l.word), ...GIFTS, SANTA_WORD].every((w) => /^[a-zà-ÿ]+$/.test(w.fr) && /^[a-z]+$/.test(w.en)), 'letters: every letter, present and the letter to Father Christmas is one word in small letters');
+  assert(MX.fr.replies['r-fer'].includes('BIP. MERCI. FLEUR. BIP.'), 'letters: Fer writes like a robot');
+  const texts = Object.values(MX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('x', 'y', 'z'))] : Array.isArray(v) ? v : Object.values(v).map((f) => (typeof f === 'function' ? f('Caramel') : f))));
+  assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'letters: no question asked by intonation alone');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');

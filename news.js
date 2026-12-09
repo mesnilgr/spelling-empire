@@ -372,4 +372,17 @@ export const NEWS = [
       a: { fr: 'Ton prénom !', en: 'Your name!' },
     },
   },
+  {
+    // J22 (v1.40.0): letters and the postman: the mailbox, three letters (Fer the robot, Gaspard, the snow golem's frozen answer), the carrier pigeon, the elf hat, the letter to Father Christmas and the sleigh to the North Pole.
+    id: '1.40.0-facteur', day: 22, date: '2026-12-09', emoji: '✉️', show: 'mailbox',
+    title: { fr: 'Lettres et facteur', en: 'Letters and the postman' },
+    text: {
+      fr: 'Tu deviens le facteur du village ! Écris une petite lettre, porte-la à son destinataire… et la lettre au Père Noël, tu la porteras en traîneau, jusqu’au pôle Nord !',
+      en: 'You become the village postman! Write a little letter, take it to the right friend… and the letter to Father Christmas, you will take it by sleigh, all the way to the North Pole!',
+    },
+    riddle: {
+      q: { fr: 'Qu’est-ce qui commence par E, finit par E, et ne contient qu’une seule lettre ?', en: 'What starts with E, ends with E, and has only one letter in it?' },
+      a: { fr: 'Une enveloppe !', en: 'An envelope!' },
+    },
+  },
 ];

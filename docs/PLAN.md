@@ -583,7 +583,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Les villageois ont besoin de toi ! Regarde le tableau de la taverne : chaque demande réussie rapporte des étoiles et des surprises. »
   - Devinette : « Qu'est-ce qui est à toi, mais que les autres utilisent plus que toi ? » — « Ton prénom ! »
 
-- [ ] **J22 · mer. 9 déc. · v1.40.0 — Lettres et facteur.**
+- [x] **J22 · mer. 9 déc. · v1.40.0 — Lettres et facteur.** (complète ; la boîte aux lettres est devant la chaumière, au bord du chemin (x 1,9, z 19), le traîneau se pose dans le pré devant la maison (x −1,3, z 23) ; le boulanger n'existant pas, la deuxième lettre va à Gaspard le tavernier ; la lettre gelée vient du golem de neige de l'arène et fond à Flammèche ; le pigeon apporte aussi le bonnet de lutin du chien ; le pôle Nord est `northpole.js` (4 cheminées : vélo, ballon, poupée, train ; photo devant la lune) ; tenue « Facteur » ; pour J32 : `game.mail.santaGot` dit que le Père Noël a la lettre)
   - Session 1 : un sac de facteur ; écrire une courte lettre (phrase dictée, niveau adapté à l'âge) et la porter à
     Fer, au boulanger ou au golem de neige.
   - Session 2 : un **pigeon voyageur** apporte les réponses (chacun répond avec sa personnalité) ; on écrit une
