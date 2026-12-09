@@ -150,6 +150,7 @@ const spellContinueBtn = $('#spell-continue-btn');
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
 
 let progress = loadProgress();
+publishSharedProgress(true);
 let game = null;
 let isLocked = false;
 let voice = null;
@@ -211,6 +212,32 @@ function recordAttempt(w, guess, ok, tries) {
 
 function saveProgress() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...progress, lang })); } catch { /* blocked */ }
+  publishSharedProgress();
+}
+
+/* ===== PROGRÈS PARTAGÉS ENTRE LES JEUX =====
+   Les jeux publiés sur mesnilgr.github.io partagent la mémoire du navigateur. Chacun écrit sa partie de
+   localStorage['mesnil.progres'] et peut lire celle des autres ; rien ne quitte l'appareil.
+   { v: 1, age, maj, jeux: { 'spelling-empires': { nom, maj, mots: { 'fr:vélo': { mot, lang, ok, rate, premier, vu } } } } } */
+function publishSharedProgress(force = false) {
+  const now = Date.now();
+  if (!force && now - (publishSharedProgress.at || 0) < 2000) return;
+  publishSharedProgress.at = now; // propriété de la fonction : utilisable dès le chargement, avant les let du module
+  try {
+    const KEY = 'mesnil.progres';
+    const all = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+    const mots = {};
+    const stats = Object.values(progress.wordStats ?? {}).sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0)).slice(0, 300);
+    for (const st of stats) {
+      mots[`${st.lang}:${st.word}`] = { mot: st.word, lang: st.lang, ok: st.correct || 0, rate: st.wrong || 0, premier: st.firstTry || 0, vu: st.lastSeen || 0 };
+    }
+    all.v = 1;
+    all.jeux ??= {};
+    if (progress.age) all.age = progress.age;
+    all.jeux['spelling-empires'] = { nom: 'Spelling Empires', maj: now, mots };
+    all.maj = now;
+    localStorage.setItem(KEY, JSON.stringify(all));
+  } catch { /* blocked */ }
 }
 
 function el(tag, className, text) {

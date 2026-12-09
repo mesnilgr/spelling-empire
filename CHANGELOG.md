@@ -1,5 +1,11 @@
 # Changelog
 
+## Progrès partagés avec les autres jeux 🎮
+
+- 🤝 **Spelling Empires publie un résumé de ses mots** dans la mémoire du navigateur, sous `mesnil.progres` : pour chaque mot, le nombre de réussites et d'erreurs, la langue et l'âge de l'enfant. La sauvegarde du jeu (`spelling-empires-v2`) ne change pas.
+- 🛡️ Les autres jeux publiés sur mesnilgr.github.io (Chevaliers des Étoiles, Course des Dragons) peuvent ainsi reprendre les mots ratés : à Chevaliers des Étoiles, ils reviennent dans le cadenas magique et le bouclier du boss. Rien ne quitte l'appareil.
+- Le résumé est réécrit à chaque sauvegarde (au plus toutes les 2 secondes) et au démarrage, avec les 300 mots vus le plus récemment.
+
 ## v1.41.0 — J23 : Le sapin du village 🎄⭐💡
 
 - 🎄 **Le grand sapin**, sur la place du village, au nord-est de la fontaine, devant la boutique (la flèche de « Montre-moi ! » y mène). Ses branches sont encore attachées par une corde rouge. En s'arrêtant devant : « Un immense sapin est arrivé sur la place ! Ses branches sont encore attachées. Touche-le ! » (écrit et lu). Près du sapin, la caméra lève un peu les yeux pour qu'on le voie en entier.
