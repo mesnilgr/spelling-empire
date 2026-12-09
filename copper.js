@@ -101,7 +101,7 @@ export const CTX = {
     chestOpen: (n, total) => `The secret chest is open! (${n}/${total})`,
     chestNext: (p) => `Beep beep! Another button… ${p}!`,
     goldKey: 'The big chest had a golden key: Bolt wears it on his back! Both buttons found!',
-    goldKeySay: 'Well done! Both secret buttons found! Look: Bolt has a golden key on his back!',
+    goldKeySay: 'Great job! Both secret buttons found! Look: Bolt has a golden key on his back!',
     waitChest: 'Beep! Open the secret chest first!',
     partTwo: 'Oh no! Bolt has gone green, like old copper! Touch him and spell SHINE to make him shine!',
     greenInstr: 'Bolt has gone green! Spell this word to make him shine!',

@@ -79,10 +79,10 @@ const CRAFTABLES = [
   { id: 'bucket', emoji: '🪣', name: { en: 'Lava bucket', fr: 'Seau de lave' }, parts: ['iron', 'fire', 'stone'] },
   // For the puppy (shown once it is tamed); it does not count towards finishing the game.
   // Horse armour (made once a horse is tamed): iron, then diamond. Zombies bounce off it.
-  { id: 'horse_armor_iron', emoji: '🐴', name: { en: 'Iron horse armour', fr: 'Armure de cheval en fer' }, parts: ['iron', 'iron', 'iron'], needsHorse: true, extra: true },
-  { id: 'horse_armor_diamond', emoji: '🐎', name: { en: 'Diamond horse armour', fr: 'Armure de cheval en diamant' }, parts: ['diamond', 'diamond', 'iron'], requires: ['horse_armor_iron'], needsHorse: true, extra: true },
+  { id: 'horse_armor_iron', emoji: '🐴', name: { en: 'Iron horse armor', fr: 'Armure de cheval en fer' }, parts: ['iron', 'iron', 'iron'], needsHorse: true, extra: true },
+  { id: 'horse_armor_diamond', emoji: '🐎', name: { en: 'Diamond horse armor', fr: 'Armure de cheval en diamant' }, parts: ['diamond', 'diamond', 'iron'], requires: ['horse_armor_iron'], needsHorse: true, extra: true },
   { id: 'heart_pie', emoji: '🥧', name: { en: 'Heart pie', fr: 'Tarte du cœur' }, parts: ['wheat', 'flower', 'fire'], extra: true },
-  { id: 'dog_armor', emoji: '🛡️', name: { en: 'Dog armour', fr: 'Armure du chien' }, parts: ['iron', 'iron', 'wood'], needsPet: true, extra: true },
+  { id: 'dog_armor', emoji: '🛡️', name: { en: 'Dog armor', fr: 'Armure du chien' }, parts: ['iron', 'iron', 'wood'], needsPet: true, extra: true },
   { id: 'axe_obsidian', emoji: '🟪', name: { en: 'Obsidian axe', fr: 'Hache en obsidienne' }, parts: ['obsidian', 'obsidian', 'diamond'], requires: ['axe', 'hammer'] },
 ];
 const itemName = (item) => item.name[lang] ?? item.name.en;
@@ -356,13 +356,13 @@ function renderProgrammeCard() {
 // The sentence week in the parents' corner: the rules, and how many sentences the child's learnt words allow.
 function progPhraseNote() {
   const n = PHRASE_CANDIDATES.filter((x) => onlyKnownWords(x, knownWords())).length;
-  if (lang === 'en') return (progress.age ?? 6) <= 5 ? 'no sentences at 5: être, avoir, aller instead' : `one sentence every 10 words at most, with learnt words only (${n} possible today), otherwise être, avoir, aller`;
+  if (lang === 'en') return (progress.age ?? 6) <= 5 ? 'no sentences at 5: être, avoir, aller instead' : `one sentence every 10 words at most, with learned words only (${n} possible today), otherwise être, avoir, aller`;
   return (progress.age ?? 6) <= 5 ? 'pas de phrases à 5 ans : être, avoir, aller à la place' : `une phrase sur 10 au plus, seulement avec des mots acquis (${n} possibles aujourd’hui), sinon être, avoir, aller`;
 }
 // "Bravo" messages: a different one each time, with the child's name now and then (one in three).
 const PRAISE = {
   fr: { first: ['Orthographe parfaite !', 'Bravo !', 'Génial !', 'Trop fort !', 'Waouh, parfait !', 'Magnifique !', 'Champion !', 'Du premier coup !', 'Super !'], again: ['Tu y es arrivé !', 'Bien joué !', 'Tu as réussi !', 'Tu n’as rien lâché, bravo !'] },
-  en: { first: ['Perfect spelling!', 'Well done!', 'Brilliant!', 'Amazing!', 'Wow, perfect!', 'Fantastic!', 'Champion!', 'First try!', 'Super!'], again: ['You got it!', 'Well played!', 'You did it!', 'You never gave up, well done!'] },
+  en: { first: ['Perfect spelling!', 'Great job!', 'Awesome!', 'Amazing!', 'Wow, perfect!', 'Fantastic!', 'Champion!', 'First try!', 'Super!'], again: ['You got it!', 'Well played!', 'You did it!', 'You never gave up, great job!'] },
 };
 let praiseCount = 0, lastPraise = -1;
 function praise(firstTry) {
@@ -734,7 +734,9 @@ function chooseVoice() {
   if (lang === 'fr') {
     voice = langVoices.find((v) => /amélie|audrey|thomas|google français|virginie|marie/i.test(v.name)) ?? langVoices[0] ?? null;
   } else {
-    voice = langVoices.find((v) => /daniel|kate|serena|google uk/i.test(v.name)) ?? langVoices[0] ?? null;
+    // American English (9 Dec): a US voice first (iPad: Samantha, Nicky, Aaron; Chrome: Google US English), then any en-US voice.
+    const us = langVoices.filter((v) => /en[-_]us/i.test(v.lang));
+    voice = us.find((v) => /samantha|nicky|aaron|allison|ava|google us english/i.test(v.name)) ?? us[0] ?? langVoices[0] ?? null;
   }
 }
 
@@ -742,7 +744,7 @@ function speak(text, rate = 0.9) {
   if (!synth) return;
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang === 'fr' ? 'fr-FR' : 'en-GB';
+  u.lang = lang === 'fr' ? 'fr-FR' : 'en-US';
   u.rate = rate; if (voice) u.voice = voice;
   synth.speak(u);
 }
@@ -753,7 +755,7 @@ function stopSpeaking() { if (synth) synth.cancel(); }
 
 function setLanguage(newLang) {
   lang = newLang; t = UI[lang] ?? UI.en;
-  document.documentElement.lang = lang === 'fr' ? 'fr' : 'en-GB';
+  document.documentElement.lang = lang === 'fr' ? 'fr' : 'en-US';
   chooseVoice(); applyUIText(); saveProgress();
   refreshSpots();
   if (document.body.dataset.screen === 'parents') renderDashboard();
@@ -863,7 +865,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), speakTest: (x) => speak(x), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -4937,7 +4939,7 @@ function candySpelled(ctx) {
   // The mini-phrase challenge: three sentences in a row, then the big reward.
   if (ctx.k < 2) {
     const k = ctx.k + 1;
-    return { text: `💬 ${k}/3`, say: lang === 'en' ? 'Well done! Next sentence!' : 'Bravo ! Phrase suivante !', emoji: '💬', after: () => setTimeout(() => {
+    return { text: `💬 ${k}/3`, say: lang === 'en' ? 'Great job! Next sentence!' : 'Bravo ! Phrase suivante !', emoji: '💬', after: () => setTimeout(() => {
       if (spellContext || !game) return;
       spellContext = { type: 'miniphrase', k, word: knownPhrase() ?? pickWord(levelAt(0)), tries: 0 };
       openSpellModal(`💬 ${lang === 'en' ? 'Mini-sentence challenge' : 'Défi mini-phrase'} · ${k + 1}/3`, lang === 'en' ? 'Write the little sentence, word by word!' : 'Écris la petite phrase, mot par mot !', '💬');
@@ -9883,7 +9885,7 @@ function setSpellLocked(locked) {
 // a capital for the first letter of the word, small letters after (é → É keeps its accent).
 function showLetter(ch, i) {
   // With a pronoun written before the verb ("Nous" + sommes), the capital is on the pronoun.
-  return i === 0 && !spellContext?.word?.prefix ? ch.toLocaleUpperCase(lang === 'fr' ? 'fr-FR' : 'en-GB') : ch.toLocaleLowerCase();
+  return i === 0 && !spellContext?.word?.prefix ? ch.toLocaleUpperCase(lang === 'fr' ? 'fr-FR' : 'en-US') : ch.toLocaleLowerCase();
 }
 function showPrefix(p) { return p[0].toLocaleUpperCase('fr-FR') + p.slice(1); }
 const showWord = (w) => [...w].map(showLetter).join('');
@@ -10929,7 +10931,7 @@ function init() {
   if (touch) document.body.appendChild(touch);
   if (progress.lang) lang = progress.lang;
   t = UI[lang] ?? UI.en;
-  document.documentElement.lang = lang === 'fr' ? 'fr' : 'en-GB';
+  document.documentElement.lang = lang === 'fr' ? 'fr' : 'en-US';
   buildSpellKeyboard();
   bindEvents();
   chooseVoice();
@@ -11107,7 +11109,7 @@ function renderDashboard() {
     bar.append(ok);
     bar.title = `${day.correct}/${day.attempts}`;
     const num = el('span', 'dash-day-num', day.attempts ? String(day.attempts) : '');
-    const label = el('span', 'dash-day-label', day.d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'narrow', day: 'numeric' }));
+    const label = el('span', 'dash-day-label', day.d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { weekday: 'narrow', day: 'numeric' }));
     col.append(num, bar, label);
     return col;
   }));
@@ -11148,7 +11150,7 @@ function renderDashboardTable() {
   for (const k of ['colWord', 'colLevel', 'colSeen', 'colRight', 'colWrong', 'colRate', 'colMistakes', 'colLast', 'colNext']) head.append(el('th', '', t[k]));
   const thead = el('thead'); thead.append(head);
   const tbody = el('tbody');
-  const fmtDate = (ms) => (ms ? new Date(ms).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' }) : '—');
+  const fmtDate = (ms) => (ms ? new Date(ms).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'short' }) : '—');
   for (const { w, s, met } of rows) {
     const tr = el('tr', met ? '' : 'dash-unseen-row');
     const attempts = s.correct + s.wrong;

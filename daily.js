@@ -82,7 +82,7 @@ export const DTX = {
     done: (txt, k) => `✅ Challenge done: ${txt}! (${k}/3)`,
     doneSay: (txt) => `Challenge done: ${txt}!`,
     allDone: '🎁 All three challenges done! A jumping chest is waiting in front of your cottage!',
-    allDoneEvening: '🎁 Well done! A big jumping chest is waiting in front of your cottage!',
+    allDoneEvening: '🎁 Great job! A big jumping chest is waiting in front of your cottage!',
     welcome: '🎁 A jumping chest is waiting in front of your cottage!',
     hop: ['Hee hee! Catch me!', 'Boing! Not that way!', 'Oops… hic! I have hiccups!'],
     caught: 'All right… you caught me! Spell a word to open me!',

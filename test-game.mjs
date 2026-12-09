@@ -384,6 +384,31 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   assert(QS.length >= 10 && QS.every((t) => /^[A-ZÀ-Ý][a-zà-ÿ]*-(tu|vous|je) /.test(t)) && !PHRASE_CANDIDATES.some((t) => /^(Tu|Vous) .*\?$/.test(t)), `sentences: every question puts the verb first (${QS.slice(0, 4).join(' / ')})`);
   assert(parseSentence('Es-tu énervé ?').optE && phraseWords('Avez-vous un cheval ?').join() === 'avez,vous,un,cheval', 'sentences: « Es-tu énervé ? » keeps the optional e; « Avez-vous » counts avez and vous');
 }
+// American English (9 Dec): every English text uses US spelling and words (color, favorite, mom, Santa, mail carrier,
+// sweater, soccer, period…), never the British ones. A rough scan of the English string literals of every module.
+{
+  const fs = await import('node:fs');
+  const files = fs.readdirSync('.').filter((f) => f.endsWith('.js') && f !== 'vite.config.js');
+  const STR = /'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g;
+  const FRW = /\b(le|la|les|un|une|des|du|de|et|tu|ton|ta|tes|est|pour|avec|dans|au|aux|il|elle|sur|pas|ne|qui|que|mot|mots|ou|où|à|ce|cette|mon|ma|mes|son|sa|ses|nous|vous|bravo|voici|encore)\b/gi;
+  const ENW = /\b(the|you|your|and|is|it|of|to|with|in|on|for|a|are|this|that|my|i|me|he|she|we|they|can|will|be|no|yes|what|how|go|come|back|here|there|now|more|next|time|his|her|its|has|have|all|from|at|by|an|up|out)\b/gi;
+  const UK = /\b(colour\w*|favourite\w*|neighbour\w*|armour\w*|honour\w*|grey|centre|theatre|travell\w+|pyjamas?|aeroplane|moustache|programme|practis\w+|(recogn|real|organ|apolog|memor)is\w+|learnt|spelt|burnt|mum|mums|Father Christmas|postman|postmen|jumper\w*|football|full stop|well done|lovely|Hop!)\b/i;
+  const bad = [];
+  for (const f of files) {
+    fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+      if (/^\s*\/\//.test(line)) return;
+      for (const m of line.matchAll(STR)) {
+        const b = m[0].slice(1, -1).replace(/\$\{(?:[^{}]|\{[^{}]*\})*\}/g, ' ');
+        if (!/\s/.test(b)) continue;
+        const en = (b.match(ENW) ?? []).length, fr = (b.match(FRW) ?? []).length;
+        if (en > fr && UK.test(b)) bad.push(`${f}:${i + 1}: ${b.slice(0, 80)}`);
+      }
+    });
+  }
+  assert(bad.length === 0, `English texts are American English (no colour, mum, Father Christmas, postman, jumper…)${bad.length ? ` — ${bad.slice(0, 5).join(' | ')}` : ''}`);
+  const { LANGUAGES, WORDS } = await import('./language-engine.js');
+  assert(LANGUAGES.en.flag === '🇺🇸' && WORDS.en.some((w) => w.word === 'color') && !WORDS.en.some((w) => w.word === 'colour'), 'English is American English: the US flag, “color” in the word list');
+}
 // The kitchen (J20): texts in both languages, three ingredients per recipe, each one a word in both languages.
 {
   const { KX, RECIPES, ING } = await import('./kitchen.js');

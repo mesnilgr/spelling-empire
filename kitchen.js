@@ -105,7 +105,7 @@ export const KX = {
     burp: 'BURP! Hee hee! Never mind: try again, spelling each ingredient well!',
     goldHeart: '💛 Your golden heart protects you!',
     soupsLeft: (k) => `${k} more soup${k > 1 ? 's' : ''} to put in your book!`,
-    done1: 'Three soups in your recipe book! Well done, little chef! Come back soon: new recipes are waiting…',
+    done1: 'Three soups in your recipe book! Great job, little chef! Come back soon: new recipes are waiting…',
     soon1: 'Come back soon: new recipes are waiting in your book!',
     partTwo: 'Three new recipes in your book: the magic cake, the golden carrot… and your dog’s birthday cake! Go to the cauldron.',
     cakeOk: (p) => `Ding! A magic cake! Yum… Surprise power: ${p}!`,

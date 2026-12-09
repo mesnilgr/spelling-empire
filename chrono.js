@@ -134,7 +134,7 @@ export const CHX = {
     secs: (s) => `${s} seconds`,
     partTwo: 'New power: flying! The flying race is open, on the take-off pad next to the power stone. Beat Alaric’s ghost!',
     padLater: 'This is the take-off pad of the flying race! It opens next time you come back. First, win three medals on the lava course: the arrow shows you the big stopwatch.',
-    padSoon: 'The take-off pad opens next time you come back! You have your three medals: well done!',
+    padSoon: 'The take-off pad opens next time you come back! You have your three medals: great job!',
     ring: (k) => `⭕ Ring ${k} of 8!`,
     ringTv: { 4: 'Halfway! What a pilot!', 7: 'Just one ring to go! Come on!' },
     flyFinish: (s) => `And it’s the flying finish! ${s} seconds! Now, land!`,

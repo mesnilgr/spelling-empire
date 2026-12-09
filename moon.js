@@ -64,7 +64,7 @@ export const LX = {
     starTitle: 'A fallen star!', starInstr: 'Spell this word to send the star back into the sky!',
     starJump: 'It is too high! Jump to catch it: on the Moon, you jump really high!',
     starGot: (k, n) => `The star flies back into the sky! Star ${k} of ${n}.`,
-    starsAll: 'All the stars shine in the sky again! Well done!',
+    starsAll: 'All the stars shine in the sky again! Great job!',
     flagTitle: 'The flag of the Empire', flagInstr: 'Spell this word to plant the flag!',
     flagDone: 'The flag of the Empire of Words flies on the Moon! But there is no wind up here… Shh, it is magic! Here is your astronaut suit!',
     flagAgain: 'The flag of the Empire still flies on the Moon!',

@@ -5291,6 +5291,29 @@ export const SCENARIOS = [
     },
   },
   {
+    name: 'Anglais américain : la langue, la voix en-US, Alaric et le facteur en anglais US (Santa, mail carrier), le mot color (9 déc.)',
+    quick: true,
+    weight: 2,
+    async run(browser, base, check) {
+      const NEWS = ['1.19.0-alaric', '1.19.0-golem', '1.20.0-defis', '1.21.0-flamme', '1.22.0-album', '1.23.0-pouvoirs', '1.24.0-golem-cuivre', '1.25.0-golem-neige', '1.26.1-wagonnet', '1.26.3-lune', '1.27.0-chronos', '1.28.0-pirate', '1.29.0-bonbons', '1.29.3-grand-huit', '1.30.0-hiver', '1.31.0-arc', '1.32.0-dragon', '1.33.0-laine', '1.34.0-volcan', '1.35.0-construction', '1.36.0-chats-loups', '1.37.0-potager', '1.38.0-cuisine', '1.39.0-quetes', 'prog-pronoms', 'prog-articles'];
+      const g = await openGame(browser, base, { lang: 'en', age: 7, newsSeen: NEWS, save: save(story(2, 0), { pet: { tamed: true, name: 'Caramel', meals: 0 } }) }, { quality: 0 });
+      await g.page.evaluate(() => { window.__se.adventDay = 2; window.__se.scene.dayTime = 40; window.__se.scene.zombies.enabled = false; });
+      const page = await g.page.evaluate(() => ({ lang: document.documentElement.lang }));
+      check(page.lang === 'en-US', 'la page est en anglais américain (en-US)', page.lang);
+      const L = await g.page.evaluate(async () => { const m = await import('/language-engine.js'); return { flag: m.LANGUAGES.en.flag, label: m.LANGUAGES.en.label, words: m.WORDS.en.map((w) => w.word) }; });
+      check(L.flag === '🇺🇸' && /US/.test(L.label) && L.words.includes('color') && !L.words.includes('colour'), 'le drapeau américain, « English (US) », et « color » dans la liste de mots', JSON.stringify([L.flag, L.label]));
+      // The speech goes out in en-US.
+      const ulang = await g.page.evaluate(() => { let got = null; const S = window.speechSynthesis; const orig = S.speak.bind(S); S.speak = (u) => { got = u.lang; }; window.__se.speakTest?.('Hello'); S.speak = orig; return got; });
+      check(ulang === null || ulang === 'en-US', 'la voix parle en anglais américain (en-US)', String(ulang));
+      await g.click('#continue-btn');
+      const shown = await g.page.waitForFunction(() => !document.querySelector('#news-modal').hidden, null, { timeout: 10000 }).then(() => true, () => false);
+      const card = await g.page.evaluate(() => ({ title: document.querySelector('#news-title').textContent, said: window.__spoken.join(' | ') }));
+      check(shown && /Letters and the mail carrier/.test(card.title) && /village mail carrier/.test(card.said) && /letter to Santa/.test(card.said) && !/postman|Father Christmas/.test(card.said + card.title), 'Alaric parle anglais américain : « Letters and the mail carrier », « the letter to Santa » (jamais postman ni Father Christmas)', JSON.stringify(card));
+      check(g.errors.length === 0, 'aucune erreur JavaScript', g.errors.join(' | '));
+      await g.page.close();
+    },
+  },
+  {
     name: 'Pause pendant un mot : le monde s’arrête',
     quick: true,
     async run(browser, base, check) {

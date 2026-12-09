@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.40.1 — L'anglais devient américain 🇺🇸
+
+Demande du parent (9 déc.) : l'anglais du jeu était très britannique.
+
+- 🗣️ **La voix anglaise est américaine** : le jeu choisit d'abord une voix en-US (Samantha, Nicky ou Aaron sur iPad, « Google US English » dans Chrome), et parle en en-US. La page est en en-US, le drapeau de la langue est 🇺🇸 (« English (US) »), et les dates du tableau de bord des parents s'écrivent à l'américaine.
+- 🔤 **L'orthographe américaine partout** : color, favorite, armor, mustache, practice, traveling, burned… Dans la liste de mots à épeler, « colour » devient **« color »**, et la moustache du tableau des quêtes s'épelle **« mustache »**.
+- 🎅 **Les mots américains** : Father Christmas devient **Santa**, le facteur devient **the mail carrier** (et la poste **the mail**), le pull du chien un **sweater**, l'ascenseur de la mine un **elevator**, le point (dans les petites phrases) **a period**, maman **mom**, le football **soccer**.
+- 🎉 **Les encouragements américains** : « Great job! » au lieu de « Well done! », « Awesome! » au lieu de « Brilliant! », « beautiful » au lieu de « lovely », « Ta-da! » au lieu du « Hop! » venu du français, « a little » au lieu de « a bit », et les guillemets “ ” au lieu de « ».
+- 🧪 Un test unitaire refuse désormais tout texte anglais britannique (colour, favourite, mum, Father Christmas, postman, jumper, full stop, well done…) dans tous les modules, pour que les prochaines releases restent en anglais américain ; un petit scénario e2e joue en anglais (la page en-US, le drapeau, « color », Alaric qui parle de Santa et du mail carrier).
+
 ## v1.40.0 — J22 : Lettres et facteur ✉️🕊️🛷
 
 - 📬 **La boîte aux lettres**, devant la chaumière, au bord du chemin (la flèche de « Montre-moi ! » y mène). En s'arrêtant devant : « Ta boîte aux lettres ! Touche-la : il y a peut-être du courrier… » (écrit et lu).

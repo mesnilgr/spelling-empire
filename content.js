@@ -30,7 +30,7 @@ export const QUESTS = {
   patron: [
     {
       need: { materials: { flower: 3 } }, reward: { stars: 10, costume: 'flower' },
-      text: { fr: 'C’est l’anniversaire de ma maman. Tu peux m’apporter 3 fleurs pour un bouquet ?', en: 'It’s my mum’s birthday. Could you bring me 3 flowers for a bouquet?' },
+      text: { fr: 'C’est l’anniversaire de ma maman. Tu peux m’apporter 3 fleurs pour un bouquet ?', en: 'It’s my mom’s birthday. Could you bring me 3 flowers for a bouquet?' },
       thanks: { fr: 'Elles sont belles ! Tiens, une couronne de fleurs pour toi.', en: 'They’re beautiful! Here, a flower crown for you.' },
     },
     {
@@ -67,7 +67,7 @@ export const QUESTS = {
     {
       need: { materials: { stone: 4 } }, reward: { stars: 15, costume: 'knight' },
       text: { fr: 'Le mur du village a des trous. Apporte-moi 4 pierres pour le réparer.', en: 'The village wall has holes. Bring me 4 stones to fix it.' },
-      thanks: { fr: 'Bravo ! Tu as le courage d’un chevalier. Prends cette armure.', en: 'Well done! You have a knight’s courage. Take this armour.' },
+      thanks: { fr: 'Bravo ! Tu as le courage d’un chevalier. Prends cette armure.', en: 'Great job! You have a knight’s courage. Take this armor.' },
     },
     {
       need: { crafted: 'sword_diamond' }, reward: { stars: 40, costume: 'king' },

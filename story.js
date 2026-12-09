@@ -209,7 +209,7 @@ export const CHAPTERS = [
     id: 6,
     title: { fr: 'Épilogue · Le village des mots', en: 'Epilogue · The village of words' },
     objectives: [
-      { id: 'free', text: { fr: 'Bravo ! Trouve tous les Mimots et deviens maître des mots ⭐', en: 'Well done! Find every Mimot and become a word master ⭐' } },
+      { id: 'free', text: { fr: 'Bravo ! Trouve tous les Mimots et deviens maître des mots ⭐', en: 'Great job! Find every Mimot and become a word master ⭐' } },
     ],
   },
 ];

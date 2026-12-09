@@ -99,7 +99,7 @@ export const AX = {
     done1: 'Seven arrows! You are a real archer! Here is your golden quiver, on your back. And next time you come back, at night… the Clackbones are coming!',
     nothing: 'There is nothing to aim at here. Go to the shooting range, next to the forge: follow the arrow!',
     noBow: 'You need a bow! The smith makes you one at the shooting range, next to the forge: follow the arrow!',
-    soon: 'The Clackbones will come next time you come back, at night. Until then, practise at the shooting range!',
+    soon: 'The Clackbones will come next time you come back, at night. Until then, practice at the shooting range!',
     partTwo: 'Tonight the Clackbones are coming, at the end of the shooting range! Go to the range: a word will bring the night.',
     nightTitle: 'Bring the night', nightInstr: 'Spell the word to bring the night!',
     nightLead: 'The Clackbones only come out at night. Spell the word to bring the night!',

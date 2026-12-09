@@ -180,7 +180,7 @@ export const COCOTTE = [
     day: 22, pos: { x: MAIL_HEN.x, z: MAIL_HEN.z }, lift: 1.2, ry: MAILBOX.ry, pose: 'sit', scale: 0.62,
     hint: {
       fr: 'Cocotte attend le facteur : elle s’est cachée dans la boîte aux lettres, devant ta chaumière !',
-      en: 'Cocotte is waiting for the postman: she is hiding in the mailbox, in front of your cottage!',
+      en: 'Cocotte is waiting for the mail carrier: she is hiding in the mailbox, in front of your cottage!',
     },
   },
 ];

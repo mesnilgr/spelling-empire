@@ -119,7 +119,7 @@ export const NEWS = [
   },
   {
     id: 'prog-articles', programme: 'articles', day: 5, date: '2026-11-24', from: '2026-11-24', only: 'fr', emoji: '🔤', show: null,
-    title: { fr: 'Le programme : les articles', en: 'Programme: articles' },
+    title: { fr: 'Le programme : les articles', en: 'Program: articles' },
     text: {
       fr: 'Nouveau : les petits mots qui vont devant les noms ! La maison, le chat… Regarde l’image et écoute bien : le ou la ?',
       en: 'New: the little words that go before nouns.',
@@ -131,13 +131,13 @@ export const NEWS = [
   },
   {
     id: 'prog-couleurs', programme: 'couleurs', day: 12, date: '2026-12-01', from: '2026-12-01', only: 'fr', emoji: '🎨', show: null,
-    title: { fr: 'Le programme : les couleurs', en: 'Programme: colours' },
+    title: { fr: 'Le programme : les couleurs', en: 'Program: colors' },
     text: {
       fr: 'Cette semaine, les couleurs ! Le mouton est blanc, la lune est blanche : avec « la », la couleur prend souvent un e à la fin.',
-      en: 'This week: colours, and how they change with « la ».',
+      en: 'This week: colors, and how they change with “la”.',
     },
     riddle: {
-      q: { fr: 'Le mouton est blanc. Et la neige ?', en: 'The sheep is « blanc ». And the snow?' },
+      q: { fr: 'Le mouton est blanc. Et la neige ?', en: 'The sheep is “blanc”. And the snow?' },
       a: { fr: 'La neige est blanche !', en: 'La neige est blanche!' },
     },
   },
@@ -146,7 +146,7 @@ export const NEWS = [
     title: { fr: 'Ton petit golem de cuivre', en: 'Your little copper golem' },
     text: {
       fr: 'Les golems des boss se réveillent un peu : ils marchent dans leur repaire ! Et tu peux fabriquer ton propre petit golem de cuivre, sur l’enclume à côté de la forge. Il est un peu maladroit… mais il connaît des coffres secrets ! Et quand tu planes : un deltaplane !',
-      en: 'The bosses’ golems are waking up a little: they walk around their lair! And you can build your own little copper golem, on the anvil next to the forge. He is a bit clumsy… but he knows about secret chests! And when you glide: a hang-glider!',
+      en: 'The bosses’ golems are waking up a little: they walk around their lair! And you can build your own little copper golem, on the anvil next to the forge. He is a little clumsy… but he knows about secret chests! And when you glide: a hang-glider!',
     },
     riddle: {
       q: { fr: 'Pourquoi les golems ne gagnent jamais à cache-cache ?', en: 'Why do golems never win at hide-and-seek?' },
@@ -161,7 +161,7 @@ export const NEWS = [
       en: 'On the mountain, a snow golem wants to play: his name is Flake! Dodge his snowballs and throw yours back with the ❄️ button. Then, build your very own snowman!',
     },
     riddle: {
-      q: { fr: 'Quel est le plat préféré du bonhomme de neige ?', en: 'What is a snowman’s favourite food?' },
+      q: { fr: 'Quel est le plat préféré du bonhomme de neige ?', en: 'What is a snowman’s favorite food?' },
       a: { fr: 'Les frites… bien glacées !', en: 'Chilli… very, very chilly!' },
     },
   },
@@ -222,7 +222,7 @@ export const NEWS = [
     // (29 Nov, the parent's rules: sentences are rare now, none at 5; the box usually asks a word.)
     text: {
       fr: 'Devant la taverne, une boîte à bonbons géante s’ouvre avec un mot magique. Saute dedans : le grand huit en guimauve t’attend ! Et de temps en temps, une petite phrase avec des mots que tu connais : à la fin, choisis à l’oreille, un point, ou un point d’interrogation ?',
-      en: 'In front of the tavern, a giant candy box opens with a magic word. Jump in: the marshmallow roller coaster is waiting! And now and then, a little sentence with words you know: at the end, choose by ear, a full stop, or a question mark?',
+      en: 'In front of the tavern, a giant candy box opens with a magic word. Jump in: the marshmallow roller coaster is waiting! And now and then, a little sentence with words you know: at the end, choose by ear, a period, or a question mark?',
     },
     riddle: {
       q: { fr: 'Quel signe pose toujours des questions ?', en: 'Which sign always asks questions?' },
@@ -261,7 +261,7 @@ export const NEWS = [
     title: { fr: 'L’arc et les Clac-Os', en: 'The bow and the Clackbones' },
     text: {
       fr: 'Au stand de tir, à côté de la forge, le forgeron te fabrique un arc magique ! Appuie sur l’arc, vise, et chaque mot bien écrit lance une flèche. Juste du premier coup ? Flèche dorée ! Entraîne-toi bien… car à ton prochain retour, la nuit, les Clac-Os arrivent !',
-      en: 'At the shooting range, next to the forge, the smith makes you a magic bow! Press the bow, aim, and every word you spell right shoots an arrow. Right first time? A golden arrow! Practise well… because next time you come back, at night, the Clackbones are coming!',
+      en: 'At the shooting range, next to the forge, the smith makes you a magic bow! Press the bow, aim, and every word you spell right shoots an arrow. Right first time? A golden arrow! Practice well… because next time you come back, at night, the Clackbones are coming!',
     },
     riddle: {
       q: { fr: 'Je suis tout en os, je claque des dents, mais je n’ai jamais froid. Qui suis-je ?', en: 'I am all bones, my teeth go clack, but I am never cold. What am I?' },
@@ -284,10 +284,10 @@ export const NEWS = [
   {
     // J15 (v1.33.0): wool and colours: the shears, the shorn sheep, the magic flowers, Arc-en-ciel.
     id: '1.33.0-laine', day: 15, date: '2026-12-04', emoji: '🐑', show: 'shearbench',
-    title: { fr: 'Laine et couleurs', en: 'Wool and colours' },
+    title: { fr: 'Laine et couleurs', en: 'Wool and colors' },
     text: {
       fr: 'Tes moutons ont une belle laine ! À la ferme, le berger te fabrique des ciseaux : tonds les moutons… attention, sans leur laine, ils ont un peu froid ! À ton prochain retour, donne-leur une fleur magique et écris sa couleur pour les colorer. Tu vas pouvoir construire en couleurs !',
-      en: 'Your sheep have lovely wool! At the farm, the shepherd makes you shears: shear the sheep… careful, without their wool they get a bit cold! Next time you come back, give them a magic flower and write its colour to colour them. You will be able to build in colours!',
+      en: 'Your sheep have beautiful wool! At the farm, the shepherd makes you shears: shear the sheep… careful, without their wool they get a little cold! Next time you come back, give them a magic flower and write its color to color them. You will be able to build in colors!',
     },
     riddle: {
       q: { fr: 'Que compte un mouton pour s’endormir ?', en: 'What does a sheep count to fall asleep?' },
@@ -375,10 +375,10 @@ export const NEWS = [
   {
     // J22 (v1.40.0): letters and the postman: the mailbox, three letters (Fer the robot, Gaspard, the snow golem's frozen answer), the carrier pigeon, the elf hat, the letter to Father Christmas and the sleigh to the North Pole.
     id: '1.40.0-facteur', day: 22, date: '2026-12-09', emoji: '✉️', show: 'mailbox',
-    title: { fr: 'Lettres et facteur', en: 'Letters and the postman' },
+    title: { fr: 'Lettres et facteur', en: 'Letters and the mail carrier' },
     text: {
       fr: 'Tu deviens le facteur du village ! Écris une petite lettre, porte-la à son destinataire… et la lettre au Père Noël, tu la porteras en traîneau, jusqu’au pôle Nord !',
-      en: 'You become the village postman! Write a little letter, take it to the right friend… and the letter to Father Christmas, you will take it by sleigh, all the way to the North Pole!',
+      en: 'You become the village mail carrier! Write a little letter, take it to the right friend… and the letter to Santa, you will take it by sleigh, all the way to the North Pole!',
     },
     riddle: {
       q: { fr: 'Qu’est-ce qui commence par E, finit par E, et ne contient qu’une seule lettre ?', en: 'What starts with E, ends with E, and has only one letter in it?' },

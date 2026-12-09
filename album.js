@@ -33,7 +33,7 @@ export const ALBUM_ANIMALS = [
   { id: 'bear', kinds: ['polarBear'], emoji: '🐻‍❄️', word: { fr: 'ours', en: 'bear' }, sound: { fr: 'Grrr !', en: 'Grrr!' }, hint: { fr: 'Il est tout blanc, dans la neige.', en: 'It is all white, in the snow.' } },
   { id: 'crab', kinds: ['crab'], emoji: '🦀', word: { fr: 'crabe', en: 'crab' }, sound: { fr: 'Clac clac !', en: 'Snap snap!' }, hint: { fr: 'Il marche de côté sur la plage.', en: 'It walks sideways on the beach.' } },
   { id: 'turtle', kinds: ['turtle'], emoji: '🐢', word: { fr: 'tortue', en: 'turtle' }, sound: { fr: '…', en: '…' }, hint: { fr: 'Elle porte sa maison sur son dos.', en: 'It carries its house on its back.' } },
-  { id: 'parrot', kinds: ['parrot'], emoji: '🦜', word: { fr: 'perroquet', en: 'parrot' }, sound: { fr: 'Coco !', en: 'Polly!' }, hint: { fr: 'Il a des plumes de toutes les couleurs, près de la plage.', en: 'It has feathers of every colour, near the beach.' } },
+  { id: 'parrot', kinds: ['parrot'], emoji: '🦜', word: { fr: 'perroquet', en: 'parrot' }, sound: { fr: 'Coco !', en: 'Polly!' }, hint: { fr: 'Il a des plumes de toutes les couleurs, près de la plage.', en: 'It has feathers of every color, near the beach.' } },
   { id: 'dolphin', kinds: ['dolphin'], emoji: '🐬', word: { fr: 'dauphin', en: 'dolphin' }, sound: { fr: 'Kikiki !', en: 'Eee-eee!' }, hint: { fr: 'Il saute hors de la mer.', en: 'It jumps out of the sea.' } },
   { id: 'squid', kinds: ['squid'], emoji: '🦑', word: { fr: 'calmar', en: 'squid' }, sound: { fr: 'Blub !', en: 'Blub!' }, hint: { fr: 'Il brille tout doucement sous la mer.', en: 'It glows softly under the sea.' } },
 ];
@@ -136,7 +136,7 @@ export const ATX = {
     newCardSay: 'New sticker! Open your album to stick it.',
     goldFound: (e) => `✨ Wow! A GOLDEN sticker: ${e}! Open your album 📖 to stick it.`,
     goldFoundSay: 'Wow! A golden sticker! Open your album to stick it.',
-    goal1: '🏅 Well done! 3 new stickers! +10 ★ Come back later: your album will have new pages!',
+    goal1: '🏅 Great job! 3 new stickers! +10 ★ Come back later: your album will have new pages!',
     partTwo: '📖 Your album has new pages: bosses, objects, Mimots, Cocotte’s feathers… and a discovery page!',
     discoNear: (e) => `🧭 Discovery page: you found ${e}! Go and stick the sticker in your album 📖.`,
     discoNearSay: (n) => `You found ${n}! Go and stick the sticker in your album.`,

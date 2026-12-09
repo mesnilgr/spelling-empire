@@ -127,7 +127,7 @@ export const PX = {
     lockLead: 'A padlock! Spell the word to open it!',
     piece: (n, of) => `A piece of the map! You have ${n} of ${of}.`,
     mapDone: 'The map is complete! Look: the cross is in the sea!',
-    part1Done: 'Squawk! Well done, shipmate! Three pieces of the map! The others are well hidden… The rest of the hunt next time you come back!',
+    part1Done: 'Squawk! Great job, shipmate! Three pieces of the map! The others are well hidden… The rest of the hunt next time you come back!',
     wait: 'Squawk! The rest of the hunt, next time you come back! I’ll keep the map safe.',
     partTwo: 'Squawk! The treasure hunt goes on! Listen to my clue!',
     farX: 'The cross is not here. Listen to the parrot’s clue!',

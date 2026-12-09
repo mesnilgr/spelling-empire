@@ -83,7 +83,7 @@ export const ZX = {
     couic: 'Squeak! Oh, sorry… That is my most terrible roar! Hello! I am Zephyr, the cloud dragon.',
     chainAsk: 'Write three words in a row, and I will take you flying over the island!',
     chainTitle: (k) => `Three words in a row · ${k}/3`, chainInstr: 'Write the word, without stopping!', chainLead: (k) => (k === 1 ? 'First word! Listen: ' : k === 2 ? 'Second word! Listen: ' : 'Last word! Listen: '),
-    chainOk: (k) => (k < 3 ? `Well done! ${3 - k} more!` : 'Three words in a row! Climb on my back!'),
+    chainOk: (k) => (k < 3 ? `Great job! ${3 - k} more!` : 'Three words in a row! Climb on my back!'),
     takeoff: 'Hold on tight! Steer Zephyr with the joystick and catch the shooting stars!',
     takeoff5: 'Hold on tight! Zephyr flies by himself. Catch the shooting stars!',
     leaves: 'His wings blow the leaves off the trees!',

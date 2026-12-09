@@ -104,6 +104,14 @@ Doc partagé (lecture) : https://claude.ai/artifact/PnaoyWSEkRoXXHy4r5sTeb
   - le défi « trois phrases d'affilée » ne vient plus tout seul (gardé pour plus tard).
   Toute nouvelle source de phrases passe par `phraseIfDue()` (sinon un mot, via `pickWord`).
 
+- **9 déc., après J22** : « On peut travailler sur une adaptation en anglais US ? Je crois qu'il y a anglais mais c'est
+  très UK centric » → en v1.40.1, **l'anglais du jeu est l'anglais américain** : la voix en-US (Samantha sur iPad),
+  le drapeau 🇺🇸, l'orthographe US (color, favorite, armor, mustache, practice, traveling), les mots US (mom, Santa,
+  mail carrier, mail, sweater, soccer, elevator, period pour le point), « Great job! » au lieu de « Well done! », les
+  dates à l'américaine. Règle pour toutes les releases suivantes : **tout texte anglais est écrit en anglais
+  américain** ; un test unitaire refuse colour, favourite, mum, Father Christmas, postman, jumper, full stop, well
+  done… dans les textes anglais.
+
 - **6 déc., après J17** : « il est difficile de deviner si c'est une question… l'intonation de la voix. Tu as un cheval ?
   ou Tu as un cheval. est compliqué à distinguer » → en v1.36.0, **les questions ont une vraie forme de question** :
   le verbe d'abord, avec un trait d'union (« As-tu un cheval ? », « Es-tu énervé ? », « Avez-vous faim ? »), jamais

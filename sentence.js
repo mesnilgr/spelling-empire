@@ -75,10 +75,10 @@ export const SX = {
     dot: 'un point', question: 'un point d’interrogation',
   },
   en: {
-    punctAsk: 'Listen: a full stop, or a question mark?',
+    punctAsk: 'Listen: a period, or a question mark?',
     punctAgain: 'Listen to the voice again…',
-    punctWas: (q) => (q ? 'It is a question: a question mark!' : 'It is not a question: a full stop!'),
+    punctWas: (q) => (q ? 'It is a question: a question mark!' : 'It is not a question: a period!'),
     fixWords: (n) => (n > 1 ? 'Only fix the words in red.' : 'Only fix the word in red.'),
-    dot: 'a full stop', question: 'a question mark',
+    dot: 'a period', question: 'a question mark',
   },
 };

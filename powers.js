@@ -82,7 +82,7 @@ export const PTX = {
     cloudStar: (k) => `⭐ Cloud ${k}’s star! And your power is recharged!`,
     cloudStarSay: (k) => `Cloud ${k}’s star! Your power is recharged: jump to the next cloud!`,
     cloudsDone: '☁️ You climbed all five clouds! A little cloud will follow you everywhere!',
-    cloudsDoneSay: 'Well done! You climbed all five clouds! Look: a little cloud will follow you everywhere.',
+    cloudsDoneSay: 'Great job! You climbed all five clouds! Look: a little cloud will follow you everywhere.',
     boing: 'Boing!',
     pouf: 'Poof!',
     stomp: 'Boom!',
