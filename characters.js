@@ -439,5 +439,6 @@ export const COSTUMES = [
   { id: 'racer', price: 90, emoji: '🏁', name: { fr: 'Champion', en: 'Champion' }, spec: { ...HERO, shirt: 0xd8302a, trim: 0xffffff, pants: 0xf2f2f4, shoes: 0x2a2a2e, cape: 0xf2c84b, hat: { type: 'cap', color: 0xd8302a } } },
   { id: 'villagehero', price: 95, emoji: '🌿', name: { fr: 'Héros du village', en: 'Village hero' }, spec: { ...HERO, shirt: 0xf4f0e6, trim: 0xf2c84b, pants: 0x2a4f9a, shoes: 0x6a4428, belt: 0xf2c84b, cape: 0xd8302a, hat: { type: 'laurel' } } },
   { id: 'postman', price: 95, emoji: '📮', name: { fr: 'Facteur', en: 'Postman' }, spec: { ...HERO, shirt: 0x2a5fb8, trim: 0xf6d63a, pants: 0x2a3a6a, shoes: 0x2a2a2e, belt: 0x8a5a32, cape: null, hat: { type: 'cap', color: 0x2a5fb8 } } },
+  { id: 'xmas', price: 95, emoji: '🎄', name: { fr: 'Pull de Noël', en: 'Christmas sweater' }, spec: { ...HERO, shirt: 0xd8302a, trim: 0xffffff, pants: 0x2a7a3a, shoes: 0x6a4428, belt: 0xffffff, cape: null, hat: { type: 'pompom' } } },
   { id: 'king', price: 80, emoji: '👑', name: { fr: 'Roi', en: 'Royal' }, spec: { ...HERO, shirt: 0xa8302a, trim: 0xf2c84b, pants: 0x3a2a5a, cape: 0x6a2a9a, hat: { type: 'crown' } } },
 ];

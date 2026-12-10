@@ -607,7 +607,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Tu deviens le facteur du village ! Écris une petite lettre, porte-la à son destinataire… et la lettre au Père Noël, tu la porteras en traîneau, jusqu'au pôle Nord ! »
   - Devinette : « Qu'est-ce qui commence par E, finit par E, et ne contient qu'une seule lettre ? » — « Une enveloppe ! »
 
-- [ ] **J23 · jeu. 10 déc. · v1.41.0 — Le sapin du village.**
+- [x] **J23 · jeu. 10 déc. · v1.41.0 — Le sapin du village.** (complète ; le sapin est sur la place, au nord-est de la fontaine, devant la boutique (x 4,9, z −2,9), ses branches attachées jusqu'au waouh ; 5 mots de boules (3 boules par mot, cinq couleurs) + les boules dorées du calendrier + 2 guirlandes ; la neige tombe sur la tête au 3e mot ; la dernière boule rebondit sur la tête du chien (ou de Fer) ; en partie 2, l'échelle de 5 barreaux, ÉTOILE, la glissade dans la neige, LUMIÈRE et le « Ooooh ! », puis 3 cadeaux (pull de Noël, pluie d'étoiles, diable à ressort) ; pour J24/J32 : `game.xtree.lit` dit que le sapin est allumé)
   - Session 1 : un immense sapin arrive sur la place ; on y accroche les boules et guirlandes gagnées en épelant
     et dans le calendrier ; secouer le sapin fait tomber la neige.
   - Session 2 : poser l'**étoile** au sommet en montant une échelle de mots (un mot par barreau) ; allumer le sapin

@@ -443,6 +443,18 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const texts = Object.values(MX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('x', 'y', 'z'))] : Array.isArray(v) ? v : Object.values(v).map((f) => (typeof f === 'function' ? f('Caramel') : f))));
   assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'letters: no question asked by intonation alone');
 }
+// The village Christmas tree (J23): texts in both languages, 7 words in session 1, 10 in session 2, one-word star and light.
+{
+  const { TX, BALL_WORDS, BALL_COLORS, GARLANDS, RUNGS, GIFTS, STAR_WORD, LIGHT_WORD, TREE } = await import('./tree.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(TX.fr) === keys(TX.en) && keys(TX.fr.gifts) === keys(TX.en.gifts), 'tree: the French and English texts have the same keys');
+  assert(BALL_WORDS + GARLANDS >= 7 && TX.fr.balls.length === BALL_WORDS && BALL_COLORS.length === BALL_WORDS && TX.fr.gar.length === GARLANDS, 'tree: five words of baubles and two garlands (7 words in session 1), a line for each');
+  assert(RUNGS + 2 + GIFTS.length >= 7 && TX.fr.rung.length === RUNGS && GIFTS.every((g) => TX.fr.gifts[g] && TX.en.gifts[g]), 'tree: five rungs, the star, the light and three presents (10 words in session 2)');
+  assert([STAR_WORD, LIGHT_WORD].every((w) => /^[a-zà-ÿ]+$/.test(w.fr) && /^[a-z]+$/.test(w.en)) && LIGHT_WORD.fr === 'lumière', 'tree: the star and LUMIÈRE are one word in small letters');
+  assert(Math.hypot(TREE.x, TREE.z) > 4.5 && Math.hypot(TREE.x, TREE.z) < 7, 'tree: on the village square, next to the fountain');
+  const texts = Object.values(TX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('Caramel', 2, true, true))] : Array.isArray(v) ? v : Object.values(v)));
+  assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'tree: no question asked by intonation alone');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');

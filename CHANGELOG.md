@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.41.0 — J23 : Le sapin du village 🎄⭐💡
+
+- 🎄 **Le grand sapin**, sur la place du village, au nord-est de la fontaine, devant la boutique (la flèche de « Montre-moi ! » y mène). Ses branches sont encore attachées par une corde rouge. En s'arrêtant devant : « Un immense sapin est arrivé sur la place ! Ses branches sont encore attachées. Touche-le ! » (écrit et lu). Près du sapin, la caméra lève un peu les yeux pour qu'on le voie en entier.
+- 💥 **Le moment waouh** : la première fois, **clac ! la corde casse, boïng ! le sapin ouvre ses branches d'un coup** (il rebondit comme un ressort) et toute la neige s'envole, confettis ; la caméra recule pour montrer tout le sapin.
+- 🐔 **Cocotte voulait être l'étoile** : elle est perchée tout en haut du sapin. On touche le sapin : « Cot cot ! Cocotte était tout en haut du sapin, à la place de l'étoile ! », plume dorée.
+- 🔴 **Partie 1 : on décore.** Un mot, et **trois boules s'envolent du héros jusqu'aux branches** (rouges, bleues, dorées, argentées, roses : cinq mots, quinze boules). **Les boules dorées gagnées dans le calendrier de l'Avent** montent aussi sur le sapin, sans mot à écrire. Puis **deux guirlandes** (un mot chacune) **s'enroulent autour du sapin, du bas jusqu'en haut** : la dorée, puis la rouge et blanche « comme un sucre d'orge ». 7 mots.
+  - ☃️ **Le gag** : au troisième mot, le sapin tremble… « FLOUF ! Toute sa neige tombe sur ta tête ! Tu es un bonhomme de neige ! » (un tas de neige sur la tête du héros) ;
+  - 🐶 et **la dernière boule rebondit… sur la tête du chien**, qui la garde, très fier (à montrer ; sans chien, c'est Fer : « BIP ? FER A UNE BOULE SUR LA TÊTE. FER EST BEAU. BIP ! »).
+  - Ensuite, toucher le sapin le secoue : de la neige sur la tête, et une fois sur trois une surprise (des étoiles). « Il manque l'étoile, tout en haut ! Reviens bientôt. »
+- 🪜 **Partie 2** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : **clac ! une grande échelle tombe contre le sapin**, et l'étoile dorée attend à son pied. **L'échelle de mots** : un mot par barreau, et le héros monte (cinq barreaux, « Ne regarde pas en bas ! ») ; le chien attend en bas en remuant la queue. Personne ne bouge pendant un mot.
+- ⭐ **Tout en haut, on écrit « étoile »** : elle s'envole des mains du héros jusqu'au sommet en tournant, ding ! Puis **le héros redescend en glissant, « Wiiiii… POUF ! » dans la neige** (le gag).
+- 💡 **On écrit « lumière »** : les lumières s'allument du bas jusqu'en haut et clignotent, l'étoile brille fort, et **tout le village fait « Ooooooh ! »** (les villageois dansent, Fer fait coucou, le chien aboie), **feu d'artifice** au-dessus du sapin.
+- 🎁 **Trois cadeaux apparaissent sous le sapin** (un mot chacun) : **le pull de Noël** avec un renne (tenue « Pull de Noël », mise tout de suite, à montrer), **une pluie d'étoiles** (dix étoiles), et **un diable à ressort qui t'envoie une boule de neige sur le nez** (« Hi hi ! »). 10 mots dans la partie 2. Ensuite, le sapin reste allumé : on peut le secouer.
+- 📜 Le journal montre les deux parties, les boules, les guirlandes, l'échelle, l'étoile, les lumières, les cadeaux et la boule sur la tête du chien, écrit et lu. Devinette d'Alaric : « Qu'est-ce qui est vert l'été, vert l'hiver, et brille à Noël ? ».
+- 📏 iPad : le sapin en un seul maillage à couleurs de sommets (tronc, pot, branches, neige), les boules et les lumières en deux maillages instanciés, les deux guirlandes en un seul maillage, l'échelle, l'étoile et chaque cadeau en un maillage ; Fer fait sa ronde en évitant le sapin.
+- 🧪 Nouveau scénario « Le sapin du village » (62 vérifications : la carte d'Alaric, la flèche, Cocotte en haut du sapin, le sapin qui s'explique, la corde qui casse, les boules qui volent, la neige sur la tête, la boule sur la tête de Caramel, les cinq couleurs, les guirlandes, les deux parties, l'échelle, un mot par barreau, personne ne bouge pendant un mot, l'étoile, la glissade, LUMIÈRE, le « Ooooh ! », les trois cadeaux, le pull de Noël, la sauvegarde, le journal) ; tests unitaires des textes ; anciens scénarios mis à jour pour la nouvelle carte.
+
 ## v1.40.1 — L'anglais devient américain 🇺🇸
 
 Demande du parent (9 déc.) : l'anglais du jeu était très britannique.

@@ -385,4 +385,17 @@ export const NEWS = [
       a: { fr: 'Une enveloppe !', en: 'An envelope!' },
     },
   },
+  {
+    // J23 (v1.41.0): the village Christmas tree: the rope snaps and the branches spring open, baubles and garlands, the snow on the hero's head, the ladder of words, the star, LUMIÈRE and the village's "Ooooh!", three presents.
+    id: '1.41.0-sapin', day: 23, date: '2026-12-10', emoji: '🎄', show: 'xtree',
+    title: { fr: 'Le sapin du village', en: 'The village tree' },
+    text: {
+      fr: 'Un immense sapin est arrivé sur la place ! Gagne des boules et des guirlandes en épelant, décore-le, puis allume-le pour la grande fête de Noël.',
+      en: 'A huge Christmas tree has arrived on the square! Win baubles and garlands by spelling, decorate it, then light it up for the big Christmas party.',
+    },
+    riddle: {
+      q: { fr: 'Qu’est-ce qui est vert l’été, vert l’hiver, et brille à Noël ?', en: 'What is green in summer, green in winter, and shines at Christmas?' },
+      a: { fr: 'Le sapin !', en: 'The Christmas tree!' },
+    },
+  },
 ];

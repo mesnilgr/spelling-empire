@@ -15,6 +15,7 @@ import { HEN_AT as GARDEN_HEN } from './garden.js';
 import { POT_L } from './kitchen.js';
 import { HEN_AT as BOARD_HEN } from './quests.js';
 import { HEN_AT as MAIL_HEN, MAILBOX } from './mail.js';
+import { HEN_AT as TREE_HEN, TOP_Y } from './tree.js';
 
 export const COCOTTE = [
   {
@@ -181,6 +182,14 @@ export const COCOTTE = [
     hint: {
       fr: 'Cocotte attend le facteur : elle s’est cachée dans la boîte aux lettres, devant ta chaumière !',
       en: 'Cocotte is waiting for the mail carrier: she is hiding in the mailbox, in front of your cottage!',
+    },
+  },
+  {
+    // Right at the top of the village Christmas tree (J23), where the star goes (until she is found).
+    day: 23, pos: { x: TREE_HEN.x, y: TOP_Y - 0.15, z: TREE_HEN.z }, ry: 0.7, pose: 'perch',
+    hint: {
+      fr: 'Cocotte voulait être l’étoile : elle est perchée tout en haut du grand sapin, sur la place du village !',
+      en: 'Cocotte wanted to be the star: she is perched right at the top of the big tree, on the village square!',
     },
   },
 ];

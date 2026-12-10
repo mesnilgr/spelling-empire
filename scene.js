@@ -19,6 +19,7 @@ import { PalsManager } from './cats.js';
 import { KitchenManager, GOLD_SPEED } from './kitchen.js';
 import { QuestBoard } from './quests.js';
 import { MailManager } from './mail.js';
+import { XmasTree } from './tree.js';
 import { LavaWagon } from './volcano.js';
 import { ArcheryRange } from './archery.js';
 import { PetManager } from './pet.js';
@@ -289,6 +290,8 @@ export class GameScene {
     this.questBoard = new QuestBoard(this);
     // Letters and the postman (J22): the mailbox in front of the cottage, the carrier pigeon, the reindeer sleigh.
     this.mail = new MailManager(this);
+    // The village Christmas tree (J23): on the square, the baubles, the garlands, the ladder, the star, the lights.
+    this.xtree = new XmasTree(this);
     // The volcano roller coaster (J16): the lava wagon in front of the fire portal; the Fire World is loaded apart.
     this.fireWagon = new LavaWagon(this);
     // Building mode (J17): the building plot south of the album, its sign; the blocks the child puts down.
@@ -1004,6 +1007,7 @@ export class GameScene {
     if (this.candy?.riding) this.candy.stop();
     if (this.fireWagon?.riding) this.fireWagon.stop();
     if (this.dragon?.riding) this.dragon.stop();
+    if (this.xtree?.riding) this.xtree.stopClimb();
     if (this.horses?.riding) { this.horses.dismount(); this.onDismount?.(); }
     this.autoWalk = null;
     this.playerVY = 0;
@@ -2238,8 +2242,11 @@ export class GameScene {
     const f = this.interiorFactor;
     const h = this.activeHouse;
     // Inside a house the camera moves closer and frames the room rather than the player.
-    const tx = h ? lerp(p.x, h.center.x, 0.55 * f) : p.x;
-    const tz = h ? lerp(p.z, h.center.z, 0.55 * f) : p.z;
+    // A big moment can ask the camera to frame something for a few seconds (the village tree, J23).
+    const fo = !h && this.camFocus?.t > 0 ? this.camFocus : null;
+    if (this.camFocus) this.camFocus.t -= dt;
+    const tx = fo ? fo.x : h ? lerp(p.x, h.center.x, 0.55 * f) : p.x;
+    const tz = fo ? fo.z : h ? lerp(p.z, h.center.z, 0.55 * f) : p.z;
     // Portrait screens see less width: step back a little.
     const portrait = this.camera.aspect < 1 ? 1.3 : 1;
     // A world one walks in may ask for a lower camera (the Moon: to see the black sky and the island).
@@ -2249,7 +2256,7 @@ export class GameScene {
     const k = 1 - Math.pow(0.001, dt);
     this.camTarget.x += (tx - this.camTarget.x) * k;
     this.camTarget.z += (tz - this.camTarget.z) * k;
-    this.camTarget.y += (this.player.position.y + 0.6 - this.camTarget.y) * k;
+    this.camTarget.y += ((fo ? fo.y : this.player.position.y + 0.6) - this.camTarget.y) * k;
     const horiz = Math.cos(elev) * dist;
     const gx = this.camTarget.x + Math.sin(CAM_YAW) * horiz, gz = this.camTarget.z + Math.cos(CAM_YAW) * horiz;
     // Height above the hero, and always well above the ground under the camera and on the way to
@@ -2349,6 +2356,7 @@ export class GameScene {
     if (this.candy?.riding) return this.candy;
     if (this.fireWagon?.riding) return this.fireWagon;
     if (this.dragon?.riding) return this.dragon;
+    if (this.xtree?.riding) return this.xtree;
     return this.rocket?.riding ? this.rocket : null;
   }
   // A world's own things to touch go away with it.
@@ -2631,7 +2639,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.garden?.update(dt); this.pals?.update(dt); this.kitchen?.update(dt); this.questBoard?.update(dt); this.mail?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.garden?.update(dt); this.pals?.update(dt); this.kitchen?.update(dt); this.questBoard?.update(dt); this.mail?.update(dt); this.xtree?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen && !this.build?.active) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); } // (building: nothing comes to bother the builder)
