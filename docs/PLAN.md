@@ -622,7 +622,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
 
 ### Semaine 4 — Le Monde de feu et le grand final
 
-- [ ] **J24 · ven. 11 déc. · v1.42.0 — Grand rallye et journée des farces.**
+- [x] **J24 · ven. 11 déc. · v1.42.0 — Grand rallye et journée des farces.** (complète ; la boîte à farces d’Alaric sur la place (x 0,2, z 5,2) : Alaric en zombie sur un ressort, puis 9 Cocottes en carton (une farce chacune : pouet, ressort, coussin péteur, coin-coin, atchoum) + la vraie près du panier des chats ; 24 h de farces (lunettes des moutons, Fer danse, nez de clown des zombies) ; en partie 2, l’arche, 8 balises (sapin, boîte aux lettres, potager, chats, pierre des pouvoirs, tableau des quêtes, bonbons, fusée), la balise des chats qui saute, un mot à l’arrivée, le diplôme et la médaille d’or ; `game.farce.diploma` pour J30/J32)
   - Session 1 : **journée des farces** (24 h) : les moutons portent des lunettes, Fer danse, les zombies ont un nez
     de clown la nuit ; trouver 10 fausses Cocottes en carton (une seule est la vraie).
   - Session 2 : **grand rallye de l'Empire** : 8 balises dans les nouveautés des semaines 1 à 3 (wagonnet, album,

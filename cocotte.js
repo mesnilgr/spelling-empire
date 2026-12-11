@@ -16,6 +16,7 @@ import { POT_L } from './kitchen.js';
 import { HEN_AT as BOARD_HEN } from './quests.js';
 import { HEN_AT as MAIL_HEN, MAILBOX } from './mail.js';
 import { HEN_AT as TREE_HEN, TOP_Y } from './tree.js';
+import { HEN_AT as PRANK_HEN } from './farces.js';
 
 export const COCOTTE = [
   {
@@ -190,6 +191,14 @@ export const COCOTTE = [
     hint: {
       fr: 'Cocotte voulait être l’étoile : elle est perchée tout en haut du grand sapin, sur la place du village !',
       en: 'Cocotte wanted to be the star: she is perched right at the top of the big tree, on the village square!',
+    },
+  },
+  {
+    // Prank day (J24): the real Cocotte, among the nine cardboard ones, by the cats' basket (she moves her head!).
+    day: 24, pos: { x: PRANK_HEN.x, z: PRANK_HEN.z }, ry: 0.7, pose: 'sit',
+    hint: {
+      fr: 'Dix Cocottes dans le village, mais une seule est la vraie : celle qui bouge la tête ! Cherche près du panier des chats.',
+      en: 'Ten Cocottes in the village, but only one is the real one: the one that moves her head! Look near the cats’ basket.',
     },
   },
 ];

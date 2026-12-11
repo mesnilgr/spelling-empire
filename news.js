@@ -398,4 +398,17 @@ export const NEWS = [
       a: { fr: 'Le sapin !', en: 'The Christmas tree!' },
     },
   },
+  {
+    // J24 (v1.42.0): prank day (Alaric's zombie prank in his prank box, ten Cocottes but nine are cardboard, the sheep's glasses, Fer dances, clown-nosed zombies) and the great Empire rally (eight flags, a stamp each, the diploma and the gold medal).
+    id: '1.42.0-farces', day: 24, date: '2026-12-11', emoji: '🤡', show: 'prankbox',
+    title: { fr: 'Journée des farces et grand rallye', en: 'Prank day and the great rally' },
+    text: {
+      fr: 'Aujourd’hui, c’est la journée des farces ! Regarde bien les moutons et Fer… Et lance-toi dans le grand rallye de l’Empire pour gagner ton diplôme !',
+      en: 'Today is prank day! Look closely at the sheep and Iron… And join the great Empire rally to win your diploma!',
+    },
+    riddle: {
+      q: { fr: 'Qu’est-ce qui devient de plus en plus mouillé quand il sèche ?', en: 'What gets wetter and wetter the more it dries?' },
+      a: { fr: 'Une serviette !', en: 'A towel!' },
+    },
+  },
 ];

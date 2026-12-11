@@ -1984,3 +1984,13 @@ body.is-building .action-buttons, body.is-building .joystick, body.is-building .
 .qb-state { font-size: 0.9rem; min-height: 1.2em; }
 .qb-actions { display: flex; justify-content: space-between; margin-top: 14px; gap: 12px; }
 .qb-actions .btn-primary { flex: 1; font-size: 1.2rem; }
+/* J24: the rally card and the diploma */
+.rally-hud { background: rgba(232, 120, 40, 0.92); letter-spacing: 2px; font-size: 1.3rem; }
+.diploma-card { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 260; width: min(440px, calc(100vw - 32px)); padding: 22px 24px; border-radius: 22px; border: 6px solid #f6c43a; background: #fff8e4; color: #4a3218; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,0.4); animation: diploma-pop 0.5s ease-out; }
+.diploma-card h2 { margin: 6px 0 10px; font-size: 1.5rem; color: #a8302a; }
+.diploma-card p { margin: 6px 0; font-size: 1.15rem; font-weight: 700; }
+.diploma-card .diploma-medal { font-size: 3.4rem; line-height: 1; }
+.diploma-card .diploma-stamps { font-size: 1.4rem; letter-spacing: 3px; }
+.diploma-card .diploma-date { font-size: 0.95rem; opacity: 0.7; }
+.diploma-card .btn { margin-top: 10px; }
+@keyframes diploma-pop { from { transform: translate(-50%, -50%) scale(0.3) rotate(-8deg); opacity: 0; } to { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 1; } }

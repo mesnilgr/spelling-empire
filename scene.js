@@ -20,6 +20,7 @@ import { KitchenManager, GOLD_SPEED } from './kitchen.js';
 import { QuestBoard } from './quests.js';
 import { MailManager } from './mail.js';
 import { XmasTree } from './tree.js';
+import { FarceManager } from './farces.js';
 import { LavaWagon } from './volcano.js';
 import { ArcheryRange } from './archery.js';
 import { PetManager } from './pet.js';
@@ -292,6 +293,8 @@ export class GameScene {
     this.mail = new MailManager(this);
     // The village Christmas tree (J23): on the square, the baubles, the garlands, the ladder, the star, the lights.
     this.xtree = new XmasTree(this);
+    // Prank day and the great rally (J24): Alaric's prank box, the cardboard Cocottes, the rally's arch and flags.
+    this.farce = new FarceManager(this);
     // The volcano roller coaster (J16): the lava wagon in front of the fire portal; the Fire World is loaded apart.
     this.fireWagon = new LavaWagon(this);
     // Building mode (J17): the building plot south of the album, its sign; the blocks the child puts down.
@@ -2639,7 +2642,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.garden?.update(dt); this.pals?.update(dt); this.kitchen?.update(dt); this.questBoard?.update(dt); this.mail?.update(dt); this.xtree?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.garden?.update(dt); this.pals?.update(dt); this.kitchen?.update(dt); this.questBoard?.update(dt); this.mail?.update(dt); this.xtree?.update(dt); this.farce?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen && !this.build?.active) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); } // (building: nothing comes to bother the builder)

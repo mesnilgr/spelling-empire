@@ -455,6 +455,21 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const texts = Object.values(TX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('Caramel', 2, true, true))] : Array.isArray(v) ? v : Object.values(v)));
   assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'tree: no question asked by intonation alone');
 }
+// Prank day and the great rally (J24): texts in both languages, 9 cardboard Cocottes (session 1), 8 flags + the finish (session 2).
+{
+  const { FX, SPOTS, REAL, FAKES, GAGS, FLAGS, HOP, HOP_TO, BOX } = await import('./farces.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(FX.fr) === keys(FX.en) && keys(FX.fr.gags) === keys(FX.en.gags) && keys(FX.fr.places) === keys(FX.en.places), 'farces: the French and English texts have the same keys');
+  assert(SPOTS.length === 10 && FAKES.length === 9 && !FAKES.includes(REAL) && FAKES.length >= 7, 'farces: ten Cocottes, nine of cardboard (9 words in session 1), one real');
+  assert(GAGS.every((g) => FX.fr.gags[g] && FX.en.gags[g]), 'farces: a line for each trick of the cardboard Cocottes');
+  assert(FLAGS.length === 8 && FLAGS.length + 1 >= 7 && FLAGS.every((f) => FX.fr.places[f.id] && FX.en.places[f.id]), 'farces: eight flags and the finish (9 words in session 2), a place name for each');
+  const pts = [BOX, ...SPOTS, ...FLAGS, HOP_TO];
+  const close = pts.flatMap((a, i) => pts.slice(i + 1).filter((b) => Math.hypot(a.x - b.x, a.z - b.z) < 2.3).map((b) => `${a.x},${a.z}~${b.x},${b.z}`));
+  assert(!close.length && HOP >= 0 && HOP < FLAGS.length, 'farces: the box, the Cocottes and the flags are far enough apart to touch one at a time', close.join(' '));
+  assert(pts.every((q) => Math.hypot(q.x, q.z) < 32), 'farces: everything is in the village (no long walk between two words)');
+  const texts = Object.values(FX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('du sapin', 2, 8))] : Object.values(v)));
+  assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'farces: no question asked by intonation alone');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');
