@@ -411,4 +411,17 @@ export const NEWS = [
       a: { fr: 'Une serviette !', en: 'A towel!' },
     },
   },
+  {
+    // J25 (v1.43.0): the Fire World through the portal (the purple swirl): the basalt raft on the lava river, the geysers to calm, the glowing stones, the magma cubes (boing!), the dog's fireproof boots; then the fortress (lava into obsidian, the gate, the chest) and the glowing stone lamp in the cottage.
+    id: '1.43.0-feu', day: 25, date: '2026-12-12', emoji: '🌋', show: 'portal',
+    title: { fr: 'Le Monde de feu', en: 'The Fire World' },
+    text: {
+      fr: 'Le portail s’ouvre sur un monde de flammes : le Monde de feu ! Rivières de lave et pierres qui brillent… Explore-le, mais garde ton seau près de toi !',
+      en: 'The portal opens onto a world of flames: the Fire World! Rivers of lava and stones that shine… Explore it, but keep your bucket close!',
+    },
+    riddle: {
+      q: { fr: 'Qu’est-ce qui est rouge, très chaud, et fait glouglou ?', en: 'What is red, very hot, and goes glug glug?' },
+      a: { fr: 'Une rivière de lave qui a soif !', en: 'A thirsty lava river!' },
+    },
+  },
 ];

@@ -201,6 +201,15 @@ export const COCOTTE = [
       en: 'Ten Cocottes in the village, but only one is the real one: the one that moves her head! Look near the cats’ basket.',
     },
   },
+  {
+    // `world`: in the Fire World (J25), sunbathing on a rock by the lava river, wearing sunglasses (lavaworld.js
+    // draws her; one touches her from the raft). The position is the fire portal, where the way in is.
+    day: 25, pos: { x: 40, z: -25 }, world: 'lava', pose: 'sit',
+    hint: {
+      fr: 'Cocotte est partie en vacances au Monde de feu ! Elle prend le soleil sur un rocher, au bord de la rivière de lave… avec des lunettes de soleil !',
+      en: 'Cocotte went on vacation to the Fire World! She is sunbathing on a rock by the lava river… wearing sunglasses!',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).

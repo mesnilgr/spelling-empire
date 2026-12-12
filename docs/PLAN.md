@@ -635,7 +635,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Aujourd'hui, c'est la journée des farces ! Regarde bien les moutons et Fer… Et lance-toi dans le grand rallye de l'Empire pour gagner ton diplôme ! »
   - Devinette : « Qu'est-ce qui devient de plus en plus mouillé quand il sèche ? » — « Une serviette ! »
 
-- [ ] **J25 · sam. 12 déc. · v1.43.0 — Le Monde de feu (le monde de lave).**
+- [x] **J25 · sam. 12 déc. · v1.43.0 — Le Monde de feu (le monde de lave).** (complète ; le portail allumé ouvre maintenant le Monde de feu (`lavaworld.js`, un monde porté comme le traîneau du pôle Nord : le radeau de basalte, puis le chemin à pied) au lieu du parcours de lave, toujours là à pied à côté du portail ; partie 1 = 3 geysers + 5 pierres lumineuses (8 mots), les cubes de magma qui rebondissent, le cube sur la tête du héros puis du chien, les bottes anti-feu du chien ; partie 2 = 2 geysers, le quai, puis à pied : 3 rivières de lave changées en obsidienne avec le seau, la porte, le coffre (un cube de magma en sort, puis la lanterne), le portail du retour (8 mots) ; la lampe de pierre lumineuse est dans la chaumière, près de la porte à droite ; Cocotte prend le soleil en lunettes sur un rocher au bord de la rivière (ligne `world: 'lava'` de `cocotte.js` : une Cocotte dans un monde chargé) ; pour J26–J27 : `game.lavaw` (`gate`, `chest`, `lamp`) et `LavaWorld` (`part: 2` = la forteresse et sa cour))
   - (Le Monde de feu existe depuis J16, avec le grand huit du volcan et les Flammèches : J25 réutilise ce monde
     et y ajoute l'arrivée à pied par le portail, le radeau, les geysers et les pierres lumineuses.)
   - Session 1 : le portail mène au **monde de lave**, un **monde séparé, chargé avec le système de mondes**

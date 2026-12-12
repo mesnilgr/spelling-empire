@@ -470,6 +470,19 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const texts = Object.values(FX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('du sapin', 2, 8))] : Object.values(v)));
   assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'farces: no question asked by intonation alone');
 }
+// The Fire World (J25): texts in both languages, 8 stops a session (≥ 7 words each), no question by intonation alone.
+{
+  const { LWX, STOPS1, STOPS2, GEYSERS1, GEYSERS2, STONES, STREAMS } = await import('./lavaworld.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(LWX.fr) === keys(LWX.en), 'fire world: the French and English texts have the same keys');
+  assert(STOPS1.length >= 7 && STOPS1.filter((k) => k === 'geyser').length === GEYSERS1 && STOPS1.filter((k) => k === 'stone').length === STONES, 'fire world: session 1 = 3 geysers + 5 glowing stones (8 words)');
+  assert(STOPS2.length >= 7 && STOPS2.filter((k) => k === 'geyser').length === GEYSERS2 && STOPS2.filter((k) => k === 'stream').length === STREAMS && ['gate', 'chest', 'portal'].every((k) => STOPS2.includes(k)), 'fire world: session 2 = 2 geysers, 3 lava streams, the gate, the chest, the portal home (8 words)');
+  const texts = Object.values(LWX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('Caramel', 2, 3, 5))] : []));
+  assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'fire world: no question asked by intonation alone');
+  const { COCOTTE } = await import('./cocotte.js');
+  const hen = COCOTTE.find((c) => c.day === 25);
+  assert(hen?.world === 'lava' && /lunettes de soleil/.test(hen.hint.fr) && /sunglasses/.test(hen.hint.en), 'fire world: Cocotte hides in the Fire World, in sunglasses');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');

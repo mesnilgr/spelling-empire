@@ -305,7 +305,7 @@ export class GameScene {
     // La chasse au trésor du pirate (J10): the trunk by the wreck, the X of the clues, the diving bell on the pier.
     this.pirate = new PirateHunt(this);
     const hen = cocotteToday(Math.max(...NEWS.filter((n) => !n.from).map((n) => n.day)));
-    if (hen && !hen.album) this.cocotte = new Cocotte(this, hen);
+    if (hen && !hen.album && !hen.world) this.cocotte = new Cocotte(this, hen);
   }
 
   // Left standing still for a while, the hero does a little dance (and the dog a twirl).
@@ -340,7 +340,7 @@ export class GameScene {
       old.obj.active = false; old.obj.labelEl?.remove();
       this.interactables = this.interactables.filter((i) => i !== old.obj);
     }
-    this.cocotte = row && !row.album ? new Cocotte(this, row) : null;
+    this.cocotte = row && !row.album && !row.world ? new Cocotte(this, row) : null; // (`world`: she hides in a loaded world, J25)
   }
 
   _insideAnyHouse(x, z, margin = 0.6) {
