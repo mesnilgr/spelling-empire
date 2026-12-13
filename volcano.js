@@ -224,7 +224,7 @@ export class LavaWagon {
 
 // ===== The Flammèches =====
 // A little flying flame: round belly, a flame tip, two flame wings, big eyes and grumpy brows. One mesh (it glows).
-function flameGeo() {
+export function flameGeo() {
   const tip = coneG(0.22, 0.55, LAVA_Y, 6); tip.rotateZ(-0.35);
   const wings = [-1, 1].map((sd) => { const w = coneG(0.16, 0.5, 0xff8a2a, 5); w.rotateZ(sd * 1.15); return at(w, sd * 0.5, 0.25, -0.05); });
   return merge([
@@ -244,7 +244,7 @@ function crownGeo() {
   return g;
 }
 // A sulky little cloud of smoke: grey puffs, half-closed eyes, a pout. One mesh.
-function smokeGeo() {
+export function smokeGeo() {
   return merge([
     sphG(0.55, 0x8a8682, 8, 6), at(sphG(0.4, 0x7a7672, 8, 6), -0.5, -0.08, 0), at(sphG(0.42, 0x9a9692, 8, 6), 0.48, -0.05, 0.02), at(sphG(0.34, 0x6e6a66, 7, 5), 0.05, 0.38, -0.05),
     box(0.2, 0.06, 0.06, 0xffffff, -0.17, 0.12, 0.52), box(0.2, 0.06, 0.06, 0xffffff, 0.17, 0.12, 0.52),

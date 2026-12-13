@@ -17,6 +17,8 @@ import { box, merge, MAT, colorize, samplePath, posAt, dirAt } from './mine.js';
 import { model } from './fauna.js';
 import { buildCocotte } from './cocotte.js';
 import { disposeTree } from './worlds.js';
+import { Groin, coinGeo, itemGeo, stallGeo, goldPileGeo, TRADES, FLAMES4 } from './groins.js';
+import { flameGeo, smokeGeo } from './volcano.js';
 
 export const LAVA_ORIGIN = new THREE.Vector3(1800, 0, 1800); // far from the island and the other worlds
 export const SPEED = 7.5; // m/s, the raft on the river
@@ -25,6 +27,16 @@ export const GEYSERS1 = 3, STONES = 5, GEYSERS2 = 2, STREAMS = 3;
 // The stops of each session, in order (a word each).
 export const STOPS1 = ['geyser', 'stone', 'stone', 'geyser', 'stone', 'stone', 'geyser', 'stone'];
 export const STOPS2 = ['geyser', 'geyser', 'stream', 'stream', 'stream', 'gate', 'chest', 'portal'];
+// J26 (v1.44.0), the inhabitants of the Fire World: part 3 = the market of the Groins d'or (seven trades along the
+// river); part 4 = the bucket of water, then on foot in the fortress: six Flammèches to put out, Lingot shows the way to
+// the lava dragon's lair (no word: he points), the portal home.
+export const STOPS3 = TRADES.map(() => 'trade');
+export const STOPS4 = ['bucket', ...Array.from({ length: FLAMES4 }, () => 'flame'), 'lair', 'portal'];
+const AT3 = [0.1, 0.22, 0.34, 0.46, 0.58, 0.7, 0.82];
+const AT4 = [0.07];
+const HEN3 = 3; // J26: Cocotte sits on the pile of gold of the 4th stall
+export const LAIR = { x: -13.2, z: -141 }; // the lava dragon's lair: a dark door in the fortress's west wall
+const COURT = { x: 0, z: -139 }; // the middle of the courtyard (the Flammèches circle round it)
 // Where the stops are on the river (a fraction of its length); session 2's geysers are elsewhere.
 const AT1 = [0.13, 0.24, 0.35, 0.46, 0.57, 0.67, 0.78, 0.89];
 const AT2 = [0.3, 0.66];
@@ -254,7 +266,8 @@ export class LavaWorld {
   blocked() { return true; } // (one never walks freely here: the raft, then the path, carry the hero)
   get riding() { return !!this.ride; }
   get fast() { return window.__se?.lavaFast ?? 1; }
-  get stopKinds() { return this.part === 2 ? STOPS2 : STOPS1; }
+  get stopKinds() { return this.part === 4 ? STOPS4 : this.part === 3 ? STOPS3 : this.part === 2 ? STOPS2 : STOPS1; }
+  get walks() { return this.part === 2 || this.part === 4; }
   _static(m) { m.castShadow = false; m.receiveShadow = false; m.matrixAutoUpdate = false; m.updateMatrix(); this.root.add(m); return m; }
 
   build() {
@@ -268,18 +281,20 @@ export class LavaWorld {
     const cnt = {};
     const kinds = this.stopKinds;
     let riverK = 0;
-    const riverAt = this.part === 2 ? AT2 : AT1;
+    const riverAt = this.part === 4 ? AT4 : this.part === 3 ? AT3 : this.part === 2 ? AT2 : AT1;
     this.stops = kinds.map((kind) => {
       const i = (cnt[kind] = (cnt[kind] ?? -1) + 1);
-      if (kind === 'geyser' || kind === 'stone') return { kind, i, on: 'river', s: this.river.len * riverAt[riverK++] };
-      const z = kind === 'stream' ? STREAM_Z[i] + 2.4 : kind === 'gate' ? GATE_Z + 3 : kind === 'chest' ? CHEST_Z + 2 : HOME_Z + 3.8;
+      if (['geyser', 'stone', 'trade', 'bucket'].includes(kind)) return { kind, i, on: 'river', s: this.river.len * riverAt[riverK++] };
+      const z = kind === 'stream' ? STREAM_Z[i] + 2.4 : kind === 'gate' ? GATE_Z + 3 : kind === 'chest' || kind === 'flame' || kind === 'lair' ? CHEST_Z + 2 : HOME_Z + 3.8;
       return { kind, i, on: 'walk', s: near(this.walk, 0, z) };
     });
     this.gagS = this.part === 1 && this.trip === 0 ? this.river.len * GAG_AT : -1;
-    this.fortS = this.part === 1 ? this.river.len * 0.94 : -1;
+    this.fortS = this.part === 1 || this.part === 3 ? this.river.len * 0.94 : -1;
     this._ground(); this._river(); this._decor(); this._sky();
     this._geysers(); this._stones(); this._cubes(); this._portals();
-    if (this.part === 2) { this._streams(); this._fortress(); } else this._fortress(true);
+    if (this.walks) { this._streams(); this._fortress(); } else this._fortress(true);
+    if (this.part === 3) this._market();
+    if (this.part === 4) this._court();
     // The raft (the hero stands on it, the dog sits at the front with his boots on).
     this.raft = new THREE.Group();
     this.raft.add(new THREE.Mesh(raftGeo(), MAT({ roughness: 0.8 })));
@@ -288,7 +303,8 @@ export class LavaWorld {
     this.flyStone = new THREE.Mesh(glowStoneGeo(0.7), BASIC()); this.flyStone.visible = false; this.root.add(this.flyStone);
     this.splash = null;
     // Cocotte, sunbathing on a rock with her sunglasses (until she is found).
-    if (this.henOn) {
+    if (this.henOn && this.part >= 3) this._hen26();
+    else if (this.henOn) {
       const st = this.stops.find((x, k) => this.part === 1 ? k === HEN_STOP : x.kind === 'geyser' && x.i === 1) ?? this.stops[0];
       const s0 = Math.min(this.river.len, st.s + (this.part === 1 ? 0 : -8));
       const p = posAt(this.river, s0, new THREE.Vector3()), d = dirAt(this.river, s0), side = new THREE.Vector3(-d.z, 0, d.x);
@@ -458,8 +474,8 @@ export class LavaWorld {
     // the arrival portal (behind the platform) and the portal home (beside the quay, or in the fortress)
     const mk = (x, z, ry) => { const g = new THREE.Group(); g.add(new THREE.Mesh(portalGeo(), pm)); const sw = swirlMesh(); sw.position.y = 2.2; g.add(sw); g.position.copy(this._w(x, z)); g.rotation.y = ry; this.root.add(g); return { g, sw }; };
     this.portalIn = mk(START.x, START.z + 3, 0);
-    this.portalHome = this.part === 2 ? mk(0, HOME_Z, 0) : mk(PORTAL1.x, PORTAL1.z, -0.5);
-    if (this.part === 2) this.portalHome.sw.visible = false;
+    this.portalHome = this.walks ? mk(0, HOME_Z, 0) : mk(PORTAL1.x, PORTAL1.z, -0.5);
+    if (this.walks) this.portalHome.sw.visible = false;
   }
   // Session 2: the three streams of lava across the path (lava, then obsidian).
   _streams() {
@@ -510,6 +526,135 @@ export class LavaWorld {
     this.root.add(this.lantern);
   }
 
+
+  // ===== J26: the market of the Groins d'or (part 3) =====
+  _groin(x, z, ry, vest) {
+    const G = new Groin(this.groinMat ??= MAT({ roughness: 0.7 }), vest);
+    G.y0 = this.groundAt(x, z); G.ry0 = ry;
+    G.g.position.set(x, G.y0, z); G.g.rotation.y = ry;
+    this.root.add(G.g);
+    return G;
+  }
+  _stallAt(s, sgn, vest) {
+    const p = posAt(this.river, s, new THREE.Vector3()), d = dirAt(this.river, s), side = new THREE.Vector3(-d.z, 0, d.x);
+    const face = Math.atan2(-side.x * sgn, -side.z * sgn); // (facing the river)
+    const q = p.clone().addScaledVector(side, 8.2 * sgn); q.y = this.groundAt(q.x, q.z);
+    const stall = new THREE.Mesh(this.stallG ??= stallGeo(), this.stallMat ??= MAT({ roughness: 0.8 }));
+    stall.position.copy(q); stall.rotation.y = face; this.root.add(stall);
+    const gp = p.clone().addScaledVector(side, 6.4 * sgn);
+    const groin = this._groin(gp.x, gp.z, face, vest);
+    return { s, sgn, p, side, d, stall, groin, q };
+  }
+  _market() {
+    const VESTS = [0x6a3a9a, 0x2a7a5a, 0x3a5ab8, 0xb83a5a, 0x6a3a9a, 0x2a7a5a, 0x3a5ab8];
+    this.stalls = this.stops.filter((x) => x.kind === 'trade').map((st, i) => ({ ...this._stallAt(st.s, i % 2 ? -1 : 1, VESTS[i]), st, item: TRADES[i], given: false }));
+    this.coin = new THREE.Mesh(coinGeo(1.4), MAT({ roughness: 0.3, metalness: 0.6, emissive: 0x403000 }));
+    this.coin.visible = false; this.root.add(this.coin);
+    this.flyItem = new THREE.Mesh(itemGeo('shoe'), MAT({ roughness: 0.5 }));
+    this.flyItem.visible = false; this.root.add(this.flyItem);
+  }
+  // A trade: the hero throws a gold coin; the Groin stares (the first one bites it: "Croc! Ouch!"), dances, then throws
+  // back something odd, which lands in the raft's basket.
+  _actTrade(a, dt, once) {
+    const o = a.o, G = o.groin, head = G.g.position.clone().setY(G.y0 + 1.5);
+    if (a.k < 0.8) { const u = a.k / 0.8; this.coin.position.lerpVectors(a.from, head, u); this.coin.position.y += Math.sin(u * Math.PI) * 2.2; this.coin.rotation.y = u * 14; }
+    else once('catch', () => { this.coin.visible = false; G.play(o.st.i === 0 ? 'bite' : 'wow'); this.s.particleBurst(head, '#ffd34a', 16); this.onCatch?.(o); });
+    if (a.k > 3.4) {
+      once('throw', () => { this.flyItem.geometry.dispose(); this.flyItem.geometry = itemGeo(o.item); this.flyItem.visible = true; this.onThrow?.(o); });
+      const u = Math.min(1, (a.k - 3.4) / 1.1), to = this.basket.getWorldPosition(new THREE.Vector3());
+      this.flyItem.position.lerpVectors(head, to, u); this.flyItem.position.y += Math.sin(u * Math.PI) * 2.6; this.flyItem.rotation.set(u * 5, u * 8, 0);
+      if (u >= 1) once('land', () => {
+        this.flyItem.visible = false; o.given = true;
+        const n = this.basket.children.length, m = new THREE.Mesh(itemGeo(o.item), this.flyItem.material);
+        m.scale.setScalar(0.55); m.position.set((n % 3 - 1) * 0.24, 0.02 + Math.floor(n / 3) * 0.18, (n % 2) * 0.14 - 0.07); m.rotation.y = n * 1.3;
+        this.basket.add(m);
+        this.s.particleBurst(to, '#ffe27a', 14);
+        this.onItem?.(o);
+      });
+    }
+  }
+  // Cocotte (J26): on a pile of gold — beside the 4th stall of the market, or by Lingot in the courtyard.
+  _hen26() {
+    let q, ry;
+    if (this.part === 3) { const o = this.stalls[HEN3]; q = o.q.clone().addScaledVector(o.d, 2.6); ry = o.stall.rotation.y; }
+    else { q = this._w(-9.5, -144.5); ry = Math.PI / 2; }
+    q.y = this.groundAt(q.x, q.z);
+    const pile = new THREE.Mesh(goldPileGeo(), MAT({ roughness: 0.35, metalness: 0.5 }));
+    pile.position.copy(q); pile.rotation.y = ry; this.root.add(pile);
+    this.hen = buildCocotte();
+    this.hen.position.copy(q).setY(q.y + 0.85); this.hen.rotation.y = ry;
+    this.root.add(this.hen);
+    this.henObj = this.s._addInteractable({ kind: 'lavahen', world: 'lava', worldPos: this.hen.position.clone(), iconY: 1.4, reach: 13, hitRadius: 1.1 });
+    this.objs.push(this.henObj);
+    this.s.setSpotMaterial(this.henObj, 'talk', '🐔 Cocotte');
+  }
+  // ===== J26: the fortress's courtyard (part 4): the water stall, six Flammèches, Lingot and the dragon's lair =====
+  _court() {
+    // The streams were turned into obsidian (J25), the gate is open, the chest was emptied.
+    for (const st of this.streams) { st.lava.visible = false; st.obs.visible = true; st.done = true; }
+    this.gateGoal = 1; this.gateOpen = 1;
+    for (const m of [this.chest, this.lidPivot, this.lantern]) if (m) m.visible = false;
+    // The water stall, at the start of the river: a Groin with a barrel of fresh water.
+    const st = this.stops.find((x) => x.kind === 'bucket');
+    this.bucketStall = this._stallAt(st.s, 1, 0x3a5ab8);
+    const bq = this.bucketStall.q.clone().addScaledVector(this.bucketStall.d, -1.8);
+    this._static(Object.assign(new THREE.Mesh(merge([at(cylG(0.6, 0.6, 1.2, 0x7a4a22, 10), bq.x, bq.y + 0.6, bq.z), at(cylG(0.62, 0.62, 0.1, 0x3a3a3e, 10), bq.x, bq.y + 0.3, bq.z), at(cylG(0.62, 0.62, 0.1, 0x3a3a3e, 10), bq.x, bq.y + 0.95, bq.z), at(cylG(0.52, 0.52, 0.04, 0x3a9ae8, 10), bq.x, bq.y + 1.2, bq.z)]), MAT({ roughness: 0.7 }))));
+    this.bucket = new THREE.Mesh(itemGeo('bucket'), MAT({ roughness: 0.5, metalness: 0.3 }));
+    this.bucket.visible = false; this.root.add(this.bucket);
+    this.hasBucket = false;
+    // Lingot waits in the courtyard, by the lair's door.
+    this.lingot = this._groin(-10.4, -139.6, Math.PI / 2 + 0.5);
+    // The lair: a dark door in the west wall, two sleepy glowing eyes in the dark, and a rocky hill behind.
+    const c = this._w(LAIR.x, LAIR.z, 0);
+    this.lairDoor = c.clone();
+    const rim = [];
+    for (let y = 0; y < 5; y++) rim.push(box(1.0, 1, 1.3, y % 2 ? BAS : BAS_L, c.x + 0.1, c.y + 0.5 + y, c.z - 2.6), box(1.0, 1, 1.3, y % 2 ? BAS_L : BAS, c.x + 0.1, c.y + 0.5 + y, c.z + 2.6));
+    for (let k = -2; k <= 2; k++) rim.push(box(1.0, 1, 1.3, k % 2 ? BAS : BAS_L, c.x + 0.1, c.y + 5.2, c.z + k * 1.05));
+    rim.push(box(0.3, 4.7, 4.0, 0x0a0606, c.x - 0.05, c.y + 2.35, c.z));
+    rim.push(at(coneG(14, 20, 0x3a1410, 9), c.x - 16, c.y + 9, c.z));
+    this._static(new THREE.Mesh(merge(rim), MAT({ roughness: 0.9 })));
+    this.lairEyes = new THREE.Mesh(model([[0.5, 0.26, 0.06, 0xffa01a, -0.55, 0, 0], [0.5, 0.26, 0.06, 0xffa01a, 0.55, 0, 0], [0.12, 0.24, 0.07, 0x2a0a04, -0.55, 0, 0.01], [0.12, 0.24, 0.07, 0x2a0a04, 0.55, 0, 0.01]]), BASIC());
+    this.lairEyes.position.set(c.x + 0.15, c.y + 2.6, c.z); this.lairEyes.rotation.y = Math.PI / 2;
+    this.root.add(this.lairEyes);
+    // Six Flammèches circling the courtyard (each comes in front of the hero at its stop).
+    const fg = flameGeo(), sg = smokeGeo(), fm = BASIC(), sm = MAT({ roughness: 1 });
+    this.flames = Array.from({ length: FLAMES4 }, (_, i) => {
+      const mesh = new THREE.Mesh(fg, fm), smoke = new THREE.Mesh(sg, sm);
+      smoke.visible = false;
+      this.root.add(mesh, smoke);
+      // where its sulky cloud goes to sit: on top of the walls, in a row
+      const perch = this._w(i < 3 ? -14 : 14, GATE_Z - 5 - (i % 3) * 5, 0); perch.y = this.groundAt(perch.x, perch.z) + 7.6;
+      return { i, mesh, smoke, pos: new THREE.Vector3(), out: false, ph: (i / FLAMES4) * Math.PI * 2, sk: 0, perch, sneeze: 2 + i * 1.3 };
+    });
+    this._flamesStep(0);
+  }
+  _flamesStep(dt) {
+    const r = this.ride, cur = r && (r.stage === 'stop' || r.stage === 'act') && this.curStop?.kind === 'flame' ? this.curStop.i : -1;
+    const c = this._w(COURT.x, COURT.z, 0);
+    for (const f of this.flames) {
+      if (f.out) {
+        // the sulky cloud floats up to its perch on the wall, and sneezes now and then
+        f.sk += dt;
+        f.smoke.position.lerp(f.perch, Math.min(1, dt * 1.2));
+        f.smoke.rotation.y = Math.sin(this.t + f.i) * 0.3;
+        f.sneeze -= dt;
+        if (f.sneeze <= 0) { f.sneeze = 5 + ((f.i * 7) % 5); this.s.particleBurst(f.smoke.position.clone(), '#ffa040', 8); this.onSmokeSneeze?.(f); }
+        continue;
+      }
+      if (f.i === cur && this.pose) {
+        const { p, d } = this.pose, goal = p.clone().addScaledVector(d, 3.2).add(new THREE.Vector3(0, 1.7 + Math.sin(this.t * 3) * 0.12, 0));
+        f.pos.lerp(goal, Math.min(1, dt * 3 + (dt === 0 ? 1 : 0)));
+        f.mesh.lookAt(p.x, f.pos.y, p.z);
+      } else {
+        const a = f.ph + this.t * 0.6;
+        f.pos.set(c.x + Math.cos(a) * 6.5, c.y + 3.2 + Math.sin(this.t * 2 + f.i) * 0.5, c.z + Math.sin(a) * 6.5);
+        f.mesh.rotation.set(0, -a, 0);
+      }
+      f.mesh.position.copy(f.pos);
+      const sq = 1 + Math.sin(this.t * 9 + f.i) * 0.06; f.mesh.scale.set(sq, 2 - sq, sq);
+    }
+  }
+
   // ===== The ride =====
   spawn() {
     const s = this.s;
@@ -553,7 +698,7 @@ export class LavaWorld {
     } else if (r.stage === 'dock') {
       if (r.t > 1.6 && !r.said.dock) {
         r.said.dock = true;
-        if (this.part === 2) { r.on = 'walk'; r.s = 0; r.stage = 'go'; this.onWalk?.(); }
+        if (this.walks) { r.on = 'walk'; r.s = 0; r.stage = 'go'; this.onWalk?.(); }
         else { r.stage = 'end'; this.onEnd?.(); }
       }
     }
@@ -572,6 +717,10 @@ export class LavaWorld {
     if (st.kind === 'gate') { this.gateGoal = 1; a.dur = 2.8; }
     if (st.kind === 'chest') a.dur = 6.4;
     if (st.kind === 'portal') { this.portalHome.sw.visible = true; this.portalHome.sw.scale.setScalar(0.01); a.dur = 3.0; }
+    if (st.kind === 'trade') { a.o = this.stalls[st.i]; a.dur = 5.2; a.from = this.s.player.position.clone().setY(this.s.player.position.y + 1.3); this.coin.visible = true; }
+    if (st.kind === 'bucket') { a.o = this.bucketStall; a.dur = 3.4; a.from = a.o.groin.g.position.clone().setY(a.o.groin.g.position.y + 1.2); }
+    if (st.kind === 'flame') { a.o = this.flames[st.i]; a.dur = 3.0; }
+    if (st.kind === 'lair') { a.dur = 5.2; }
     r.act = a; r.stage = 'act';
   }
   _act(a, dt) {
@@ -618,6 +767,23 @@ export class LavaWorld {
         this.lantern.rotation.y = u * 6;
         if (a.k > 4.6) once('in', () => { for (const m of [...this.basket.children]) this.basket.remove(m); this.s.particleBurst(this.lantern.position.clone().setY(this.lantern.position.y + 1), '#ffe27a', 24); this.onLampLit?.(); });
       }
+    } else if (st.kind === 'trade') this._actTrade(a, dt, once);
+    else if (st.kind === 'bucket') {
+      // The Groin of the water stall fills the bucket and throws it: the hero catches it.
+      const u = Math.min(1, a.k / 1.2), to = this.s.player.position.clone().setY(this.s.player.position.y + 1.0);
+      if (a.k < 0.3) once('fill', () => { a.o.groin.play('dance'); for (let i = 0; i < 3; i++) this.s.particleBurst(a.from.clone().setY(a.from.y + 0.4), i % 2 ? '#7ad8ff' : '#ffffff', 10); });
+      this.bucket.visible = true;
+      if (u < 1) { this.bucket.position.lerpVectors(a.from, to, u); this.bucket.position.y += Math.sin(u * Math.PI) * 2.4; this.bucket.rotation.set(u * 6, 0, 0); }
+      else once('got', () => { this.hasBucket = true; this.onBucket?.(); });
+    } else if (st.kind === 'flame') {
+      // A jet of water from the bucket, then pschhh! the Flammèche turns into a sulky little cloud.
+      const f = a.o, hero = this.s.player.position;
+      if (a.k < 1.0 && Math.random() < dt * 34) this.s.particleBurst(hero.clone().setY(hero.y + 1.2).lerp(f.pos, Math.min(1, a.k / 0.9)), Math.random() < 0.5 ? '#7ad8ff' : '#ffffff', 2);
+      if (a.k > 0.95) once('out', () => { f.out = true; f.mesh.visible = false; f.smoke.visible = true; f.smoke.position.copy(f.pos); f.sk = 0; this.s.particleBurst(f.pos.clone(), '#ffffff', 22); this.onFlameOut?.(f); });
+    } else if (st.kind === 'lair') {
+      once('point', () => { this.lingot.play('point'); this.onLair?.(); });
+      if (a.k > 1.6) once('snore', () => this.onSnore?.());
+      if (Math.random() < dt * 6) this.s.particleBurst(this.lairDoor.clone().setY(this.lairDoor.y + 2.4 + Math.random()), Math.random() < 0.5 ? '#8a8682' : '#5a5652', 3);
     } else if (st.kind === 'portal') {
       const u = Math.min(1, a.k / 1.2);
       this.portalHome.sw.scale.setScalar(Math.max(0.01, u));
@@ -670,7 +836,7 @@ export class LavaWorld {
       this.pose = { p: q.clone(), d: new THREE.Vector3(Math.sin(wy), 0, Math.cos(wy)) };
     }
     if (r.stage === 'intro') pl.position.y += Math.max(0, 1 - r.t) * 0.6; // (out of the portal: a little hop)
-    pl.userData.armsUp = (r.gag && r.gag.step === 1) || (r.act?.st.kind === 'chest' && r.act.k > 4) || (r.act?.st.kind === 'stream' && r.act.k < 1.2);
+    pl.userData.armsUp = (r.gag && r.gag.step === 1) || (r.act?.st.kind === 'chest' && r.act.k > 4) || (r.act?.st.kind === 'stream' && r.act.k < 1.2) || (r.act?.st.kind === 'flame' && r.act.k < 1.0) || (r.act?.st.kind === 'trade' && r.act.k < 0.5);
     s.playerVY = 0; s.onGround = true; s.lastGroundAt = s.clock.elapsedTime;
   }
   seatDog(pet, t) {
@@ -695,6 +861,9 @@ export class LavaWorld {
     const st = (r.stage === 'stop' || r.stage === 'act') ? this.curStop : null;
     if (st?.kind === 'geyser') { const g = this.geysers.find((x) => x.st === st); out.copy(p).addScaledVector(side, 7).addScaledVector(d, -3).add(new THREE.Vector3(0, 3.5, 0)); look.copy(p).lerp(g.p, 0.6).add(new THREE.Vector3(0, 1.4, 0)); return `g${st.i}`; }
     if (st?.kind === 'stone') { const o = this.stones.find((x) => x.st === st); out.copy(p).addScaledVector(side, -6 * STONE_SIDE[st.i]).addScaledVector(d, -4).add(new THREE.Vector3(0, 3.6, 0)); look.copy(p).lerp(o.m.position, 0.55).add(new THREE.Vector3(0, 0.8, 0)); return `s${st.i}`; }
+    if (st?.kind === 'trade' || st?.kind === 'bucket') { const o = st.kind === 'trade' ? this.stalls[st.i] : this.bucketStall, sg = o.sgn; out.copy(p).addScaledVector(side, -6 * sg).addScaledVector(d, -4).add(new THREE.Vector3(0, 3.4, 0)); look.copy(p).lerp(o.groin.g.position, 0.6).add(new THREE.Vector3(0, 1.1, 0)); return `t${st.kind}${st.i}`; }
+    if (st?.kind === 'flame') { const f = this.flames[st.i]; out.copy(p).addScaledVector(d, -4.5).addScaledVector(side, 2.4).add(new THREE.Vector3(0, 2.6, 0)); look.copy(p).lerp(f.pos, 0.6).add(new THREE.Vector3(0, 0.6, 0)); return 'flame'; }
+    if (st?.kind === 'lair') { out.copy(p).add(new THREE.Vector3(4.5, 3.6, 3.5)); look.copy(this.lairDoor).lerp(p, 0.3).add(new THREE.Vector3(0, 1.6, 0)); return 'lair'; }
     if (r.gag && r.gag.step >= 0 && r.gag.step < 4) { out.copy(p).addScaledVector(d, 5.5).addScaledVector(side, 2.5).add(new THREE.Vector3(0, 1.8, 0)); look.copy(p).add(new THREE.Vector3(0, 1.4, 0)); return 'gag'; }
     if (st?.kind === 'chest') { out.copy(p).addScaledVector(d, -4).addScaledVector(side, 3).add(new THREE.Vector3(0, 3.2, 0)); look.copy(this.chest.position).add(new THREE.Vector3(0, 0.8, 0)); return 'chest'; }
     if (st?.kind === 'gate' || st?.kind === 'portal' || st?.kind === 'stream') { out.copy(p).addScaledVector(d, -6).addScaledVector(side, 2.5).add(new THREE.Vector3(0, 4.2, 0)); look.copy(p).addScaledVector(d, 4).add(new THREE.Vector3(0, 1.2, 0)); return `w${st.kind}${st.i}`; }
@@ -743,6 +912,12 @@ export class LavaWorld {
       this.cubes.setMatrixAt(i, this._m);
     });
     this.cubes.instanceMatrix.needsUpdate = true;
+    if (this.stalls) for (const o of this.stalls) o.groin.update(dt);
+    if (this.bucketStall) this.bucketStall.groin.update(dt);
+    if (this.lingot) this.lingot.update(dt);
+    if (this.flames) this._flamesStep(dt);
+    if (this.hasBucket && this.bucket && this.pose) { const { p, d } = this.pose; this.bucket.position.set(p.x - d.z * 0.45 + d.x * 0.2, p.y + 0.55, p.z + d.x * 0.45 + d.z * 0.2); this.bucket.rotation.set(0, Math.atan2(d.x, d.z), Math.sin(this.t * 6) * 0.06); }
+    if (this.lairEyes) { const blink = Math.sin(this.t * 0.9) > 0.92; this.lairEyes.scale.y = blink ? 0.1 : 1; }
     // the gate opens
     if (this.doors) { this.gateOpen += (this.gateGoal - this.gateOpen) * Math.min(1, dt * 1.5); for (const dp of this.doors) dp.rotation.y = dp.userData.sg * this.gateOpen * 1.7; }
     if (this.lantern?.visible) this.lantern.userData.glow.rotation.y += dt;

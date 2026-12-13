@@ -483,6 +483,22 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const hen = COCOTTE.find((c) => c.day === 25);
   assert(hen?.world === 'lava' && /lunettes de soleil/.test(hen.hint.fr) && /sunglasses/.test(hen.hint.en), 'fire world: Cocotte hides in the Fire World, in sunglasses');
 }
+// The inhabitants of the Fire World (J26): texts in both languages, 7 trades in session 1, the bucket + 6 Flammèches +
+// the portal in session 2 (≥ 7 words each), no question by intonation alone, Cocotte on the pile of gold.
+{
+  const { GWX, TRADES, FLAMES4 } = await import('./groins.js');
+  const { STOPS3, STOPS4 } = await import('./lavaworld.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(GWX.fr) === keys(GWX.en) && keys(GWX.fr.items) === keys(GWX.en.items) && TRADES.every((t) => GWX.fr.items[t] && GWX.en.items[t] && GWX.fr.names[t] && GWX.en.names[t]), 'groins: the French and English texts have the same keys, one line per trade');
+  assert(STOPS3.length === TRADES.length && TRADES.length >= 7 && STOPS3.every((k) => k === 'trade'), 'groins: session 1 = 7 trades (7 words)');
+  const words4 = STOPS4.filter((k) => k !== 'lair').length;
+  assert(words4 >= 7 && STOPS4.filter((k) => k === 'flame').length === FLAMES4 && FLAMES4 === 6 && STOPS4[0] === 'bucket' && STOPS4.includes('lair') && STOPS4.at(-1) === 'portal', 'groins: session 2 = the bucket, 6 Flammèches, the lair, the portal home (8 words)');
+  const texts = Object.values(GWX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('Caramel', 2, 6, true))] : Object.values(v)));
+  assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'groins: no question asked by intonation alone');
+  const { COCOTTE } = await import('./cocotte.js');
+  const hen = COCOTTE.find((c) => c.day === 26);
+  assert(hen?.world === 'lava' && /pile de pièces d’or/.test(hen.hint.fr) && /pile of gold/.test(hen.hint.en), 'groins: Cocotte sits on a pile of gold at the market');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');

@@ -44,6 +44,7 @@ import { TX as TREEX, BALL_WORDS as TREE_BALLS, BALL_COLORS as TREE_BALL_COLORS,
 import { FX as FARCEX, FAKES as FARCE_FAKES, GAGS as FARCE_GAGS, FLAGS as FARCE_FLAGS, HOP as FARCE_HOP, HOP_TO as FARCE_HOP_TO, PRANK_HOURS } from './farces.js';
 import { PoleWorld } from './northpole.js';
 import { LavaWorld, LWX, STONES, GEYSERS1, GEYSERS2, STREAMS, buildGlowLamp } from './lavaworld.js';
+import { GWX, TRADES, FLAMES4, SHOE_L, buildShoeStand } from './groins.js';
 import { VX, FireWorld, STAR_CAP } from './volcano.js';
 import { WX, SLED_AT, HATS as HAT_N, RUNS, SledWorld, adventDay, noelWord, doorGift } from './winter.js';
 import { PROGRAMME, PROGRAMME_SHARE, SENTENCES_READY, PROGRAMME_WORDS, PHRASE_CANDIDATES, themesFor, themeWords, themeDay, upcomingThemes } from './programme.js';
@@ -897,7 +898,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), speakTest: (x) => speak(x), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), xtree: () => game?.xtree ?? null, treeW: () => scene3D?.xtree ?? null, treeLines: () => treeLines(), farce: () => game?.farce ?? null, farceW: () => scene3D?.farce ?? null, farceLines: () => farceLines(), lavaw: () => game?.lavaw ?? null, lavaWorld: () => lavaWorld(), lavaLamp: () => lamp3D, lavaLines: () => lavaLines(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), speakTest: (x) => speak(x), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), xtree: () => game?.xtree ?? null, treeW: () => scene3D?.xtree ?? null, treeLines: () => treeLines(), farce: () => game?.farce ?? null, farceW: () => scene3D?.farce ?? null, farceLines: () => farceLines(), lavaw: () => game?.lavaw ?? null, lavaWorld: () => lavaWorld(), lavaLamp: () => lamp3D, lavaLines: () => lavaLines(), groins: () => game?.groins ?? null, groinW: () => scene3D?.groin ?? null, groinLines: () => groinLines(), shoeStand: () => shoe3D, lavaPlan: () => lavaPlan(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -923,7 +924,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook', 'questboard', 'qparcel', 'peddler', 'llama', 'qstatue', 'mailbox', 'pigeon', 'npsleigh', 'xtree', 'xgift', 'prankbox', 'fakehen', 'balise', 'lavahen', 'glowlamp'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook', 'questboard', 'qparcel', 'peddler', 'llama', 'qstatue', 'mailbox', 'pigeon', 'npsleigh', 'xtree', 'xgift', 'prankbox', 'fakehen', 'balise', 'lavahen', 'glowlamp', 'groin', 'shoestand'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -989,6 +990,7 @@ function saveGame() {
     xtree: game.xtree ?? null,
     farce: game.farce ?? null,
     lavaw: game.lavaw ?? null,
+    groins: game.groins ?? null,
     build: game.build ?? null,
     fire: game.fire ?? null,
     album: game.album ?? null,
@@ -1043,6 +1045,7 @@ function continueGame() {
     xtree: s.xtree ? JSON.parse(JSON.stringify(s.xtree)) : null,
     farce: s.farce ? JSON.parse(JSON.stringify(s.farce)) : null,
     lavaw: s.lavaw ? JSON.parse(JSON.stringify(s.lavaw)) : null,
+    groins: s.groins ? JSON.parse(JSON.stringify(s.groins)) : null,
     build: s.build ? JSON.parse(JSON.stringify(s.build)) : null,
     fire: s.fire ? JSON.parse(JSON.stringify(s.fire)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
@@ -1207,6 +1210,8 @@ function interactWith(obj) {
   if (obj.kind === 'prankbox') { farceTouch(); return; }
   if (obj.kind === 'lavahen') { lavaHenTouch(); return; }
   if (obj.kind === 'glowlamp') { lampTouch(); return; }
+  if (obj.kind === 'groin') { groinTouch(); return; }
+  if (obj.kind === 'shoestand') { shoeTouch(); return; }
   if (obj.kind === 'fakehen') { fakeTouch(obj.fake); return; }
   if (obj.kind === 'balise') { flagTouch(obj.flag); return; }
   if (obj.kind === 'fishcrate') { palsCrateTouch(); return; }
@@ -1484,7 +1489,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickQuests(0.3); tickMail(0.3); tickTree(0.3); tickFarce(0.3); tickLava(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickQuests(0.3); tickMail(0.3); tickTree(0.3); tickFarce(0.3); tickLava(0.3); tickGroins(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold || buildOn();
   tickNews();
 }, 300);
@@ -1715,6 +1720,7 @@ function onPartTwo(key) {
   if (key === 'J23') onTreePartTwo();
   if (key === 'J24') onFarcePartTwo();
   if (key === 'J25') onLavaPartTwo();
+  if (key === 'J26') onGroinPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1914,7 +1920,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), questSpeech(), mailSpeech(), treeSpeech(), farceSpeech(), lavaSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), questSpeech(), mailSpeech(), treeSpeech(), farceSpeech(), lavaSpeech(), groinSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1957,6 +1963,7 @@ function renderToday() {
   for (const line of treeLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of farceLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of lavaLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of groinLines()) kids.push(el('p', 'journal-copper', line));
   const bph = buildPhotoEl(); if (bph) kids.push(bph);
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
@@ -8872,7 +8879,9 @@ function lavaPortalGo() {
   const st = lavaState(), x = lwx();
   if (lavaBusy() || lavaWorld() || spellContext || scene3D.worlds?.current) return;
   partState('J25');
-  if (lava1Done(st) && !lavaPartTwo()) { sfxPop(); sayLv(`🌀 ${x.soon1}`); return; }
+  const plan = lavaPlan();
+  if (!plan) { sfxPop(); sayLv(`🌀 ${x.soon1}`); return; }
+  if (plan >= 3) partState('J26');
   if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
   st.woke = true; saveGame();
   newsTarget = null; updateMapPins();
@@ -8903,17 +8912,17 @@ function enterLava() {
   showWorldLoading(x.loading, '🌋');
   afterPaint(() => {
     if (!game || !scene3D) { lavaLoading = false; $('#world-loading').hidden = true; return; }
-    const two = lava1Done(st) && lavaPartTwo();
-    const henOn = henRow()?.day === 25 && !henFound();
-    const lw = new LavaWorld(scene3D, { part: two ? 2 : 1, trip: two ? st.trips2 : st.trips, hen: henOn });
+    const part = lavaPlan() || 1, two = part === 2, gs = groinState();
+    const henOn = (henRow()?.day === 25 ? part <= 2 : henRow()?.day === 26 ? part >= 3 : false) && !henFound();
+    const lw = new LavaWorld(scene3D, { part, trip: part === 4 ? gs.trips2 : part === 3 ? gs.trips : two ? st.trips2 : st.trips, hen: henOn });
     scene3D.worlds.enter(lw);
     wireLava(lw);
     lvWait = 0;
     saveGame();
     hideWorldLoading(1500, () => {
       lavaLoading = false;
-      const say = two ? x.arrive2 : st.trips ? x.arrive : x.arriveFirst;
-      toast(`🌋 ${say}`, 5000); speak(say, 0.95);
+      const gx = gwx(), say = part === 4 ? gx.arrive4 : part === 3 ? (gs.trips ? gx.arrive : gx.arriveFirst) : two ? x.arrive2 : st.trips ? x.arrive : x.arriveFirst;
+      toast(`${part >= 3 ? '🐷' : '🌋'} ${say}`, 5000); speak(say, 0.95);
       defiMsgAt = performance.now() + 2500;
     });
   });
@@ -8922,10 +8931,12 @@ function lavaFloat(pos, text, color = '#ffffff', dy = 2.2) { winterFloat(pos, te
 function wireLava(lw) {
   const x = lwx(), st = lavaState();
   const two = lw.part === 2;
-  lw.onGo = () => { sfxSplash(); if (!two && !st.trips) setTimeout(() => { if (lavaWorld() === lw && !spellContext) { toast(`🟥 ${x.cubes}`, 4500); speak(x.cubes, 1.0); sfxBoing(); } }, 4200); };
+  if (lw.part >= 3) wireGroins(lw);
+  lw.onGo = () => { sfxSplash(); if (lw.part === 1 && !st.trips) setTimeout(() => { if (lavaWorld() === lw && !spellContext) { toast(`🟥 ${x.cubes}`, 4500); speak(x.cubes, 1.0); sfxBoing(); } }, 4200); };
   lw.onBoots = () => { if (!gardenDogOn()) return; setTimeout(() => { if (lavaWorld() !== lw) return; sfxBark(); lavaFloat(scene3D.pet.mesh.position, '👢👢', '#ffffff', 1.4); }, 2600); };
   lw.onStop = (k, stp) => {
     lvWait = 0;
+    if (lw.part >= 3) { groinStop(lw, k, stp); return; }
     const l = stp.kind === 'geyser' ? x.geyser : stp.kind === 'stone' ? x.stone : stp.kind === 'stream' ? x.stream : stp.kind === 'gate' ? x.gate : stp.kind === 'chest' ? x.chest : x.home;
     if (stp.kind === 'geyser') { sfxRumble(); scene3D.screenShake?.(0.15); }
     toast(`${stp.kind === 'stone' ? '💡' : stp.kind === 'geyser' ? '🌋' : stp.kind === 'stream' ? '🔥' : stp.kind === 'portal' ? '🌀' : '🏰'} ${l}`, 3500);
@@ -8939,7 +8950,7 @@ function wireLava(lw) {
     if (step === 'plouf') { sfxPlop(); sfxSplash(); setTimeout(sfxLaugh, 400); toast(`🟥 ${x.gagPlouf}`, 4000); speak(`${gardenDogOn() ? x.gagDog(dogName()) + ' ' : ''}${x.gagPlouf}`, 1.05); }
   };
   lw.onFortress = () => { toast(`🏰 ${x.fortress}`, 5000); speak(x.fortress, 1.0); };
-  lw.onDock = () => { sfxClunk(); if (!two) { toast(`🌀 ${x.quay1}`, 4000); speak(x.quay1, 1.0); } else { toast(`🪣 ${x.quay2}`, 5000); speak(x.quay2, 1.0); } };
+  lw.onDock = () => { sfxClunk(); if (lw.part === 4) { toast(`🪣 ${gwx().quay4}`, 5000); speak(gwx().quay4, 1.0); } else if (lw.part === 3) { toast(`🌀 ${x.quay1}`, 4000); speak(x.quay1, 1.0); } else if (!two) { toast(`🌀 ${x.quay1}`, 4000); speak(x.quay1, 1.0); } else { toast(`🪣 ${x.quay2}`, 5000); speak(x.quay2, 1.0); } };
   lw.onWalk = () => {};
   lw.onObsidian = () => { sfxSplash(); setTimeout(sfxPschh, 300); setTimeout(sfxClunk, 900); };
   lw.onGate = () => { sfxCreak(); setTimeout(sfxStomp, 1400); toast(`🏰 ${x.gateOpen}`, 3500); };
@@ -8951,7 +8962,15 @@ function wireLava(lw) {
     if (a.st.kind === 'portal') exitLava(true);
   };
   lw.onEnd = () => {
-    if (!two) {
+    if (lw.part === 3) {
+      // End of J26's session 1 (the market): back home by the dock's portal.
+      const gs = groinState();
+      gs.trips++;
+      const first = !gs.done1;
+      gs.done1 = gs.done1 || gs.trades >= TRADES.length;
+      saveGame();
+      setTimeout(() => { if (lavaWorld() === lw) { sfxWouch(); exitLava(first); } }, 2200);
+    } else if (lw.part === 1) {
       // End of session 1 (the dock and its portal home).
       st.trips++;
       const first = !st.done1;
@@ -8976,11 +8995,14 @@ function openLavaWord(k) {
   lvWait = 0;
   const stp = lw.stops[k];
   const T = { geyser: ['geyserTitle', 'geyserInstr', 'geyserLead', '🌋'], stone: ['stoneTitle', 'stoneInstr', 'stoneLead', '💡'], stream: ['streamTitle', 'streamInstr', 'streamLead', '🪣'], gate: ['gateTitle', 'gateInstr', 'gateLead', '🏰'], chest: ['chestTitle', 'chestInstr', 'chestLead', '🎁'], portal: ['homeTitle', 'homeInstr', 'homeLead', '🌀'] }[stp.kind];
-  spellContext = { type: 'lvword', stop: k, kind: stp.kind, word: (k === 3 ? phraseIfDue() : null) ?? pickWord(levelAt(0)), tries: 0, lead: x[T[2]] };
-  openSpellModal(`${T[3]} ${x[T[0]]}`, x[T[1]], T[3]);
+  const G = { trade: ['tradeTitle', 'tradeInstr', 'tradeLead', '🪙'], bucket: ['bucketTitle', 'bucketInstr', 'bucketLead', '🪣'], flame: ['flameTitle', 'flameInstr', 'flameLead', '🔥'] }[stp.kind];
+  const TT = G ?? T, X = G ? gwx() : x;
+  spellContext = { type: 'lvword', stop: k, kind: stp.kind, word: (k === 3 ? phraseIfDue() : null) ?? pickWord(levelAt(0)), tries: 0, lead: X[TT[2]] };
+  openSpellModal(`${TT[3]} ${X[TT[0]]}`, X[TT[1]], TT[3]);
 }
 function lavaSpelled(ctx) {
   const x = lwx(), st = lavaState(), lw = lavaWorld(), k = ctx.stop, kind = ctx.kind;
+  if ((lw?.part ?? 0) >= 3) return groinSpelled(ctx);
   const two = lw?.part === 2;
   let text = '';
   if (kind === 'geyser') { if (two) st.geysers2 = Math.min(GEYSERS2, st.geysers2 + 1); else st.geysers = Math.min(GEYSERS1, st.geysers + 1); text = x.geyserCalm; }
@@ -8996,8 +9018,9 @@ function lavaSpelled(ctx) {
 function exitLava(first = false) {
   const x = lwx(), st = lavaState(), lw = lavaWorld();
   if (!lw || lavaLoading) return;
-  const two = lw.part === 2;
+  const two = lw.part === 2, part = lw.part, gs = groinState();
   if (two) { st.trips2++; if (!st.lamp) { st.lamp = true; } }
+  if (part === 4) { gs.trips2++; gs.done2 = true; gs.lair = true; }
   saveGame();
   lavaLoading = true;
   showWorldLoading(x.loadingBack, '🏡');
@@ -9007,8 +9030,19 @@ function exitLava(first = false) {
     hideWorldLoading(1100, () => {
       lavaLoading = false;
       if (!game) return;
-      applyLavaLook();
-      if (!two && st.done1 && !st.done1Said) {
+      applyLavaLook(); applyGroinLook();
+      if (part === 3 && gs.done1 && !gs.done1Said) {
+        gs.done1Said = true; saveGame();
+        progress.stars += 5; game.starsEarned += 5; updateGameUI();
+        queueLvMsg(`🏆 ${gwx().done1}`, undefined, 'victory', 'shoestand', 'gdone1');
+        if (groinPartTwo()) onGroinPartTwo(true);
+      }
+      if (part === 4 && !gs.done2Said) {
+        gs.done2Said = true; saveGame();
+        progress.stars += 10; game.starsEarned += 10; updateGameUI();
+        queueLvMsg(`🐷 ${gwx().done2}`, undefined, 'victory', null, 'gdone2');
+      }
+      if (part === 1 && st.done1 && !st.done1Said) {
         st.done1Said = true; saveGame();
         progress.stars += 5; game.starsEarned += 5; updateGameUI();
         queueLvMsg(`🏆 ${x.done1(st.stones)}`, undefined, 'victory', null, 'done1');
@@ -9033,9 +9067,10 @@ function onLavaPartTwo(force = false) {
 function lavaHenTouch() {
   const lw = lavaWorld(), x = lwx();
   if (!lw?.hen?.visible || henFound()) return;
+  const day = henRow()?.day ?? 25, line = day === 26 ? gwx().hen : x.hen;
   lw.henFly();
-  henReward(25);
-  setTimeout(() => { if (lavaWorld()) { toast(`🐔 ${x.hen}`, 5000); speak(x.hen, 0.95); } }, 1800);
+  henReward(day);
+  setTimeout(() => { if (lavaWorld()) { toast(`🐔 ${line}`, 5000); speak(line, 0.95); } }, 1800);
 }
 function lampTouch() {
   const x = lwx();
@@ -9064,7 +9099,7 @@ function tickLava(dt) {
     if (lvDwell[key] > 0.8 && lvCool[key] <= 0) { lvCool[key] = cool; lvDwell[key] = 0; if (line) sayLv(line, 5000); }
   };
   const P = scene3D.portalObj?.worldPos;
-  const portalLine = !game.portalLit ? `🌀 ${x.portalOff}` : lava1Done(st) && !lavaPartTwo() ? `🌀 ${x.soon1}` : `🌀 ${x.portalOn}`;
+  const portalLine = !game.portalLit ? `🌀 ${x.portalOff}` : !lavaPlan() ? `🌀 ${x.soon1}` : `🌀 ${x.portalOn}`;
   dwell('portal', P ?? null, 2.6, portalLine);
   dwell('lamp', st.lamp && lamp3D?.userData.obj ? lamp3D.userData.obj.worldPos : null, 1.8, `💡 ${x.lamp}`, 60);
   if (lvMsgs.length && !mineBusy() && !spellContext && !world && performance.now() > lvBusyUntil && performance.now() - Math.max(defiMsgAt, lvSaidAt) > 3800) {
@@ -9093,6 +9128,195 @@ function lavaLines() {
 }
 function lavaSpeech() {
   const l = lavaLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/ · \S+ /g, '. ').replace(/·/g, '.').replace(/ ✓/g, (lang === 'en' ? ' yes' : ' oui')).replace(/ …/g, (lang === 'en' ? ' not yet' : ' pas encore')).replace(/(\d+)\/(\d+)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
+/* ===== THE INHABITANTS OF THE FIRE WORLD (J26) ===== */
+// Lingot the Groin d'or waits beside the fire portal. The wow: touch him, he sees the hero's gold, his eyes pop out,
+// he jumps and spins in a fountain of gold coins, then hops into the portal. Session 1 (part 3 of the Fire World):
+// the market of the Groins d'or along the lava river: seven trades, a word each (the word becomes a gold coin; the
+// first Groin bites it: "Croc! Ouch, my tooth!"; they stare, dance and throw back odd things: a single golden shoe,
+// which then stands in the cottage, a pink feather, a rubber duck, a smelly sock, a sneezing mushroom, the recipe for
+// a bucket of water, two diamonds). Session 2 (part 4): the bucket of water (a word), then on foot in the fortress:
+// six Flammèches to splash (a word each: they become sulky little clouds that sneeze on the walls), Lingot shows the
+// door of the lava dragon's lair (a snore: J27), the portal home. Cocotte sits on a pile of gold in the market.
+const gwx = () => GWX[lang] ?? GWX.fr;
+const groinPartTwo = () => releasePart(26) === 2;
+function groinState() {
+  return (game.groins ??= { met: false, trades: 0, items: [], done1: false, trips: 0, bucket: false, flames: 0, lair: false, done2: false, trips2: 0, done1Said: false, done2Said: false, bite: false });
+}
+// Which part of the Fire World the portal opens onto (0: none for now, the fortress opens next time).
+// J26's market comes first once Lingot was met; J25's trips come next; then J26's fortress; then replays.
+function lavaPlan() {
+  const st = lavaState(), gs = game?.groins;
+  const p2 = lava1Done(st) && lavaPartTwo();
+  if (gs?.met && !gs.done1) return 3;
+  if (!lava1Done(st)) return 1;
+  if (p2 && !st.lamp) return 2;
+  if (gs?.done1 && groinPartTwo()) return 4;
+  if (gs?.met) return 3;
+  return p2 ? 2 : 0;
+}
+let shoe3D = null, grGame = null, grP2Said = false, grDwell = 0, grCool = 0, shoeDwell = 0, shoeCool = 0, grWowing = false;
+function sfxOink() { playTone(320, 0.14, 'sawtooth', 0.06, 0, 240); playNoise({ type: 'bandpass', freq: 500, q: 2, volume: 0.1, duration: 0.14 }); playTone(300, 0.16, 'sawtooth', 0.06, 0.22, 220); playNoise({ type: 'bandpass', freq: 460, q: 2, volume: 0.1, duration: 0.16, delay: 0.22 }); }
+function setupGroins() {
+  if (shoe3D || !scene3D) return;
+  const house = scene3D.houses?.find((h) => h.type === 'cottage');
+  if (!house) return;
+  shoe3D = buildShoeStand();
+  shoe3D.position.set(SHOE_L.x, 0.12, SHOE_L.z);
+  shoe3D.visible = false;
+  house.group.add(shoe3D);
+  house.group.updateMatrixWorld(true);
+  const wp = house.group.localToWorld(shoe3D.position.clone());
+  shoe3D.userData.obj = scene3D._addInteractable({ kind: 'shoestand', worldPos: wp, iconY: 1.6, reach: 2.0, hitRadius: 0.5, active: false });
+  if (scene3D.groin) {
+    scene3D.setSpotMaterial(scene3D.groin.obj, 'talk', `🐷 Lingot`);
+    scene3D.groin.onGone = () => { const x = gwx(), m = game?.portalLit ? x.follow : x.followOff; grWowing = false; queueLvMsg(`🌀 ${m}`, undefined, 'pop', 'portal', 'follow'); lvSaidAt = 0; defiMsgAt = 0; };
+  }
+}
+function applyGroinLook() {
+  const gs = game?.groins;
+  const W = scene3D?.groin;
+  if (W && !W.hop && !grWowing) W.setShown(!gs?.met);
+  const on = !!gs?.items?.includes('shoe');
+  if (shoe3D) {
+    shoe3D.visible = on;
+    const o = shoe3D.userData.obj;
+    if (o && o.active !== on) { o.active = on; if (on) scene3D.setSpotMaterial(o, 'talk', `👟 ${lang === 'en' ? 'Golden shoe' : 'Chaussure dorée'}`); else if (o.labelEl) o.labelEl.style.display = 'none'; }
+  }
+}
+function groinSync() {
+  if (grGame === game) return;
+  grGame = game; grP2Said = false; grWowing = false;
+  applyGroinLook();
+}
+// The wow: Lingot sees the hero's gold.
+function groinTouch() {
+  const W = scene3D?.groin, gs = groinState(), x = gwx();
+  if (!W || W.hop || grWowing || spellContext || lavaBusy()) return;
+  grWowing = true;
+  gs.met = true; partState('J26'); saveGame();
+  newsTarget = null; updateMapPins();
+  playSinceWord = 0;
+  sfxOink(); setTimeout(sfxCoins, 500); setTimeout(sfxCoins, 1100);
+  W.groin.play('wow');
+  sayLv(`🐷 ${x.wow}`, 4500);
+  const P = W.groin.g.position;
+  for (let i = 0; i < 8; i++) setTimeout(() => scene3D?.particleBurst(P.clone().setY(P.y + 1.8 + (i % 3) * 0.5), i % 2 ? '#ffd34a' : '#fff4a0', 20), i * 200);
+  launchConfetti();
+  window.__se && (window.__se.groinWowAt = performance.now());
+  setTimeout(() => { if (!game) return; W.groin.play('dance'); sfxOink(); sayLv(`🐷 ${x.hello}`, 7000); }, 2600);
+  setTimeout(() => { if (!game) return; W.jumpIn(); sfxWouch(); }, window.__se?.groinFast ? 4000 : 9500);
+}
+function shoeTouch() {
+  const x = gwx();
+  sfxDing();
+  if (shoe3D?.userData.obj) scene3D.particleBurst(shoe3D.userData.obj.worldPos.clone().setY(1.2), '#ffd34a', 14);
+  sayLv(`👟 ${x.shoe}`, 5000);
+}
+function onGroinPartTwo(force = false) {
+  const gs = game?.groins;
+  if (!gs?.done1 || grP2Said || gs.done2) return;
+  grP2Said = true;
+  if (!force && gs.trips2) return;
+  setTimeout(() => { if (!game) return; const P = scene3D?.portalObj?.worldPos; if (P) for (let i = 0; i < 3; i++) setTimeout(() => scene3D?.particleBurst(P.clone().setY(P.y + 1.6), '#ffd34a', 16), i * 250); queueLvMsg(`🐷 ${gwx().partTwo}`, undefined, 'pop', 'portal', 'gp2'); }, 1500);
+}
+// The Fire World's parts 3 and 4: what happens at each stop.
+function wireGroins(lw) {
+  const x = gwx(), gs = groinState();
+  lw.onCatch = (o) => {
+    if (o.st.i === 0) { gs.bite = true; sfxCrunch(); setTimeout(sfxOink, 400); setTimeout(sfxLaugh, 900); toast(`🐷 ${x.bite}`, 4000); speak(x.bite, 1.05); }
+    else { sfxOink(); sfxCoins(); lavaFloat(o.groin.g.position, `😲 ${x.ooh}`, '#ffd34a', 2.4); speak(x.ooh, 1.05); }
+  };
+  lw.onThrow = () => { sfxBoingSoft(); };
+  lw.onItem = (o) => {
+    const it = o.item, l = x.items[it];
+    gs.items = [...new Set([...(gs.items ?? []), it])];
+    if (it === 'diamond') { game.materials.diamond = (game.materials.diamond ?? 0) + 2; renderCraftMenu(); }
+    saveGame(); updateGameUI();
+    sfxStar(); setTimeout(sfxDing, 200);
+    if (it === 'duck') setTimeout(sfxQuack, 300);
+    if (it === 'mushroom') setTimeout(sfxSneeze, 200);
+    let say = l;
+    if (it === 'sock' && gardenDogOn()) { say = `${l} ${x.dogSock(dogName())}`; setTimeout(sfxSneeze, 900); }
+    toast(`🎁 ${say}`, 5000); speak(say, 1.0);
+  };
+  lw.onBucket = () => { gs.bucket = true; saveGame(); sfxSplash(); toast(`🪣 ${x.bucketGot}`, 4000); speak(x.bucketGot, 1.0); };
+  lw.onFlameOut = (f) => {
+    sfxPschh(); setTimeout(sfxSneeze, 700);
+    lavaFloat(f.pos, '💨 Pschhh !', '#ffffff', 1.2);
+    if (lw.flames.every((q) => q.out)) setTimeout(() => { if (lavaWorld() !== lw) return; sfxLaugh(); toast(`☁️ ${x.sulk}`, 4500); speak(x.sulk, 1.0); }, 2200);
+  };
+  lw.onSmokeSneeze = (f) => { if (!spellContext && lavaWorld() === lw && Math.random() < 0.5) { lavaFloat(f.smoke.position, lang === 'en' ? 'Achoo!' : 'Atchoum !', '#ffd0a0', 1); playNoise({ type: 'highpass', freq: 2200, q: 0.5, volume: 0.06, duration: 0.2 }); } };
+  lw.onLair = () => { sfxOink(); toast(`🐷 ${x.lair}`, 5000); speak(x.lair, 0.95); };
+  lw.onSnore = () => { sfxSnore(); setTimeout(sfxSnore, 1400); setTimeout(sfxRumble, 600); scene3D.screenShake?.(0.12); setTimeout(() => { if (lavaWorld() !== lw) return; gs.lair = true; saveGame(); toast(`🐉 ${x.snore}`, 6000); speak(x.snore, 0.95); }, 1500); };
+}
+function groinStop(lw, k, stp) {
+  const x = gwx();
+  if (stp.kind === 'lair') {
+    // No word here: Lingot points the way, the dragon snores.
+    setTimeout(() => { if (lavaWorld() === lw) lw.doStop(k); }, window.__se?.lavaFast ? 400 : 1200);
+    return;
+  }
+  let l = stp.kind === 'trade' ? x.trade : stp.kind === 'bucket' ? x.bucket : x.flame;
+  if (stp.kind === 'flame' && stp.i === 0) l = `${x.court} ${l}`;
+  if (stp.kind === 'portal') l = lwx().home;
+  if (stp.kind === 'trade') { sfxOink(); lw.stalls[stp.i]?.groin.play('wow'); }
+  if (stp.kind === 'flame') sfxSneeze();
+  toast(`${stp.kind === 'trade' ? '🐷' : stp.kind === 'bucket' ? '🪣' : stp.kind === 'flame' ? '🔥' : '🌀'} ${l}`, 4000);
+  if (stp.kind !== 'portal') speak(l, 1.0);
+  setTimeout(() => openLavaWord(k), window.__se?.lavaFast ? 300 : (stp.kind === 'flame' && stp.i === 0 ? 4200 : 2000));
+}
+function groinSpelled(ctx) {
+  const x = gwx(), gs = groinState(), lw = lavaWorld(), k = ctx.stop, kind = ctx.kind;
+  let text = '';
+  if (kind === 'trade') { gs.trades = Math.min(TRADES.length, gs.trades + 1); text = x.coin; }
+  if (kind === 'bucket') text = x.bucketGot;
+  if (kind === 'flame') { gs.flames = Math.min(FLAMES4, gs.flames + 1); text = x.flameOut((lw?.flames.filter((f) => f.out).length ?? 0) + 1, FLAMES4); }
+  if (kind === 'portal') text = lwx().homeGo;
+  progress.stars += 1; game.starsEarned += 1;
+  saveGame(); updateGameUI();
+  return { text: `${kind === 'trade' ? '🪙' : kind === 'bucket' ? '🪣' : kind === 'flame' ? '☁️' : '🌀'} ${text}`, say: text, emoji: kind === 'trade' ? '🪙' : null, after: () => { playSinceWord = 0; lavaWorld()?.doStop(k); } };
+}
+function tickGroins(dt) {
+  if (!game || !scene3D || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  setupGroins();
+  if (game.story?.intro) partState('J26');
+  groinSync();
+  const gs = groinState(), x = gwx();
+  if (groinPartTwo()) onGroinPartTwo();
+  applyGroinLook();
+  // Rien de muet: Lingot and the golden shoe say what they are.
+  const p = scene3D.player.position, free = !scene3D.worlds?.current && !lavaBusy() && !spellContext && $('#news-modal').hidden && !grWowing;
+  const W = scene3D.groin, L = W?.obj.worldPos;
+  grCool -= dt; shoeCool -= dt;
+  grDwell = free && W?.shown && L && Math.hypot(p.x - L.x, p.z - L.z) < 3 ? grDwell + dt : 0;
+  if (grDwell > 0.8 && grCool <= 0) { grCool = 25; grDwell = 0; sfxOink(); sayLv(`🐷 ${x.meet}`, 5000); }
+  const S = shoe3D?.userData.obj;
+  shoeDwell = free && S?.active && Math.hypot(p.x - S.worldPos.x, p.z - S.worldPos.z) < 1.8 ? shoeDwell + dt : 0;
+  if (shoeDwell > 0.8 && shoeCool <= 0) { shoeCool = 60; shoeDwell = 0; sayLv(`👟 ${x.shoe}`, 5000); }
+}
+// The journal: the two parts, the trades and what they gave, the bucket, the Flammèches, the lair, the shoe.
+function groinLines() {
+  const gs = game?.groins, x = gwx(), dx = dtx();
+  if (!game) return [];
+  if (!gs?.met) return [`🐷 ${x.name} : ${x.notYet}`];
+  const two = groinPartTwo();
+  const p1 = gs.done1 ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : gs.done2 ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🐷 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(gs.trades, TRADES.length)];
+  if (gs.items?.length) l.push(x.itemsLine(TRADES.filter((t) => gs.items.includes(t)).map((t) => x.names[t]).join(', ')));
+  if (two && gs.done1) l.push(x.lines2(gs.bucket, gs.flames, FLAMES4, gs.lair));
+  if (gs.items?.includes('shoe')) l.push(x.shoeLine);
+  if (gs.done2) l.push(x.friendLine);
+  return l;
+}
+function groinSpeech() {
+  const l = groinLines(), dx = dtx();
   if (!l.length) return '';
   if (l.length === 1) return l[0].replace(/^\S+ /, '');
   const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/ · \S+ /g, '. ').replace(/·/g, '.').replace(/ ✓/g, (lang === 'en' ? ' yes' : ' oui')).replace(/ …/g, (lang === 'en' ? ' not yet' : ' pas encore')).replace(/(\d+)\/(\d+)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
@@ -12004,7 +12228,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : obj.kind === 'questboard' ? '📋' : obj.kind === 'qparcel' ? '🎁' : obj.kind === 'peddler' ? '🛒' : obj.kind === 'llama' ? '🦙' : obj.kind === 'qstatue' ? '🗿' : obj.kind === 'mailbox' ? '📬' : obj.kind === 'pigeon' ? '🕊️' : obj.kind === 'npsleigh' ? '🛷' : obj.kind === 'xtree' ? '🎄' : obj.kind === 'xgift' ? '🎁' : obj.kind === 'prankbox' ? '🃏' : obj.kind === 'fakehen' ? '🐔' : obj.kind === 'balise' ? '🚩' : obj.kind === 'lavahen' ? '🐔' : obj.kind === 'glowlamp' ? '💡' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : obj.kind === 'questboard' ? '📋' : obj.kind === 'qparcel' ? '🎁' : obj.kind === 'peddler' ? '🛒' : obj.kind === 'llama' ? '🦙' : obj.kind === 'qstatue' ? '🗿' : obj.kind === 'mailbox' ? '📬' : obj.kind === 'pigeon' ? '🕊️' : obj.kind === 'npsleigh' ? '🛷' : obj.kind === 'xtree' ? '🎄' : obj.kind === 'xgift' ? '🎁' : obj.kind === 'prankbox' ? '🃏' : obj.kind === 'fakehen' ? '🐔' : obj.kind === 'balise' ? '🚩' : obj.kind === 'lavahen' ? '🐔' : obj.kind === 'glowlamp' ? '💡' : obj.kind === 'groin' ? '🐷' : obj.kind === 'shoestand' ? '👟' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');

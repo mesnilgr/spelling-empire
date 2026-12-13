@@ -653,7 +653,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Le portail s'ouvre sur un monde de flammes : le Monde de feu ! Rivières de lave et pierres qui brillent… Explore-le, mais garde ton seau près de toi ! »
   - Devinette : « Qu'est-ce qui est rouge, très chaud, et fait glouglou ? » — « Une rivière de lave qui a soif ! »
 
-- [ ] **J26 · dim. 13 déc. · v1.44.0 — Les habitants du Monde de feu.**
+- [x] **J26 · dim. 13 déc. · v1.44.0 — Les habitants du Monde de feu.** (complète ; Lingot le Groin d’or attend à côté du portail (`groins.js`, `LINGOT`) : le waouh (yeux qui sortent, fontaine d’or), puis il saute dans le portail ; le Monde de feu gagne deux parties (`LavaWorld` `part: 3` = le marché, 7 stands le long de la rivière, un mot = une pièce d’or, 7 objets farfelus, la chaussure dorée dans la chaumière, la pièce croquée en gag ; `part: 4` = le stand de l’eau fraîche (le seau), puis à pied 6 Flammèches dans la cour, Lingot montre la porte du repaire du dragon dans le mur ouest (x −13,2, z −141 du monde), le portail du retour) ; `lavaPlan()` choisit la partie ; Cocotte sur la pile d’or du 4e stand ; pour J27 : `game.groins.lair`, `LAIR` et la porte du repaire)
   - Session 1 : les **Groins d’or** marchands : on leur donne de l'or et ils l'échangent contre des objets rares ; un mot
     pour chaque échange.
   - Session 2 : recette du seau d'eau ; mission « éteins les 6 Flammèches de la forteresse » (à pied, avec le seau d'eau ; on les connaît depuis J16) ; un Groin d’or

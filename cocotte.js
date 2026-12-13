@@ -210,6 +210,15 @@ export const COCOTTE = [
       en: 'Cocotte went on vacation to the Fire World! She is sunbathing on a rock by the lava river… wearing sunglasses!',
     },
   },
+  {
+    // J26: in the Fire World again, at the market of the Groins d'or: she sits on the pile of gold of the 4th stall
+    // (lavaworld.js draws her, `part: 3`; one touches her from the raft). The position is the fire portal.
+    day: 26, pos: { x: 40, z: -25 }, world: 'lava', pose: 'sit',
+    hint: {
+      fr: 'Cocotte adore l’or, elle aussi ! Au marché des Groins d’or, dans le Monde de feu, elle s’est assise sur une pile de pièces d’or.',
+      en: 'Cocotte loves gold too! At the market of the Groins d’or, in the Fire World, she is sitting on a pile of gold coins.',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).

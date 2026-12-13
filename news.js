@@ -424,4 +424,17 @@ export const NEWS = [
       a: { fr: 'Une rivière de lave qui a soif !', en: 'A thirsty lava river!' },
     },
   },
+  {
+    // J26 (v1.44.0): the inhabitants of the Fire World: Lingot the Groin d'or by the portal (his eyes pop out at the sight of gold), the market of the Groins d'or along the lava river (seven odd trades, the golden shoe in the cottage); then the bucket of water and six Flammèches to put out in the fortress, and the door of the lava dragon's lair.
+    id: '1.44.0-groins', day: 26, date: '2026-12-13', emoji: '🐷', show: 'groin',
+    title: { fr: 'Les habitants du Monde de feu', en: 'The people of the Fire World' },
+    text: {
+      fr: 'Dans le Monde de feu vivent les Groins d’or : ils adorent l’or ! Lingot t’attend à côté du portail. Échange avec eux, et éteins les Flammèches avec ton seau d’eau.',
+      en: 'In the Fire World live the Groins d’or: they love gold! Lingot is waiting for you next to the portal. Trade with them, and put out the Flammèches with your bucket of water.',
+    },
+    riddle: {
+      q: { fr: 'Où les cochons rangent-ils leurs pièces ?', en: 'Where do pigs keep their coins?' },
+      a: { fr: 'Dans une tirelire… cochon !', en: 'In a piggy bank, of course!' },
+    },
+  },
 ];
