@@ -121,7 +121,12 @@ export class IslandGroin {
     s.collidables?.push({ x: LINGOT.x, z: LINGOT.z, r: 0.5 });
     this.hop = null; // the hop into the portal
     this.shown = true;
+    // J27: soot all over his face after the dragon's sneeze (hidden the rest of the time)
+    this.soot = new THREE.Mesh(model([[0.72, 0.14, 0.04, 0x2a2624, 0, 1.68, 0.33], [0.16, 0.22, 0.04, 0x2a2624, -0.28, 1.3, 0.33], [0.16, 0.22, 0.04, 0x2a2624, 0.28, 1.3, 0.33], [0.42, 0.3, 0.24, 0x1a1816, 0, 1.24, 0.38], [0.3, 0.14, 0.62, 0x3a3634, 0, 1.68, 0.02], [0.14, 0.14, 0.04, 0x2a2624, -0.3, 0.9, 0.32], [0.18, 0.1, 0.04, 0x2a2624, 0.25, 0.7, 0.32]]), mat);
+    this.soot.visible = false;
+    this.groin.g.add(this.soot);
   }
+  setSoot(on) { this.soot.visible = on; }
   setShown(on) {
     if (this.shown === on && !this.hop) return;
     this.shown = on;

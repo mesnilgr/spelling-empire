@@ -219,6 +219,15 @@ export const COCOTTE = [
       en: 'Cocotte loves gold too! At the market of the Groins d’or, in the Fire World, she is sitting on a pile of gold coins.',
     },
   },
+  {
+    // J27: in the Fire World, in the crater of the Lava Dragon: behind the sleeping dragon, on a rock (lavaworld.js draws
+    // her, `part: 5`; one touches her from the path, on tiptoe). The position is the fire portal.
+    day: 27, pos: { x: 40, z: -25 }, world: 'lava', pose: 'sit',
+    hint: {
+      fr: 'Cocotte n’a peur de rien : dans le repaire du Dragon de lave, elle s’est cachée juste derrière le dragon endormi !',
+      en: 'Cocotte is not afraid of anything: in the Lava Dragon’s lair, she is hiding right behind the sleeping dragon!',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).

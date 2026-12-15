@@ -667,7 +667,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Dans le Monde de feu vivent les Groins d’or : ils adorent l'or ! Échange avec eux, et éteins les petits monstres de feu avec ton seau d'eau. »
   - Devinette : « Où les cochons rangent-ils leurs pièces ? » — « Dans une tirelire… cochon ! »
 
-- [ ] **J27 · lun. 14 déc. · v1.45.0 — Le Dragon de lave.**
+- [x] **J27 · lun. 14 déc. · v1.45.0 — Le Dragon de lave.** (complète, publiée le mar. 15 déc. ; Lingot revient à côté du portail une fois le marché fini : le waouh « ATCHOUM ! » sort du portail, Lingot noir de suie ; `LavaWorld` `part: 5` = 3 écailles de courage sur la rivière (rocher, champignon géant, cube de magma), puis à pied par la porte du repaire (ouverte dans le mur ouest) jusqu’au cratère (`LAIRC`) : 3 pas de loup (le « Crac ! » de l’os, le dragon ouvre un œil), un mot pour le réveiller (ATCHOUM, nuage de suie sur la tête), il s’envole, le portail (8 mots) ; `part: 6` = le seau, le dragon vole au-dessus du radeau et se pose sur son île du lac de lave, phases 2 (2 mots, le seau) et 3 (3 mots, les pouvoirs, `levelAt(1)`), victoire, la dent (PLOP !), l’œuf, le portail (8 mots) ; `lavadragon.js` (`LavaDragon`, `LDX`) ; l’œuf est dans le lit de la chaumière (`game.ldragon.egg`, `egg3D`) : **pour J32, le faire éclore** ; Cocotte derrière le dragon endormi)
   - Session 1 : préparer le combat : trouver 3 **écailles de courage** dans le Monde de feu (un mot chacune) ;
     approcher du dragon endormi sur la pointe des pieds ; phase 1 : il se réveille et s'enfuit plus loin.
   - Session 2 : son repaire profond ; phases 2 et 3, 5 mots plus difficiles, pouvoirs + seau d'eau ; victoire.

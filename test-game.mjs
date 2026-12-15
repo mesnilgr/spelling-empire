@@ -499,6 +499,24 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const hen = COCOTTE.find((c) => c.day === 26);
   assert(hen?.world === 'lava' && /pile de pièces d’or/.test(hen.hint.fr) && /pile of gold/.test(hen.hint.en), 'groins: Cocotte sits on a pile of gold at the market');
 }
+// The Lava Dragon (J27): texts in both languages, session 1 = 3 scales + 3 steps on tiptoe + the wake-up + the portal,
+// session 2 = the bucket + 5 boss words (2 + 3) + the tooth + the portal (≥ 7 words each), Cocotte behind the dragon.
+{
+  const { LDX } = await import('./lavadragon.js');
+  const { STOPS5, STOPS6, SCALES, TIPTOES, HITS2, HITS3 } = await import('./lavaworld.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(LDX.fr) === keys(LDX.en) && LDX.fr.scale.length === SCALES && LDX.en.scale.length === SCALES, 'lava dragon: the French and English texts have the same keys, one line per scale');
+  assert(STOPS5.length >= 7 && STOPS5.filter((k) => k === 'scale').length === SCALES && SCALES === 3 && STOPS5.filter((k) => k === 'tiptoe').length === TIPTOES && STOPS5.includes('wake') && STOPS5.at(-1) === 'portal', 'lava dragon: session 1 = 3 scales, 3 steps on tiptoe, the wake-up, the portal home (8 words)');
+  assert(STOPS6.length >= 7 && STOPS6[0] === 'bucket' && HITS2 + HITS3 === 5 && STOPS6.filter((k) => k === 'hit2' || k === 'hit3').length === 5 && STOPS6.includes('tooth') && STOPS6.at(-1) === 'portal', 'lava dragon: session 2 = the bucket, the boss in 5 words (2 + 3), the tooth, the portal home (8 words)');
+  const texts = Object.values(LDX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('Caramel', 2, 3, 3, true))] : Object.values(v)));
+  assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'lava dragon: no question asked by intonation alone');
+  const { COCOTTE } = await import('./cocotte.js');
+  const hen = COCOTTE.find((c) => c.day === 27);
+  assert(hen?.world === 'lava' && /derrière le dragon endormi/.test(hen.hint.fr) && /behind the sleeping dragon/.test(hen.hint.en), 'lava dragon: Cocotte hides behind the sleeping dragon');
+  const { NEWS } = await import('./news.js');
+  const n = NEWS.find((x) => x.day === 27);
+  assert(n?.riddle?.q.fr && n.riddle.a.fr && n.show === 'groin' && /Chut… il dort/.test(n.text.fr), 'lava dragon: Alaric’s card (text, riddle, Montre-moi → Lingot)');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');

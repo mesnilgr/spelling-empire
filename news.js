@@ -437,4 +437,17 @@ export const NEWS = [
       a: { fr: 'Dans une tirelire… cochon !', en: 'In a piggy bank, of course!' },
     },
   },
+  {
+    // J27 (v1.45.0): the Lava Dragon: Lingot back by the portal (ATCHOUM! he is black with soot), three scales of courage on the lava river, the crater on tiptoe, the dragon wakes up and flies off (ATCHOUM!); then his deep lair on the lava lake: phases 2 and 3 (the bucket, the powers), the sore tooth, the dragon's egg in the hero's bed.
+    id: '1.45.0-dragon-lave', day: 27, date: '2026-12-15', emoji: '🐉', show: 'groin',
+    title: { fr: 'Le Dragon de lave', en: 'The Lava Dragon' },
+    text: {
+      fr: 'Au fond du Monde de feu dort le Dragon de lave, le plus grand boss de l’Empire ! Il faudra du courage, cinq mots et tous tes pouvoirs pour le vaincre. Lingot t’attend à côté du portail. Chut… il dort !',
+      en: 'Deep in the Fire World sleeps the Lava Dragon, the biggest boss of the Empire! You will need courage, five words and all your powers to beat him. Lingot is waiting for you next to the portal. Shh… he is asleep!',
+    },
+    riddle: {
+      q: { fr: 'Comment appelle-t-on un dragon enrhumé ?', en: 'What do you call a dragon with a cold?' },
+      a: { fr: 'Un cracheur de mouchoirs !', en: 'A tissue-breathing dragon!' },
+    },
+  },
 ];
