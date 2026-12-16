@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.46.0 — J28 : Le tournoi des mots d’Alaric 🏆🥁🥇
+
+- 🏟️ **L’arène du tournoi**, à l’ouest de la taverne, au-delà du village (une clairière faite pour elle, la flèche de « Montre-moi ! » y mène) : un rond de sable, une estrade bleue et rouge, des gradins en bois à trois marches, des drapeaux, le pupitre d’Alaric le présentateur et **un grand gong doré**. En s’arrêtant devant : « Le grand tournoi des mots ! Tape sur le gong pour commencer ! » (écrit et lu).
+- 💥 **Le moment waouh** : on tape sur le gong, **GONNNG !**, petite fanfare, les drapeaux montent et **les gradins se remplissent d’amis, pop, pop, pop** : Fer, le golem de neige, la vache, le cochon, trois moutons, la chèvre (et le chien qui vient s’asseoir au premier rang) ; feux d’artifice et confettis. Alaric : « Mesdames et messieurs, bienvenue au grand tournoi des mots ! » puis « Et voici notre champion… (prénom) ! Monte sur l’estrade ! ».
+- 🏆 **Partie 1 : manches 1 à 3** (trois mots chacune, la fenêtre s’ouvre toute seule ; le héros reste sur l’estrade, personne ne bouge pendant un mot). Chaque manche est un peu plus difficile (les mots du niveau, puis ceux du niveau au-dessus). À chaque mot, **le public saute et applaudit**, le chien aboie, Alaric commente comme un présentateur (« Incroyable ! Les moutons sont debout ! »), et **les points s’additionnent** : 10 du premier coup, 5 après un essai. **Un mot doré** se cache dans la manche 2 : il vaut **deux fois plus de points**. 9 mots.
+  - 🤖 **Le gag** : à la fin de la manche 1, « BONG ! BONG ! **Fer applaudit si fort… qu’il tombe à la renverse ! BOUM !** », les jambes en l’air dans les gradins ; « BIP. FER VA BIEN. FER APPLAUDIT TROP FORT. BIP. »
+  - 🥉 **La coupe de bronze descend du ciel** en tournant, droit dans les mains du héros, qui la brandit au-dessus de sa tête (fanfare, feu d’artifice, tout le public debout).
+- 🥈 **Partie 2** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : « Le tournoi continue ! Les manches 4 à 6 t’attendent, pour l’argent et l’or. » **Manches 4 à 6 avec les mots qui ont fait trébucher l’enfant ce mois-ci** (révision espacée : « Un mot qui t’a joué un tour : »), un mot doré dans la manche 5, **la coupe d’argent**, puis la grande finale et **la coupe d’or**. 9 mots.
+  - 🐑 **Le gag** : pendant la manche 4, un mouton s’endort dans les gradins et ronfle (des Zzz au-dessus de sa tête) ; le gong de la manche 5 le réveille : « BÊÊÊÊ ! », il saute très haut en tournant.
+- 🏠 **Les coupes trônent dans la chaumière**, sur une petite table à nappe rouge sous le tableau (à montrer) : « Tes coupes du tournoi des mots : la coupe de bronze, la coupe d’argent, la coupe d’or. Bravo, champion ! » (écrit et lu).
+- 🔁 **On peut retenter chaque jour** : une fois les trois coupes gagnées, le gong lance **la manche du jour** (trois mots, souvent des mots ratés) pour battre son record.
+- 🐔 **Cocotte adore le tournoi** : elle est assise dans les gradins, au premier rang, **avec un petit drapeau** ; on la touche : « Cot cot ! », plume dorée.
+- 📜 Le journal montre les deux parties, les manches et les points, les coupes dans la chaumière et le record du jour, écrit et lu. Devinette d’Alaric : « Quel est le mot le plus long ? ».
+- 📏 iPad : l’arène est un seul maillage fusionné à couleurs de sommets, chaque ami des gradins un maillage, plus Alaric, le gong et les drapeaux ; elle n’est dessinée que de près (moins de 30 m), et la clairière enlève les arbres et les fleurs qui étaient là.
+- 🧪 Nouveau scénario « Le tournoi des mots » (60 vérifications : la carte d’Alaric, la flèche, le waouh en moins de 30 s, les gradins qui se remplissent, le prénom, personne ne bouge pendant un mot, les points, le mot doré, Fer à la renverse, la coupe de bronze, Cocotte, les deux parties, les mots ratés qui reviennent, le mouton qui dort, les coupes d’argent et d’or, les coupes dans la chaumière, la manche du jour, la sauvegarde, le journal) ; tests unitaires des textes ; anciens scénarios mis à jour pour la nouvelle carte et la Cocotte du jour.
+
 ## v1.45.0 — J27 : Le Dragon de lave 🐉🛡️🥚
 
 - 🐷 **Lingot est revenu** à côté du portail de feu, il tremble de partout (la flèche de « Montre-moi ! » y mène ; il revient une fois le marché des Groins d’or terminé). En s’arrêtant devant : « Lingot est revenu ! Il tremble de partout… Touche-le ! » (écrit et lu).

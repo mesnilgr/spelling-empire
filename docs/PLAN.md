@@ -680,7 +680,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Au fond du Monde de feu dort le Dragon de lave, le plus grand boss de l'Empire ! Il faudra du courage, cinq mots et tous tes pouvoirs pour le vaincre. Chut… il dort ! »
   - Devinette : « Comment appelle-t-on un dragon enrhumé ? » — « Un cracheur de mouchoirs ! »
 
-- [ ] **J28 · mar. 15 déc. · v1.46.0 — Le tournoi des mots d'Alaric.**
+- [x] **J28 · mar. 15 déc. · v1.46.0 — Le tournoi des mots d'Alaric.** (complète, publiée le mer. 16 déc. ; l’arène à l’ouest de la taverne (`tourney.js`, `ARENA` x −41, z 27, une clairière : `clearFootprint` enlève les arbres, fleurs et bouts de sentier qui étaient là) : le gong (waouh : GONNNG ! les gradins se remplissent : Fer, le golem de neige, vache, cochon, trois moutons, chèvre, le chien au premier rang), Alaric présentateur ; le héros reste sur l’estrade (un « rider » : personne ne bouge pendant un mot) ; 6 manches de 3 mots, 10 points du premier coup, 5 après un essai, un mot doré (points doublés) en manches 2 et 5 ; partie 1 = manches 1 à 3, Fer à la renverse, la coupe de bronze descend du ciel ; partie 2 = manches 4 à 6 avec les mots ratés depuis 31 jours (`tourMissed`), le mouton qui dort réveillé par le gong, coupes d’argent et d’or ; les coupes sur une petite table de la chaumière (`CUP_L`) ; ensuite une manche du jour (record) ; Cocotte au premier rang avec un petit drapeau (`flag`) ; pour J30/J32 : `game.tourney` (`cups`, `best`, `pts1`, `pts2`))
   - Session 1 : manches 1 à 3 (coupe de bronze), de plus en plus difficiles ; un **mot doré** bonus qui double
     les points.
   - Session 2 : manches 4 à 6 (argent, puis or) avec les mots ratés ce mois-ci (révision espacée) ; la coupe

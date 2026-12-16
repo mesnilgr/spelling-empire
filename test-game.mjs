@@ -517,6 +517,25 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const n = NEWS.find((x) => x.day === 27);
   assert(n?.riddle?.q.fr && n.riddle.a.fr && n.show === 'groin' && /Chut… il dort/.test(n.text.fr), 'lava dragon: Alaric’s card (text, riddle, Montre-moi → Lingot)');
 }
+// Alaric's word tournament (J28): texts in both languages, 6 rounds of 3 words (9 words per session), golden words,
+// three cups, the arena west of the tavern, Cocotte in the stands with her flag, the card.
+{
+  const { TOX, ROUNDS, PER_ROUND, GOLD_AT, CUP_AFTER, CUPS, POINTS, ARENA, HEN_SEAT } = await import('./tourney.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(TOX.fr) === keys(TOX.en) && keys(TOX.fr.cupWon) === keys(TOX.en.cupWon) && TOX.fr.roundSay.length === ROUNDS && TOX.en.roundSay.length === ROUNDS, 'tournament: the French and English texts have the same keys, a line per round');
+  assert(ROUNDS === 6 && (ROUNDS / 2) * PER_ROUND >= 7, 'tournament: three rounds of three words per session (9 words)');
+  assert(GOLD_AT[2] && GOLD_AT[5] && GOLD_AT[2] <= PER_ROUND && GOLD_AT[5] <= PER_ROUND && POINTS.first === 10, 'tournament: a golden word in each session (rounds 2 and 5)');
+  assert(CUP_AFTER[3] === 'bronze' && CUP_AFTER[5] === 'silver' && CUP_AFTER[6] === 'gold' && CUPS.length === 3, 'tournament: bronze after round 3, silver after 5, gold after 6');
+  assert(Math.hypot(ARENA.x, ARENA.z) > 30 && ARENA.x < -20, 'tournament: the arena is west of the tavern, out of the village');
+  const texts = Object.values(TOX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('Léa', 2, 3))] : Array.isArray(v) ? v : Object.values(v)));
+  assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'tournament: no question asked by intonation alone');
+  const { COCOTTE } = await import('./cocotte.js');
+  const hen = COCOTTE.find((c) => c.day === 28);
+  assert(hen?.flag && Math.hypot(hen.pos.x - HEN_SEAT.x, hen.pos.z - HEN_SEAT.z) < 0.01 && /dans les gradins/.test(hen.hint.fr) && /in the stands/.test(hen.hint.en), 'tournament: Cocotte sits in the stands with a little flag');
+  const { NEWS } = await import('./news.js');
+  const n = NEWS.find((x) => x.day === 28);
+  assert(n?.riddle?.q.fr && /Élastique/.test(n.riddle.a.fr) && n.show === 'tgong' && /Grand tournoi des mots/.test(n.text.fr), 'tournament: Alaric’s card (text, riddle, Montre-moi → the gong)');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');

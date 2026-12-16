@@ -450,4 +450,17 @@ export const NEWS = [
       a: { fr: 'Un cracheur de mouchoirs !', en: 'A tissue-breathing dragon!' },
     },
   },
+  {
+    // J28 (v1.46.0): Alaric's word tournament: the arena west of the tavern, GONNNG! the stands fill with the hero's friends; rounds 1 to 3 (a golden word), Fer falls over backwards, the bronze cup; rounds 4 to 6 with the words missed this month, the sleeping sheep, the silver and gold cups in the cottage; a round of the day.
+    id: '1.46.0-tournoi', day: 28, date: '2026-12-16', emoji: '🏆', show: 'tgong',
+    title: { fr: 'Le tournoi des mots', en: 'The word tournament' },
+    text: {
+      fr: 'Grand tournoi des mots ! Tous tes amis sont dans les gradins. Chaque manche est un peu plus difficile : arriveras-tu jusqu’à la coupe d’or ? Tape sur le gong, à l’ouest de la taverne !',
+      en: 'The great word tournament! All your friends are in the stands. Each round is a little harder: will you make it all the way to the gold cup? Hit the gong, west of the tavern!',
+    },
+    riddle: {
+      q: { fr: 'Quel est le mot le plus long ?', en: 'What is the longest word?' },
+      a: { fr: 'Élastique : il s’étire tant qu’on veut !', en: 'Smiles: there is a mile between its first and last letters!' },
+    },
+  },
 ];

@@ -17,6 +17,7 @@ import { HEN_AT as BOARD_HEN } from './quests.js';
 import { HEN_AT as MAIL_HEN, MAILBOX } from './mail.js';
 import { HEN_AT as TREE_HEN, TOP_Y } from './tree.js';
 import { HEN_AT as PRANK_HEN } from './farces.js';
+import { HEN_SEAT as STAND_HEN, ARENA as STAND_ARENA } from './tourney.js';
 
 export const COCOTTE = [
   {
@@ -228,6 +229,14 @@ export const COCOTTE = [
       en: 'Cocotte is not afraid of anything: in the Lava Dragon’s lair, she is hiding right behind the sleeping dragon!',
     },
   },
+  {
+    // J28: in the stands of Alaric's word tournament, front row, waving a little flag (`flag`).
+    day: 28, pos: { x: STAND_HEN.x, z: STAND_HEN.z }, lift: STAND_HEN.y, ry: Math.atan2(STAND_ARENA.x - STAND_HEN.x, STAND_ARENA.z - STAND_HEN.z), pose: 'sit', flag: true,
+    hint: {
+      fr: 'Cocotte adore le tournoi des mots : elle est assise dans les gradins, au premier rang, avec un petit drapeau !',
+      en: 'Cocotte loves the word tournament: she is sitting in the stands, in the front row, with a little flag!',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).
@@ -320,6 +329,16 @@ function buildWoolBlock() {
   return m;
 }
 
+// Her little flag (J28): a stick under her wing and a red and gold pennant. One mesh.
+function buildFlag() {
+  const m = new THREE.Mesh(merged([
+    [0.04, 0.8, 0.04, 0x8a5a32, 0.34, 0.75, 0.1], [0.36, 0.22, 0.03, 0xd8302a, 0.54, 1.03, 0.1], [0.18, 0.1, 0.035, 0xf6c43a, 0.5, 1.03, 0.1],
+  ]), MAT);
+  m.castShadow = true;
+  m.userData.dynamic = true;
+  return m;
+}
+
 export class Cocotte {
   constructor(scene3D, row) {
     this.s = scene3D;
@@ -336,6 +355,7 @@ export class Cocotte {
     if (row.drift) { this.disguise = buildDrift(); this.mesh.add(this.disguise); } // (J12: under the snow, only her comb shows)
     if (row.pirate) { this.hat = buildPirateHat(); this.mesh.add(this.hat); } // (J10: on the wreck, with a pirate hat)
     if (row.helmet) { this.hat = buildHelmet(); this.mesh.add(this.hat); } // (J16: on the lava wagon, with a firefighter's helmet)
+    if (row.flag) { this.hat = buildFlag(); this.mesh.add(this.hat); } // (J28: in the tournament's stands, waving a little flag)
     if (row.woolblock) { this.disguise = buildWoolBlock(); this.mesh.add(this.disguise); } // (J17: in a block of wool by the building plot)
     // (J11: a white speech bubble with a black outline behind her, its little tail pointing down.)
     if (row.bubble) this.mesh.add(new THREE.Mesh(merged([[1.5, 1.1, 0.12, 0x222222, 0, 0.45, -0.32], [1.4, 1.0, 0.14, 0xffffff, 0, 0.45, -0.3], [1.2, 1.2, 0.14, 0xffffff, 0, 0.45, -0.31], [0.3, 0.3, 0.14, 0xffffff, -0.35, -0.15, -0.3], [0.18, 0.18, 0.14, 0xffffff, -0.5, -0.32, -0.3]]), MAT));
