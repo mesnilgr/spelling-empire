@@ -17,7 +17,8 @@ import { HEN_AT as BOARD_HEN } from './quests.js';
 import { HEN_AT as MAIL_HEN, MAILBOX } from './mail.js';
 import { HEN_AT as TREE_HEN, TOP_Y } from './tree.js';
 import { HEN_AT as PRANK_HEN } from './farces.js';
-import { HEN_SEAT as STAND_HEN, ARENA as STAND_ARENA } from './tourney.js';
+import { HEN_SEAT as STAND_HEN, ARENA as STAND_ARENA, FACE as STAND_FACE } from './tourney.js';
+import { HEN_AT as DUEL_HEN } from './duel.js';
 
 export const COCOTTE = [
   {
@@ -235,6 +236,14 @@ export const COCOTTE = [
     hint: {
       fr: 'Cocotte adore le tournoi des mots : elle est assise dans les gradins, au premier rang, avec un petit drapeau !',
       en: 'Cocotte loves the word tournament: she is sitting in the stands, in the front row, with a little flag!',
+    },
+  },
+  {
+    // J29: on top of the duel screen, right in the middle, between the two players' panels.
+    day: 29, pos: { x: DUEL_HEN.x, z: DUEL_HEN.z }, lift: DUEL_HEN.y, ry: STAND_FACE, pose: 'sit',
+    hint: {
+      fr: 'Cocotte veut voir le duel de près : elle est perchée tout en haut de l’écran du duel, entre les deux joueurs !',
+      en: 'Cocotte wants a good view of the duel: she is perched right on top of the duel screen, between the two players!',
     },
   },
 ];

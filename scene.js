@@ -21,6 +21,7 @@ import { QuestBoard } from './quests.js';
 import { MailManager } from './mail.js';
 import { XmasTree } from './tree.js';
 import { TourneyArena, clearFootprint } from './tourney.js';
+import { DuelBoard } from './duel.js';
 import { FarceManager } from './farces.js';
 import { IslandGroin } from './groins.js';
 import { LavaWagon } from './volcano.js';
@@ -301,6 +302,8 @@ export class GameScene {
     this.groin = new IslandGroin(this);
     // Alaric's word tournament (J28): the arena west of the tavern, the stands, the gong, the cups.
     this.tourney = new TourneyArena(this);
+    // The word duel (J29): the duel screen in the tournament's arena, the other player on the stage, the zombie wave.
+    this.duel = new DuelBoard(this);
     // The volcano roller coaster (J16): the lava wagon in front of the fire portal; the Fire World is loaded apart.
     this.fireWagon = new LavaWagon(this);
     // Building mode (J17): the building plot south of the album, its sign; the blocks the child puts down.
@@ -1021,6 +1024,7 @@ export class GameScene {
     if (this.dragon?.riding) this.dragon.stop();
     if (this.xtree?.riding) this.xtree.stopClimb();
     if (this.tourney?.riding) this.tourney.stop();
+    if (this.duel?.riding) this.duel.stop();
     if (this.horses?.riding) { this.horses.dismount(); this.onDismount?.(); }
     this.autoWalk = null;
     this.playerVY = 0;
@@ -1865,7 +1869,7 @@ export class GameScene {
   _updateDayNight(dt) {
     const CYCLE = 420;
     this.dayTime = ((this.dayTime ?? 60) + dt) % CYCLE;
-    if (this.holdNight && this.dayTime > 0.86 * CYCLE) this.dayTime = 0.86 * CYCLE; // (the Clac-Os' night lasts until the battle is over, J13)
+    if ((this.holdNight || this.duelNight) && this.dayTime > 0.86 * CYCLE) this.dayTime = 0.86 * CYCLE; // (and the duel's zombie wave, J29) // (the Clac-Os' night lasts until the battle is over, J13)
     const t = this.dayTime / CYCLE;
     const ss = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
     let n = t < 0.55 ? 0 : t < 0.65 ? ss(0.55, 0.65, t) : t < 0.9 ? 1 : 1 - ss(0.9, 1, t);
@@ -2371,6 +2375,7 @@ export class GameScene {
     if (this.dragon?.riding) return this.dragon;
     if (this.xtree?.riding) return this.xtree;
     if (this.tourney?.riding) return this.tourney;
+    if (this.duel?.riding) return this.duel;
     return this.rocket?.riding ? this.rocket : null;
   }
   // A world's own things to touch go away with it.
@@ -2653,7 +2658,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.garden?.update(dt); this.pals?.update(dt); this.kitchen?.update(dt); this.questBoard?.update(dt); this.mail?.update(dt); this.xtree?.update(dt); this.tourney?.update(dt); this.farce?.update(dt); this.groin?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.garden?.update(dt); this.pals?.update(dt); this.kitchen?.update(dt); this.questBoard?.update(dt); this.mail?.update(dt); this.xtree?.update(dt); this.tourney?.update(dt); this.duel?.update(dt); this.farce?.update(dt); this.groin?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen && !this.build?.active) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); } // (building: nothing comes to bother the builder)

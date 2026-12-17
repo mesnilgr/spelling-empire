@@ -1994,3 +1994,17 @@ body.is-building .action-buttons, body.is-building .joystick, body.is-building .
 .diploma-card .diploma-date { font-size: 0.95rem; opacity: 0.7; }
 .diploma-card .btn { margin-top: 10px; }
 @keyframes diploma-pop { from { transform: translate(-50%, -50%) scale(0.3) rotate(-8deg); opacity: 0; } to { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 1; } }
+
+/* The word duel (J29): the little window (mode, animals, age, rematch) and the crazy round's dancing letters. */
+.duel-card { max-width: 560px; text-align: center; }
+.duel-buttons { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.duel-buttons.is-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.duel-btn { font: inherit; font-weight: 900; font-size: 1.35rem; padding: 16px 12px; border-radius: 18px; border: 3px solid #f2b632; background: #fff6dc; color: #1f2a44; cursor: pointer; box-shadow: 0 4px 0 #e0a21a; }
+.duel-buttons.is-grid .duel-btn { font-size: 2.6rem; padding: 14px 0; }
+.duel-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #e0a21a; }
+@keyframes duel-dance { 0% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(4px, -5px) rotate(8deg); } 50% { transform: translate(-3px, 3px) rotate(-6deg); } 75% { transform: translate(5px, 4px) rotate(5deg); } 100% { transform: translate(-4px, -3px) rotate(-8deg); } }
+#spell-modal.is-crazy #spell-keyboard .key { animation: duel-dance 1.1s ease-in-out infinite alternate; }
+#spell-modal.is-crazy #spell-keyboard .key:nth-child(3n) { animation-duration: 0.8s; animation-direction: alternate-reverse; }
+#spell-modal.is-crazy #spell-keyboard .key:nth-child(4n+1) { animation-duration: 1.4s; }
+#spell-modal.is-crazy #spell-tiles .tile { animation: duel-dance 1.6s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { #spell-modal.is-crazy #spell-keyboard .key, #spell-modal.is-crazy #spell-tiles .tile { animation-duration: 3s; } }

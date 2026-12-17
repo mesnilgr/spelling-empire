@@ -536,6 +536,29 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const n = NEWS.find((x) => x.day === 28);
   assert(n?.riddle?.q.fr && /Élastique/.test(n.riddle.a.fr) && n.show === 'tgong' && /Grand tournoi des mots/.test(n.text.fr), 'tournament: Alaric’s card (text, riddle, Montre-moi → the gong)');
 }
+// The word duel (J29): texts in both languages, seven rounds (a word each), the crazy round, the zombie wave (at
+// least 7 of the child's words), the duel screen in the arena, Cocotte on top of it, the two prizes, the card.
+{
+  const { DUX, ROUNDS, CRAZY, WAVE, DOG_EVERY, AVATARS, BOARD, HEN_AT, POINTS } = await import('./duel.js');
+  const { ARENA, CLEAR_R } = await import('./tourney.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(DUX.fr) === keys(DUX.en), 'duel: the French and English texts have the same keys');
+  assert(ROUNDS >= 7 && CRAZY > 1 && CRAZY < ROUNDS && POINTS.first === 10, 'duel: seven rounds (7 of the child’s words), a crazy round in the middle');
+  const soloWords = Math.ceil(WAVE.solo / (1 + 1 / DOG_EVERY));
+  assert(soloWords >= 7 && WAVE.two / 2 >= 7, `duel: the zombie wave asks at least 7 words of each child (${soloWords} alone with the dog)`);
+  assert(AVATARS.length >= 4 && new Set(AVATARS.map((a) => a.e)).size === AVATARS.length, 'duel: animals to choose, all different');
+  assert(Math.hypot(BOARD.x - ARENA.x, BOARD.z - ARENA.z) + 1.7 < CLEAR_R, 'duel: the duel screen stands in the tournament’s clearing');
+  const texts = Object.values(DUX.fr).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('Léa', 2, 'Caramel', 3))] : []));
+  assert(!texts.some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'duel: no question asked by intonation alone');
+  const { COSTUMES } = await import('./characters.js');
+  assert(COSTUMES.some((c) => c.id === 'dueler' && c.spec.hat?.type === 'crown') && COSTUMES.some((c) => c.id === 'courage' && c.spec.hat?.type === 'courage'), 'duel: the crown and the hat of courage are outfits to show off');
+  const { COCOTTE } = await import('./cocotte.js');
+  const hen = COCOTTE.find((c) => c.day === 29);
+  assert(hen && Math.hypot(hen.pos.x - HEN_AT.x, hen.pos.z - HEN_AT.z) < 0.01 && hen.lift > 2.2 && /écran du duel/.test(hen.hint.fr) && /duel screen/.test(hen.hint.en), 'duel: Cocotte is perched on top of the duel screen');
+  const { NEWS } = await import('./news.js');
+  const n = NEWS.find((x) => x.day === 29);
+  assert(n?.riddle?.q.fr && /Huit : A, L, P, H, A, B, E, T/.test(n.riddle.a.fr) && n.show === 'dboard' && /c’est l’heure du duel/.test(n.text.fr) && !/Tu es seul \?/.test(n.text.fr), 'duel: Alaric’s card (text, riddle, Montre-moi → the duel screen)');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');

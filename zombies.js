@@ -264,7 +264,7 @@ export class ZombieManager {
     this._tickDrops(dt, t);
     this._tickFlying(dt);
     const night = (s.night ?? 0) > 0.5;
-    if (!this.enabled || !night) {
+    if (!this.enabled || !night || this.hold) { // (`hold`: the duel's own zombie wave is on, J29)
       if (this.list.length) this.clear(true); // dawn: they crumble away
       return;
     }

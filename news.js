@@ -463,4 +463,17 @@ export const NEWS = [
       a: { fr: 'Élastique : il s’étire tant qu’on veut !', en: 'Smiles: there is a mile between its first and last letters!' },
     },
   },
+  {
+    // J29 (v1.47.0): the word duel: the duel screen in the tournament's arena, TCHAC! DUEL!; two players on the same iPad (an animal each, words of each one's age) or against the dog, who barks the letters (and writes OS); the crazy round; the crown and the hat of courage; at night, the team mode against a wave of zombies (lightning bolts, the dog steals socks); a rematch in one button.
+    id: '1.47.0-duel', day: 29, date: '2026-12-17', emoji: '⚔️', show: 'dboard',
+    title: { fr: 'Le duel de mots', en: 'The word duel' },
+    text: {
+      fr: 'Invite un frère, une sœur ou un copain : c’est l’heure du duel ! Es-tu tout seul ? Défie ton chien… il aboie les lettres ! Touche l’écran du duel, dans l’arène du tournoi.',
+      en: 'Invite a brother, a sister or a friend: it is time for a duel! All alone? Challenge your dog… he barks the letters! Touch the duel screen, in the tournament arena.',
+    },
+    riddle: {
+      q: { fr: 'Combien de lettres y a-t-il dans « l’alphabet » ?', en: 'How many letters are there in "the alphabet"?' },
+      a: { fr: 'Huit : A, L, P, H, A, B, E, T !', en: 'Eleven: T, H, E, A, L, P, H, A, B, E, T!' },
+    },
+  },
 ];

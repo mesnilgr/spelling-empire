@@ -40,6 +40,7 @@ import { PALX, PALS, NAMES, BASKET, FISH, DEN, POF_GOAL, cap } from './cats.js';
 import { KX, RECIPES, ING, GOLD_SECS } from './kitchen.js';
 import { QX, REQUESTS, ITEMS, WHO, SPOTS, GOODS, BOARD, REP_STATUE, SHOP_PRICE } from './quests.js';
 import { MX as MAILX, LETTERS, REPLIES, GIFTS, SANTA_WORD, SLEIGH_AT } from './mail.js';
+import { DUX, AVATARS, BOARD as D_BOARD, BOARD_Y as D_BOARD_Y, ROUNDS as D_ROUNDS, CRAZY as D_CRAZY, WAVE as D_WAVE, DOG_EVERY, POINTS as POINTS_D, buildPrize } from './duel.js';
 import { TOX, ARENA as TOUR_ARENA, FACE as FACE_T, ROUNDS as T_ROUNDS, PER_ROUND, GOLD_AT, CUP_AFTER, CUPS, POINTS, CUP_L, buildCupShelf } from './tourney.js';
 import { TX as TREEX, BALL_WORDS as TREE_BALLS, BALL_COLORS as TREE_BALL_COLORS, GARLANDS, RUNGS as TREE_RUNGS, GIFTS as TREE_GIFTS, STAR_WORD, LIGHT_WORD, LADDER_A, LADDER_BASE as TREE_LADDER } from './tree.js';
 import { FX as FARCEX, FAKES as FARCE_FAKES, GAGS as FARCE_GAGS, FLAGS as FARCE_FLAGS, HOP as FARCE_HOP, HOP_TO as FARCE_HOP_TO, PRANK_HOURS } from './farces.js';
@@ -877,6 +878,7 @@ function init3DScene() {
   setupMail();
   setupTree();
   setupTourney();
+  setupDuel();
   setupFarce();
   if (scene3D.golem) {
     scene3D.setSpotMaterial(scene3D.golem.obj, 'talk', `🤖 ${t.golemName}`);
@@ -902,7 +904,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), speakTest: (x) => speak(x), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), xtree: () => game?.xtree ?? null, treeW: () => scene3D?.xtree ?? null, treeLines: () => treeLines(), farce: () => game?.farce ?? null, farceW: () => scene3D?.farce ?? null, farceLines: () => farceLines(), lavaw: () => game?.lavaw ?? null, lavaWorld: () => lavaWorld(), lavaLamp: () => lamp3D, lavaLines: () => lavaLines(), groins: () => game?.groins ?? null, groinW: () => scene3D?.groin ?? null, groinLines: () => groinLines(), shoeStand: () => shoe3D, ldragon: () => game?.ldragon ?? null, ldLines: () => ldLines(), eggNest: () => egg3D, tourney: () => game?.tourney ?? null, tourW: () => scene3D?.tourney ?? null, tourLines: () => tourLines(), tourRun: () => tRun, cupShelf: () => cupShelf3D, tourMissed: () => tourMissed([]), lavaPlan: () => lavaPlan(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), speakTest: (x) => speak(x), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), xtree: () => game?.xtree ?? null, treeW: () => scene3D?.xtree ?? null, treeLines: () => treeLines(), farce: () => game?.farce ?? null, farceW: () => scene3D?.farce ?? null, farceLines: () => farceLines(), lavaw: () => game?.lavaw ?? null, lavaWorld: () => lavaWorld(), lavaLamp: () => lamp3D, lavaLines: () => lavaLines(), groins: () => game?.groins ?? null, groinW: () => scene3D?.groin ?? null, groinLines: () => groinLines(), shoeStand: () => shoe3D, ldragon: () => game?.ldragon ?? null, ldLines: () => ldLines(), eggNest: () => egg3D, tourney: () => game?.tourney ?? null, tourW: () => scene3D?.tourney ?? null, tourLines: () => tourLines(), tourRun: () => tRun, cupShelf: () => cupShelf3D, tourMissed: () => tourMissed([]), duel: () => game?.duel ?? null, duelW: () => scene3D?.duel ?? null, duelLines: () => duelLines(), duelRun: () => dRun, dogHat: () => dogHat3D, duelLevel: (a) => d_levelForAge(a), lavaPlan: () => lavaPlan(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -928,7 +930,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook', 'questboard', 'qparcel', 'peddler', 'llama', 'qstatue', 'mailbox', 'pigeon', 'npsleigh', 'xtree', 'xgift', 'prankbox', 'fakehen', 'balise', 'lavahen', 'glowlamp', 'groin', 'shoestand', 'eggnest', 'tgong', 'cupshelf'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook', 'questboard', 'qparcel', 'peddler', 'llama', 'qstatue', 'mailbox', 'pigeon', 'npsleigh', 'xtree', 'xgift', 'prankbox', 'fakehen', 'balise', 'lavahen', 'glowlamp', 'groin', 'shoestand', 'eggnest', 'tgong', 'cupshelf', 'dboard'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -997,6 +999,7 @@ function saveGame() {
     groins: game.groins ?? null,
     ldragon: game.ldragon ?? null,
     tourney: game.tourney ?? null,
+    duel: game.duel ?? null,
     build: game.build ?? null,
     fire: game.fire ?? null,
     album: game.album ?? null,
@@ -1054,6 +1057,7 @@ function continueGame() {
     groins: s.groins ? JSON.parse(JSON.stringify(s.groins)) : null,
     ldragon: s.ldragon ? JSON.parse(JSON.stringify(s.ldragon)) : null,
     tourney: s.tourney ? JSON.parse(JSON.stringify(s.tourney)) : null,
+    duel: s.duel ? JSON.parse(JSON.stringify(s.duel)) : null,
     build: s.build ? JSON.parse(JSON.stringify(s.build)) : null,
     fire: s.fire ? JSON.parse(JSON.stringify(s.fire)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
@@ -1223,6 +1227,7 @@ function interactWith(obj) {
   if (obj.kind === 'eggnest') { eggTouch(); return; }
   if (obj.kind === 'tgong') { tourneyTouch(); return; }
   if (obj.kind === 'cupshelf') { cupShelfTouch(); return; }
+  if (obj.kind === 'dboard') { duelTouch(); return; }
   if (obj.kind === 'fakehen') { fakeTouch(obj.fake); return; }
   if (obj.kind === 'balise') { flagTouch(obj.flag); return; }
   if (obj.kind === 'fishcrate') { palsCrateTouch(); return; }
@@ -1313,10 +1318,12 @@ function openSpellModal(title, instruction, emoji) {
   const word = spellContext.word;
   spellContext.startedAt = Date.now();
   playSinceWord = 0;
-  const stat = wordStat(word);
+  // (a guest's words, the second player of a duel, J29, do not count in the child's statistics)
+  const stat = spellContext.guest ? { correct: 0, seen: 0 } : wordStat(word);
   stat.seen += 1;
   stat.lastSeen = Date.now();
   saveProgress();
+  $('#spell-modal').classList.toggle('is-crazy', !!spellContext.crazy); // (the duel's crazy round: the letters dance)
   // Now and then a golden word (only for the words that give materials).
   if (spellContext.type === 'mine' && spellContext.golden === undefined) spellContext.golden = Math.random() < goldChance();
   const golden = !!spellContext.golden && !spellContext.copyMode;
@@ -1493,14 +1500,14 @@ function updateMapPins() {
 // hero could not move there but zombies could still reach him.
 let pauseOverlays = null;
 function worldPaused() {
-  pauseOverlays ??= ['spell-modal', 'dialog', 'news-modal', 'journal-modal', 'quest-modal', 'travel-modal', 'grimoire-modal', 'mine-choice', 'recipe-book', 'collect-modal', 'name-modal', 'age-modal', 'end-modal', 'world-loading']
+  pauseOverlays ??= ['spell-modal', 'dialog', 'news-modal', 'journal-modal', 'quest-modal', 'travel-modal', 'grimoire-modal', 'mine-choice', 'recipe-book', 'collect-modal', 'name-modal', 'age-modal', 'end-modal', 'world-loading', 'duel-modal']
     .map((id) => document.getElementById(id)).filter(Boolean);
   return pauseOverlays.some((e) => !e.hidden);
 }
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickQuests(0.3); tickMail(0.3); tickTree(0.3); tickFarce(0.3); tickLava(0.3); tickGroins(0.3); tickLd(0.3); tickTourney(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickQuests(0.3); tickMail(0.3); tickTree(0.3); tickFarce(0.3); tickLava(0.3); tickGroins(0.3); tickLd(0.3); tickTourney(0.3); tickDuel(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold || buildOn();
   tickNews();
 }, 300);
@@ -1734,6 +1741,7 @@ function onPartTwo(key) {
   if (key === 'J26') onGroinPartTwo();
   if (key === 'J27') onLdPartTwo();
   if (key === 'J28') onTourPartTwo();
+  if (key === 'J29') onDuelPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1933,7 +1941,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), tourSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), questSpeech(), mailSpeech(), treeSpeech(), farceSpeech(), lavaSpeech(), groinSpeech(), ldSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), tourSpeech(), duelSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), questSpeech(), mailSpeech(), treeSpeech(), farceSpeech(), lavaSpeech(), groinSpeech(), ldSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1979,6 +1987,7 @@ function renderToday() {
   for (const line of groinLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of ldLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of tourLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of duelLines()) kids.push(el('p', 'journal-copper', line));
   const bph = buildPhotoEl(); if (bph) kids.push(bph);
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
@@ -9866,6 +9875,437 @@ function tourSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== DUEL À DEUX (OU CONTRE LE CHIEN) (J29) ===== */
+// In the tournament's arena, the duel screen. The wow: TCHAC! the screen flashes DUEL!, sparks and a fanfare. Then a
+// little window: two players on the same iPad (each picks an animal, the second gives his age: his words are of his
+// age, and they do not count in the child's statistics) or the duel against the dog (he barks the letters; tuned so
+// that the child wins often; the gag: he writes OS). Seven rounds, a word each, the 4th is the crazy round (the
+// letters dance). At the end both win something: the crown (costume « Champion du duel ») and the hat of courage.
+// Session 2: the team mode at night: a wave of zombies walks to the stage, each word sends one flying (a lightning
+// bolt); with the dog, he steals a sock now and then (the zombie hops away). A rematch in one button.
+const dux = () => DUX[lang] ?? DUX.fr;
+const duelW = () => scene3D?.duel ?? null;
+const duelPartTwo = () => releasePart(29) === 2;
+function duelState() {
+  return (game.duel ??= { woke: false, duels: 0, wins: 0, teams: 0, prizes: [], dogHat: null, socks: 0, osGag: false, sockGag: false, done1Said: false, done2Said: false, p1: 'fox', p2: 'panda', p2age: 6 });
+}
+let dMsgs = [], dGame = null, dP2Said = false, dSaidAt = 0, dBusyUntil = 0, dWait = 0, dRun = null, dDwell = 0, dCool = 0, dMenuOpen = false, dogHat3D = null;
+function queueDMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) dMsgs = dMsgs.filter((m) => m.key !== key); dMsgs.push({ text, say, sfx, show, key }); }
+function sayD(text, ms = 5000) { toast(text, ms); speak(text.replace(/^\S+ /, ''), 0.95); dSaidAt = performance.now(); }
+const duelBusy = () => mineBusy(true) || performance.now() < dBusyUntil || !!duelW()?.prizeFly || dMenuOpen;
+const duelDog = () => (game?.pet?.tamed ? game.pet.name : dux().dogDefault);
+const d_avatar = (k) => AVATARS.find((a) => a.k === k) ?? AVATARS[0];
+function d_levelForAge(age) {
+  const ladder = AGE_LADDER[lang] ?? AGE_LADDER.fr;
+  return ladder[Math.min(AGE_START[lang]?.[age] ?? 0, ladder.length - 1)];
+}
+function d_sfxTchac() { playNoise({ type: 'highpass', freq: 1200, q: 0.6, volume: 0.22, duration: 0.25 }); playTone(110, 0.5, 'square', 0.06, 0, 55); [196, 196, 196, 262].forEach((f, i) => playTone(f, 0.12, 'square', 0.05, 0.3 + i * 0.11)); }
+function d_sfxZap() { playNoise({ type: 'highpass', freq: 2200, q: 0.8, volume: 0.18, duration: 0.3 }); playTone(1400, 0.3, 'sawtooth', 0.04, 0, 200); }
+function d_sfxGrr() { playTone(90, 0.5, 'sawtooth', 0.05, 0, 70); }
+function duelSync() {
+  const W = duelW();
+  if (!W || dGame === game) return;
+  dGame = game; dMsgs = []; dP2Said = false; dBusyUntil = 0; dWait = 0; dRun = null; dMenuOpen = false;
+  if (W.riding) W.stop();
+  W.hideOther(); W.clearWave(); W.setView({ mode: 'off', sub: '' });
+  if (scene3D) { scene3D.duelNight = false; if (scene3D.zombies) scene3D.zombies.hold = false; }
+  $('#duel-modal').hidden = true;
+}
+// The real dog keeps his prize (the hat of courage, or the crown) on his head.
+function applyDogHat() {
+  const pet = scene3D?.pet, kind = game?.duel?.dogHat ?? null, head = pet?.mesh?.userData.parts?.head;
+  const key = `${kind}|${pet?.mesh?.uuid}`;
+  if (dogHat3D?.userData.key === key) return;
+  dogHat3D?.parent?.remove(dogHat3D); dogHat3D = null;
+  if (!kind || !head || !game?.pet?.tamed) return;
+  dogHat3D = buildPrize(kind);
+  dogHat3D.userData = { dynamic: true, key };
+  dogHat3D.position.set(0, scene3D.flame?.dogHat ? 0.47 : 0.18, -0.02); dogHat3D.scale.setScalar(0.85);
+  head.add(dogHat3D);
+}
+function duelTouch() {
+  duelSync();
+  const st = duelState(), W = duelW();
+  if (duelBusy() || W.riding || dRun) return;
+  if (!st.woke) { duelWow(); return; }
+  openDuelMenu();
+}
+// The wow: TCHAC! the screen flashes DUEL!, sparks fly from both sides, a fanfare; then the window to choose.
+function duelWow() {
+  const st = duelState(), x = dux(), W = duelW();
+  partState('J29');
+  st.woke = true;
+  saveGame();
+  playSinceWord = 0;
+  W.wow(); W.focus(5);
+  d_sfxTchac(); setTimeout(d_sfxFanfare2, 700);
+  sayD(`⚡ ${x.wow}`, 7000);
+  dBusyUntil = performance.now() + 6000;
+  const side = (k) => ({ x: D_BOARD.x + Math.cos(FACE_T) * k * 1.8, y: W.gy + D_BOARD_Y + 0.6, z: D_BOARD.z - Math.sin(FACE_T) * k * 1.8 });
+  for (let i = 0; i < 6; i++) setTimeout(() => { if (!game) return; d_sfxZap(); scene3D.particleBurst(side(i % 2 ? 1 : -1), i % 2 ? '#ff7a5a' : '#7ab8ff', 26); scene3D.particleBurst(side(i % 2 ? 1 : -1), '#ffe14a', 14); }, 300 + i * 380);
+  setTimeout(() => { if (game) { launchConfetti(); sfxClap(); if (scene3D.pet?.tamed) sfxBark(); } }, 2600);
+  setTimeout(() => { if (game && !dRun) openDuelMenu(); }, 6200);
+}
+function d_sfxFanfare2() { [392, 523, 659, 784, 659, 784, 1047].forEach((f, i) => playTone(f, i === 6 ? 0.45 : 0.13, 'square', 0.04, i * 0.12)); }
+// The little window: buttons only (everything said aloud).
+function d_duelModal(title, say, buttons, grid = false) {
+  const m = $('#duel-modal');
+  $('#duel-title').textContent = title;
+  $('#duel-say').textContent = say;
+  const box = $('#duel-buttons');
+  box.className = `duel-buttons${grid ? ' is-grid' : ''}`;
+  box.replaceChildren(...buttons.map(([label, fn, key]) => { const b = el('button', 'btn duel-btn', label); b.type = 'button'; if (key) b.dataset.k = key; b.addEventListener('click', () => { sfxPop(); fn(); }); return b; }));
+  m.hidden = false;
+  dMenuOpen = true;
+  speak(say, 0.95);
+}
+function d_closeDuelModal() { $('#duel-modal').hidden = true; dMenuOpen = false; }
+function openDuelMenu() {
+  const x = dux();
+  if (duelPartTwo() && game.duel?.duels) {
+    d_duelModal(x.menuTitle, x.choose2, [[x.btnTeamTwo, () => d_pickAnimals(true, 'team'), 'team2'], [x.btnTeamDog, () => d_pickAnimals(false, 'team'), 'teamdog'], [x.btnDuelTwo, () => d_pickAnimals(true, 'duel'), 'duel2'], [x.btnDuelDog, () => d_pickAnimals(false, 'duel'), 'dueldog']]);
+  } else d_duelModal(x.menuTitle, x.choose, [[x.btnTwo, () => d_pickAnimals(true, 'duel'), 'duel2'], [x.btnDog, () => d_pickAnimals(false, 'duel'), 'dueldog']]);
+}
+// Each player picks an animal; the second player gives his age.
+function d_pickAnimals(two, kind) {
+  const st = duelState(), x = dux();
+  const animals = (skip, then) => AVATARS.filter((a) => a.k !== skip).map((a) => [`${a.e}`, () => then(a.k), a.k]);
+  d_duelModal(x.menuTitle, x.pickP1(childName()), animals(null, (k1) => {
+    st.p1 = k1;
+    if (!two) { d_closeDuelModal(); saveGame(); startDuelRun(kind, false); return; }
+    d_duelModal(x.menuTitle, x.pickP2, animals(k1, (k2) => {
+      st.p2 = k2;
+      d_duelModal(x.menuTitle, x.pickAge, AGES.map((a) => [String(a), () => { st.p2age = a; d_closeDuelModal(); saveGame(); startDuelRun(kind, true); }, `age${a}`]));
+    }), true);
+  }), true);
+}
+function d_playerLabel(i, run = dRun) {
+  const st = duelState(), x = dux();
+  if (i === 0) return `${d_avatar(st.p1).e} ${childName() || x.p1}`;
+  return run?.two ? `${d_avatar(st.p2).e} ${x.p2}` : `🐶 ${duelDog()}`;
+}
+const d_plainName = (i, run = dRun) => d_playerLabel(i, run).replace(/^\S+ /, '');
+function d_drawDuel() {
+  const W = duelW(), run = dRun, st = duelState(), x = dux();
+  if (!W || !run) return;
+  const a = { e: d_avatar(st.p1).e, name: childName() || x.p1, sc: run.sc[0] };
+  const b = run.two ? { e: d_avatar(st.p2).e, name: x.p2, sc: run.sc[1] } : { e: '🐶', name: duelDog(), sc: run.sc[1] };
+  if (run.kind === 'team') W.setView({ mode: 'team', a, b, turn: run.turn, title: lang === 'fr' ? '🧟 ÉQUIPE' : '🧟 TEAM', left: run.left, dogLetters: '' });
+  else W.setView({ mode: 'duel', a, b, turn: run.turn, title: run.r === D_CRAZY ? (lang === 'fr' ? '🌀 MANCHE FOLLE' : '🌀 D_CRAZY ROUND') : (lang === 'fr' ? `MANCHE ${Math.min(run.r, D_ROUNDS)}/${D_ROUNDS}` : `ROUND ${Math.min(run.r, D_ROUNDS)}/${D_ROUNDS}`), dogLetters: '' });
+}
+// The duel (or the team game) starts: on the stage, the hero on the left, the other player (or the dog) on the right.
+function startDuelRun(kind, two) {
+  const st = duelState(), x = dux(), W = duelW();
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  W.start();
+  W.setOther(two ? 'animal' : 'dog', st.p2);
+  if (!two && scene3D.pet?.mesh) scene3D.pet.mesh.visible = false; // (the dog is on the stage)
+  dRun = { kind, two, r: 1, turn: 0, sc: [0, 0], k: 0, words: 0, left: 0, dogPlan: [], total: 0 };
+  newsTarget = null; updateMapPins();
+  playSinceWord = 0;
+  if (kind === 'team') { d_startTeam(); return; }
+  // The dog's results, tuned so that the child wins often: OS in round 2 the first time (the gag), then mostly 5s.
+  dRun.dogPlan = Array.from({ length: D_ROUNDS }, (_, i) => (i === 1 && !st.osGag ? 'os' : ['ok', 'retry', 'retry', 'os', 'ok', 'retry'][Math.floor(Math.random() * 6)]));
+  d_drawDuel();
+  d_sfxTchac();
+  sayD(`⚔️ ${x.start(d_plainName(0), d_plainName(1))}`, 6000);
+  dBusyUntil = performance.now() + 4500;
+  setTimeout(() => { if (dRun) nextDuelTurn(); }, 4700);
+}
+function nextDuelTurn() {
+  const run = dRun, x = dux(), W = duelW();
+  if (!run || !game) return;
+  d_drawDuel();
+  if (run.turn === 0) {
+    const crazy = run.r === D_CRAZY;
+    sayD(`${crazy ? '🌀' : '⚔️'} ${x.roundSay(run.r, D_ROUNDS)} ${crazy ? `${x.crazy} ` : ''}${x.turn(d_plainName(0))}`, 5000);
+    if (crazy) { sfxBoing(); setTimeout(sfxBoing, 250); }
+    dBusyUntil = performance.now() + 3000;
+    setTimeout(() => openDuelWord(0), crazy ? 4200 : 3000);
+    return;
+  }
+  if (run.two) { sayD(`⚔️ ${x.turn(d_plainName(1))}`, 3500); dBusyUntil = performance.now() + 1800; setTimeout(() => openDuelWord(1), 2000); return; }
+  d_dogTurn();
+}
+function openDuelWord(who) {
+  const run = dRun, x = dux(), st = duelState();
+  if (!game || !run || spellContext || !$('#spell-modal').hidden || !duelW()?.riding) return;
+  dWait = 0;
+  const guest = who === 1;
+  const team = run.kind === 'team';
+  const word = guest ? pickWord(d_levelForAge(st.p2age), { programme: false }) : pickWord(levelAt(0));
+  const crazy = !team && run.r === D_CRAZY;
+  const name = d_playerLabel(who);
+  spellContext = { type: team ? 'dteam' : 'dword', word, tries: 0, guest, who, crazy, lead: x.lead(d_plainName(who)) };
+  openSpellModal(team ? x.teamTitle(run.total - run.left + 1, run.total, name) : crazy ? x.crazyTitle(name) : x.wordTitle(run.r, D_ROUNDS, name), crazy ? x.crazyInstr : team ? x.teamInstr : x.wordInstr, team ? '🧟' : crazy ? '🌀' : '⚔️');
+}
+function duelSpelled(ctx) {
+  const x = dux(), run = dRun, W = duelW();
+  const copied = !!ctx.copyMode, first = ctx.tries === 1 && !copied && !ctx.hwMissed;
+  const pts = copied ? POINTS_D.copied : first ? POINTS_D.first : POINTS_D.retry;
+  if (run) { run.sc[ctx.who] += pts; run.words += ctx.who === 0 ? 1 : 0; }
+  const text = x.scored(d_plainName(ctx.who), pts, run ? run.sc[ctx.who] : pts);
+  return { text: `⚔️ ${text}`, say: text, emoji: '⚔️', after: () => {
+    playSinceWord = 0;
+    sfxClap(); d_drawDuel();
+    scene3D.particleBurst(scene3D.player.position.clone().setY(scene3D.player.position.y + 2), ctx.who ? '#ff7a5a' : '#7ab8ff', 20);
+    if (!run || dRun !== run) return;
+    duelAdvance();
+  } };
+}
+function duelAdvance() {
+  const run = dRun;
+  if (!run) return;
+  if (run.turn === 0) run.turn = 1;
+  else { run.turn = 0; run.r++; }
+  d_drawDuel();
+  dBusyUntil = performance.now() + 1600;
+  if (run.r > D_ROUNDS) { setTimeout(() => { if (dRun === run) endDuel(); }, 1500); return; }
+  setTimeout(() => { if (dRun === run) nextDuelTurn(); }, 1700);
+}
+// The dog's turn: he barks the letters (they appear on the screen), then the result. Never far ahead of the child.
+function d_dogTurn() {
+  const run = dRun, x = dux(), W = duelW(), st = duelState(), dog = duelDog();
+  let plan = run.dogPlan[run.r - 1] ?? 'retry';
+  const val = { ok: POINTS_D.first, retry: POINTS_D.retry, os: 0 };
+  while (plan !== 'os' && run.sc[1] + val[plan] > run.sc[0] + (run.r === D_ROUNDS ? -1 : 5)) plan = plan === 'ok' ? 'retry' : 'os';
+  const word = pickWord(levelAt(0), { programme: false });
+  const letters = plan === 'os' ? (lang === 'en' ? ['b', 'o', 'n', 'e'] : ['o', 's']) : [...word.word.replace(/[^\p{L}]/gu, '')].slice(0, 9);
+  sayD(`🐶 ${x.dogTurn(dog)}`, 3500);
+  dBusyUntil = performance.now() + 99999;
+  W.dogHop = 0.6; sfxBark();
+  setTimeout(() => {
+    if (dRun !== run) return;
+    speak(x.dogLetters(dog, letters.map((l) => `${lang === 'fr' ? 'Ouaf' : 'Woof'}, ${l.toUpperCase()}`).join(' ; ')), 1.0);
+    W.onDogDone = () => {
+      if (dRun !== run) return;
+      const pts = val[plan];
+      run.sc[1] += pts;
+      d_drawDuel();
+      if (plan === 'os') {
+        st.osGag = true; saveGame();
+        sfxBoing(); setTimeout(sfxBark, 200); setTimeout(sfxBark, 450);
+        sayD(`🦴 ${x.dogOs(dog)}`, 6500);
+        W.dogHop = 1.4;
+        dBusyUntil = performance.now() + 6200;
+        setTimeout(() => { if (dRun === run) duelAdvance(); }, 6200);
+        return;
+      }
+      sfxClap(); setTimeout(sfxBark, 200);
+      sayD(`🐶 ${plan === 'ok' ? x.dogOk(dog, pts, run.sc[1]) : x.dogRetry(dog, pts, run.sc[1])}`, 4500);
+      dBusyUntil = performance.now() + 4200;
+      setTimeout(() => { if (dRun === run) duelAdvance(); }, 4200);
+    };
+    W.dogSpell(letters, window.__se?.dogFast ? 0.15 : 0.55);
+  }, window.__se?.dogFast ? 800 : 2600);
+}
+// The end of the duel: the crown for the winner, the hat of courage for the other (both if a tie).
+function endDuel() {
+  const run = dRun, st = duelState(), x = dux(), W = duelW();
+  if (!run) return;
+  const [a, b] = run.sc;
+  const heroWins = a >= b, tie = a === b;
+  st.duels++; if (heroWins && !tie) st.wins++;
+  if (tie) st.wins++;
+  progress.stars += 8; game.starsEarned += 8;
+  saveGame(); updateGameUI();
+  d_sfxFanfare2(); setTimeout(sfxVictory, 800); launchConfetti();
+  const winner = tie ? null : heroWins ? 0 : 1;
+  sayD(`👑 ${x.score(d_plainName(0), a, d_plainName(1), b)} ${tie ? x.tie : x.win(d_plainName(winner))}`, 7000);
+  dBusyUntil = performance.now() + 99999;
+  W.setView({ title: '👑' });
+  const heroPrize = heroWins ? 'crown' : 'courage', otherPrize = tie ? 'crown' : heroWins ? 'courage' : 'crown';
+  setTimeout(() => { if (dRun === run) { W.dropPrize(heroPrize, 'hero'); sfxStarUp(); } }, 3500);
+  W.onPrize = (kind, who) => {
+    if (dRun !== run) return;
+    if (who === 'hero') {
+      const id = kind === 'crown' ? 'dueler' : 'courage';
+      if (!st.prizes.includes(id)) st.prizes.push(id);
+      unlockCostume(id); costumeState().current = id; applyCostume(); saveProgress();
+      scene3D.player.userData.armsUp = true;
+      sfxVictory(); launchConfetti();
+      scene3D.particleBurst(scene3D.player.position.clone().setY(scene3D.player.position.y + 2.2), '#ffd34a', 30);
+      sayD(`${kind === 'crown' ? '👑' : '🎩'} ${kind === 'crown' ? x.crownYou : x.courageYou}`, 6000);
+      setTimeout(() => { if (dRun === run) { scene3D.player.userData.armsUp = false; W.dropPrize(otherPrize, 'other'); sfxStarUp(); } }, 5200);
+      return;
+    }
+    W.hatOn(kind);
+    if (!run.two) { st.dogHat = kind; applyDogHat(); }
+    saveGame();
+    sfxBoing(); if (!run.two) { sfxBark(); W.dogHop = 1.5; }
+    const other = d_plainName(1);
+    sayD(`${kind === 'crown' ? '👑' : '🎩'} ${run.two ? (kind === 'crown' ? x.crownP2(other) : x.courageP2(other)) : (kind === 'crown' ? x.crownDog(other) : x.courageDog(other))}`, 5500);
+    setTimeout(() => { if (dRun === run) finishDuelRun(true); }, 5200);
+  };
+}
+// Off the stage, in front of the screen; the rematch in one button.
+function finishDuelRun(rematch = false) {
+  const W = duelW(), run = dRun, st = duelState(), x = dux();
+  dRun = null;
+  dBusyUntil = 0;
+  if (scene3D) { scene3D.duelNight = false; if (scene3D.zombies) scene3D.zombies.hold = false; }
+  if (W?.riding) {
+    W.stop();
+    const p = W.obj.worldPos;
+    scene3D.teleport(p.x + 0.4, p.z + 0.4, FACE_T);
+  }
+  W?.hideOther(); W?.clearWave();
+  if (scene3D.pet?.mesh) { scene3D.pet.mesh.visible = true; scene3D.pet.catchUp?.(); }
+  W?.setView({ mode: 'off', sub: '' });
+  if (run?.kind === 'duel' && !st.done1Said) { st.done1Said = true; saveGame(); queueDMsg(`⚔️ ${duelPartTwo() ? x.partTwo : x.done1}`, undefined, 'victory', duelPartTwo() ? 'dboard' : null, 'done1'); if (duelPartTwo()) dP2Said = true; }
+  if (run?.kind === 'team' && !st.done2Said) { st.done2Said = true; saveGame(); queueDMsg(`🤝 ${x.done2}`, undefined, 'victory', null, 'done2'); }
+  if (rematch && run) {
+    // (the rematch in one button: the same game, the same players)
+    d_duelModal(x.endTitle, x.endSay, [[x.btnRematch, () => { d_closeDuelModal(); startDuelRun(run.kind, run.two); }, 'rematch'], [x.btnStop, () => d_closeDuelModal(), 'stop']]);
+  }
+}
+// Session 2: the team mode at night against a wave of zombies.
+function d_startTeam() {
+  const run = dRun, x = dux(), W = duelW();
+  run.total = run.left = run.two ? D_WAVE.two : D_WAVE.solo;
+  scene3D.dayTime = 0.68 * 420; scene3D._skyT = 1; scene3D.duelNight = true;
+  if (scene3D.zombies) { scene3D.zombies.hold = true; }
+  W.spawnWave(run.total);
+  d_drawDuel();
+  d_sfxGrr(); setTimeout(d_sfxGrr, 500); playTone(220, 0.8, 'sine', 0.06, 0, 110);
+  sayD(`🧟 ${x.teamStart(run.total)}`, 6000);
+  dBusyUntil = performance.now() + 4500;
+  setTimeout(() => { if (dRun === run) nextTeamTurn(); }, 4700);
+}
+function nextTeamTurn() {
+  const run = dRun, x = dux();
+  if (!run || !game) return;
+  run.turn = run.two ? run.k % 2 : 0;
+  d_drawDuel();
+  sayD(`🧟 ${x.teamTurn(d_plainName(run.turn))}`, 3500);
+  dBusyUntil = performance.now() + 2000;
+  setTimeout(() => openDuelWord(run.turn), 2200);
+}
+function d_teamSpelled(ctx) {
+  const x = dux(), run = dRun;
+  if (run) { run.k++; if (ctx.who === 0) run.words++; }
+  const leftAfter = Math.max(0, (run?.left ?? 1) - 1);
+  const text = x.zap(leftAfter);
+  return { text: `⚡ ${text}`, say: text, emoji: '⚡', after: () => {
+    playSinceWord = 0;
+    if (!run || dRun !== run) return;
+    const W = duelW();
+    if (W.zap(ctx.who)) { d_sfxZap(); setTimeout(sfxWhoosh, 250); }
+    run.left = leftAfter;
+    d_drawDuel();
+    const dogGo = !run.two && run.words % DOG_EVERY === 0 && run.left > 0;
+    if (dogGo) { dBusyUntil = performance.now() + 5200; setTimeout(() => { if (dRun === run) d_dogSock(); }, 1600); return; }
+    d_teamNext();
+  } };
+}
+function d_teamNext() {
+  const run = dRun;
+  if (!run) return;
+  if (run.left <= 0) { dBusyUntil = performance.now() + 2000; setTimeout(() => { if (dRun === run) d_endTeam(); }, 1800); return; }
+  dBusyUntil = performance.now() + 1800;
+  setTimeout(() => { if (dRun === run) nextTeamTurn(); }, 1900);
+}
+// The gag: the dog steals a zombie's sock; the zombie runs away hopping on one foot.
+function d_dogSock() {
+  const run = dRun, x = dux(), W = duelW(), st = duelState();
+  if (!W.dogSteal()) { d_teamNext(); return; }
+  sfxBark(); setTimeout(sfxBark, 250);
+  W.onSock = () => {
+    if (dRun !== run) return;
+    sfxBoing(); setTimeout(sfxBoing, 300); d_sfxGrr();
+    run.left = Math.max(0, run.left - 1);
+    st.socks++; saveGame();
+    d_drawDuel();
+    sayD(`🧦 ${st.sockGag ? x.dogSock2(duelDog()) : x.dogSock(duelDog())}`, 5000);
+    st.sockGag = true;
+    dBusyUntil = performance.now() + 3800;
+    setTimeout(() => { if (dRun === run) d_teamNext(); }, 3800);
+  };
+}
+function d_endTeam() {
+  const run = dRun, st = duelState(), x = dux(), W = duelW();
+  st.teams++;
+  progress.stars += 15; game.starsEarned += 15;
+  saveGame(); updateGameUI();
+  d_sfxFanfare2(); setTimeout(sfxVictory, 700); launchConfetti(); setTimeout(launchConfetti, 600);
+  if (!run.two) { sfxBark(); W.dogHop = 2; }
+  for (let i = 0; i < 4; i++) setTimeout(() => { if (!game) return; sfxFirework2(); const at = scene3D.player.position.clone(); at.x += (Math.random() - 0.5) * 8; at.y += 5 + Math.random() * 2; at.z += (Math.random() - 0.5) * 8; scene3D.particleBurst(at, ['#ffd34a', '#ff7ad8', '#5aa0ff', '#7aff8a'][i], 26); }, 300 + i * 400);
+  sayD(`🌅 ${x.teamWin}`, 6000);
+  dBusyUntil = performance.now() + 99999;
+  setTimeout(() => { if (scene3D) { scene3D.dayTime = 0.01 * 420; scene3D._skyT = 1; scene3D.duelNight = false; } }, 1500);
+  setTimeout(() => { if (dRun !== run) return; sayD(`⭐ ${x.teamPrize(run.two ? null : duelDog())}`, 5000); }, 5200);
+  setTimeout(() => { if (dRun === run) finishDuelRun(true); }, 9800);
+}
+function onDuelPartTwo() {
+  const st = game?.duel;
+  if (!st?.duels || dP2Said || st.teams) return;
+  dP2Said = true;
+  queueDMsg(`🧟 ${dux().partTwo}`, undefined, 'pop', 'dboard', 'p2');
+}
+function tickDuel(dt) {
+  const W = duelW();
+  if (!game || !W || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J29');
+  duelSync();
+  applyDogHat();
+  const st = duelState(), x = dux();
+  if (duelPartTwo()) onDuelPartTwo();
+  const lab = W.obj.labelText !== `⚔️ ${x.board}`; if (lab) { W.obj.labelText = `⚔️ ${x.board}`; scene3D.setSpotMaterial(W.obj, 'talk', W.obj.labelText); }
+  // Taken off the stage (the bed, a portal…): the game is dropped.
+  if (dRun && !W.riding && !spellContext && $('#spell-modal').hidden) finishDuelRun(false);
+  // On the stage, a word left without an answer comes back.
+  if (dRun && W.riding && !duelBusy() && !W.dogBusy && !W.dogRun && !spellContext && $('#spell-modal').hidden && performance.now() > dBusyUntil) {
+    dWait += dt;
+    if (dWait > 6) openDuelWord(dRun.kind === 'team' ? dRun.turn : dRun.turn);
+  } else dWait = 0;
+  // Rien de muet: the screen says what it is for.
+  const p = scene3D.player.position, world = !!scene3D.worlds?.current, free = !world && !duelBusy() && !spellContext && !W.riding && $('#news-modal').hidden && !dRun;
+  dCool -= dt;
+  const bp = W.obj.worldPos;
+  dDwell = free && Math.hypot(p.x - bp.x, p.z - bp.z) < 2.2 ? dDwell + dt : 0;
+  if (dDwell > 0.8 && dCool <= 0) {
+    dCool = 30; dDwell = 0;
+    sayD(`⚔️ ${!st.woke ? x.boardSay : !st.duels ? x.boardSay : !duelPartTwo() ? x.soon1 : !st.teams ? x.partTwo : x.again}`, 5000);
+  }
+  if (dMsgs.length && !mineBusy() && !spellContext && !world && !W.riding && !dMenuOpen && performance.now() > dBusyUntil && performance.now() - Math.max(defiMsgAt, dSaidAt) > 3800) {
+    defiMsgAt = performance.now();
+    const msg = dMsgs.shift();
+    toast(msg.text, 5500);
+    speak(msg.say, 0.95);
+    dSaidAt = performance.now();
+    if (msg.show) { newsTarget = { show: msg.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (msg.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (msg.sfx === 'pop') sfxPop();
+  }
+}
+function setupDuel() {
+  const W = duelW();
+  if (!W || W.wired) return;
+  W.wired = true;
+  W.onBark = () => { sfxBark(); };
+}
+// The journal: the two parts, the duels and wins, the zombie waves, the prizes, the socks.
+function duelLines() {
+  const st = game?.duel, x = dux(), dx = dtx();
+  if (!game || !duelW()) return [];
+  if (!st?.woke) return [`⚔️ ${x.name} : ${x.notYet}`];
+  const two = duelPartTwo();
+  const p1 = st.duels ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : st.teams ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`⚔️ ${x.name} — ${dx.part(p1, p2)}`, x.lines1(st.duels, st.wins)];
+  if (two && st.duels) l.push(x.lines2(st.teams));
+  const pr = (st.prizes ?? []).map((k) => (k === 'dueler' ? x.crownName : x.courageName));
+  if (pr.length) l.push(x.linesPrize(pr.join(', ')));
+  if (st.socks) l.push(x.linesSocks(duelDog(), st.socks));
+  return l;
+}
+function duelSpeech() {
+  const l = duelLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/ · \S+ /g, '. ').replace(/·/g, '.')).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== CATS AND WOLVES (J18) ===== */
 // Session 1: east of the cottage, the cats' basket. The wow: touch it and three kittens leap out (miaou !).
 // A word at the fishmonger's crate: three fish. A fish and a word: the cat eats, purrs and becomes your
@@ -11856,7 +12296,7 @@ function checkSpelling() {
   setSpellLocked(true);
   spellTilesEl.replaceChildren(...scoredTiles(guess, target));
   updateSpellAttempts();
-  recordAttempt(spellContext.word, guess, guess === target, spellContext.tries + (spellContext.hwMissed ? 1 : 0));
+  if (!spellContext.guest) recordAttempt(spellContext.word, guess, guess === target, spellContext.tries + (spellContext.hwMissed ? 1 : 0));
   if (guess === target) handleSpellSuccess();
   else handleSpellFailure(target);
   saveProgress();
@@ -11878,7 +12318,7 @@ function checkPhrase(guess) {
   setSpellLocked(true);
   spellTilesEl.replaceChildren(...scoredTiles(guess, target));
   updateSpellAttempts();
-  recordAttempt(w, guess, ok, spellContext.tries + (spellContext.hwMissed ? 1 : 0));
+  if (!spellContext.guest) recordAttempt(w, guess, ok, spellContext.tries + (spellContext.hwMissed ? 1 : 0));
   if (ok) openPunctStep();
   else {
     // Keep the right words: only the wrong ones are written again.
@@ -11939,17 +12379,20 @@ function handleSpellSuccess() {
   const wordStr = word.word;
   const cardKey = word.id ?? word.word;
   const wasDifficult = !!progress.difficult[cardKey];
+  const guest = !!spellContext.guest; // (the second player of a duel, J29: the child's progress does not move)
 
-  if (copied) {
+  if (guest) {
+    // nothing: the streak, the cards and the challenges are the child's
+  } else if (copied) {
     streak = 0;
   } else if (firstTry) {
     if (game?.pet?.tamed) scene3D?.pet?.joy();
     streak += 1;
     if (streak >= 10) gainHeart('streak10');
   } else { streak = 0; }
-  const record = firstTry && !copied ? streakRecord(streak) : false;
+  const record = firstTry && !copied && !guest ? streakRecord(streak) : false;
   // Sentence rules: words since the last sentence, sentences written.
-  if (isSentence(word)) progress.phrasesDone = (progress.phrasesDone ?? 0) + 1;
+  if (guest) { /* (not the child's) */ } else if (isSentence(word)) progress.phrasesDone = (progress.phrasesDone ?? 0) + 1;
   else progress.sincePhrase = (progress.sincePhrase ?? 0) + 1;
   if (streak > (progress.bestStreak || 0)) progress.bestStreak = streak;
 
@@ -11957,11 +12400,11 @@ function handleSpellSuccess() {
   const baseEarned = firstTry ? FIRST_TRY_STARS : RETRY_STARS;
   // Copying the shown word gives the material but no stars.
   const golden = !!spellContext.golden && firstTry;
-  const earned = (copied ? 0 : baseEarned + streakBonus) * (golden ? 3 : 1);
+  const earned = (copied || guest ? 0 : baseEarned + streakBonus) * (golden ? 3 : 1);
   progress.stars += earned;
   game.starsEarned += earned;
-  if (!copied) game.wordsSpelled += 1;
-  if (firstTry) {
+  if (!copied && !guest) game.wordsSpelled += 1;
+  if (guest) { /* (not the child's cards) */ } else if (firstTry) {
     if (!progress.mastered[cardKey]) setTimeout(() => toast(`🃏 ${t.newCard} : ${word.pic ?? WORD_EMOJI[lang]?.[wordStr] ?? ''} ${cardKey}`), 600);
     progress.mastered[cardKey] = true;
     delete progress.difficult[cardKey];
@@ -11971,7 +12414,7 @@ function handleSpellSuccess() {
   sfxMine();
   if (streak >= 2) sfxStreak(streak);
   cheerSuccess({ firstTry, copied, earned, golden, record });
-  if (!copied) {
+  if (!copied && !guest) {
     defiEvent('word');
     if (firstTry) defiEvent('firstTry');
     if (firstTry) flameFirstTry();
@@ -12192,6 +12635,12 @@ function handleSpellSuccess() {
     speak(r.say || r.text, 0.95);
     if (r.emoji) flyItem(r.emoji);
     spellContext.after = r.after;
+  } else if (type === 'dword' || type === 'dteam') {
+    const r = type === 'dword' ? duelSpelled(spellContext) : d_teamSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), ...(spellContext.guest ? [] : [el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`)]));
+    spellResultEl.hidden = false;
+    speak(r.say || r.text, 0.95);
+    spellContext.after = r.after;
   } else if (type === 'tword') {
     const r = tourSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -12396,8 +12845,7 @@ function handleSpellSuccess() {
 
 function handleSpellFailure(target) {
   const wordStr = spellContext.word.id ?? spellContext.word.word;
-  progress.difficult[wordStr] = (progress.difficult[wordStr] ?? 0) + 1;
-  streak = 0;
+  if (!spellContext.guest) { progress.difficult[wordStr] = (progress.difficult[wordStr] ?? 0) + 1; streak = 0; } // (a guest's miss is not the child's)
   updateStreakDisplay();
   sfxError();
 
@@ -12777,7 +13225,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : obj.kind === 'questboard' ? '📋' : obj.kind === 'qparcel' ? '🎁' : obj.kind === 'peddler' ? '🛒' : obj.kind === 'llama' ? '🦙' : obj.kind === 'qstatue' ? '🗿' : obj.kind === 'mailbox' ? '📬' : obj.kind === 'pigeon' ? '🕊️' : obj.kind === 'npsleigh' ? '🛷' : obj.kind === 'xtree' ? '🎄' : obj.kind === 'xgift' ? '🎁' : obj.kind === 'prankbox' ? '🃏' : obj.kind === 'fakehen' ? '🐔' : obj.kind === 'balise' ? '🚩' : obj.kind === 'lavahen' ? '🐔' : obj.kind === 'glowlamp' ? '💡' : obj.kind === 'groin' ? '🐷' : obj.kind === 'shoestand' ? '👟' : obj.kind === 'eggnest' ? '🥚' : obj.kind === 'tgong' ? '🥁' : obj.kind === 'cupshelf' ? '🏆' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : obj.kind === 'questboard' ? '📋' : obj.kind === 'qparcel' ? '🎁' : obj.kind === 'peddler' ? '🛒' : obj.kind === 'llama' ? '🦙' : obj.kind === 'qstatue' ? '🗿' : obj.kind === 'mailbox' ? '📬' : obj.kind === 'pigeon' ? '🕊️' : obj.kind === 'npsleigh' ? '🛷' : obj.kind === 'xtree' ? '🎄' : obj.kind === 'xgift' ? '🎁' : obj.kind === 'prankbox' ? '🃏' : obj.kind === 'fakehen' ? '🐔' : obj.kind === 'balise' ? '🚩' : obj.kind === 'lavahen' ? '🐔' : obj.kind === 'glowlamp' ? '💡' : obj.kind === 'groin' ? '🐷' : obj.kind === 'shoestand' ? '👟' : obj.kind === 'eggnest' ? '🥚' : obj.kind === 'tgong' ? '🥁' : obj.kind === 'cupshelf' ? '🏆' : obj.kind === 'dboard' ? '⚔️' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');

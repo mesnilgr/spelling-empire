@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.47.0 — J29 : Le duel de mots ⚔️🐶🧟
+
+- 📺 **L’écran du duel**, dans l’arène du tournoi (à l’ouest de la taverne, la flèche de « Montre-moi ! » y mène) : un grand écran en bois sur deux poteaux, penché vers la caméra, avec un panneau bleu et un panneau rouge. En s’arrêtant devant : « L’écran du duel ! Touche-le pour un duel de mots, à deux… ou contre ton chien ! » (écrit et lu).
+- ⚡ **Le moment waouh** : on le touche, **TCHAC !** l’écran clignote **DUEL !** entre deux éclairs, des étincelles bleues et rouges jaillissent des deux côtés, roulement de tambour, fanfare et confettis. Puis une petite fenêtre à gros boutons (tout est lu) : **👫 À deux** ou **🐶 Contre le chien**.
+- 👫 **Partie 1 : le duel sur le même iPad.** Chacun choisit son animal (renard, lapin, panda, chat, cochon, poussin) ; le joueur 2 donne son âge (5 à 8 ans) : **chacun a les mots de son âge**, et les mots du joueur 2 ne comptent pas dans les statistiques de l’enfant (ni cartes, ni séries, ni défis). Le héros et l’animal du joueur 2 montent sur l’estrade ; l’écran montre les deux animaux, les prénoms, les points et à qui c’est le tour. **Sept manches, un mot chacun** (10 points du premier coup, 5 après un essai) : 7 mots pour l’enfant.
+  - 🌀 **La manche folle** (manche 4) : « Les lettres bougent toutes seules ! Attrape-les ! » — les touches du clavier dansent pendant le mot.
+  - 🐶 **Tout seul ? Le duel contre le chien** : à son tour, il « épelle » en aboyant (« Caramel aboie : Ouaf, C ; Ouaf, H… »), les lettres s’affichent une à une sur l’écran ; il est réglé pour que l’enfant gagne souvent.
+  - 🦴 **Le gag** : « Ouaf ! O… S… « OS » ! Caramel a encore écrit OS ! Zéro point… mais quel bon chien ! »
+  - 👑 **À la fin, les deux gagnent quelque chose** : la couronne descend du ciel sur la tête du gagnant, **le chapeau du courage** (un grand chapeau violet à plume rouge) sur la tête de l’autre ; égalité = deux couronnes. Pour l’enfant, ce sont deux nouvelles tenues (« Champion du duel » et « Chapeau du courage ») qu’il porte tout de suite (à montrer) ; le chien garde son prix sur la tête, même au village.
+- 🧟 **Partie 2** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : « Cette nuit, des zombies arrivent dans l’arène ! Jouez en équipe pour les repousser ! ». **Le mode équipe**, à deux ou avec le chien : la nuit tombe, **10 zombies** (14 à deux) sortent du bord de l’arène, trois à la fois, et marchent tout doucement vers l’estrade (ils ne font pas de mal, ils attendent au bord en grognant). Chacun son tour, **un mot = un éclair** : « ZAP ! Le zombie s’envole… fiiiiu ! ». 7 mots pour l’enfant.
+  - 🧦 **Le gag** : tous les deux mots, le chien saute sur un zombie et **lui vole sa chaussette rayée** : le zombie s’enfuit à cloche-pied !
+  - 🌅 « Victoire de l’équipe ! Le soleil se lève », feux d’artifice, 15 étoiles… et le chien garde les chaussettes des zombies.
+- 🔁 **La revanche en un bouton** à la fin de chaque partie (« 🔁 Revanche ! » ou « ✋ Fini »).
+- 🐔 **Cocotte veut voir le duel de près** : elle est perchée tout en haut de l’écran du duel, entre les deux joueurs ; on la touche : « Cot cot ! », plume dorée.
+- 📜 Le journal montre les deux parties, les duels et les victoires, les vagues de zombies, les prix gagnés et les chaussettes, écrit et lu. Devinette d’Alaric : « Combien de lettres y a-t-il dans « l’alphabet » ? ».
+- 📏 iPad : l’écran est un maillage fusionné et une image, chaque zombie un seul maillage à couleurs de sommets (créés à la première bataille) ; rien ne s’ajoute au village (l’arène n’est dessinée que de près).
+- 🧪 Nouveau scénario « Le duel de mots » (les deux parties, la carte d’Alaric, la flèche, le waouh en moins de 30 s, les animaux et l’âge du joueur 2, ses mots hors statistiques, personne ne bouge pendant un mot, la manche folle, le chien qui aboie et écrit OS, la couronne et le chapeau du courage, Cocotte, la nuit, les éclairs, les chaussettes, la revanche, la sauvegarde, le journal) ; tests unitaires des textes ; anciens scénarios mis à jour pour la nouvelle carte.
+
 ## v1.46.0 — J28 : Le tournoi des mots d’Alaric 🏆🥁🥇
 
 - 🏟️ **L’arène du tournoi**, à l’ouest de la taverne, au-delà du village (une clairière faite pour elle, la flèche de « Montre-moi ! » y mène) : un rond de sable, une estrade bleue et rouge, des gradins en bois à trois marches, des drapeaux, le pupitre d’Alaric le présentateur et **un grand gong doré**. En s’arrêtant devant : « Le grand tournoi des mots ! Tape sur le gong pour commencer ! » (écrit et lu).
