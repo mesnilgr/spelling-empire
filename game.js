@@ -40,6 +40,7 @@ import { PALX, PALS, NAMES, BASKET, FISH, DEN, POF_GOAL, cap } from './cats.js';
 import { KX, RECIPES, ING, GOLD_SECS } from './kitchen.js';
 import { QX, REQUESTS, ITEMS, WHO, SPOTS, GOODS, BOARD, REP_STATUE, SHOP_PRICE } from './quests.js';
 import { MX as MAILX, LETTERS, REPLIES, GIFTS, SANTA_WORD, SLEIGH_AT } from './mail.js';
+import { MDX, MEDALS1 as BULL1, MEDALS2 as BULL2, FRONT, PODIUM_RY, longMin, chestGeo, chestMesh } from './medals.js';
 import { DUX, AVATARS, BOARD as D_BOARD, BOARD_Y as D_BOARD_Y, ROUNDS as D_ROUNDS, CRAZY as D_CRAZY, WAVE as D_WAVE, DOG_EVERY, POINTS as POINTS_D, buildPrize } from './duel.js';
 import { TOX, ARENA as TOUR_ARENA, FACE as FACE_T, ROUNDS as T_ROUNDS, PER_ROUND, GOLD_AT, CUP_AFTER, CUPS, POINTS, CUP_L, buildCupShelf } from './tourney.js';
 import { TX as TREEX, BALL_WORDS as TREE_BALLS, BALL_COLORS as TREE_BALL_COLORS, GARLANDS, RUNGS as TREE_RUNGS, GIFTS as TREE_GIFTS, STAR_WORD, LIGHT_WORD, LADDER_A, LADDER_BASE as TREE_LADDER } from './tree.js';
@@ -904,7 +905,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), speakTest: (x) => speak(x), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), xtree: () => game?.xtree ?? null, treeW: () => scene3D?.xtree ?? null, treeLines: () => treeLines(), farce: () => game?.farce ?? null, farceW: () => scene3D?.farce ?? null, farceLines: () => farceLines(), lavaw: () => game?.lavaw ?? null, lavaWorld: () => lavaWorld(), lavaLamp: () => lamp3D, lavaLines: () => lavaLines(), groins: () => game?.groins ?? null, groinW: () => scene3D?.groin ?? null, groinLines: () => groinLines(), shoeStand: () => shoe3D, ldragon: () => game?.ldragon ?? null, ldLines: () => ldLines(), eggNest: () => egg3D, tourney: () => game?.tourney ?? null, tourW: () => scene3D?.tourney ?? null, tourLines: () => tourLines(), tourRun: () => tRun, cupShelf: () => cupShelf3D, tourMissed: () => tourMissed([]), duel: () => game?.duel ?? null, duelW: () => scene3D?.duel ?? null, duelLines: () => duelLines(), duelRun: () => dRun, dogHat: () => dogHat3D, duelLevel: (a) => d_levelForAge(a), lavaPlan: () => lavaPlan(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), speakTest: (x) => speak(x), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), xtree: () => game?.xtree ?? null, treeW: () => scene3D?.xtree ?? null, treeLines: () => treeLines(), farce: () => game?.farce ?? null, farceW: () => scene3D?.farce ?? null, farceLines: () => farceLines(), lavaw: () => game?.lavaw ?? null, lavaWorld: () => lavaWorld(), lavaLamp: () => lamp3D, lavaLines: () => lavaLines(), groins: () => game?.groins ?? null, groinW: () => scene3D?.groin ?? null, groinLines: () => groinLines(), shoeStand: () => shoe3D, ldragon: () => game?.ldragon ?? null, ldLines: () => ldLines(), eggNest: () => egg3D, tourney: () => game?.tourney ?? null, tourW: () => scene3D?.tourney ?? null, tourLines: () => tourLines(), tourRun: () => tRun, cupShelf: () => cupShelf3D, tourMissed: () => tourMissed([]), duel: () => game?.duel ?? null, duelW: () => scene3D?.duel ?? null, duelLines: () => duelLines(), duelRun: () => dRun, dogHat: () => dogHat3D, duelLevel: (a) => d_levelForAge(a), medals: () => game?.medals ?? null, medW: () => scene3D?.medals ?? null, medLines: () => medLines(), medRun: () => bRun, chest: () => chest3D, medalEvent: (e, k) => medalEvent(e, k), bulletinDash: () => renderBulletinDash(), lavaPlan: () => lavaPlan(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -930,7 +931,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook', 'questboard', 'qparcel', 'peddler', 'llama', 'qstatue', 'mailbox', 'pigeon', 'npsleigh', 'xtree', 'xgift', 'prankbox', 'fakehen', 'balise', 'lavahen', 'glowlamp', 'groin', 'shoestand', 'eggnest', 'tgong', 'cupshelf', 'dboard'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook', 'questboard', 'qparcel', 'peddler', 'llama', 'qstatue', 'mailbox', 'pigeon', 'npsleigh', 'xtree', 'xgift', 'prankbox', 'fakehen', 'balise', 'lavahen', 'glowlamp', 'groin', 'shoestand', 'eggnest', 'tgong', 'cupshelf', 'podium', 'dboard'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -1000,6 +1001,7 @@ function saveGame() {
     ldragon: game.ldragon ?? null,
     tourney: game.tourney ?? null,
     duel: game.duel ?? null,
+    medals: game.medals ?? null,
     build: game.build ?? null,
     fire: game.fire ?? null,
     album: game.album ?? null,
@@ -1058,6 +1060,7 @@ function continueGame() {
     ldragon: s.ldragon ? JSON.parse(JSON.stringify(s.ldragon)) : null,
     tourney: s.tourney ? JSON.parse(JSON.stringify(s.tourney)) : null,
     duel: s.duel ? JSON.parse(JSON.stringify(s.duel)) : null,
+    medals: s.medals ? JSON.parse(JSON.stringify(s.medals)) : null,
     build: s.build ? JSON.parse(JSON.stringify(s.build)) : null,
     fire: s.fire ? JSON.parse(JSON.stringify(s.fire)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
@@ -1226,6 +1229,7 @@ function interactWith(obj) {
   if (obj.kind === 'shoestand') { shoeTouch(); return; }
   if (obj.kind === 'eggnest') { eggTouch(); return; }
   if (obj.kind === 'tgong') { tourneyTouch(); return; }
+  if (obj.kind === 'podium') { medTouch(); return; }
   if (obj.kind === 'cupshelf') { cupShelfTouch(); return; }
   if (obj.kind === 'dboard') { duelTouch(); return; }
   if (obj.kind === 'fakehen') { fakeTouch(obj.fake); return; }
@@ -1500,14 +1504,14 @@ function updateMapPins() {
 // hero could not move there but zombies could still reach him.
 let pauseOverlays = null;
 function worldPaused() {
-  pauseOverlays ??= ['spell-modal', 'dialog', 'news-modal', 'journal-modal', 'quest-modal', 'travel-modal', 'grimoire-modal', 'mine-choice', 'recipe-book', 'collect-modal', 'name-modal', 'age-modal', 'end-modal', 'world-loading', 'duel-modal']
+  pauseOverlays ??= ['spell-modal', 'dialog', 'news-modal', 'journal-modal', 'quest-modal', 'travel-modal', 'grimoire-modal', 'mine-choice', 'recipe-book', 'collect-modal', 'name-modal', 'age-modal', 'end-modal', 'world-loading', 'duel-modal', 'bulletin-modal']
     .map((id) => document.getElementById(id)).filter(Boolean);
   return pauseOverlays.some((e) => !e.hidden);
 }
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickQuests(0.3); tickMail(0.3); tickTree(0.3); tickFarce(0.3); tickLava(0.3); tickGroins(0.3); tickLd(0.3); tickTourney(0.3); tickDuel(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickQuests(0.3); tickMail(0.3); tickTree(0.3); tickFarce(0.3); tickLava(0.3); tickGroins(0.3); tickLd(0.3); tickTourney(0.3); tickDuel(0.3); tickMedals(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold || buildOn();
   tickNews();
 }, 300);
@@ -1742,6 +1746,7 @@ function onPartTwo(key) {
   if (key === 'J27') onLdPartTwo();
   if (key === 'J28') onTourPartTwo();
   if (key === 'J29') onDuelPartTwo();
+  if (key === 'J30') onMedPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1783,6 +1788,7 @@ function announceDefis(part) {
   queueDefiMsg(`🎯 ${head}${x.announce(title, list)}`, `${head.replace(/^\S+ /, '')}${x.announce(title, set.ids.map((id) => defiText(defiById(id))))}`, 'pop');
 }
 function defiEvent(ev, k = 1) {
+  if (ev !== 'sheep') medalEvent(ev, k); // (the medals to win, J30: the sheep's hugs are counted on their own)
   const st = ensureDefis();
   if (!st) return;
   for (const part of ['m', 'e']) {
@@ -1941,7 +1947,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), tourSpeech(), duelSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), questSpeech(), mailSpeech(), treeSpeech(), farceSpeech(), lavaSpeech(), groinSpeech(), ldSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), tourSpeech(), duelSpeech(), medSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), questSpeech(), mailSpeech(), treeSpeech(), farceSpeech(), lavaSpeech(), groinSpeech(), ldSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1988,6 +1994,7 @@ function renderToday() {
   for (const line of ldLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of tourLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of duelLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of medLines()) kids.push(el('p', 'journal-copper', line));
   const bph = buildPhotoEl(); if (bph) kids.push(bph);
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
@@ -10306,6 +10313,484 @@ function duelSpeech() {
   return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
 }
 
+/* ===== THE REPORT CARD AND THE MEDALS (J30) ===== */
+// In the tournament's arena, the medal podium. The wow: "Rrrou, rrrou!" the carrier pigeon flies in with the report
+// card, TADAAA! the friends fill the stands, Alaric reads it aloud (words learnt and written, zombies, places, stars,
+// feathers, cups). Session 1: seven funny medals, one word each, the hero on the top step; the chocolate one is gobbled
+// up by the dog (the gag), the pigeon brings another. Session 2: five medals to win, each with its goal in sight on the
+// board and in the report card ("Kangaroo: jump 15 times"); a medal won is collected at the podium with one word; the
+// podium also gives long words and lightning words for the goals that need words. The medals are worn on the outfit.
+// Every Sunday, the report card of the week (and a word for the medal of the week); a summary in the parents' corner.
+const mdx = () => MDX[lang] ?? MDX.fr;
+const medW = () => scene3D?.medals ?? null;
+const medPartTwo = () => releasePart(30) === 2;
+function medState() {
+  return (game.medals ??= { woke: false, got1: [], p1Done: false, ids2: null, n: {}, ready: [], got2: [], weeks: 0, week: '', sunday: false, chocoGag: false, board2: false, done1Said: false, done2Said: false });
+}
+let bMsgs = [], bGame = null, bP2Said = false, bSaidAt = 0, bBusyUntil = 0, bWait = 0, bRun = null, bDwell = 0, bCool = 0, bOpen = false, chest3D = null, bHugAt = new WeakMap();
+function queueBMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) bMsgs = bMsgs.filter((m) => m.key !== key); bMsgs.push({ text, say, sfx, show, key }); }
+function sayB(text, ms = 5000) { toast(text, ms); speak(text.replace(/^\S+ /, ''), 0.95); bSaidAt = performance.now(); }
+const medBusy = () => mineBusy(true) || performance.now() < bBusyUntil || !!medW()?.fly || !!medW()?.pigeonFly || bOpen;
+const medDog = () => (game?.pet?.tamed ? game.pet.name : null);
+function m_sfxCoo() { [520, 470, 520, 440].forEach((f, i) => playTone(f, 0.16, 'sine', 0.06, i * 0.2, f * 0.9)); }
+function m_sfxFanfare() { [523, 523, 523, 659, 784, 659, 784, 1047, 1319].forEach((f, i) => playTone(f, i >= 7 ? 0.45 : 0.13, 'square', 0.045, i * 0.13)); }
+function m_sfxCrunch() { for (let i = 0; i < 5; i++) playNoise({ type: 'bandpass', freq: 1400 + i * 300, q: 1.2, volume: 0.14, duration: 0.06, delay: i * 0.12 }); }
+function m_sfxClink() { playTone(2637, 0.18, 'sine', 0.06); playTone(3136, 0.25, 'sine', 0.05, 0.08); }
+// The second session's medals (the dog's medal becomes the magic pen's without a tamed dog).
+function med2List() {
+  const st = game?.medals;
+  if (st?.ids2) return st.ids2.map((id) => BULL2.find((m) => m.id === id) ?? BULL2.find((m) => m.alt?.id === id)?.alt).filter(Boolean);
+  return BULL2.map((m) => (m.alt && !game?.pet?.tamed ? m.alt : m));
+}
+const medName = (id) => mdx().names[id] ?? id;
+// Today's report card: what the child has done since the start.
+function bulletinStats() {
+  const stats = progress.wordStats ?? {};
+  let written = 0, longest = '';
+  for (const [k, s] of Object.entries(stats)) {
+    if (!k.startsWith(`${lang}:`)) continue;
+    written += s.correct ?? 0;
+    const w = k.slice(lang.length + 1);
+    if ((s.correct ?? 0) > 0 && !/\s/.test(w) && w.length > longest.length) longest = w;
+  }
+  let week = 0;
+  for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; week += progress.daily?.[key]?.correct ?? 0; }
+  const st = game?.medals;
+  return { learnt: Object.keys(progress.mastered ?? {}).length, written, week, longest, zombies: progress.zombiesBeat ?? 0, places: (game?.places ?? []).length, placesN: PLACES.length, stars: progress.stars ?? 0, feathers: (progress.feathers ?? []).length, cups: game?.tourney?.cups?.length ?? 0, medals: (st?.got1.length ?? 0) + (st?.got2.length ?? 0) + (st?.weeks ?? 0) };
+}
+function statLines(b, weekly = false) {
+  const s = mdx().stats;
+  const l = [s.learnt(b.learnt), weekly ? s.week(b.week) : s.written(b.written), s.zombies(b.zombies), s.places(b.places, b.placesN), s.stars(b.stars), s.feathers(b.feathers)];
+  if (b.cups) l.push(s.cups(b.cups));
+  if (b.medals) l.push(s.medals(b.medals));
+  return l;
+}
+function medWhy(m, b) {
+  const w = mdx().why;
+  if (m.id === 'words') return w.words(b.learnt);
+  if (m.id === 'long') return w.long(b.longest);
+  if (m.id === 'zombie') return w.zombie(b.zombies);
+  if (m.id === 'explorer') return w.explorer(b.places, b.placesN);
+  if (m.id === 'hen') return w.hen(b.feathers);
+  return w[m.id]();
+}
+// The parents' corner keeps the last report card (written whenever one is read).
+function keepBulletin(b) {
+  const st = game?.medals;
+  progress.bulletin = { date: todayKey(), lines: statLines(b), medals: [...(st?.got1 ?? []), ...(st?.got2 ?? [])].map(medName) };
+  saveProgress();
+}
+function medSync() {
+  const W = medW();
+  if (!W || bGame === game) return;
+  bGame = game; bMsgs = []; bP2Said = false; bBusyUntil = 0; bWait = 0; bRun = null; bOpen = false;
+  if (W.riding) W.stop();
+  $('#bulletin-modal').hidden = true;
+  const st = game?.medals;
+  W.showPigeon(!!st?.woke, false, false);
+  applyMedLook();
+}
+function applyMedLook() {
+  const W = medW(), st = game?.medals, x = mdx();
+  if (!W) return;
+  if (W.podiumObj.labelText !== `🏅 ${x.podium}`) { W.podiumObj.labelText = `🏅 ${x.podium}`; scene3D.setSpotMaterial(W.podiumObj, 'talk', W.podiumObj.labelText); }
+  const cols = Array(12).fill(null);
+  BULL1.forEach((m, i) => { if (st?.got1.includes(m.id)) cols[i] = m.col; });
+  med2List().forEach((m, i) => { if (st?.got2.includes(m.id)) cols[7 + i] = m.col; });
+  W.setBoard(cols);
+  applyChest();
+}
+// The medals on the hero's outfit (to show off): the report card's, the ones won, the medals of the week.
+function chestCols() {
+  const st = game?.medals;
+  if (!st) return [];
+  return [...BULL1.filter((m) => st.got1.includes(m.id)).map((m) => m.col), ...med2List().filter((m) => st.got2.includes(m.id)).map((m) => m.col), ...Array(Math.min(st.weeks, 6)).fill(0xf6c43a)];
+}
+function applyChest() {
+  const p = scene3D?.player, head = p?.userData.parts?.head, cols = chestCols();
+  const key = `${cols.join()}|${head?.uuid}`;
+  if (chest3D?.userData.key === key && chest3D.parent === p) return;
+  if (chest3D) { chest3D.parent?.remove(chest3D); chest3D.geometry.dispose(); chest3D = null; }
+  const g = cols.length && head ? chestGeo(cols) : null;
+  if (!g) return;
+  chest3D = chestMesh(g);
+  chest3D.userData = { dynamic: true, key };
+  chest3D.position.set(0, head.position.y - 0.2, 0.155);
+  p.add(chest3D);
+}
+const chestPoint = () => { const p = scene3D.player.position, r = scene3D.player.rotation.y, v = p.clone(); v.x += Math.sin(r) * 0.3; v.y += 1.2; v.z += Math.cos(r) * 0.3; return v; };
+function pointNextMed() {
+  const st = game?.medals;
+  let show = null;
+  if (!st?.woke || !st.p1Done || (medPartTwo() && (st.ready.length || !st.board2))) show = 'podium';
+  newsTarget = show ? { show, until: performance.now() + 4 * 60 * 1000 } : null;
+  updateMapPins();
+}
+function medTouch() {
+  medSync();
+  const st = medState(), x = mdx(), W = medW();
+  if (medBusy() || bRun) return;
+  if (!st.woke) { medWow(); return; }
+  if (!st.p1Done) { startMedals1(); return; }
+  if (st.sunday) { openBulletin('week'); return; }
+  if (!medPartTwo()) { openBulletin('again'); return; }
+  if (!st.board2) { openBulletin('board2'); return; }
+  if (st.ready.length) { receiveMedal(st.ready[0]); return; }
+  const list = med2List(), left = list.filter((m) => !st.got2.includes(m.id));
+  if (!left.length) { openBulletin('again'); return; }
+  const giraffe = left.find((m) => m.ev === 'long'), flash = left.find((m) => m.ev === 'firstTry' || m.ev === 'word');
+  if (giraffe) { openExtraWord('long'); return; }
+  if (flash) { openExtraWord('flash'); return; }
+  sayRemaining();
+  void W;
+}
+// The goals still to do, said aloud; the arrow shows a sheep if hugs are missing.
+function sayRemaining() {
+  const st = medState(), x = mdx();
+  const left = med2List().filter((m) => !st.got2.includes(m.id) && !st.ready.includes(m.id));
+  sayB(`🏅 ${x.remaining(left.map((m) => `${m.emoji} ${x.goals[m.id](m.goal)}`).join(' '))}`, 7000);
+  if (left.some((m) => m.ev === 'sheep')) {
+    const p = scene3D.player.position;
+    const sheep = (scene3D.fauna?.list ?? []).filter((a) => a.kind.startsWith('sheep') || a.kind === 'lamb').sort((a, b) => Math.hypot(a.mesh.position.x - p.x, a.mesh.position.z - p.z) - Math.hypot(b.mesh.position.x - p.x, b.mesh.position.z - p.z))[0];
+    if (sheep) { newsTarget = { show: { x: sheep.mesh.position.x, y: sheep.mesh.position.y, z: sheep.mesh.position.z }, until: performance.now() + 2 * 60 * 1000 }; updateMapPins(); }
+  }
+}
+// The wow: the pigeon flies in with the report card, drops it; TADAAA! the stands fill up; then Alaric reads it.
+function medWow() {
+  const st = medState(), x = mdx(), W = medW(), T = tourW();
+  partState('J30');
+  st.woke = true;
+  saveGame();
+  playSinceWord = 0;
+  W.showPigeon(true, true, true);
+  W.focus(6);
+  m_sfxCoo();
+  sayB(`🕊️ ${x.wow}`, 6000);
+  bBusyUntil = performance.now() + 3200;
+  W.onPigeon = () => {
+    if (!game) return;
+    W.dropScroll(); m_sfxCoo(); m_sfxFanfare(); launchConfetti();
+    if (T) { if (!T.filled) T.fillStands(); T.cheer(2.5); sfxClap(); }
+    for (let i = 0; i < 4; i++) setTimeout(() => { if (!game) return; sfxFirework2(); const at = W.perch.clone(); at.x += (Math.random() - 0.5) * 6; at.y += 2 + Math.random() * 2; at.z += (Math.random() - 0.5) * 6; scene3D.particleBurst(at, ['#ffd34a', '#ff7ad8', '#5aa0ff', '#7aff8a'][i], 24); }, 300 + i * 420);
+    setTimeout(() => { if (game) openBulletin('first'); }, 2400);
+  };
+}
+// The report card: a parchment with the numbers and the medals, read aloud by Alaric.
+function openBulletin(mode) {
+  const st = medState(), x = mdx(), b = bulletinStats(), who = childName();
+  const weekly = mode === 'week';
+  $('#bulletin-title').textContent = weekly ? x.bWeekTitle(who) : x.bTitle(who);
+  const lines = statLines(b, weekly);
+  $('#bulletin-stats').replaceChildren(...lines.map((l) => el('li', '', l)));
+  let sub = '', items = [];
+  if (mode === 'first' || (mode === 'again' && !st.p1Done)) { sub = x.bMedals1; items = BULL1.map((m) => [`${m.emoji} ${medName(m.id)} — ${medWhy(m, b)}`, st.got1.includes(m.id)]); }
+  else if (mode === 'board2' || (medPartTwo() && st.board2)) { sub = x.bMedals2; items = med2List().map((m) => [x.goalLine(m.emoji, medName(m.id), x.goals[m.id](m.goal).replace(/ Touche.*| Touch.*/, ''), Math.min(m.goal, st.n[m.id] ?? 0), m.goal), st.got2.includes(m.id)]); }
+  else { sub = x.bWon; items = BULL1.filter((m) => st.got1.includes(m.id)).map((m) => [`${m.emoji} ${medName(m.id)}`, true]); }
+  $('#bulletin-sub').textContent = sub;
+  $('#bulletin-medals').replaceChildren(...items.map(([t1, won]) => el('li', won ? 'is-won' : '', t1)));
+  $('#bulletin-proud').textContent = x.proud;
+  const box = $('#bulletin-buttons');
+  const btn = (label, k, fn) => { const bt = el('button', 'btn duel-btn', label); bt.type = 'button'; bt.dataset.k = k; bt.addEventListener('click', () => { sfxPop(); fn(); }); return bt; };
+  const listen = btn(x.btnListen, 'listen', () => speak(say, 0.95));
+  const close = () => { $('#bulletin-modal').hidden = true; bOpen = false; stopSpeaking(); };
+  const go = mode === 'first'
+    ? btn(x.btnGo, 'go', () => { close(); sayB(`🏅 ${x.medalsIntro}`, 5500); bBusyUntil = performance.now() + 3500; setTimeout(() => { if (game) startMedals1(); }, 3600); })
+    : btn(x.btnOk, 'ok', () => {
+      close();
+      if (mode === 'week') { sayB(`🏅 ${x.weekSay}`, 5000); bBusyUntil = performance.now() + 3000; setTimeout(() => { if (game) openExtraWord('week'); }, 3200); }
+      else if (mode === 'board2') { st.board2 = true; saveGame(); sayB(`🏅 ${x.goals.giraffe(med2List().find((m) => m.ev === 'long')?.goal ?? 3)}`, 5000); }
+      else if (!medPartTwo() && st.p1Done) sayB(`🏅 ${x.soon1}`, 5000);
+    });
+  box.replaceChildren(listen, go);
+  const strip = (s) => s.replace(/^\S+ /, '');
+  const say = `${x.read(who)} ${lines.map(strip).join('. ')}. ${mode === 'board2' ? `${x.board2} ${items.map(([t1]) => strip(t1)).join('. ')}.` : ''} ${x.proud}`.replace(/\s+/g, ' ').trim();
+  $('#bulletin-modal').hidden = false;
+  bOpen = true;
+  m_sfxFanfare();
+  speak(say, 0.95);
+  keepBulletin(b);
+  if (mode === 'board2' && !st.ids2) { st.ids2 = med2List().map((m) => m.id); saveGame(); }
+}
+// Session 1: the seven medals, one word each, the hero on the top step.
+function startMedals1() {
+  const W = medW();
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  if (!W.riding) W.start();
+  bRun = { kind: 's1' };
+  newsTarget = null; updateMapPins();
+  nextMedal1();
+}
+function nextMedal1() {
+  const st = medState(), x = mdx(), run = bRun;
+  if (!run) return;
+  const i = st.got1.length;
+  if (i >= BULL1.length) { finishMedals1(); return; }
+  const m = BULL1[i];
+  sayB(`${m.emoji} ${x.announce(medName(m.id), medWhy(m, bulletinStats()))}`, 6000);
+  tourW()?.cheer(1);
+  bBusyUntil = performance.now() + 3400;
+  run.wait = { kind: 'm1', i };
+  setTimeout(() => { if (bRun === run) openMedWord(); }, 3600);
+}
+// A long word (`long`), or any word of the child's level.
+function medWordPick(long) {
+  const lvl = levelAt((progress.age ?? 6) <= 5 ? 2 : 1), min = longMin(progress.age);
+  if (!long) return pickWord(levelAt(0));
+  let best = null;
+  for (let k = 0; k < 10; k++) {
+    const w = pickWord(lvl);
+    if (!w || isSentence(w)) continue;
+    if (w.word.length >= min) return w;
+    if (!best || w.word.length > best.word.length) best = w;
+  }
+  return best ?? pickWord(lvl);
+}
+function openMedWord() {
+  const x = mdx(), run = bRun;
+  if (!game || !run?.wait || spellContext || !$('#spell-modal').hidden) return;
+  bWait = 0;
+  const md = run.wait;
+  if (md.kind === 'm1') {
+    const m = BULL1[md.i];
+    spellContext = { type: 'medword', word: medWordPick(!!m.long), tries: 0, lead: x.lead, md };
+    openSpellModal(x.wordTitle(md.i + 1, BULL1.length), x.wordInstr, m.emoji);
+  } else if (md.kind === 'm2') {
+    const m = med2List().find((k) => k.id === md.id);
+    spellContext = { type: 'medword', word: medWordPick(false), tries: 0, lead: x.lead, md };
+    openSpellModal(x.receiveTitle, x.receiveInstr, m?.emoji ?? '🏅');
+  }
+}
+// The extra words of session 2 (a long word, a lightning word) and the word of the medal of the week.
+function openExtraWord(kind) {
+  const x = mdx();
+  if (!game || spellContext || !$('#spell-modal').hidden) return;
+  playSinceWord = 0;
+  if (kind === 'long') { sayB(`🦒 ${x.longSay}`, 3500); spellContext = { type: 'medword', word: medWordPick(true), tries: 0, lead: x.lead, md: { kind: 'long' } }; openSpellModal(x.longTitle, x.longInstr, '🦒'); return; }
+  if (kind === 'flash') { sayB(`⚡ ${x.flashSay}`, 3500); spellContext = { type: 'medword', word: medWordPick(false), tries: 0, lead: x.lead, md: { kind: 'flash' } }; openSpellModal(x.flashTitle, x.flashInstr, '⚡'); return; }
+  spellContext = { type: 'medword', word: medWordPick(false), tries: 0, lead: x.lead, md: { kind: 'week' } };
+  openSpellModal(x.weekTitle, x.wordInstr, '🏅');
+}
+function medSpelled(ctx) {
+  const x = mdx(), st = medState(), W = medW(), md = ctx.md, run = bRun;
+  playSinceWord = 0;
+  if (md.kind === 'm1') {
+    const m = BULL1[md.i];
+    if (run) run.wait = null;
+    return { text: `🏅 ${x.won(medName(m.id))}`, say: x.won(medName(m.id)), after: () => {
+      bBusyUntil = performance.now() + 2500;
+      W.flyMedal(m.col, chestPoint, () => {
+        if (!game) return;
+        if (m.choco && !st.chocoGag) { chocoGag(m); return; }
+        medalOn(m.id, 1);
+      });
+      sfxStarUp();
+    } };
+  }
+  if (md.kind === 'm2') {
+    const m = med2List().find((k) => k.id === md.id);
+    if (run) run.wait = null;
+    return { text: `🏅 ${x.won(medName(md.id))}`, say: x.won(medName(md.id)), after: () => {
+      bBusyUntil = performance.now() + 2500;
+      sfxStarUp();
+      W.flyMedal(m.col, chestPoint, () => { if (game) medalOn(md.id, 2); });
+    } };
+  }
+  if (md.kind === 'week') {
+    return { text: `🏅 ${x.weekWon}`, say: x.weekWon, after: () => {
+      sfxStarUp();
+      W.flyMedal(0xf6c43a, chestPoint, () => { if (!game) return; st.weeks += 1; st.week = todayKey(); st.sunday = false; saveGame(); applyMedLook(); m_sfxFanfare(); launchConfetti(); m_sfxClink(); });
+    } };
+  }
+  // A long word or a lightning word: the goals have already counted it (medalEvent); say where they stand.
+  const m = med2List().find((k) => (md.kind === 'long' ? k.ev === 'long' : k.ev === 'firstTry' || k.ev === 'word'));
+  const n = Math.min(m?.goal ?? 0, st.n[m?.id] ?? 0);
+  const line = m ? x.progress(m.emoji, medName(m.id), n, m.goal) : '';
+  return { text: `🏅 ${line}`, say: line, after: () => {} };
+}
+// The gag: the chocolate medal lands on the hero… the dog jumps and gobbles it (or the pigeon pecks it). Then the
+// pigeon brings another one.
+function chocoGag(m) {
+  const st = medState(), x = mdx(), W = medW(), pet = scene3D.pet, dog = medDog();
+  st.chocoGag = true; saveGame();
+  bBusyUntil = performance.now() + 9000;
+  const mouth = dog && pet?.mesh ? () => { const v = pet.mesh.position.clone(); v.y += 0.7; return v; } : () => { const v = W.perch.clone(); v.y += 0.6; return v; };
+  if (dog) { pet.joy?.(); W.dogJump(); sfxBark(); } else W.peck = 1.6;
+  W.flyMedal(m.col, mouth, () => {
+    if (!game) return;
+    m_sfxCrunch();
+    scene3D.particleBurst(mouth(), '#6a3a1a', 18);
+    sayB(`🍫 ${dog ? x.chocoDog(dog) : x.chocoBird}`, 5000);
+    if (dog) { pet.joy?.(); setTimeout(sfxBark, 500); }
+    setTimeout(() => {
+      if (!game) return;
+      W.flap = 1.4; m_sfxCoo();
+      sayB(`🕊️ ${x.chocoMore}`, 5000);
+      setTimeout(() => { if (game) W.flyMedal(m.col, chestPoint, () => { if (game) medalOn(m.id, 1); }, 1.6, W.perch.clone()); }, 1200);
+    }, 3800);
+  }, 0.9, chestPoint(), true);
+}
+// A medal on the hero's outfit: fanfare, the friends cheer; then the next one.
+function medalOn(id, part) {
+  const st = medState(), x = mdx(), T = tourW();
+  if (part === 1 && !st.got1.includes(id)) st.got1.push(id);
+  if (part === 2) { if (!st.got2.includes(id)) st.got2.push(id); st.ready = st.ready.filter((k) => k !== id); }
+  progress.stars += 2; game.starsEarned += 2; updateGameUI();
+  saveGame(); applyMedLook();
+  m_sfxClink(); m_sfxFanfare(); launchConfetti();
+  T?.cheer(1.6); sfxClap();
+  scene3D.player.userData.armsUp = true;
+  setTimeout(() => { if (scene3D?.player) scene3D.player.userData.armsUp = false; }, 1500);
+  if (part === 1) { bBusyUntil = performance.now() + 1800; setTimeout(() => { if (bRun) nextMedal1(); }, 2000); return; }
+  finishRun2();
+  const left = med2List().filter((m) => !st.got2.includes(m.id));
+  if (!left.length && !st.done2Said) { st.done2Said = true; saveGame(); queueBMsg(`🏆 ${x.allDone2}`, undefined, 'victory', null, 'done2'); }
+  else if (st.got2.length === 1) queueBMsg(`🏅 ${x.wear}`, undefined, null, null, 'wear');
+}
+function finishMedals1() {
+  const st = medState(), x = mdx();
+  st.p1Done = true;
+  saveGame();
+  finishRun2();
+  keepBulletin(bulletinStats());
+  sfxVictory(); launchConfetti(); tourW()?.cheer(3);
+  if (!st.done1Said) { st.done1Said = true; saveGame(); queueBMsg(`🏆 ${x.done1}`, undefined, null, null, 'done1'); }
+  if (medPartTwo()) onMedPartTwo(true);
+}
+// Off the podium: in front of it.
+function finishRun2() {
+  const W = medW();
+  bRun = null;
+  if (W?.riding) { W.stop(); scene3D.teleport(FRONT.x, FRONT.z, PODIUM_RY); scene3D.pet?.catchUp?.(); }
+}
+// Session 2: a medal won is collected at the podium (one word, the hero on the top step).
+function receiveMedal(id) {
+  const x = mdx(), W = medW();
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  if (!W.riding) W.start();
+  const m = med2List().find((k) => k.id === id);
+  bRun = { kind: 's2', wait: { kind: 'm2', id } };
+  sayB(`${m?.emoji ?? '🏅'} ${x.receive(medName(id))}`, 5000);
+  bBusyUntil = performance.now() + 3000;
+  const run = bRun;
+  setTimeout(() => { if (bRun === run) openMedWord(); }, 3200);
+}
+// What counts for the medals to win (session 2): words right the first time, long words, hugs, jumps, pats.
+function medalEvent(ev, k = 1) {
+  const st = game?.medals;
+  if (!st?.p1Done || !medPartTwo()) return;
+  const x = mdx();
+  for (const m of med2List()) {
+    if (m.ev !== ev || st.got2.includes(m.id) || st.ready.includes(m.id)) continue;
+    st.n[m.id] = Math.min(m.goal, (st.n[m.id] ?? 0) + k);
+    if (st.n[m.id] >= m.goal) {
+      st.ready.push(m.id);
+      queueBMsg(`🏅 ${x.goalDone(medName(m.id))}`, undefined, 'pop', 'podium', `ready-${m.id}`);
+    } else if (ev !== 'firstTry' && ev !== 'long' && ev !== 'word') {
+      const line = x.progress(m.emoji, medName(m.id), st.n[m.id], m.goal);
+      if (ev === 'jump' && st.n[m.id] % 5) toast(line, 1500); else sayB(line, 2500);
+    }
+  }
+  saveGame();
+}
+function medalWord(word) {
+  if (!word || isSentence(word)) return;
+  if (word.word.replace(/[^\p{L}]/gu, '').length >= longMin(progress.age)) medalEvent('long');
+}
+function onMedPartTwo(force = false) {
+  const st = game?.medals;
+  if (!st?.p1Done || bP2Said) return;
+  bP2Said = true;
+  if (st.board2 && !force) return;
+  if (!st.board2) queueBMsg(`🕊️ ${mdx().partTwo}`, undefined, 'pop', 'podium', 'p2');
+}
+const isSunday = () => (window.__se?.sunday ?? new Date().getDay() === 0);
+function tickMedals(dt) {
+  const W = medW();
+  if (!game || !W || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J30');
+  medSync();
+  const st = medState(), x = mdx();
+  if (medPartTwo()) onMedPartTwo();
+  applyMedLook();
+  // Every Sunday, the report card of the week (not on the day of the first one).
+  if (st.p1Done && !st.sunday && isSunday() && st.week !== todayKey() && progress.bulletin?.date !== todayKey()) { st.sunday = true; saveGame(); queueBMsg(`🕊️ ${x.sunday}`, undefined, 'pop', 'podium', 'sunday'); }
+  // Taken off the podium (the bed, a portal…): the medals already won stay won.
+  if (bRun && !W.riding && !spellContext && $('#spell-modal').hidden) bRun = null;
+  // On the podium, a word left without an answer comes back.
+  if (bRun?.wait && W.riding && !medBusy() && !spellContext && $('#spell-modal').hidden) {
+    bWait += dt;
+    if (bWait > 6) openMedWord();
+  } else bWait = 0;
+  // Session 2: a hug is walking right up to a sheep (each sheep counts again after a little while).
+  const p = scene3D.player.position;
+  if (st.p1Done && medPartTwo() && med2List().some((m) => m.ev === 'sheep' && !st.got2.includes(m.id) && !st.ready.includes(m.id))) {
+    const now = performance.now();
+    const sheep = scene3D.fauna?.list.find((a) => (a.kind.startsWith('sheep') || a.kind === 'lamb') && Math.hypot(a.mesh.position.x - p.x, a.mesh.position.z - p.z) < 2.6 && now - (bHugAt.get(a) ?? -1e9) > 6000);
+    if (sheep) {
+      bHugAt.set(sheep, now);
+      sheep.target = null; sheep.wait = 3; sheep.flee = 3;
+      ANIMAL_CRIES[sheep.kind]?.();
+      for (let i = 0; i < 3; i++) setTimeout(() => scene3D.particleBurst(sheep.mesh.position.clone().setY(sheep.mesh.position.y + 1.2), '#ff7ab0', 10), i * 200);
+      medalEvent('sheep');
+    }
+  }
+  // Rien de muet: the podium says what it is for.
+  const world = !!scene3D.worlds?.current, free = !world && !medBusy() && !spellContext && !W.riding && $('#news-modal').hidden && !bRun;
+  bCool -= dt;
+  const bp = W.podiumObj.worldPos;
+  bDwell = free && Math.hypot(p.x - bp.x, p.z - bp.z) < 2.2 ? bDwell + dt : 0;
+  if (bDwell > 0.8 && bCool <= 0) {
+    bCool = 30; bDwell = 0;
+    const left = med2List().filter((m) => !st.got2.includes(m.id));
+    sayB(`🏅 ${!st.woke || !st.p1Done ? x.podiumSay : st.sunday ? x.sunday : !medPartTwo() ? x.soon1 : !st.board2 ? x.partTwo : st.ready.length ? x.goalDone(medName(st.ready[0])) : left.length ? x.remaining(left.map((m) => `${m.emoji} ${x.goals[m.id](m.goal)}`).join(' ')) : x.allDone2}`, 6000);
+  }
+  if (bMsgs.length && !mineBusy() && !spellContext && !world && !W.riding && !bOpen && performance.now() > bBusyUntil && performance.now() - Math.max(defiMsgAt, bSaidAt) > 3800) {
+    defiMsgAt = performance.now();
+    const msg = bMsgs.shift();
+    toast(msg.text, 5500);
+    speak(msg.say, 0.95);
+    bSaidAt = performance.now();
+    if (msg.show) { newsTarget = { show: msg.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (msg.sfx === 'victory') { sfxVictory(); launchConfetti(); } else if (msg.sfx === 'pop') sfxPop();
+  }
+}
+// The journal: the two parts, the report card's medals, the medals to win and their goals, the Sundays.
+function medLines() {
+  const st = game?.medals, x = mdx(), dx = dtx();
+  if (!game || !medW()) return [];
+  if (!st?.woke) return [`🏅 ${x.name} : ${x.notYet}`];
+  const two = medPartTwo();
+  const list = med2List();
+  const p1 = st.p1Done ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : st.got2.length >= list.length ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🏅 ${x.name} — ${dx.part(p1, p2)}`, x.lines1(st.got1.length, BULL1.length)];
+  if (two && st.p1Done) {
+    l.push(x.lines2(st.got2.length, list.length));
+    for (const m of list) l.push(x.linesGoal(m.emoji, medName(m.id), Math.min(m.goal, st.n[m.id] ?? 0), m.goal, st.ready.includes(m.id), st.got2.includes(m.id)));
+  }
+  if (st.weeks) l.push(x.linesWeek(st.weeks));
+  if (st.got1.length) l.push(`✨ ${x.linesWear}`);
+  return l;
+}
+function medSpeech() {
+  const l = medLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/(\d+)\/(\d+)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+// The parents' corner: the last report card.
+function renderBulletinDash() {
+  const sec = $('#dash-bulletin');
+  if (!sec) return;
+  const b = progress.bulletin, x = mdx();
+  sec.hidden = false;
+  $('#dash-bulletin-title').textContent = `📜 ${x.dash}`;
+  $('#dash-bulletin-date').textContent = b ? x.dashDate(b.date.split('-').reverse().join('/')) : x.dashNone;
+  $('#dash-bulletin-stats').replaceChildren(...(b?.lines ?? []).map((l) => el('li', '', l)));
+  $('#dash-bulletin-medals').textContent = b?.medals?.length ? `🏅 ${b.medals.join(' · ')}` : '';
+}
+
 /* ===== CATS AND WOLVES (J18) ===== */
 // Session 1: east of the cottage, the cats' basket. The wow: touch it and three kittens leap out (miaou !).
 // A word at the fishmonger's crate: three fish. A fish and a word: the cat eats, purrs and becomes your
@@ -12421,6 +12906,7 @@ function handleSpellSuccess() {
     if (firstTry && type !== 'flame') flameLog(1);
     if (scene3D?.horses?.riding) defiEvent('horseWord');
     if (firstTry) powersHardWord(word, wasDifficult, type);
+    medalWord(word); // (the word giraffe's long words, J30)
   }
   if (type === 'mine') {
     defiEvent('mine');
@@ -12638,6 +13124,12 @@ function handleSpellSuccess() {
   } else if (type === 'dword' || type === 'dteam') {
     const r = type === 'dword' ? duelSpelled(spellContext) : d_teamSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), ...(spellContext.guest ? [] : [el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`)]));
+    spellResultEl.hidden = false;
+    speak(r.say || r.text, 0.95);
+    spellContext.after = r.after;
+  } else if (type === 'medword') {
+    const r = medSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
     spellResultEl.hidden = false;
     speak(r.say || r.text, 0.95);
     spellContext.after = r.after;
@@ -13225,7 +13717,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : obj.kind === 'questboard' ? '📋' : obj.kind === 'qparcel' ? '🎁' : obj.kind === 'peddler' ? '🛒' : obj.kind === 'llama' ? '🦙' : obj.kind === 'qstatue' ? '🗿' : obj.kind === 'mailbox' ? '📬' : obj.kind === 'pigeon' ? '🕊️' : obj.kind === 'npsleigh' ? '🛷' : obj.kind === 'xtree' ? '🎄' : obj.kind === 'xgift' ? '🎁' : obj.kind === 'prankbox' ? '🃏' : obj.kind === 'fakehen' ? '🐔' : obj.kind === 'balise' ? '🚩' : obj.kind === 'lavahen' ? '🐔' : obj.kind === 'glowlamp' ? '💡' : obj.kind === 'groin' ? '🐷' : obj.kind === 'shoestand' ? '👟' : obj.kind === 'eggnest' ? '🥚' : obj.kind === 'tgong' ? '🥁' : obj.kind === 'cupshelf' ? '🏆' : obj.kind === 'dboard' ? '⚔️' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : obj.kind === 'questboard' ? '📋' : obj.kind === 'qparcel' ? '🎁' : obj.kind === 'peddler' ? '🛒' : obj.kind === 'llama' ? '🦙' : obj.kind === 'qstatue' ? '🗿' : obj.kind === 'mailbox' ? '📬' : obj.kind === 'pigeon' ? '🕊️' : obj.kind === 'npsleigh' ? '🛷' : obj.kind === 'xtree' ? '🎄' : obj.kind === 'xgift' ? '🎁' : obj.kind === 'prankbox' ? '🃏' : obj.kind === 'fakehen' ? '🐔' : obj.kind === 'balise' ? '🚩' : obj.kind === 'lavahen' ? '🐔' : obj.kind === 'glowlamp' ? '💡' : obj.kind === 'groin' ? '🐷' : obj.kind === 'shoestand' ? '👟' : obj.kind === 'eggnest' ? '🥚' : obj.kind === 'tgong' ? '🥁' : obj.kind === 'cupshelf' ? '🏆' : obj.kind === 'podium' ? '🏅' : obj.kind === 'dboard' ? '⚔️' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');
@@ -13367,6 +13859,7 @@ function renderWordLists() {
 function renderDashboard() {
   ageButtons($('#dash-age'), (a) => { setAge(a); renderDashboard(); });
   renderProgrammeCard();
+  renderBulletinDash();
   const nm = $('#dash-name');
   if (nm) {
     nm.value = childName();
@@ -13604,6 +14097,7 @@ function zombieAttack(power = swordPower().power) {
   if (res.touched) sfxHit();
   if (res.disarmed) { playTone(1200, 0.08, 'square', 0.08); playTone(800, 0.14, 'square', 0.06, 0.05); toast(t.zombieDisarmed, 3200); }
   if (res.defeated) {
+    progress.zombiesBeat = (progress.zombiesBeat ?? 0) + res.defeated; // (for the report card, J30)
     progress.stars += res.defeated; game.starsEarned += res.defeated;
     toast(t.zombieDefeated); smile(); updateGameUI(); saveGame();
     setTimeout(sfxPop, 450);

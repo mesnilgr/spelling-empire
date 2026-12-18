@@ -177,13 +177,13 @@ const doorGeo = () => model([[0.6, 0.44, 0.04, 0x3a72d0, 0, 0.22, 0], [0.12, 0.0
 // The postman's bag (brown leather, a yellow flap, a strap), worn on the hero's side.
 const bagGeo = () => model([[0.14, 0.34, 0.4, 0x8a5a32, 0, 0, 0], [0.15, 0.14, 0.41, 0xf6d63a, 0, 0.12, 0], [0.04, 0.05, 0.08, 0x6a4428, 0.08, 0.05, 0], [0.18, 0.06, 0.14, 0xfffaf0, 0, 0.2, 0.08]]);
 // The carrier pigeon: grey, a shiny green-purple neck, orange feet. The wings flap (two meshes).
-const pigeonGeo = () => model([
+export const pigeonGeo = () => model([
   [0.24, 0.22, 0.38, 0x9aa0aa, 0, 0.2, 0], [0.18, 0.18, 0.18, 0x7a6a9a, 0, 0.34, 0.14], [0.16, 0.16, 0.16, 0x8a90a0, 0, 0.44, 0.18],
   [0.06, 0.04, 0.08, 0xe8a03a, 0, 0.43, 0.29], [0.04, 0.04, 0.02, 0xff7a2a, -0.06, 0.47, 0.25], [0.04, 0.04, 0.02, 0xff7a2a, 0.06, 0.47, 0.25],
   [0.14, 0.04, 0.16, 0x6a707a, 0, 0.18, -0.26], [0.04, 0.12, 0.04, 0xe86a4a, -0.06, 0.05, 0.02], [0.04, 0.12, 0.04, 0xe86a4a, 0.06, 0.05, 0.02],
   [0.12, 0.06, 0.02, 0x4a9a6a, 0, 0.36, 0.23],
 ]);
-const wingGeo = (sx) => { const g = model([[0.3, 0.04, 0.26, 0x8a909a, sx * 0.15, 0, 0], [0.12, 0.04, 0.12, 0x5a606a, sx * 0.26, 0, -0.1]]); return g; };
+export const wingGeo = (sx) => { const g = model([[0.3, 0.04, 0.26, 0x8a909a, sx * 0.15, 0, 0], [0.12, 0.04, 0.12, 0x5a606a, sx * 0.26, 0, -0.1]]); return g; };
 // A reindeer (brown, white tail, antlers; `red` = a red nose).
 function reindeerBoxes(x, z, red) {
   const C = 0x8a5a32, D = 0x5a3a20, A = 0xd8c8a0;

@@ -19,6 +19,7 @@ import { HEN_AT as TREE_HEN, TOP_Y } from './tree.js';
 import { HEN_AT as PRANK_HEN } from './farces.js';
 import { HEN_SEAT as STAND_HEN, ARENA as STAND_ARENA, FACE as STAND_FACE } from './tourney.js';
 import { HEN_AT as DUEL_HEN } from './duel.js';
+import { HEN_AT as PODIUM_HEN, PODIUM_RY } from './medals.js';
 
 export const COCOTTE = [
   {
@@ -246,6 +247,14 @@ export const COCOTTE = [
       en: 'Cocotte wants a good view of the duel: she is perched right on top of the duel screen, between the two players!',
     },
   },
+  {
+    // J30: on the medal podium (the bronze step), proudly wearing a chocolate medal (`choco`).
+    day: 30, pos: { x: PODIUM_HEN.x, z: PODIUM_HEN.z }, lift: PODIUM_HEN.y, ry: PODIUM_RY, pose: 'sit', choco: true,
+    hint: {
+      fr: 'Cocotte se prend pour une championne : elle est sur le podium des médailles, avec une médaille en chocolat !',
+      en: 'Cocotte thinks she is a champion: she is on the medal podium, with a chocolate medal!',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).
@@ -338,6 +347,15 @@ function buildWoolBlock() {
   return m;
 }
 
+// Her chocolate medal (J30): a red ribbon round her neck, a brown disc with a golden wrapper edge. One mesh.
+function buildChocoMedal() {
+  const m = new THREE.Mesh(merged([
+    [0.05, 0.16, 0.03, 0xd8302a, -0.06, 0.56, 0.32], [0.05, 0.16, 0.03, 0xd8302a, 0.06, 0.56, 0.32], [0.24, 0.24, 0.04, 0xf6c43a, 0, 0.4, 0.33], [0.2, 0.2, 0.05, 0x6a3a1a, 0, 0.4, 0.345],
+  ]), MAT);
+  m.userData.dynamic = true;
+  return m;
+}
+
 // Her little flag (J28): a stick under her wing and a red and gold pennant. One mesh.
 function buildFlag() {
   const m = new THREE.Mesh(merged([
@@ -364,6 +382,7 @@ export class Cocotte {
     if (row.drift) { this.disguise = buildDrift(); this.mesh.add(this.disguise); } // (J12: under the snow, only her comb shows)
     if (row.pirate) { this.hat = buildPirateHat(); this.mesh.add(this.hat); } // (J10: on the wreck, with a pirate hat)
     if (row.helmet) { this.hat = buildHelmet(); this.mesh.add(this.hat); } // (J16: on the lava wagon, with a firefighter's helmet)
+    if (row.choco) { this.hat = buildChocoMedal(); this.mesh.add(this.hat); } // (J30: on the medal podium, a chocolate medal)
     if (row.flag) { this.hat = buildFlag(); this.mesh.add(this.hat); } // (J28: in the tournament's stands, waving a little flag)
     if (row.woolblock) { this.disguise = buildWoolBlock(); this.mesh.add(this.disguise); } // (J17: in a block of wool by the building plot)
     // (J11: a white speech bubble with a black outline behind her, its little tail pointing down.)

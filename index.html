@@ -337,6 +337,12 @@
             <p class="note" data-i18n="progNote"></p>
           </section>
           <div class="stat-grid stat-grid-4" id="dash-summary"></div>
+          <section class="card section dash-bulletin" id="dash-bulletin" hidden>
+            <h2 id="dash-bulletin-title"></h2>
+            <p class="note" id="dash-bulletin-date"></p>
+            <ul class="bulletin-stats" id="dash-bulletin-stats"></ul>
+            <p class="lede" id="dash-bulletin-medals"></p>
+          </section>
           <section class="card section">
             <h2 data-i18n="familiesTitle">Sounds</h2>
             <p class="note" id="dash-chapter"></p>
@@ -539,6 +545,16 @@
     </div>
   </div>
   <!-- Age picker (first game, and in the parents' corner) -->
+  <div class="modal-overlay bulletin-overlay" id="bulletin-modal" hidden>
+    <div class="modal card bulletin-card">
+      <h2 id="bulletin-title"></h2>
+      <ul class="bulletin-stats" id="bulletin-stats"></ul>
+      <p class="bulletin-sub" id="bulletin-sub"></p>
+      <ul class="bulletin-medals" id="bulletin-medals"></ul>
+      <p class="bulletin-proud" id="bulletin-proud"></p>
+      <div class="bulletin-buttons" id="bulletin-buttons"></div>
+    </div>
+  </div>
   <div class="modal-overlay duel-overlay" id="duel-modal" hidden>
     <div class="modal card duel-card">
       <h2 id="duel-title"></h2>

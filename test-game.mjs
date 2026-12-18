@@ -559,6 +559,29 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const n = NEWS.find((x) => x.day === 29);
   assert(n?.riddle?.q.fr && /Huit : A, L, P, H, A, B, E, T/.test(n.riddle.a.fr) && n.show === 'dboard' && /c’est l’heure du duel/.test(n.text.fr) && !/Tu es seul \?/.test(n.text.fr), 'duel: Alaric’s card (text, riddle, Montre-moi → the duel screen)');
 }
+// The report card and the medals (J30): texts in both languages, seven medals then five with a goal (at least 7
+// words per session), the podium in the tournament's arena, Cocotte on the podium with a chocolate medal, the card.
+{
+  const { MDX, MEDALS1, MEDALS2, CHOCO_AT, PODIUM, HEN_AT, longMin } = await import('./medals.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(MDX.fr) === keys(MDX.en) && keys(MDX.fr.names) === keys(MDX.en.names) && keys(MDX.fr.goals) === keys(MDX.en.goals) && keys(MDX.fr.why) === keys(MDX.en.why) && keys(MDX.fr.stats) === keys(MDX.en.stats), 'medals: the French and English texts have the same keys');
+  assert(MEDALS1.length >= 7 && MEDALS1[CHOCO_AT].choco && MEDALS1.every((m) => MDX.fr.names[m.id] && MDX.fr.why[m.id]), 'medals: seven funny medals in session 1 (a word each), the chocolate one');
+  const m2 = MEDALS2.flatMap((m) => [m, ...(m.alt ? [m.alt] : [])]);
+  assert(MEDALS2.length === 5 && m2.every((m) => MDX.fr.names[m.id] && MDX.fr.goals[m.id] && m.goal > 0), 'medals: five medals to win in session 2, each with its goal');
+  assert(MEDALS2.length + MEDALS2.find((m) => m.ev === 'long').goal >= 7, 'medals: at least 7 words in session 2 (a word per medal, the long words)');
+  assert(longMin(5) === 4 && longMin(7) === 6, 'medals: a long word has 6 letters or more (4 at 5)');
+  const { ARENA } = await import('./tourney.js');
+  assert(Math.hypot(PODIUM.x - ARENA.x, PODIUM.z - ARENA.z) < 6, 'medals: the podium is in the tournament’s arena');
+  const flat = (o) => Object.values(o).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('Léa', 2, 3))] : Array.isArray(v) ? v : flat(v)));
+  assert(!flat(MDX.fr).some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'medals: no question asked by intonation alone');
+  assert(!flat(MDX.en).some((t) => /colour|favourite|\bmum\b|well done|jumper|postman/i.test(t)), 'medals: American English');
+  const { COCOTTE } = await import('./cocotte.js');
+  const hen = COCOTTE.find((c) => c.day === 30);
+  assert(hen?.choco && Math.hypot(hen.pos.x - HEN_AT.x, hen.pos.z - HEN_AT.z) < 0.01 && /podium des médailles/.test(hen.hint.fr) && /chocolat/.test(hen.hint.fr) && /medal podium/.test(hen.hint.en), 'medals: Cocotte is on the podium with a chocolate medal');
+  const { NEWS } = await import('./news.js');
+  const n = NEWS.find((x) => x.day === 30);
+  assert(n?.riddle?.q.fr && /Jolie ceinture/.test(n.riddle.a.fr) && n.show === 'podium' && /Voici ton bulletin/.test(n.text.fr) && /ils seront fiers de toi/.test(n.text.fr), 'medals: Alaric’s card (text, riddle, Montre-moi → the podium)');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');

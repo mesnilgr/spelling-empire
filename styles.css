@@ -2008,3 +2008,18 @@ body.is-building .action-buttons, body.is-building .joystick, body.is-building .
 #spell-modal.is-crazy #spell-keyboard .key:nth-child(4n+1) { animation-duration: 1.4s; }
 #spell-modal.is-crazy #spell-tiles .tile { animation: duel-dance 1.6s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { #spell-modal.is-crazy #spell-keyboard .key, #spell-modal.is-crazy #spell-tiles .tile { animation-duration: 3s; } }
+
+/* The report card and the medals (J30): the report card (a parchment), its medals; the parents' summary. */
+.bulletin-card { max-width: 560px; max-height: calc(100vh - 40px); overflow-y: auto; text-align: center; background: #fff8e4; border: 6px solid #f6c43a; color: #4a3218; animation: diploma-pop-in 0.45s ease-out; }
+.bulletin-card h2 { color: #a8302a; margin: 4px 0 10px; }
+.bulletin-stats { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; text-align: left; font-weight: 800; font-size: 1.08rem; }
+.bulletin-sub { margin: 14px 0 6px; font-weight: 900; color: #a8302a; }
+.bulletin-medals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; text-align: left; font-weight: 700; font-size: 1.05rem; }
+.bulletin-medals li { padding: 6px 10px; border-radius: 12px; background: #fff1c8; }
+.bulletin-medals li.is-won { background: #ffe08a; }
+.bulletin-proud { margin: 12px 0 4px; font-weight: 800; }
+.bulletin-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+.bulletin-buttons .duel-btn { flex: 1; }
+@keyframes diploma-pop-in { from { transform: scale(0.4) rotate(-6deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+@media (max-width: 520px) { .bulletin-stats { grid-template-columns: 1fr; } }
+.dash-bulletin .bulletin-stats { margin: 8px 0; }

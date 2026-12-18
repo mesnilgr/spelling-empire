@@ -476,4 +476,17 @@ export const NEWS = [
       a: { fr: 'Huit : A, L, P, H, A, B, E, T !', en: 'Eleven: T, H, E, A, L, P, H, A, B, E, T!' },
     },
   },
+  {
+    // J30 (v1.48.0): the report card and the medals: the medal podium in the tournament's arena, the carrier pigeon brings the report card (Alaric reads it, fanfare), seven funny medals (one word each; the dog eats the chocolate one); then five medals to win with their goals in sight, worn on the outfit; a report card every Sunday, a summary in the parents' corner.
+    id: '1.48.0-bulletin', day: 30, date: '2026-12-18', emoji: '🏅', show: 'podium',
+    title: { fr: 'Bulletin et médailles', en: 'Report card and medals' },
+    text: {
+      fr: 'Bravo ! Voici ton bulletin, avec tes médailles. Il en reste à gagner : à toi de jouer ! Montre-le à tes parents : ils seront fiers de toi ! Touche le podium des médailles, dans l’arène du tournoi.',
+      en: 'Great job! Here is your report card, with your medals. There are more to win: your turn to play! Show it to your parents: they will be proud of you! Touch the medal podium, in the tournament arena.',
+    },
+    riddle: {
+      q: { fr: 'Que dit le zéro au huit ?', en: 'What did the zero say to the eight?' },
+      a: { fr: 'Jolie ceinture !', en: 'Nice belt!' },
+    },
+  },
 ];
