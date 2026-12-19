@@ -20,6 +20,7 @@ import { HEN_AT as PRANK_HEN } from './farces.js';
 import { HEN_SEAT as STAND_HEN, ARENA as STAND_ARENA, FACE as STAND_FACE } from './tourney.js';
 import { HEN_AT as DUEL_HEN } from './duel.js';
 import { HEN_AT as PODIUM_HEN, PODIUM_RY } from './medals.js';
+import { HEN_AT as TEMPLE_HEN, STATUE_TOP } from './temple.js';
 
 export const COCOTTE = [
   {
@@ -255,6 +256,14 @@ export const COCOTTE = [
       en: 'Cocotte thinks she is a champion: she is on the medal podium, with a chocolate medal!',
     },
   },
+  {
+    // J31: a stone Cocotte on top of the giant statue's head (she only appears once the temple has risen), who winks.
+    day: 31, pos: { x: TEMPLE_HEN.x, z: TEMPLE_HEN.z }, lift: STATUE_TOP, temple: true, stone: true, pose: 'sit',
+    hint: {
+      fr: 'Cocotte s’est changée en statue ! Sur la tête de la statue géante du temple des énigmes, une Cocotte en pierre te fait un clin d’œil.',
+      en: 'Cocotte turned into a statue! On the head of the giant statue at the temple of riddles, a stone Cocotte gives you a wink.',
+    },
+  },
 ];
 
 // The row for the current release (the highest day not after `maxDay`).
@@ -280,8 +289,9 @@ function merged(boxes) {
 
 // A plump white hen with a big red comb: one mesh (one draw call).
 // `pink`: all pink (J15, she was dyed with the sheep).
-export function buildCocotte(pink = false) {
-  const white = pink ? 0xff9ccc : 0xfaf6ee, red = 0xe0352b, beak = 0xf2b33a, leg = 0xe89a2a, eye = 0x1a1a1a, wing = pink ? 0xff7ab8 : 0xe8e0d0;
+// `stone`: all grey stone (J31, on the temple's statue).
+export function buildCocotte(pink = false, stone = false) {
+  const white = stone ? 0xa8a28a : pink ? 0xff9ccc : 0xfaf6ee, red = stone ? 0x8a8470 : 0xe0352b, beak = stone ? 0x9a9680 : 0xf2b33a, leg = stone ? 0x8a8470 : 0xe89a2a, eye = 0x1a1a1a, wing = stone ? 0x9a9680 : pink ? 0xff7ab8 : 0xe8e0d0;
   const mesh = new THREE.Mesh(merged([
     [0.5, 0.42, 0.62, white, 0, 0.42, 0], // body
     [0.08, 0.3, 0.42, wing, -0.28, 0.44, -0.02], [0.08, 0.3, 0.42, wing, 0.28, 0.44, -0.02], // wings
@@ -370,9 +380,9 @@ export class Cocotte {
   constructor(scene3D, row) {
     this.s = scene3D;
     this.row = row;
-    this.mesh = buildCocotte(!!row.pink);
+    this.mesh = buildCocotte(!!row.pink, !!row.stone);
     const { x, z } = row.pos;
-    const y = row.pos.y ?? scene3D.groundAt(x, z) + (row.lift ?? 0);
+    const y = row.temple && scene3D.temple ? scene3D.temple.gy + (row.lift ?? 0) : row.pos.y ?? scene3D.groundAt(x, z) + (row.lift ?? 0);
     this.base = new THREE.Vector3(x, y, z);
     this.mesh.position.copy(this.base);
     this.mesh.rotation.y = row.ry ?? 0;
@@ -388,10 +398,12 @@ export class Cocotte {
     // (J11: a white speech bubble with a black outline behind her, its little tail pointing down.)
     if (row.bubble) this.mesh.add(new THREE.Mesh(merged([[1.5, 1.1, 0.12, 0x222222, 0, 0.45, -0.32], [1.4, 1.0, 0.14, 0xffffff, 0, 0.45, -0.3], [1.2, 1.2, 0.14, 0xffffff, 0, 0.45, -0.31], [0.3, 0.3, 0.14, 0xffffff, -0.35, -0.15, -0.3], [0.18, 0.18, 0.14, 0xffffff, -0.5, -0.32, -0.3]]), MAT));
     this.obj = scene3D._addInteractable({ kind: 'cocotte', day: row.day, worldPos: this.base.clone(), iconY: 1.3, reach: row.cloud ? 6 : 3.4, hitRadius: 0.9 });
+    // (J31: the stone Cocotte winks: a stone eyelid over her right eye, now and then.)
+    if (row.stone) { this.lid = new THREE.Mesh(merged([[0.08, 0.08, 0.04, 0xa8a28a, 0.1, 0.84, 0.425]]), MAT); this.lid.visible = false; this.mesh.add(this.lid); }
     this.t = Math.random() * 5;
     this.flyT = -1;
   }
-  hide() { this.mesh.visible = false; this.obj.active = false; this.obj.iconHolder.visible = false; }
+  hide() { this.gone = true; this.mesh.visible = false; this.obj.active = false; this.obj.iconHolder.visible = false; }
   // "Cot cot!": she spins up into the sky and is gone.
   flyAway() {
     this.flyT = 0; this.obj.active = false;
@@ -399,9 +411,15 @@ export class Cocotte {
     if (this.disguise?.visible) { this.disguise.visible = false; this.s.particleBurst(this.mesh.position.clone().add(new THREE.Vector3(0, 0.6, 0)), '#ffffff', 30); }
   }
   update(dt) {
+    // On the temple's statue (J31): only there once the temple has risen out of the pond.
+    if (this.row.temple && !this.gone && this.flyT < 0) {
+      const up = !!this.s.temple?.risen;
+      this.mesh.visible = up; this.obj.active = up; this.obj.iconHolder.visible = up;
+    }
     if (!this.mesh.visible) return;
     this.t += dt;
     const m = this.mesh;
+    if (this.lid) { this.winkT = (this.winkT ?? 0) + dt; this.lid.visible = this.winkT % 3 < 0.45; this.winking = this.lid.visible; }
     // On a boss golem's head (J6): she rides along while it walks round its lair.
     const boss = this.row.boss && this.flyT < 0 ? this.s.bosses?.get(this.row.boss) : null;
     if (boss?.headTop && boss.mesh.visible) {

@@ -23,6 +23,7 @@ import { XmasTree } from './tree.js';
 import { TourneyArena, clearFootprint } from './tourney.js';
 import { DuelBoard } from './duel.js';
 import { MedalPodium } from './medals.js';
+import { TempleRuins } from './temple.js';
 import { FarceManager } from './farces.js';
 import { IslandGroin } from './groins.js';
 import { LavaWagon } from './volcano.js';
@@ -307,6 +308,8 @@ export class GameScene {
     this.duel = new DuelBoard(this);
     // The report card and the medals (J30): the medal podium in the tournament's arena, its board, the pigeon.
     this.medals = new MedalPodium(this);
+    // The temple of riddles (J31): the bubbling pond at the edge of the marsh, the temple that rises out of it.
+    this.temple = new TempleRuins(this);
     // The volcano roller coaster (J16): the lava wagon in front of the fire portal; the Fire World is loaded apart.
     this.fireWagon = new LavaWagon(this);
     // Building mode (J17): the building plot south of the album, its sign; the blocks the child puts down.
@@ -1029,6 +1032,7 @@ export class GameScene {
     if (this.tourney?.riding) this.tourney.stop();
     if (this.duel?.riding) this.duel.stop();
     if (this.medals?.riding) this.medals.stop();
+    if (this.temple?.riding) this.temple.stop();
     if (this.horses?.riding) { this.horses.dismount(); this.onDismount?.(); }
     this.autoWalk = null;
     this.playerVY = 0;
@@ -2381,6 +2385,7 @@ export class GameScene {
     if (this.tourney?.riding) return this.tourney;
     if (this.duel?.riding) return this.duel;
     if (this.medals?.riding) return this.medals;
+    if (this.temple?.riding) return this.temple;
     return this.rocket?.riding ? this.rocket : null;
   }
   // A world's own things to touch go away with it.
@@ -2663,7 +2668,7 @@ export class GameScene {
       this._tickMagic(dt, elapsed);
       this._tickStory(dt, elapsed);
       this._tickRegions();
-      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.garden?.update(dt); this.pals?.update(dt); this.kitchen?.update(dt); this.questBoard?.update(dt); this.mail?.update(dt); this.xtree?.update(dt); this.tourney?.update(dt); this.medals?.update(dt); this.duel?.update(dt); this.farce?.update(dt); this.groin?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
+      this._tickEruptions(dt); this._tickPlaces(dt, elapsed); this._tickFireflies(elapsed); if (this.mode === 'play') { this.fauna?.update(dt, elapsed); this.horses?.update(dt, elapsed); this.golem?.update(dt, elapsed); this.jumpChest?.update(dt); this.cocotte?.update(dt); this.flame?.update(dt); this.albumStand?.update(dt); this.powers?.update(dt); this.copper?.update(dt); this.surprise?.update(dt); this.mine?.update(dt); this.rocket?.update(dt); this.chrono?.update(dt); this.pirate?.update(dt); this.candy?.update(dt); this.winter?.update(dt); this.archery?.update(dt, this.archeryQuiver); this.dragon?.update(dt); this.wool?.update(dt); this.garden?.update(dt); this.pals?.update(dt); this.kitchen?.update(dt); this.questBoard?.update(dt); this.mail?.update(dt); this.xtree?.update(dt); this.tourney?.update(dt); this.medals?.update(dt); this.temple?.update(dt); this.duel?.update(dt); this.farce?.update(dt); this.groin?.update(dt); this.fireWagon?.update(dt); this.build?.update(dt); }
       // Whatever can hurt the hero is not run at all during the pause: with dt = 0 nothing moves, but a
       // zombie, a boss or a snowball already touching the hero would still hit him.
       if (!frozen && !this.build?.active) { if (this.mode === 'play') { this.snow?.update(dt); this.zombies?.update(dt, elapsed); this.archery?.updateDanger(dt); } this.bosses?.update(dt, elapsed); } // (building: nothing comes to bother the builder)

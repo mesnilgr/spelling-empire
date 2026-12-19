@@ -719,7 +719,7 @@ Les dates sont celles de la publication (la tâche tourne chaque matin à 6 h 17
   - Texte lu : « Bravo ! Voici ton bulletin, avec tes médailles. Il en reste à gagner : à toi de jouer ! Montre-le à tes parents : ils seront fiers de toi ! »
   - Devinette : « Que dit le zéro au huit ? » — « Jolie ceinture ! »
 
-- [ ] **J31 · ven. 18 déc. · v1.49.0 — Le temple des énigmes.**
+- [x] **J31 · ven. 18 déc. · v1.49.0 — Le temple des énigmes.** (complète, publiée le sam. 19 déc. ; la mare et le temple au bord du marais, au sud du chemin, avant la brume (`temple.js`, `TEMPLE` x 38,5, z 9,5, tourné vers la caméra) : le waouh (le temple sort de la mare, la statue géante rit, yeux verts) ; partie 1 = salle 1 (3 leviers, la grenouille sur la tête) et salle 2 (4 anagrammes, blocs de lettres qui se remettent en ordre) ; partie 2 = salle 3 (mots croisés flottants, `buildCross`), salle 4 (mot magique, sa première lettre brille sur le mur, on la touche : passage secret), le rocher « Ouf ! », le coffre à serrures (au moins 7 mots), la tenue « Couronne du temple » (`templeking`) ; ensuite une anagramme pour le plaisir ; Cocotte en pierre sur la statue, qui cligne de l’œil ; pour J32/J33 : `game.temple` (`crown`, `ana`, `found`))
   - Session 1 : un temple englouti sort du marais ; salles 1 et 2 : leviers et anagrammes posées par une statue
     géante.
   - Session 2 : salles 3 et 4 : mots croisés simples, passage secret derrière une lettre à toucher, le trésor

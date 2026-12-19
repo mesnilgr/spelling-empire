@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.49.0 — J31 : Le temple des énigmes 🏛️🗿🐸
+
+- 🌊 **La mare qui fait des bulles**, au bord du marais (au sud du chemin, avant la brume ; la flèche de « Montre-moi ! » y mène). En s’arrêtant devant : « Des bulles dans la mare… Quelque chose dort là-dessous ! Touche la mare pour le réveiller ! » (écrit et lu).
+- 🏛️ **Le moment waouh** : on la touche, la terre tremble (« Ça tremble ! Quelque chose sort de la mare ! »), et **un temple en escalier sort de l’eau** dans les éclaboussures, avec devant lui **une statue géante** (une grosse tête de pierre moussue) dont **les yeux s’allument en vert** : elle claque des mâchoires et rit très fort : « HA HA HA ! Qui ose réveiller le temple des énigmes ? Quatre salles, quatre portes… Mes portes ne s’ouvrent qu’avec des mots ! ». Confettis et étincelles.
+- 🗝️ **Partie 1 — salles 1 et 2** (le héros monte les marches du temple ; personne ne bouge pendant un mot) :
+  - **Salle 1 : les trois leviers** sur le mur du temple : un mot par levier, **CLONK !** il descend. 🐸 **Le gag** : au troisième, **une grenouille saute de la bouche de la statue et atterrit sur la tête du héros** (« CROÂ ! »), puis repart dans sa mare (« Plouf ! »). La porte de pierre s’enfonce dans les marches.
+  - **Salle 2 : quatre anagrammes** : des blocs de pierre avec des lettres flottent au-dessus du héros, tout mélangés ; la statue **dit le mot** (« Les lettres sont mélangées ! Écris : tomate »), les lettres mélangées sont aussi dans la fenêtre du mot, et l’enfant **écrit** le mot : les blocs s’envolent et se remettent dans le bon ordre, la statue rit (« HO HO HO ! Tu es malin ! »). 7 mots.
+- ✏️ **Partie 2 — salles 3 et 4** (au retour suivant, au moins 30 minutes plus tard, ou après 15 minutes de jeu) : « HA HA HA ! Le temple des énigmes t’attend : les salles 3 et 4 sont ouvertes ! »
+  - **Salle 3 : les mots croisés** : une grille de pierres flotte au-dessus du temple (un mot à l’horizontale, deux ou trois qui le croisent) ; la statue dit chaque mot, les lettres en commun sont déjà là, la grille est aussi dans la fenêtre du mot (les cases du mot en bleu) ; chaque mot trouvé s’allume en or.
+  - **Salle 4 : le mur aux lettres** : un mot magique, puis **la première lettre de ce mot brille** sur le mur devant le petit sanctuaire ; on la touche : **CLIC !** le mur s’enfonce, **un passage secret**. Dans le dernier couloir, 🪨 **un rocher roule derrière le héros… et s’arrête juste à temps** (« Ouf ! »).
+  - 💎 **Le trésor** : un coffre avec des serrures (un mot chacune : au moins 7 mots dans la session), puis **la couronne du temple** s’envole du coffre jusque sur la tête du héros : une **nouvelle tenue « Couronne du temple »** (or et pierres de jade), à montrer. « Tu as résolu toutes mes énigmes ! Tu es le plus malin de l’Empire ! »
+  - Ensuite, la statue garde des lettres mélangées pour qui revient la voir.
+- 🐔 **Cocotte s’est changée en statue** : une Cocotte en pierre sur la tête de la statue géante, qui **cligne de l’œil** (elle n’apparaît qu’une fois le temple sorti) ; on la touche : « Cot cot ! », plume dorée.
+- 📜 Le journal montre les deux parties, les salles (leviers, anagrammes, mots croisés, passage secret) et la couronne, écrit et lu. Devinette d’Alaric : « Je suis plein de trous, mais je garde l’eau. Qui suis-je ? ».
+- 📏 iPad : le temple est un seul maillage à couleurs de sommets (plus la statue, sa mâchoire, les leviers, les portes, le coffre, le rocher) ; les lettres utilisent une seule petite image ; tant que le temple dort, seule la mare est dessinée, et rien n’est dessiné loin du marais.
+- 🧪 Nouveau scénario « Le temple des énigmes » (la carte d’Alaric, la flèche, le waouh en moins de 30 s, la statue qui rit, Cocotte en pierre, personne ne bouge pendant un mot, les leviers, la grenouille, les anagrammes mélangées, les deux parties, les mots croisés, la lettre qui brille, le passage secret, le rocher, les serrures, la couronne, le journal) ; tests unitaires (textes, lettres mélangées, mots qui se croisent) ; anciens scénarios mis à jour pour la nouvelle carte.
+
 ## v1.48.0 — J30 : Bulletin et médailles 📜🏅🕊️
 
 - 🏅 **Le podium des médailles**, dans l’arène du tournoi, sur le sable à droite de l’estrade (la flèche de « Montre-moi ! » y mène) : trois marches (or, argent, bronze, avec leurs numéros) et, derrière, le tableau des médailles (douze places rondes). En s’arrêtant devant : « Le podium des médailles ! Touche-le : le pigeon voyageur t’apporte ton bulletin ! » (écrit et lu).

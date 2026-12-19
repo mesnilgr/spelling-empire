@@ -291,6 +291,15 @@ export function createBlockyCharacter(specOrName) {
       part(headPivot, 0.54, 0.1, 0.54, gold, 0, 0.55, 0);
       for (const [x, z] of [[-0.22, 0.22], [0.22, 0.22], [-0.22, -0.22], [0.22, -0.22], [0, 0.24], [0, -0.24], [0.24, 0], [-0.24, 0]]) part(headPivot, 0.09, 0.14, 0.09, gold, x, 0.66, z);
       part(headPivot, 0.08, 0.08, 0.04, lambert({ color: 0xd8382e, emissive: 0x8a1a10, emissiveIntensity: 0.5 }), 0, 0.56, 0.28);
+    } else if (kind === 'templecrown') {
+      // The temple's crown (the temple of riddles, J31): gold, six points, green jade stones in front.
+      const gold = lambert({ color: 0xf2c84b, metalness: 0.6, roughness: 0.3, emissive: 0x6a4a10, emissiveIntensity: 0.3 });
+      const jade = lambert({ color: 0x2ac87a, emissive: 0x0a5a2a, emissiveIntensity: 0.5 });
+      part(headPivot, 0.56, 0.12, 0.56, gold, 0, 0.55, 0);
+      for (const [x, z] of [[-0.22, 0.22], [0.22, 0.22], [-0.22, -0.22], [0.22, -0.22], [0, 0.26], [0, -0.26]]) part(headPivot, 0.1, 0.2, 0.1, gold, x, 0.7, z);
+      part(headPivot, 0.12, 0.12, 0.05, jade, 0, 0.57, 0.29);
+      part(headPivot, 0.08, 0.08, 0.05, jade, -0.2, 0.57, 0.29);
+      part(headPivot, 0.08, 0.08, 0.05, jade, 0.2, 0.57, 0.29);
     } else if (kind === 'courage') {
       // The hat of courage (the word duel, J29): a tall purple hat, a golden band, a big red feather.
       const pm = lambert({ color: 0x6a3ab8 });
@@ -450,5 +459,6 @@ export const COSTUMES = [
   { id: 'xmas', price: 95, emoji: '🎄', name: { fr: 'Pull de Noël', en: 'Christmas sweater' }, spec: { ...HERO, shirt: 0xd8302a, trim: 0xffffff, pants: 0x2a7a3a, shoes: 0x6a4428, belt: 0xffffff, cape: null, hat: { type: 'pompom' } } },
   { id: 'dueler', price: 95, emoji: '👑', name: { fr: 'Champion du duel', en: 'Duel champion' }, spec: { ...HERO, shirt: 0x2a5fb8, trim: 0xf2c84b, pants: 0x2a2a3a, shoes: 0x2a2a2e, belt: 0xf2c84b, cape: 0xd8302a, hat: { type: 'crown' } } },
   { id: 'courage', price: 95, emoji: '🎩', name: { fr: 'Chapeau du courage', en: 'Hat of courage' }, spec: { ...HERO, shirt: 0x3a9a5a, trim: 0xf2c84b, pants: 0x3a3a46, shoes: 0x6a4428, cape: 0x6a3ab8, hat: { type: 'courage' } } },
+  { id: 'templeking', price: 100, emoji: '🏛️', name: { fr: 'Couronne du temple', en: 'Temple crown' }, spec: { ...HERO, shirt: 0xe8d8a8, trim: 0x2ac87a, pants: 0x6a4a2a, shoes: 0x4a3020, belt: 0xf2c84b, cape: 0x2a8a5a, hat: { type: 'templecrown' } } },
   { id: 'king', price: 80, emoji: '👑', name: { fr: 'Roi', en: 'Royal' }, spec: { ...HERO, shirt: 0xa8302a, trim: 0xf2c84b, pants: 0x3a2a5a, cape: 0x6a2a9a, hat: { type: 'crown' } } },
 ];

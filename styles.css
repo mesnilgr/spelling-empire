@@ -2023,3 +2023,13 @@ body.is-building .action-buttons, body.is-building .joystick, body.is-building .
 @keyframes diploma-pop-in { from { transform: scale(0.4) rotate(-6deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
 @media (max-width: 520px) { .bulletin-stats { grid-template-columns: 1fr; } }
 .dash-bulletin .bulletin-stats { margin: 8px 0; }
+
+/* The temple of riddles (J31): the mixed-up letters and the little crossword in the spelling window. */
+.spell-context .tm-chips { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.spell-context .tm-chip { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 8px; background: #d8d0b0; color: #2e2618; font-weight: 800; font-size: 1.3rem; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+.spell-context .tm-grid { display: inline-grid; gap: 3px; justify-content: center; }
+.spell-context .tm-cell { display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 4px; background: #7a766a; color: #2e2618; font-weight: 800; }
+.spell-context .tm-cell.is-empty { background: transparent; }
+.spell-context .tm-cell.is-shown { background: #ffe9a0; }
+.spell-context .tm-cell.is-cur { background: #9ad8ff; outline: 2px solid #2a6fd8; }
+.spell-context .tm-cell.is-cur.is-shown { background: #ffe9a0; }

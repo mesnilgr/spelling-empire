@@ -489,4 +489,17 @@ export const NEWS = [
       a: { fr: 'Jolie ceinture !', en: 'Nice belt!' },
     },
   },
+  {
+    // J31 (v1.49.0): the temple of riddles: the bubbling pond at the edge of the marsh, the temple rises out of it (the giant statue laughs); session 1: three levers (the frog jumps on the hero's head) and four anagrams; session 2: a crossword of floating stones, the wall of letters (the glowing letter, the secret passage), the boulder that stops just in time, the treasure chest and the temple's crown; a stone Cocotte who winks.
+    id: '1.49.0-temple', day: 31, date: '2026-12-19', emoji: '🏛️', show: 'temple',
+    title: { fr: 'Le temple des énigmes', en: 'The temple of riddles' },
+    text: {
+      fr: 'Un temple ancien est sorti du marais ! Ses portes s’ouvrent avec des énigmes de mots. Seras-tu assez malin pour atteindre son trésor ? Touche la mare qui fait des bulles, près du marais.',
+      en: 'An ancient temple has come out of the marsh! Its doors open with word riddles. Are you clever enough to reach its treasure? Touch the bubbling pond, near the marsh.',
+    },
+    riddle: {
+      q: { fr: 'Je suis plein de trous, mais je garde l’eau. Qui suis-je ?', en: 'I am full of holes, but I still hold water. What am I?' },
+      a: { fr: 'Une éponge !', en: 'A sponge!' },
+    },
+  },
 ];

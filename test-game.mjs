@@ -582,6 +582,35 @@ assert(frMedium.includes('cinéma') && buildSentence('cinéma', 'fr').startsWith
   const n = NEWS.find((x) => x.day === 30);
   assert(n?.riddle?.q.fr && /Jolie ceinture/.test(n.riddle.a.fr) && n.show === 'podium' && /Voici ton bulletin/.test(n.text.fr) && /ils seront fiers de toi/.test(n.text.fr), 'medals: Alaric’s card (text, riddle, Montre-moi → the podium)');
 }
+// The temple of riddles (J31): texts in both languages, at least 7 words per session, the anagrams are mixed up, the
+// crossword's words really cross, the temple at the edge of the marsh, the stone Cocotte on the statue, the card.
+{
+  const { TPX, ANA_N, LOCKS_MIN, WORDS2_MIN, TEMPLE, FRONT, HEN_AT, scramble, buildCross, cellsOf } = await import('./temple.js');
+  const keys = (o) => Object.keys(o).sort().join();
+  assert(keys(TPX.fr) === keys(TPX.en) && TPX.fr.laughs.length === TPX.en.laughs.length, 'temple: the French and English texts have the same keys');
+  assert(3 + ANA_N >= 7, 'temple: at least 7 words in session 1 (three levers, the anagrams)');
+  for (const n of [2, 3, 4]) assert(n + 1 + Math.max(LOCKS_MIN, WORDS2_MIN - n - 1) >= 7, `temple: at least 7 words in session 2 (a crossword of ${n} words, the magic word, the locks)`);
+  for (const w of ['chat', 'tomate', 'école', 'papa']) { const m = scramble(w); assert(m.join('') !== w && [...m].sort().join('') === [...w].sort().join(''), `temple: the letters of « ${w} » are mixed up (${m.join('')})`); }
+  const { WORDS } = await import('./language-engine.js');
+  const pool = WORDS.fr.filter((w) => w.level === 'medium' || w.level === 'challenge').map((w) => w.word).filter((w) => !/[\s’'-]/.test(w));
+  const cw = buildCross('tomate', pool, 3);
+  const grid = new Map();
+  let ok = cw.words.length >= 3;
+  for (const w of cw.words) for (const c of cellsOf(w)) { const k = `${c.x},${c.y}`; if (grid.has(k) && grid.get(k) !== c.ch) ok = false; grid.set(k, c.ch); if (c.x < 0 || c.y < 0 || c.x >= cw.cols || c.y >= cw.rows) ok = false; }
+  assert(ok && cw.words.slice(1).every((w) => cellsOf(w).some((c) => c.y === cw.words[0].y)), `temple: the crossword's words cross on the same letters (${cw.words.map((w) => w.word).join(', ')})`);
+  assert(TEMPLE.x > 30 && TEMPLE.x < 44 && FRONT.x < 44.3, 'temple: at the edge of the marsh, before its mist');
+  const flat = (o) => Object.values(o).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v(1, 3, true))] : Array.isArray(v) ? v : flat(v)));
+  assert(!flat(TPX.fr).some((t) => /(^|[.!] )(Tu|Vous|Il|Elle) [^.!?]*\?/.test(t)), 'temple: no question asked by intonation alone');
+  assert(!flat(TPX.en).some((t) => /colour|favourite|\bmum\b|well done|jumper|postman/i.test(t)), 'temple: American English');
+  const { COCOTTE } = await import('./cocotte.js');
+  const hen = COCOTTE.find((c) => c.day === 31);
+  assert(hen?.stone && hen.temple && Math.hypot(hen.pos.x - HEN_AT.x, hen.pos.z - HEN_AT.z) < 0.01 && /Cocotte en pierre/.test(hen.hint.fr) && /clin d’œil/.test(hen.hint.fr) && /stone Cocotte/.test(hen.hint.en), 'temple: a stone Cocotte on the statue, who winks');
+  const { NEWS } = await import('./news.js');
+  const n = NEWS.find((x) => x.day === 31);
+  assert(n?.riddle?.q.fr && /Une éponge/.test(n.riddle.a.fr) && n.show === 'temple' && /Un temple ancien est sorti du marais/.test(n.text.fr), 'temple: Alaric’s card (text, riddle, Montre-moi → the pond)');
+  const { COSTUMES } = await import('./characters.js');
+  assert(COSTUMES.some((c) => c.id === 'templeking' && c.spec.hat?.type === 'templecrown'), 'temple: the temple crown is a costume');
+}
 // Cats and wolves (J18): texts in both languages, names to spell, no question by intonation alone.
 {
   const { PALX, NAMES, PALS } = await import('./cats.js');

@@ -40,6 +40,7 @@ import { PALX, PALS, NAMES, BASKET, FISH, DEN, POF_GOAL, cap } from './cats.js';
 import { KX, RECIPES, ING, GOLD_SECS } from './kitchen.js';
 import { QX, REQUESTS, ITEMS, WHO, SPOTS, GOODS, BOARD, REP_STATUE, SHOP_PRICE } from './quests.js';
 import { MX as MAILX, LETTERS, REPLIES, GIFTS, SANTA_WORD, SLEIGH_AT } from './mail.js';
+import { TPX, LANDINGS, LEVERS, ANA_N, LOCKS_MIN, WORDS2_MIN, FRONT as T_FRONT, scramble, buildCross, cellsOf } from './temple.js';
 import { MDX, MEDALS1 as BULL1, MEDALS2 as BULL2, FRONT, PODIUM_RY, longMin, chestGeo, chestMesh } from './medals.js';
 import { DUX, AVATARS, BOARD as D_BOARD, BOARD_Y as D_BOARD_Y, ROUNDS as D_ROUNDS, CRAZY as D_CRAZY, WAVE as D_WAVE, DOG_EVERY, POINTS as POINTS_D, buildPrize } from './duel.js';
 import { TOX, ARENA as TOUR_ARENA, FACE as FACE_T, ROUNDS as T_ROUNDS, PER_ROUND, GOLD_AT, CUP_AFTER, CUPS, POINTS, CUP_L, buildCupShelf } from './tourney.js';
@@ -905,7 +906,7 @@ function init3DScene() {
   scene3D.onDance = () => { [523, 659, 784, 659, 523, 784].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.05, i * 0.16)); const sp = scene3D.getPlayerScreenPosition(); if (sp) showFloatingText(sp.x, sp.y - 50, '♪ ♫ ♪', '#ffe08a'); };
   // ?test exposes the game to the automated playthrough tests (tests/e2e).
   if (/[?&]test\b/.test(location.search)) {
-    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), speakTest: (x) => speak(x), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), xtree: () => game?.xtree ?? null, treeW: () => scene3D?.xtree ?? null, treeLines: () => treeLines(), farce: () => game?.farce ?? null, farceW: () => scene3D?.farce ?? null, farceLines: () => farceLines(), lavaw: () => game?.lavaw ?? null, lavaWorld: () => lavaWorld(), lavaLamp: () => lamp3D, lavaLines: () => lavaLines(), groins: () => game?.groins ?? null, groinW: () => scene3D?.groin ?? null, groinLines: () => groinLines(), shoeStand: () => shoe3D, ldragon: () => game?.ldragon ?? null, ldLines: () => ldLines(), eggNest: () => egg3D, tourney: () => game?.tourney ?? null, tourW: () => scene3D?.tourney ?? null, tourLines: () => tourLines(), tourRun: () => tRun, cupShelf: () => cupShelf3D, tourMissed: () => tourMissed([]), duel: () => game?.duel ?? null, duelW: () => scene3D?.duel ?? null, duelLines: () => duelLines(), duelRun: () => dRun, dogHat: () => dogHat3D, duelLevel: (a) => d_levelForAge(a), medals: () => game?.medals ?? null, medW: () => scene3D?.medals ?? null, medLines: () => medLines(), medRun: () => bRun, chest: () => chest3D, medalEvent: (e, k) => medalEvent(e, k), bulletinDash: () => renderBulletinDash(), lavaPlan: () => lavaPlan(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
+    window.__se = Object.assign(window.__se ?? {}, { releasePart, partState, defiEvent, defis: () => progress.defis, scene: scene3D, game: () => game, spell: () => spellContext, progress: () => progress, flame: () => game?.flame, album: () => game?.album, powers: () => game?.powers, streak: () => streak, copper: () => game?.copper, snow: () => game?.snow, chrono: () => game?.chrono, chronoHold: () => chronoHold, mine: () => game?.mine, mineWorld: () => mineWorld(), mineBoard: (l) => mineBoard(l), moon: () => game?.moon, moonWorld: () => moonWorld(), candy: () => game?.candy, candyWorld: () => candyWorld(), winter: () => game?.winter, sledWorld: () => sledWorld(), archery: () => game?.archery, archA: () => archA(), dragon: () => game?.dragon, wool: () => game?.wool, woolW: () => scene3D?.wool, garden: () => game?.garden, gardenW: () => scene3D?.garden, giantWorld: () => giantWorld(), build: () => game?.build, buildW: () => scene3D?.build, buildTap: (u, v) => buildTap(u, v), buildAt: (i, k, y) => { const W = scene3D.build, p = W.cellCenter(i, k, y).setY(W.baseY + y - (y > 0 ? 0.03 : 0)); p.x -= Math.sin(W.yaw) * 0.3; p.z -= Math.cos(W.yaw) * 0.3; /* (the far half of the cell: the one a child sees) */ scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildFace: (i, k, y, dx, dz) => { const W = scene3D.build, p = W.cellCenter(i, k, y).add(new scene3D.camera.position.constructor(dx * 0.49, 0.5, dz * 0.49)); scene3D.camera.updateMatrixWorld(); const v = p.project(scene3D.camera); return buildTap((v.x + 1) / 2, (1 - v.y) / 2); }, buildEnter: () => buildEnter(), buildLeave: () => buildLeave(), fire: () => game?.fire, fireWorld: () => fireWorld(), fireWagon: () => scene3D?.fireWagon, firePhoto: () => firePhoto, fireShoot: () => fireShoot(), dragonN: () => dragonN(), skyWorld: () => skyWorld(), dragonHud: () => document.querySelector('#dragon-hud')?.textContent ?? '', archLock: () => archLock, bowFire: () => bowFire(), startAim: () => startAim(), stopAim: () => stopAim(), calDay: () => calDay(), miniDefi: () => startMiniDefi(), knownWords: () => [...knownWords()].sort(), knownPhrase: () => knownPhrase(), phraseGate: () => phraseGateOpen(), candyWord: () => candyWord(), candyPhoto: () => candyPhoto, showRidePhoto: (u) => showRidePhoto(u ?? candyPhoto), pirate: () => game?.pirate, reefWorld: () => reefWorld(), pirSpot: () => scene3D?.pirate?.spotAt ?? null, henDayUse: (d) => { window.__se.henDay = d; scene3D.placeCocotte(cocotteToday(d)); if (scene3D.cocotte) scene3D.setSpotMaterial(scene3D.cocotte.obj, 'talk', '🐔 Cocotte'); }, powerNow: () => scene3D?.powers?.power ?? null, givePower: (k) => givePower(k, { word: 'abc' }), openCollect, findCocotte, henRow: () => henRow(), levelAt: (tier) => levelAt(tier), pickWord: (lvl, o) => pickWord(lvl, o), newsLive: (n) => newsLive(n), worldPaused: () => worldPaused(), speakTest: (x) => speak(x), zombieTouch: () => zombieTouch(), kitchen: () => game?.kitchen ?? null, kitchenW: () => scene3D?.kitchen ?? null, bonusHeart: () => bonusHeart, kitchenLines: () => kitchenLines(), qboard: () => game?.qboard ?? null, questW: () => scene3D?.questBoard ?? null, questLines: () => questLines(), questFace: () => boardFace(), mail: () => game?.mail ?? null, mailW: () => scene3D?.mail ?? null, poleWorld: () => poleWorld(), mailLines: () => mailLines(), xtree: () => game?.xtree ?? null, treeW: () => scene3D?.xtree ?? null, treeLines: () => treeLines(), farce: () => game?.farce ?? null, farceW: () => scene3D?.farce ?? null, farceLines: () => farceLines(), lavaw: () => game?.lavaw ?? null, lavaWorld: () => lavaWorld(), lavaLamp: () => lamp3D, lavaLines: () => lavaLines(), groins: () => game?.groins ?? null, groinW: () => scene3D?.groin ?? null, groinLines: () => groinLines(), shoeStand: () => shoe3D, ldragon: () => game?.ldragon ?? null, ldLines: () => ldLines(), eggNest: () => egg3D, tourney: () => game?.tourney ?? null, tourW: () => scene3D?.tourney ?? null, tourLines: () => tourLines(), tourRun: () => tRun, cupShelf: () => cupShelf3D, tourMissed: () => tourMissed([]), duel: () => game?.duel ?? null, duelW: () => scene3D?.duel ?? null, duelLines: () => duelLines(), duelRun: () => dRun, dogHat: () => dogHat3D, duelLevel: (a) => d_levelForAge(a), medals: () => game?.medals ?? null, medW: () => scene3D?.medals ?? null, medLines: () => medLines(), medRun: () => bRun, chest: () => chest3D, medalEvent: (e, k) => medalEvent(e, k), bulletinDash: () => renderBulletinDash(), temple: () => game?.temple ?? null, templeW: () => scene3D?.temple ?? null, templeLines: () => templeLines(), templeRun: () => tmRun, lavaPlan: () => lavaPlan(), polePhoto: () => polePhoto, pals: () => game?.pals ?? null, palsW: () => scene3D?.pals ?? null, palsMorning: () => palsMorning(), palsLines: () => palsLines(), albumQueue: () => ({ msgs: albumMsgs.map((m) => m.say), meetAt: albumMeetSaidAt, msgAt: albumMsgAt, defiAt: defiMsgAt, now: performance.now() }) });
   }
   scene3D.onInteract = () => tryInteract();
   scene3D.onInteractObject = (obj) => interactWith(obj);
@@ -931,7 +932,7 @@ function refreshSpots() {
     if (obj.kind === 'npc') id = questFor(obj.npcId) ? 'talk' : 'done';
     else if (obj.kind === 'bed') { refreshBed(obj); continue; }
     else if (obj.kind === 'circle') { refreshCircle(obj); continue; }
-    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook', 'questboard', 'qparcel', 'peddler', 'llama', 'qstatue', 'mailbox', 'pigeon', 'npsleigh', 'xtree', 'xgift', 'prankbox', 'fakehen', 'balise', 'lavahen', 'glowlamp', 'groin', 'shoestand', 'eggnest', 'tgong', 'cupshelf', 'podium', 'dboard'].includes(obj.kind)) continue;
+    else if (['sign', 'mimot', 'page', 'travel', 'book', 'boss', 'pet', 'portal', 'horse', 'golem', 'jumpchest', 'cocotte', 'flame', 'albumstand', 'powerstone', 'anvil', 'copper', 'secretchest', 'secretbutton', 'surprisechest', 'snowgolem', 'snowpile', 'snowpatch', 'snowman', 'chrono', 'records', 'flypad', 'minecart', 'minegate', 'nugget', 'rocket', 'moonrocket', 'bip', 'moonpart', 'moonstar', 'moonflag', 'pirtrunk', 'pirdig', 'pirbell', 'candybox', 'candyexit', 'painpain', 'candybutton', 'advent', 'sled', 'sheephat', 'bowrack', 'clacchest', 'zephyr', 'dragonstar', 'skystone', 'skysheep', 'skychest', 'skyzephyr', 'shearbench', 'woolsheep', 'dyeflower', 'rainbowsheep', 'lavawagon', 'buildsign', 'catbasket', 'fishcrate', 'pal', 'bonepile', 'palgift', 'gardenbench', 'gardenplot', 'gardenrabbit', 'gardentrophy', 'gseed', 'gsnail', 'gpotion', 'cauldron', 'recipebook', 'questboard', 'qparcel', 'peddler', 'llama', 'qstatue', 'mailbox', 'pigeon', 'npsleigh', 'xtree', 'xgift', 'prankbox', 'fakehen', 'balise', 'lavahen', 'glowlamp', 'groin', 'shoestand', 'eggnest', 'tgong', 'cupshelf', 'podium', 'dboard', 'temple', 'tletter'].includes(obj.kind)) continue;
     else if (obj.kind === 'house') {
       // Spots in the same house show different materials.
       taken[obj.name] ??= [];
@@ -1002,6 +1003,7 @@ function saveGame() {
     tourney: game.tourney ?? null,
     duel: game.duel ?? null,
     medals: game.medals ?? null,
+    temple: game.temple ?? null,
     build: game.build ?? null,
     fire: game.fire ?? null,
     album: game.album ?? null,
@@ -1061,6 +1063,7 @@ function continueGame() {
     tourney: s.tourney ? JSON.parse(JSON.stringify(s.tourney)) : null,
     duel: s.duel ? JSON.parse(JSON.stringify(s.duel)) : null,
     medals: s.medals ? JSON.parse(JSON.stringify(s.medals)) : null,
+    temple: s.temple ? JSON.parse(JSON.stringify(s.temple)) : null,
     build: s.build ? JSON.parse(JSON.stringify(s.build)) : null,
     fire: s.fire ? JSON.parse(JSON.stringify(s.fire)) : null,
     album: s.album ? JSON.parse(JSON.stringify(s.album)) : null,
@@ -1230,6 +1233,8 @@ function interactWith(obj) {
   if (obj.kind === 'eggnest') { eggTouch(); return; }
   if (obj.kind === 'tgong') { tourneyTouch(); return; }
   if (obj.kind === 'podium') { medTouch(); return; }
+  if (obj.kind === 'temple') { tmTouch(); return; }
+  if (obj.kind === 'tletter') { tmLetterTouch(); return; }
   if (obj.kind === 'cupshelf') { cupShelfTouch(); return; }
   if (obj.kind === 'dboard') { duelTouch(); return; }
   if (obj.kind === 'fakehen') { fakeTouch(obj.fake); return; }
@@ -1511,7 +1516,7 @@ function worldPaused() {
 setInterval(() => {
   updateMapPins(); checkFountain(); updateAttackButton(); renderHearts(); checkPlaces(); tickFlash(); tickParts(0.3); tickDefis(); tickFlame(); tickAlbum();
   // The game-side timers (power, copper golem, snowball fight, surprise) wait during the pause too.
-  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickQuests(0.3); tickMail(0.3); tickTree(0.3); tickFarce(0.3); tickLava(0.3); tickGroins(0.3); tickLd(0.3); tickTourney(0.3); tickDuel(0.3); tickMedals(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
+  if (!worldPaused()) { tickPowers(0.3); tickCopper(0.3); tickSnow(0.3); tickSurprise(0.3); tickMine(0.3); tickMoon(); tickChrono(0.3); tickPirate(0.3); tickCandy(); tickWinter(); tickArchery(); tickDragon(); tickWool(0.3); tickGarden(0.3); tickPals(0.3); tickKitchen(0.3); tickQuests(0.3); tickMail(0.3); tickTree(0.3); tickFarce(0.3); tickLava(0.3); tickGroins(0.3); tickLd(0.3); tickTourney(0.3); tickDuel(0.3); tickMedals(0.3); tickTemple(0.3); tickBuild(0.3); tickFire(); tickMiniDefi(); }
   if (scene3D) scene3D.inputLocked = worldPaused() || chronoHold || buildOn();
   tickNews();
 }, 300);
@@ -1747,6 +1752,7 @@ function onPartTwo(key) {
   if (key === 'J28') onTourPartTwo();
   if (key === 'J29') onDuelPartTwo();
   if (key === 'J30') onMedPartTwo();
+  if (key === 'J31') onTmPartTwo();
 }
 
 /* ===== DAILY CHALLENGES, THE JUMPING CHEST AND COCOTTE (J2) ===== */
@@ -1947,7 +1953,7 @@ function henHint() {
   if (!r) return '';
   return henFound() ? dtx().cocotteFound : r.hint[lang] ?? r.hint.fr;
 }
-function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), tourSpeech(), duelSpeech(), medSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), questSpeech(), mailSpeech(), treeSpeech(), farceSpeech(), lavaSpeech(), groinSpeech(), ldSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
+function todaySpeech() { return [dtx().partSay(partsLine()), flameSpeech(), albumSpeech(), powersSpeech(), copperSpeech(), snowSpeech(), mineSpeech(), chronoSpeech(), pirateSpeech(), candySpeech(), winterSpeech(), archSpeech(), dragonSpeech(), woolSpeech(), fireSpeech(), buildSpeech(), tourSpeech(), duelSpeech(), medSpeech(), templeSpeech(), palsSpeech(), gardenSpeech(), kitchenSpeech(), questSpeech(), mailSpeech(), treeSpeech(), farceSpeech(), lavaSpeech(), groinSpeech(), ldSpeech(), funLines().join(' ').replace(/^\S+ /, '').replace('·', '.'), `${dtx().cocotteTitle} ${henHint()}`].filter((s) => s.trim()).join(' '); }
 function renderToday() {
   const box = $('#journal-today');
   if (!box) return;
@@ -1995,6 +2001,7 @@ function renderToday() {
   for (const line of tourLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of duelLines()) kids.push(el('p', 'journal-copper', line));
   for (const line of medLines()) kids.push(el('p', 'journal-copper', line));
+  for (const line of templeLines()) kids.push(el('p', 'journal-copper', line));
   const bph = buildPhotoEl(); if (bph) kids.push(bph);
   for (const line of funLines()) kids.push(el('p', 'journal-fun', line));
   if (henRow()) kids.push(el('p', 'journal-hen', `🐔 ${x.cocotteTitle} ${henHint()}`), el('p', 'journal-feathers', x.feathers((progress.feathers ?? []).length)));
@@ -10791,6 +10798,466 @@ function renderBulletinDash() {
   $('#dash-bulletin-medals').textContent = b?.medals?.length ? `🏅 ${b.medals.join(' · ')}` : '';
 }
 
+/* ===== THE TEMPLE OF RIDDLES (J31) ===== */
+// At the edge of the marsh, a bubbling pond. The wow: touch it, the ground shakes and a temple rises out of the water;
+// a giant stone head laughs: "HA HA HA! Who dares to wake the temple of riddles?". Four rooms, one per flight of
+// stairs, each closed by a stone gate. Session 1: room 1, three levers on the wall (a word each; the third one lets a
+// frog jump out of the statue's mouth onto the hero's head, the gag); room 2, four anagrams (stone letter blocks float
+// all mixed up; the statue says the word; once written they fly back into the right order). Session 2: room 3, a
+// crossword of floating stones (the shared letters are there from the start); room 4, a magic word, then one letter of
+// the wall glows: touch it, CLIC, the wall sinks, the secret passage; a boulder rolls behind the hero and stops just in
+// time (« Ouf ! »); the treasure chest's locks (a word each) and the temple's crown (a costume, to show off).
+const tpx = () => TPX[lang] ?? TPX.fr;
+const tmW = () => scene3D?.temple ?? null;
+const tmPartTwo = () => releasePart(31) === 2;
+function templeState() {
+  return (game.temple ??= { woke: false, levers: 0, ana: 0, p1Done: false, room3: false, cross: null, found: [], glow: null, passage: false, lockN: 0, locks: 0, crown: false, done1Said: false, done2Said: false, again: 0 });
+}
+let tmMsgs = [], tmGame = null, tmP2Said = false, tmSaidAt = 0, tmBusyUntil = 0, tmWait = 0, tmRun = null, tmDwell = 0, tmCool = 0, tmLook = '';
+function queueTmMsg(text, say = text.replace(/^\S+ /, ''), sfx = null, show = null, key = null) { if (key) tmMsgs = tmMsgs.filter((m) => m.key !== key); tmMsgs.push({ text, say, sfx, show, key }); }
+function sayTm(text, ms = 5000) { toast(text, ms); speak(text.replace(/^\S+ /, ''), 0.95); tmSaidAt = performance.now(); }
+const tmBusy = () => { const W = tmW(); return mineBusy(true) || performance.now() < tmBusyUntil || !!W?.rising || !!W?.walk || !!W?.roll || !!W?.crownFly; };
+function t_sfxRumble() { playNoise({ type: 'lowpass', freq: 120, q: 0.8, volume: 0.3, duration: 3.5 }); playTone(48, 3.2, 'sawtooth', 0.05, 0, 70); }
+function t_sfxLaugh() { [0, 0.22, 0.44].forEach((d, i) => { playTone(150 - i * 8, 0.16, 'square', 0.07, d, 110); playNoise({ type: 'bandpass', freq: 600, q: 1, volume: 0.06, duration: 0.12, delay: d }); }); }
+function t_sfxClonk() { sfxClunk(); playTone(90, 0.3, 'sine', 0.14, 0.05, 60); }
+function t_sfxGrind() { playNoise({ type: 'lowpass', freq: 300, q: 0.9, volume: 0.18, duration: 2 }); for (let i = 0; i < 6; i++) playTone(70 + (i % 2) * 12, 0.12, 'sawtooth', 0.035, i * 0.3); }
+function t_sfxCroak() { playTone(180, 0.18, 'sawtooth', 0.09, 0, 130); playTone(170, 0.22, 'sawtooth', 0.09, 0.25, 120); }
+function t_sfxRoll() { playNoise({ type: 'lowpass', freq: 200, q: 1, volume: 0.28, duration: 1.7 }); for (let i = 0; i < 6; i++) playTone(60, 0.1, 'sine', 0.1, i * 0.27); }
+function tmSync() {
+  const W = tmW();
+  if (!W || tmGame === game) return;
+  tmGame = game; tmMsgs = []; tmP2Said = false; tmBusyUntil = 0; tmWait = 0; tmRun = null; tmLook = '';
+  if (W.riding) W.stop();
+  W.clearBlocks(); W.showCross(null);
+  applyTmLook();
+}
+// The temple as saved: risen, levers down, gates open, the wall sunk, the chest open.
+function applyTmLook() {
+  const W = tmW(), st = game?.temple;
+  if (!W) return;
+  const label = `🏛️ ${st?.woke ? tpx().temple : tpx().pond}`;
+  if (W.templeObj.labelText !== label) { W.templeObj.labelText = label; scene3D.setSpotMaterial(W.templeObj, 'talk', label); }
+  if (W.letterObj.labelText !== '✨') { W.letterObj.labelText = '✨'; scene3D.setSpotMaterial(W.letterObj, 'talk', '✨'); }
+  const key = st ? `${st.woke}|${st.levers}|${st.room3}|${st.found.length}|${st.cross?.words.length}|${st.passage}|${st.locks}|${st.crown}` : '';
+  if (key === tmLook) return;
+  tmLook = key;
+  if (!st?.woke) { W.rise.visible = false; W.risenK = 0; W.rise.position.y = -7; return; }
+  if (!W.rising) W.raise(true);
+  W.setLevers(st.levers);
+  W.closeGates();
+  if (st.levers >= 3) W.openGate(0, true);
+  if (st.room3) W.openGate(1, true);
+  if (st.cross && st.found.length >= st.cross.words.length) W.openGate(2, true);
+  if (st.passage) { W.sinkWall(true); W.boulderX = 0.62; W.boulder.position.x = 0.62; }
+  if (st.lockN) W.setLocks(Array.from({ length: st.lockN }, (_, i) => i < st.locks));
+  if (st.crown) W.openLid(true);
+}
+function pointNextTm() {
+  const st = game?.temple;
+  newsTarget = !st?.woke || !st.p1Done || (tmPartTwo() && !st.crown) ? { show: 'temple', until: performance.now() + 4 * 60 * 1000 } : null;
+  updateMapPins();
+}
+function tmTouch() {
+  tmSync();
+  const st = templeState(), x = tpx(), W = tmW();
+  if (tmBusy() || tmRun || !W) return;
+  if (!st.woke) { tmWow(); return; }
+  if (!W.risen) return;
+  if (!st.p1Done) { startTmRoom(st.levers < 3 ? 1 : 2); return; }
+  if (!tmPartTwo()) { W.laugh(1); t_sfxLaugh(); sayTm(`🏛️ ${x.soon1}`); return; }
+  if (!st.crown) { startTmRoom(!st.cross || st.found.length < st.cross.words.length ? 3 : !st.passage ? 4 : 5); return; }
+  startTmRoom(6);
+}
+// The wow: the ground shakes, the temple rises out of the pond, the statue's eyes light up and it laughs.
+function tmWow() {
+  const st = templeState(), x = tpx(), W = tmW();
+  partState('J31');
+  st.woke = true;
+  saveGame();
+  playSinceWord = 0;
+  tmLook = '';
+  W.raise();
+  W.focus(7, 2.4, 1.5);
+  scene3D.screenShake(0.35);
+  t_sfxRumble();
+  sayTm(`🌊 ${x.rumble}`, 4000);
+  tmBusyUntil = performance.now() + 4800;
+  setTimeout(() => { if (game) { sfxSplash(); scene3D.screenShake(0.25); } }, 900);
+  W.onRisen = () => {
+    if (!game) return;
+    sfxSplash(); sfxStomp(); launchConfetti();
+    for (let i = 0; i < 4; i++) setTimeout(() => { if (game) scene3D.particleBurst(W.toWorld((Math.random() - 0.5) * 6, 4 + Math.random() * 2, 0), ['#7aff9a', '#ffd34a', '#9ad8e8', '#ffffff'][i], 22); }, i * 250);
+    W.laugh(3); t_sfxLaugh(); setTimeout(t_sfxLaugh, 700);
+    sayTm(`🗿 ${x.wow}`, 8000);
+    tmBusyUntil = performance.now() + 6500;
+    setTimeout(() => { if (game && !tmRun) startTmRoom(1); }, 6800);
+  };
+}
+// The rooms: 1 levers, 2 anagrams, 3 crossword, 4 wall of letters, 5 treasure, 6 a riddle for fun afterwards.
+const ROOM_AT = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 0 };
+function startTmRoom(room) {
+  const W = tmW(), st = templeState(), x = tpx();
+  if (scene3D.horses?.riding) { scene3D.horses.dismount(); scene3D.onDismount?.(); }
+  const run = tmRun = { room, wait: null };
+  newsTarget = null; updateMapPins();
+  const at = ROOM_AT[room];
+  if (!W.riding) { W.start(0); scene3D.pet?.catchUp?.(); }
+  W.lookUp = room === 3 ? 2.2 : room === 2 ? 0.8 : 0;
+  const go = () => {
+    if (tmRun !== run) return;
+    if (room === 1) { sayTm(`🏛️ ${x.room1}`, 5000); nextTmStep(); return; }
+    if (room === 2) { sayTm(`🔤 ${x.room2}`, 6000); nextTmStep(4200); return; }
+    if (room === 3) { sayTm(`✏️ ${x.room3}`, 6000); nextTmStep(4200); return; }
+    if (room === 4) {
+      if (st.glow) { tmGlow(); return; }
+      sayTm(`✨ ${x.room4}`, 5000); nextTmStep(); return;
+    }
+    if (room === 5) { tmChest(); return; }
+    sayTm(`🗿 ${x.again}`, 4500); W.laugh(1.2); t_sfxLaugh(); run.wait = { kind: 'ana', again: true }; tmBusyUntil = performance.now() + 3300; setTimeout(() => { if (tmRun === run) openTmWord(); }, 3500);
+  };
+  // Room 3: the gate of room 3 sinks first (the start of session 2), and the crossword is drawn.
+  if (room === 3 && !st.room3) { st.room3 = true; saveGame(); }
+  if (room === 3 && !st.cross) { st.cross = makeCross(); st.found = []; saveGame(); }
+  if (room === 3 && W.gateK[1] < 1) { W.openGate(1); t_sfxGrind(); scene3D.screenShake(0.15); sayTm(`🗿 ${x.gate(2)}`, 3500); tmBusyUntil = performance.now() + 2300; setTimeout(() => { if (tmRun === run) { W.goTo(at, 1.8); W.onArrive = () => go(); } }, 2400); return; }
+  if (W.at !== at || W.walk) { W.goTo(at, at === 4 ? 1.2 : 1.6); W.onArrive = () => go(); return; }
+  go();
+}
+// The next word of the current room (after `ms`), or the room's end.
+function nextTmStep(ms = 3400) {
+  const st = templeState(), run = tmRun;
+  if (!run) return;
+  let wait = null;
+  if (run.room === 1 && st.levers < 3) wait = { kind: 'lever', i: st.levers };
+  else if (run.room === 2 && st.ana < ANA_N) wait = { kind: 'ana', i: st.ana };
+  else if (run.room === 3 && st.found.length < st.cross.words.length) wait = { kind: 'cross', i: st.cross.words.findIndex((_, k) => !st.found.includes(k)) };
+  else if (run.room === 4 && !st.glow) wait = { kind: 'letter' };
+  else if (run.room === 5 && st.locks < st.lockN) wait = { kind: 'lock', i: st.locks };
+  if (!wait) { endTmRoom(); return; }
+  run.wait = wait;
+  if (wait.kind === 'cross') tmW().showCross(st.cross, st.found, wait.i);
+  tmBusyUntil = performance.now() + ms - 200;
+  setTimeout(() => { if (tmRun === run) openTmWord(); }, ms);
+}
+const T_PLAIN = (w) => !!w && !isSentence(w) && !w.blank && !w.pic && !w.verb && !w.prefix && !w.suffix && !/[\s’'-]/.test(w.word);
+// A word for an anagram: three letters at least, nothing written around it.
+function anaPick() {
+  for (let k = 0; k < 12; k++) { const w = pickWord(levelAt(0), { programme: false }); if (T_PLAIN(w) && [...w.word].length >= 3) return w; }
+  for (let k = 0; k < 12; k++) { const w = pickWord(levelAt((progress.age ?? 6) <= 5 ? 2 : 1), { programme: false }); if (T_PLAIN(w) && [...w.word].length >= 3) return w; }
+  return pickWord(levelAt(0));
+}
+const tmWordObj = (s) => WORDS[lang].find((w) => w.word === s && T_PLAIN(w)) ?? { word: s, level: levelAt(0) };
+// The crossword: a word across (the child's level), words down that cross it (the shared letters are given).
+function makeCross() {
+  const base = (progress.age ?? 6) <= 5 ? 2 : 0;
+  const pool = [...new Set([...wordsForLevel(levelAt(base)), ...wordsForLevel(levelAt(base + 1))].filter(T_PLAIN).map((w) => w.word))];
+  let best = null;
+  for (let k = 0; k < 8; k++) {
+    const sp = pickWord(levelAt(base), { programme: false });
+    if (!T_PLAIN(sp) || [...sp.word].length < 3 || [...sp.word].length > 7) continue;
+    const cw = buildCross(sp.word, pool, 3);
+    if (!best || cw.words.length > best.words.length) best = cw;
+    if (cw.words.length >= 4) break;
+  }
+  if (!best || best.words.length < 2) best = buildCross(pool.find((w) => [...w].length >= 4) ?? 'papa', pool, 3);
+  return best;
+}
+function openTmWord() {
+  const x = tpx(), run = tmRun, st = templeState(), W = tmW();
+  if (!game || !run?.wait || spellContext || !$('#spell-modal').hidden) return;
+  tmWait = 0;
+  const md = run.wait;
+  if (md.kind === 'touch') return;
+  if (md.kind === 'lever') {
+    spellContext = { type: 'tmword', word: pickWord(levelAt(0)), tries: 0, lead: x.leverLead, md };
+    openSpellModal(x.leverTitle(md.i + 1), x.leverInstr, '🏛️');
+    return;
+  }
+  if (md.kind === 'ana') {
+    const w = md.word ?? (md.word = anaPick());
+    md.mixed ??= scramble(w.word);
+    W.showBlocks(w.word, md.mixed);
+    spellContext = { type: 'tmword', word: w, tries: 0, lead: x.anaLead, md };
+    openSpellModal(md.again ? x.againTitle : x.anaTitle(md.i + 1, ANA_N), x.anaInstr, '🔤');
+    const ctxEl = $('#spell-context');
+    const chips = el('span', 'tm-chips');
+    chips.append(...md.mixed.map((ch) => el('span', 'tm-chip', ch)));
+    ctxEl.replaceChildren(chips);
+    ctxEl.hidden = false;
+    return;
+  }
+  if (md.kind === 'cross') {
+    const cw = st.cross, w = cw.words[md.i];
+    spellContext = { type: 'tmword', word: tmWordObj(w.word), tries: 0, lead: x.crossLead, md };
+    openSpellModal(x.crossTitle(st.found.length + 1, cw.words.length), x.crossInstr, '✏️');
+    const ctxEl = $('#spell-context');
+    ctxEl.replaceChildren(crossGridEl(cw, st.found, md.i));
+    ctxEl.hidden = false;
+    return;
+  }
+  if (md.kind === 'letter') {
+    spellContext = { type: 'tmword', word: pickWord(levelAt(0)), tries: 0, lead: x.letterLead, md };
+    openSpellModal(x.letterTitle, x.letterInstr, '✨');
+    return;
+  }
+  spellContext = { type: 'tmword', word: pickWord(levelAt(0)), tries: 0, lead: x.lockLead, md };
+  openSpellModal(x.lockTitle(md.i + 1, st.lockN), x.lockInstr, '🔒');
+}
+// The crossword in the spelling window: the words found, the shared letters, the boxes of the word being written.
+function crossGridEl(cw, found, cur) {
+  const grid = el('span', 'tm-grid');
+  grid.style.gridTemplateColumns = `repeat(${cw.cols}, 1.6em)`;
+  const cells = new Map(), count = new Map();
+  cw.words.forEach((w, wi) => { for (const c of cellsOf(w)) { const k = `${c.x},${c.y}`; count.set(k, (count.get(k) ?? 0) + 1); const p = cells.get(k) ?? { ch: c.ch, show: false, cur: false }; if (found.includes(wi)) p.show = true; if (wi === cur) p.cur = true; cells.set(k, p); } });
+  for (let y = 0; y < cw.rows; y++) for (let xx = 0; xx < cw.cols; xx++) {
+    const k = `${xx},${y}`, c = cells.get(k);
+    if (!c) { grid.append(el('span', 'tm-cell is-empty', '')); continue; }
+    const show = c.show || count.get(k) > 1;
+    grid.append(el('span', `tm-cell${c.cur ? ' is-cur' : ''}${show ? ' is-shown' : ''}`, show ? c.ch : ''));
+  }
+  return grid;
+}
+const tmHead = () => { const p = scene3D.player.position.clone(); p.y += 2.05; return p; };
+function tmSpelled(ctx) {
+  const x = tpx(), st = templeState(), W = tmW(), md = ctx.md, run = tmRun;
+  playSinceWord = 0;
+  if (run) run.wait = null;
+  if (md.kind === 'lever') {
+    st.levers = Math.min(3, st.levers + 1); saveGame();
+    const k = st.levers;
+    return { text: `🏛️ ${x.leverDone(k)}`, say: x.leverDone(k), after: () => {
+      W.pullLever(k - 1); t_sfxClonk(); scene3D.particleBurst(W.toWorld(LEVERS[k - 1], 1.0, 3.2), '#c8c0a0', 12);
+      tmLook = `${tmLook}*`;
+      if (k < 3) { nextTmStep(2200); return; }
+      // The gag: a frog jumps out of the statue's mouth onto the hero's head.
+      tmBusyUntil = performance.now() + 9000;
+      setTimeout(() => {
+        if (!game || tmRun !== run) return;
+        W.laugh(1.2); W.frogHead = tmHead; W.frogHop(tmHead); t_sfxCroak();
+        setTimeout(() => { if (!game) return; sfxBoing(); t_sfxCroak(); sayTm(`🐸 ${x.frog}`, 5000); scene3D.player.userData.armsUp = true; }, 900);
+        setTimeout(() => { if (!game) return; scene3D.player.userData.armsUp = false; W.frogOn = 0; W.frogHome(); sfxSplash(); sayTm(`🐸 ${x.frogBye}`, 3000); }, 5200);
+        setTimeout(() => { if (game && tmRun === run) endTmRoom(); }, 8000);
+      }, 900);
+    } };
+  }
+  if (md.kind === 'ana') {
+    if (!md.again) { st.ana = Math.min(ANA_N, st.ana + 1); saveGame(); }
+    else { st.again = (st.again ?? 0) + 1; saveGame(); }
+    const laugh = x.laughs[(st.ana + st.again) % x.laughs.length];
+    return { text: `🔤 ${x.anaDone}`, say: x.anaDone, after: () => {
+      W.solveBlocks(); sfxStarUp(); W.laugh(1.6); t_sfxLaugh();
+      for (const m of W.blocks) scene3D.particleBurst(m.position.clone(), '#ffd34a', 6);
+      sayTm(`🗿 ${laugh}`, 3000);
+      tmBusyUntil = performance.now() + 2600;
+      setTimeout(() => { if (!game) return; W.clearBlocks(); if (md.again) { endTmRoom(); return; } nextTmStep(1200); }, 2400);
+    } };
+  }
+  if (md.kind === 'cross') {
+    if (!st.found.includes(md.i)) st.found.push(md.i);
+    saveGame();
+    const all = st.found.length >= st.cross.words.length;
+    const laugh = x.laughs[st.found.length % x.laughs.length];
+    return { text: `✏️ ${all ? x.crossDone : laugh}`, say: all ? x.crossDone : laugh, after: () => {
+      W.showCross(st.cross, st.found, -1); sfxStarUp(); W.laugh(1.4); t_sfxLaugh();
+      scene3D.particleBurst(W.toWorld(0, LANDINGS[2].y + 4, LANDINGS[2].z + 0.7), '#ffe9a0', 18);
+      tmLook = `${tmLook}*`;
+      nextTmStep(2200);
+    } };
+  }
+  if (md.kind === 'letter') {
+    const first = [...ctx.word.word][0];
+    const pool = [...'ABCDEFGILMNOPRSTUV'].filter((c) => c !== first.toLocaleUpperCase('fr-FR'));
+    const letters = [first.toLocaleUpperCase('fr-FR'), ...pool.sort(() => Math.random() - 0.5).slice(0, 4)].sort(() => Math.random() - 0.5);
+    st.glow = { letters, i: letters.indexOf(first.toLocaleUpperCase('fr-FR')) };
+    saveGame();
+    return { text: `🗿 ${x.laughs[0]}`, say: x.laughs[0], after: () => { W.laugh(1.4); t_sfxLaugh(); tmGlow(); } };
+  }
+  // A lock of the chest.
+  st.locks = Math.min(st.lockN, st.locks + 1); saveGame();
+  const k = st.locks;
+  return { text: `🔒 ${x.lockDone(k, st.lockN)}`, say: x.lockDone(k, st.lockN), after: () => {
+    W.setLocks(Array.from({ length: st.lockN }, (_, i) => i < st.locks)); sfxClic(); sfxDing();
+    scene3D.particleBurst(W.toWorld(0, 3.9, -0.95), '#ffe06a', 10);
+    if (k < st.lockN) { nextTmStep(2000); return; }
+    setTimeout(() => { if (game) tmCrown(); }, 900);
+  } };
+}
+// Room 4: the wall shows five letters, the first letter of the magic word glows; touch it.
+function tmGlow() {
+  const st = templeState(), x = tpx(), W = tmW(), run = tmRun;
+  if (!st.glow || !run) return;
+  W.setWall(st.glow.letters);
+  W.glowAt(st.glow.i);
+  sfxStarUp();
+  run.wait = { kind: 'touch' };
+  sayTm(`✨ ${x.letterGlow(st.glow.letters[st.glow.i])}`, 7000);
+}
+function tmLetterTouch() {
+  const st = game?.temple, x = tpx(), W = tmW(), run = tmRun;
+  if (!st?.glow || st.passage || !W) return;
+  if (!run || run.room !== 4 || run.wait?.kind !== 'touch') { if (!tmRun && !tmBusy()) startTmRoom(4); return; }
+  run.wait = null;
+  st.passage = true; st.glow = null;
+  saveGame();
+  playSinceWord = 0;
+  sfxClic(); t_sfxGrind(); scene3D.screenShake(0.18);
+  W.sinkWall();
+  W.laugh(2); t_sfxLaugh();
+  sayTm(`🗝️ ${x.letterPush}`, 4000);
+  tmBusyUntil = performance.now() + 3000;
+  setTimeout(() => {
+    if (!game || tmRun !== run) return;
+    sayTm(`🏛️ ${x.walk}`, 3000);
+    W.goTo(4, 2.2);
+    // The last corridor: a boulder rolls behind the hero… and stops just in time.
+    W.onArrive = () => {
+      if (tmRun !== run) return;
+      W.rollBoulder(); t_sfxRoll(); scene3D.screenShake(0.2);
+      sayTm(`🪨 ${x.boulder}`, 2500);
+      W.onBoulder = () => {
+        if (!game || tmRun !== run) return;
+        sfxStomp(); scene3D.player.userData.armsUp = true;
+        sayTm(`😅 ${x.ouf}`, 3500);
+        if (game?.pet?.tamed) setTimeout(sfxBark, 500);
+        setTimeout(() => { if (scene3D?.player) scene3D.player.userData.armsUp = false; }, 1500);
+        tmBusyUntil = performance.now() + 3600;
+        setTimeout(() => { if (game && tmRun === run) { run.room = 5; tmChest(); } }, 3800);
+      };
+    };
+  }, 3100);
+}
+// The treasure chest: a word for each lock.
+function tmChest() {
+  const st = templeState(), x = tpx(), W = tmW(), run = tmRun;
+  if (!st.lockN) { st.lockN = Math.max(LOCKS_MIN, WORDS2_MIN - (st.cross?.words.length ?? 0) - 1); saveGame(); }
+  W.setLocks(Array.from({ length: st.lockN }, (_, i) => i < st.locks));
+  W.boulderX = 0.62; W.boulder.position.x = 0.62;
+  sayTm(`💎 ${x.chest(st.lockN)}`, 5000);
+  sfxCoins();
+  if (run) run.room = 5;
+  nextTmStep(3600);
+}
+function tmCrown() {
+  const st = templeState(), x = tpx(), W = tmW(), run = tmRun;
+  W.openLid(); m_sfxFanfare(); sfxCoins();
+  scene3D.particleBurst(W.toWorld(0, 4.3, -1.25), '#ffd34a', 30);
+  sayTm(`👑 ${x.crown}`, 5000);
+  tmBusyUntil = performance.now() + 9000;
+  setTimeout(() => {
+    if (!game) return;
+    W.flyCrown(tmHead, () => {
+      if (!game) return;
+      st.crown = true; saveGame();
+      unlockCostume('templeking'); costumeState().current = 'templeking'; applyCostume(); saveProgress();
+      progress.stars += 5; game.starsEarned += 5; updateGameUI();
+      sfxVictory(); launchConfetti(); scene3D.player.userData.armsUp = true;
+      scene3D.particleBurst(tmHead(), '#7aff9a', 30);
+      W.laugh(3); t_sfxLaugh(); setTimeout(t_sfxLaugh, 800);
+      if (!st.done2Said) { st.done2Said = true; saveGame(); }
+      sayTm(`🗿 ${x.done2}`, 7000);
+      setTimeout(() => { if (scene3D?.player) scene3D.player.userData.armsUp = false; if (tmRun === run) endTmRoom(); }, 6500);
+    });
+  }, 1800);
+}
+// The end of a room: the gate sinks and up to the next room, or the session's end.
+function endTmRoom() {
+  const st = templeState(), x = tpx(), W = tmW(), run = tmRun;
+  if (!run) return;
+  W.showCross(null);
+  if (run.room === 1) {
+    W.openGate(0); t_sfxGrind(); scene3D.screenShake(0.15);
+    sayTm(`🗿 ${x.gate(1)}`, 3500);
+    tmBusyUntil = performance.now() + 2600;
+    setTimeout(() => { if (tmRun === run) { run.room = 2; W.lookUp = 0.8; W.goTo(1, 1.6); W.onArrive = () => { if (tmRun === run) { sayTm(`🔤 ${x.room2}`, 6000); nextTmStep(4200); } }; } }, 2600);
+    return;
+  }
+  if (run.room === 2) {
+    st.p1Done = true; saveGame();
+    sfxVictory(); launchConfetti(); W.laugh(2.5); t_sfxLaugh();
+    if (!st.done1Said) { st.done1Said = true; saveGame(); sayTm(`🏆 ${x.done1}`, 7000); }
+    finishTmRun(true);
+    tmCool = 30;
+    if (tmPartTwo()) onTmPartTwo(true);
+    return;
+  }
+  if (run.room === 3) {
+    W.openGate(2); t_sfxGrind(); scene3D.screenShake(0.15);
+    sayTm(`🗿 ${x.gate(3)}`, 3500);
+    tmBusyUntil = performance.now() + 2600;
+    setTimeout(() => { if (tmRun === run) { run.room = 4; W.lookUp = 0; W.goTo(3, 1.6); W.onArrive = () => { if (tmRun === run) { sayTm(`✨ ${x.room4}`, 5000); nextTmStep(); } }; } }, 2600);
+    return;
+  }
+  finishTmRun(true);
+}
+// Down the stairs, in front of the temple.
+function finishTmRun(teleport) {
+  const W = tmW();
+  tmRun = null; tmCool = 30;
+  if (W) { W.lookUp = 0; W.clearBlocks(); }
+  if (W?.riding) { W.stop(); if (teleport) { scene3D.teleport(T_FRONT.x, T_FRONT.z + 0.6, 0); scene3D.pet?.catchUp?.(); } }
+}
+function onTmPartTwo(force = false) {
+  const st = game?.temple;
+  if (!st?.p1Done || tmP2Said || st.crown) return;
+  tmP2Said = true;
+  if (st.room3 && !force) return;
+  queueTmMsg(`🗿 ${tpx().partTwo}`, undefined, 'pop', 'temple', 'p2');
+}
+function tickTemple(dt) {
+  const W = tmW();
+  if (!game || !W || scene3D.mode !== 'play' || document.body.dataset.screen !== 'game') return;
+  if (game.story?.intro) partState('J31');
+  tmSync();
+  const st = templeState(), x = tpx();
+  if (tmPartTwo()) onTmPartTwo();
+  applyTmLook();
+  // Taken off the stairs (the bed, a portal…): what is done stays done.
+  if (tmRun && !W.riding && !spellContext && $('#spell-modal').hidden) { tmRun = null; W.clearBlocks(); W.showCross(null); W.lookUp = 0; if (st.glow && !st.passage) W.glowAt(null); }
+  // On the stairs, a word left without an answer comes back.
+  if (tmRun?.wait && tmRun.wait.kind !== 'touch' && W.riding && !tmBusy() && !spellContext && $('#spell-modal').hidden) {
+    tmWait += dt;
+    if (tmWait > 6) openTmWord();
+  } else tmWait = 0;
+  // Rien de muet: the pond, then the temple, says what it is for.
+  const p = scene3D.player.position, world = !!scene3D.worlds?.current;
+  const free = !world && !tmBusy() && !spellContext && !W.riding && $('#news-modal').hidden && !tmRun;
+  tmCool -= dt;
+  const tp = W.templeObj.worldPos;
+  tmDwell = free && Math.hypot(p.x - tp.x, p.z - tp.z) < 2.6 ? tmDwell + dt : 0;
+  if (tmDwell > 0.8 && tmCool <= 0) {
+    tmCool = 30; tmDwell = 0;
+    sayTm(`🏛️ ${!st.woke ? x.pondSay : !st.p1Done ? `${x.name} ! ${st.levers < 3 ? x.room1 : x.room2}` : !tmPartTwo() ? x.soon1 : !st.crown ? x.partTwo : x.again}`, 6000);
+  }
+  if (tmMsgs.length && !mineBusy() && !spellContext && !world && !W.riding && performance.now() > tmBusyUntil && performance.now() - Math.max(defiMsgAt, tmSaidAt) > 3800) {
+    defiMsgAt = performance.now();
+    const msg = tmMsgs.shift();
+    toast(msg.text, 5500);
+    speak(msg.say, 0.95);
+    tmSaidAt = performance.now();
+    if (msg.show) { newsTarget = { show: msg.show, until: performance.now() + 4 * 60 * 1000 }; updateMapPins(); }
+    if (msg.sfx === 'pop') sfxPop();
+  }
+}
+// The journal: the two parts, the rooms, the crown.
+function templeLines() {
+  const st = game?.temple, x = tpx(), dx = dtx();
+  if (!game || !tmW()) return [];
+  if (!st?.woke) return [`🏛️ ${x.name} : ${x.notYet}`];
+  const two = tmPartTwo();
+  const p1 = st.p1Done ? dx.partDone : `: ${dx.partPlay}`;
+  const p2 = !two ? `: ${dx.partLater}` : st.crown ? dx.partDone : `: ${dx.partOpen}`;
+  const l = [`🏛️ ${x.name} — ${dx.part(p1, p2)}`, x.lines1(st.levers, st.ana)];
+  if (two && st.p1Done) l.push(x.lines2(st.found.length, st.cross?.words.length ?? 4, st.passage));
+  if (st.crown) l.push(x.linesCrown);
+  return l;
+}
+function templeSpeech() {
+  const l = templeLines(), dx = dtx();
+  if (!l.length) return '';
+  if (l.length === 1) return l[0].replace(/^\S+ /, '');
+  const rest = l.slice(1).map((s) => s.replace(/^\S+ /, '').replace(/(\d+)\/(\d+)/g, (lang === 'en' ? '$1 of $2' : '$1 sur $2'))).join('. ');
+  return `${dx.partSay(l[0].replace(/^\S+ /, '').replace('—', '.'))} ${rest}.`;
+}
+
 /* ===== CATS AND WOLVES (J18) ===== */
 // Session 1: east of the cottage, the cats' basket. The wow: touch it and three kittens leap out (miaou !).
 // A word at the fishmonger's crate: three fish. A fish and a word: the cat eats, purrs and becomes your
@@ -13127,6 +13594,12 @@ function handleSpellSuccess() {
     spellResultEl.hidden = false;
     speak(r.say || r.text, 0.95);
     spellContext.after = r.after;
+  } else if (type === 'tmword') {
+    const r = tmSpelled(spellContext);
+    spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
+    spellResultEl.hidden = false;
+    speak(r.say || r.text.replace(/^\S+ /, ''), 0.95);
+    spellContext.after = r.after;
   } else if (type === 'medword') {
     const r = medSpelled(spellContext);
     spellResultEl.replaceChildren(el('p', 'spell-success', praise(firstTry)), el('p', 'spell-success', r.text), el('p', 'spell-stars', copied ? t.copyNoStars : `+${earned} ${earned === 1 ? t.star : t.stars}`));
@@ -13717,7 +14190,7 @@ function updateInteractHint() {
   const obj = scene3D.getNearbyInteractable();
   btn.hidden = !obj;
   if (obj) {
-    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : obj.kind === 'questboard' ? '📋' : obj.kind === 'qparcel' ? '🎁' : obj.kind === 'peddler' ? '🛒' : obj.kind === 'llama' ? '🦙' : obj.kind === 'qstatue' ? '🗿' : obj.kind === 'mailbox' ? '📬' : obj.kind === 'pigeon' ? '🕊️' : obj.kind === 'npsleigh' ? '🛷' : obj.kind === 'xtree' ? '🎄' : obj.kind === 'xgift' ? '🎁' : obj.kind === 'prankbox' ? '🃏' : obj.kind === 'fakehen' ? '🐔' : obj.kind === 'balise' ? '🚩' : obj.kind === 'lavahen' ? '🐔' : obj.kind === 'glowlamp' ? '💡' : obj.kind === 'groin' ? '🐷' : obj.kind === 'shoestand' ? '👟' : obj.kind === 'eggnest' ? '🥚' : obj.kind === 'tgong' ? '🥁' : obj.kind === 'cupshelf' ? '🏆' : obj.kind === 'podium' ? '🏅' : obj.kind === 'dboard' ? '⚔️' : '⛏️';
+    const icon = obj.kind === 'npc' ? '💬' : obj.kind === 'bed' ? '🛏️' : obj.kind === 'circle' ? '🔮' : obj.kind === 'sign' || obj.kind === 'travel' ? '🪧' : obj.kind === 'mimot' ? '🐣' : obj.kind === 'book' ? '📖' : obj.kind === 'boss' ? '⚔️' : obj.kind === 'pet' ? '🐶' : obj.kind === 'portal' ? '🌀' : obj.kind === 'horse' ? '🐴' : obj.kind === 'golem' ? '👋' : obj.kind === 'jumpchest' ? '🎁' : obj.kind === 'cocotte' ? '🐔' : obj.kind === 'flame' ? '🔥' : obj.kind === 'albumstand' ? '📖' : obj.kind === 'powerstone' ? '⚡' : obj.kind === 'anvil' ? '🔨' : obj.kind === 'copper' ? '🤖' : obj.kind === 'secretchest' || obj.kind === 'surprisechest' ? '🎁' : obj.kind === 'secretbutton' ? '🔴' : obj.kind === 'snowgolem' || obj.kind === 'snowman' || obj.kind === 'snowpatch' ? '⛄' : obj.kind === 'snowpile' ? '❄️' : obj.kind === 'minecart' ? '🛒' : obj.kind === 'minegate' ? '🔮' : obj.kind === 'nugget' ? '✨' : obj.kind === 'rocket' || obj.kind === 'moonrocket' ? '🚀' : obj.kind === 'bip' ? '🤖' : obj.kind === 'moonpart' ? '🔧' : obj.kind === 'moonstar' ? '⭐' : obj.kind === 'moonflag' ? '🚩' : obj.kind === 'chrono' ? '⏱️' : obj.kind === 'records' ? '🏆' : obj.kind === 'flypad' ? '🕊️' : obj.kind === 'pirtrunk' ? '🏴‍☠️' : obj.kind === 'pirdig' ? '⛏️' : obj.kind === 'pirbell' ? '🔔' : obj.kind === 'candybox' || obj.kind === 'candyexit' ? '🍭' : obj.kind === 'painpain' ? '🍪' : obj.kind === 'candybutton' ? '🍬' : obj.kind === 'advent' ? '🎄' : obj.kind === 'sled' ? '🛷' : obj.kind === 'sheephat' ? '🧶' : obj.kind === 'bowrack' ? '🏹' : obj.kind === 'clacchest' || obj.kind === 'skychest' ? '🎁' : obj.kind === 'zephyr' || obj.kind === 'skyzephyr' ? '🐉' : obj.kind === 'dragonstar' ? '⭐' : obj.kind === 'skystone' ? '🌈' : obj.kind === 'skysheep' ? '🐑' : obj.kind === 'shearbench' ? '✂️' : obj.kind === 'woolsheep' ? '🐑' : obj.kind === 'dyeflower' ? '🌸' : obj.kind === 'rainbowsheep' ? '🌈' : obj.kind === 'lavawagon' ? '🌋' : obj.kind === 'buildsign' ? '🧱' : obj.kind === 'catbasket' ? '🧺' : obj.kind === 'fishcrate' ? '🐟' : obj.kind === 'pal' ? (obj.wolf ? '🐺' : '🐱') : obj.kind === 'bonepile' ? '🦴' : obj.kind === 'palgift' ? '🎁' : obj.kind === 'gardenbench' || obj.kind === 'gardenplot' ? '🌱' : obj.kind === 'gardenrabbit' ? '🐰' : obj.kind === 'gardentrophy' ? '🏆' : obj.kind === 'gseed' ? '🌰' : obj.kind === 'gsnail' ? '🐌' : obj.kind === 'gpotion' ? '🧪' : obj.kind === 'cauldron' ? '🍲' : obj.kind === 'recipebook' ? '📖' : obj.kind === 'questboard' ? '📋' : obj.kind === 'qparcel' ? '🎁' : obj.kind === 'peddler' ? '🛒' : obj.kind === 'llama' ? '🦙' : obj.kind === 'qstatue' ? '🗿' : obj.kind === 'mailbox' ? '📬' : obj.kind === 'pigeon' ? '🕊️' : obj.kind === 'npsleigh' ? '🛷' : obj.kind === 'xtree' ? '🎄' : obj.kind === 'xgift' ? '🎁' : obj.kind === 'prankbox' ? '🃏' : obj.kind === 'fakehen' ? '🐔' : obj.kind === 'balise' ? '🚩' : obj.kind === 'lavahen' ? '🐔' : obj.kind === 'glowlamp' ? '💡' : obj.kind === 'groin' ? '🐷' : obj.kind === 'shoestand' ? '👟' : obj.kind === 'eggnest' ? '🥚' : obj.kind === 'tgong' ? '🥁' : obj.kind === 'cupshelf' ? '🏆' : obj.kind === 'podium' ? '🏅' : obj.kind === 'dboard' ? '⚔️' : obj.kind === 'temple' ? '🏛️' : obj.kind === 'tletter' ? '✨' : '⛏️';
     const ic = btn.querySelector('.interact-icon');
     if (ic && ic.textContent !== icon) ic.textContent = icon;
     btn.classList.add('is-active');
